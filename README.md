@@ -1,0 +1,377 @@
+# Hadimar
+
+A personal language study app with Markdown decks, FSRS scheduling, and one synced collection.
+The frontend and API run in separate Cloudflare Workers.
+D1 stores notes, preferences, answer attempts, and review history.
+Private R2 objects store audio, images, and recovery backups.
+
+## Run locally
+
+Use Node 24 and npm.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open <http://127.0.0.1:5173>.
+The API runs at <http://127.0.0.1:8787/api>.
+Local migrations run automatically.
+Local authentication accepts loopback requests only.
+Production requires Cloudflare Access configuration.
+
+Choose **Try Everyday Japanese** to preview and import three authored cards with Japanese and English recordings.
+The example recordings use macOS Kyoko and Samantha speech voices.
+Importing the example creates real cards. Reviews persist in local D1.
+
+The app also runs through its frontend Worker:
+
+```sh
+npm run build:web
+npm run dev:frontend-worker
+```
+
+Open <http://127.0.0.1:8788> while the API is running.
+Local data lives in `.wrangler/state`.
+The E2E runner uses separate storage in `.wrangler/e2e`.
+
+## Write decks in Markdown
+
+Each file declares one deck. Each marked question declares one review card.
+Keep the same card ID when you edit the wording or move the question.
+Use a new ID when you change the learning target, card kind, or language pair.
+
+```md
+---
+deck_id: everyday-japanese
+title: Everyday Japanese
+prompt_language: ja
+answer_language: en
+tags: [japanese, n5]
+---
+
+# Notes
+
+Ordinary notes do not become cards.
+
+<!-- card id="station" kind="recognition" audio_ja="media/station-ja.mp3" audio_en="media/station-en.mp3" -->
+
+えきは どこですか。
+?
+Where is the station?
+**Romaji:** eki wa doko desu ka.
+**えき** — station · **どこ** — where.
+
+<!-- card id="water" kind="recognition" -->
+
+みず::water
+
+<!-- card id="water-production" kind="production" prompt_language="en" answer_language="ja" -->
+
+Water, please.::みずを ください。
+
+<!-- card id="water-listening" kind="listening" audio_language="ja" audio_ja="media/water-ja.mp3" audio_en="media/water-en.mp3" -->
+
+みずを ください。
+?
+Water, please.
+```
+
+Separate card blocks with a blank line.
+A multiline card uses one standalone `?` between its sides.
+Single-line cards use `::` outside inline code. Escape a literal separator with `\::`.
+Code fences and unmarked text do not generate cards.
+Each direction or listening exercise needs its own ID and schedule.
+Supported language tags are `ja`, `en`, and `fr`.
+
+Add `parent_deck_id` in frontmatter to create a child deck.
+Import the parent before the child, or import both together.
+Deck IDs and card IDs use letters, numbers, dots, hyphens, and underscores.
+
+Use relative image paths, for example `![Station](media/station.png)`.
+Supported media: MP3, WAV, M4A, PNG, JPEG, and WebP.
+Raw HTML stays disabled in card rendering.
+External images are excluded from import. Standard relative Markdown image syntax is supported.
+
+Select a folder to preserve file paths, or select files together when they share one directory.
+Preview lists added, edited, moved, archived, restored, and unchanged cards.
+Removing a question archives its card and preserves its history.
+Restoring the same ID reactivates its progress.
+Submit both source and destination decks when moving cards.
+Existing media references remain available when you import an edited Markdown file alone.
+
+Imports allow 20 Markdown files, 1,000 cards, and 30 media files per request.
+The total Markdown source can contain up to 1 MB per import.
+Each media file can contain up to 4 MB. A request can contain up to 12 MB, including base64 encoding.
+Backup restore uses the same 12 MB request limit in this release.
+The provided syntax is a Hadimar contract inspired by Obsidian. It does not import arbitrary Obsidian plugin metadata.
+
+## Study menus
+
+Choose a deck and a category independently. Categories include the subsection names
+from the imported N5 manual. An authored card can define `**Category:** Food & drinks`
+on its answer side. Categories filter the study queue before the 20-card session limit.
+
+The answer format menu supports reveal-only flashcards, typing, and multiple choice.
+After revealing an answer, choose an FSRS rating or skip without changing its schedule.
+Star a card to save it in synced Favorites. Shuffle changes the session order.
+Cards without recordings can use the device's speech voices. Available voices depend
+on the browser and device. Search results in Library can open an individual card.
+
+Settings includes a pronunciation test and a confirmed progress reset. A reset keeps
+cards, decks, and favorites, clears review history, and makes all cards new again.
+Export a backup before resetting if you need to retain history.
+
+## Study and sync
+
+The study queue includes due learning cards, due review cards, and new cards within your daily limit.
+The daily limit uses your selected timezone and applies across decks and devices.
+Each session contains up to 20 cards. **Check for more cards** loads the next queue.
+
+FSRS estimates the next review from your recall rating and prior review state.
+The app pins `ts-fsrs@5.4.2`, its default parameters, learning steps, and a 90% target retention.
+Review records preserve the card content, previous state, resulting state, rating, and scheduler configuration ID.
+The SDK adapter supplies its required `elapsed_days` field. This deprecated field does not enter the domain or database.
+
+Japanese and English recordings play on request. Playback supports 1× and 0.75× speed.
+Listening cards hide the transcript until you reveal the answer.
+The interface supports English and French. Each card declares its own prompt and answer languages.
+
+Enter checks your answer. Shift + Enter inserts a new line.
+Feedback presents the reference answer, optional notes, and four recall ratings.
+Selecting a recall rating saves the review and advances to the next card.
+A failed save keeps the answer visible and offers **Retry saving review**.
+Answer classification never advances the schedule on its own.
+
+Clients refresh a consistent snapshot on focus and every 15 seconds while visible.
+ETags avoid downloading unchanged snapshots.
+Reviews carry a unique request ID, card content hash, and expected progress version.
+D1 applies each change with a guarded transaction.
+An identical retry returns its saved result. A stale review returns HTTP 409.
+The browser keeps typed drafts and pending review requests for retry.
+This release requires a connection to save reviews. It does not provide an offline review queue.
+
+## Enable Jev answer classification
+
+The app calls TypeSafe AI's Jev Choice API from the API Worker.
+Your key stays on the server.
+The classifier returns `correct`, `minor_issue`, `partially_correct`, `incorrect`, or `needs_review`.
+Stored evidence includes the returned model, confidence, probabilities, rubric version, and submitted text.
+The UI shows the assessment. The learner selects a recall rating to save the review.
+You can correct a disputed assessment. History preserves your correction and the original classifier result separately.
+
+Set `JEV_MODEL` to an exact model supported by your TypeSafe account.
+For local use, create an ignored `.dev.vars.local` file:
+
+```dotenv
+JEV_MODEL=your-supported-model-id
+TYPESAFE_API_KEY=your-key
+```
+
+Restart the API after changing these values.
+For production, set the model in `wrangler.api.jsonc` and store the key as a Worker secret:
+
+```sh
+npx wrangler secret put TYPESAFE_API_KEY --config wrangler.api.jsonc --env ""
+```
+
+The integration uses `POST https://api.typesafe.ai/v1/systemone` with a Choice question.
+Requests time out after 15 seconds.
+Invalid responses, uncertain results, and provider failures lead to explicit self-rating.
+An interrupted pending attempt becomes unavailable after 30 seconds when a client retrieves or retries it.
+The app does not infer correctness from an unavailable response.
+
+Live Jev accuracy remains unverified until account credentials and a model are supplied.
+Evaluate Japanese paraphrases, omissions, spelling differences, wrong meanings, and ambiguous exercises before relying on its suggestions.
+No confidence threshold is treated as an accuracy guarantee.
+
+## Define themes
+
+Edit `src/domain/themes.ts` to define a complete semantic palette.
+Use a unique ID containing letters, numbers, dots, hyphens, or underscores.
+The catalog contains Sage, Plum, Pastel, and Night.
+Sage follows the approved study desk mockup. Pastel follows the original visual reference.
+Themes define text, surfaces, focus, selection, errors, success, recall ratings, and illustration colors.
+The frontend applies these values as root CSS variables.
+Theme selection and interface language sync through the same versioned settings API.
+An older client displays Sage for an unknown theme ID and preserves the synced preference.
+The browser caches confirmed display preferences for its next initial render.
+
+## Export and restore
+
+Settings can export one JSON backup containing Markdown sources, media bytes, schedules, attempts, reviews, and preferences.
+Keep exported files private. They contain your learning history and typed answers.
+The browser previews a backup before replacement.
+The API checks its schema, identities, references, scheduler configuration, media hashes, and sizes.
+Before replacement, it writes the current collection to `recovery/<uuid>.json` in R2.
+The restore transaction creates fresh collection, settings, and progress versions.
+Pending writes from another device then fail their version checks.
+Historical review versions remain intact.
+
+To recover a server copy, find its key in your private R2 bucket and download it:
+
+```sh
+npx wrangler r2 object get hadimar-media/recovery/UUID.json --remote --file recovery.json
+```
+
+Import that JSON file through Settings. The UI does not currently list server recovery copies.
+Keep regular portable exports. You can also use D1 Time Travel for database recovery after deployment.
+
+## API for other apps
+
+`src/domain/model.ts` defines the request and response schemas.
+All endpoints require the same learner authentication, including media.
+The collection belongs to one configured learner. Devices and apps share that collection.
+
+| Endpoint                        | Purpose                                                  |
+| ------------------------------- | -------------------------------------------------------- |
+| `GET /api/sync`                 | Consistent snapshot, `ETag`, conditional 304             |
+| `GET /api/study?deck=ID`        | Queue and four server scheduling previews                |
+| `GET /api/decks`                | Deck metadata and source                                 |
+| `GET /api/cards?q=TEXT&deck=ID` | Active card search                                       |
+| `GET /api/cards/ID/history`     | Reviews and answer attempts                              |
+| `POST /api/answer-attempts`     | Store and classify an answer                             |
+| `GET /api/answer-attempts/UUID` | Retrieve an attempt or recover a timed-out attempt       |
+| `POST /api/reviews`             | Confirm a recall rating with version checks              |
+| `POST /api/import/preview`      | Validate files and inspect changes                       |
+| `POST /api/import/apply`        | Apply files at an expected content revision              |
+| `GET, PUT /api/settings`        | Versioned shared preferences                             |
+| `GET /api/themes`               | Complete theme catalog                                   |
+| `GET /api/media/HASH`           | Authenticated media with byte ranges                     |
+| `GET /api/stats`                | Review counts, recall ratings, and due counts            |
+| `GET /api/export`               | Portable backup                                          |
+| `POST /api/restore`             | Validated replacement at an expected collection revision |
+
+For example, a self-rated review body contains:
+
+```json
+{
+  "kind": "self-rated",
+  "id": "ce71fe33-0dfe-4e83-a129-8ff678f29cbc",
+  "cardId": "station",
+  "rating": "good",
+  "expectedVersion": 0,
+  "contentRevision": "COPY_THE_CARD_HASH_FROM_THE_SNAPSHOT"
+}
+```
+
+Reuse the exact body and ID after a lost response.
+Generate a new ID for a new operation.
+Treat HTTP 409 as a conflict and refresh the affected state.
+Errors return `{ "error": { "code": "...", "details": [] } }`.
+The first release uses full collection snapshots. It targets a personal collection rather than a large multi-user service.
+
+## Deploy the two Workers
+
+Create a D1 database and R2 bucket in your Cloudflare account:
+
+```sh
+npx wrangler login
+npx wrangler d1 create hadimar
+npx wrangler r2 bucket create hadimar-media
+```
+
+Replace the production D1 placeholder ID in `wrangler.api.jsonc`.
+Keep the local environment separate.
+Configure a Cloudflare Access application for your API hostname.
+Set its audience, team domain, allowed learner email, and exact frontend origin in the production variables.
+An empty or invalid configuration fails closed with HTTP 503.
+
+The protected API hostname also serves the app through a service binding to the frontend Worker.
+The browser uses same-origin API requests, so Cloudflare Access needs no cross-origin preflight configuration.
+Set `ALLOWED_ORIGINS` to the protected API origin.
+Open https://hadimar-api.n6378056.workers.dev and sign in.
+The frontend hostname redirects to this address.
+For another native or command-line client, obtain a short-lived Access user JWT and send `Authorization: Bearer <JWT>`.
+The API validates the signature, issuer, audience, expiration, and learner email.
+Cloudflare service-token client credentials are not accepted as a learner identity.
+
+Set the frontend's API URL in an ignored `.env.production` file:
+
+```dotenv
+VITE_API_URL=/
+```
+
+Then apply migrations and deploy each Worker:
+
+```sh
+npx wrangler d1 migrations apply hadimar --remote --config wrangler.api.jsonc --env ""
+npm run deploy:frontend
+npm run deploy:api
+```
+
+The frontend Worker serves static assets and the SPA fallback. It has no database binding.
+The API Worker owns authentication, scheduling, evaluation, media, and persistence.
+Deployment and live Access verification require your Cloudflare account configuration.
+
+## Verify changes
+
+```sh
+npm run build
+npx playwright install chromium
+npm run test:e2e
+```
+
+Stop local servers on ports 8787 and 8788 before starting the E2E runner.
+The runner starts both Workers and a separate unconfigured production Worker on port 8790.
+It resets only `.wrangler/e2e` and `.wrangler/e2e-production`.
+It leaves `.wrangler/state` intact.
+
+The browser scenario imports a deck, plays both audio languages, retries a lost review response, checks two-device conflicts, edits and archives cards, changes French and theme preferences, and exports and restores a portable backup.
+Further scenarios exercise a 703-card Markdown deck and a controlled Jev service with all four outcomes, uncertainty, invalid responses, and a real request timeout.
+The Jev fixture runs the bundled API Worker through Miniflare. The mock and controlled clock exist only at the E2E boundary.
+It also checks origin rejection, production authentication configuration, new-card limits, and delayed writes after restore.
+Evidence lives in `output/playwright/results`: screenshots, a trace, portable backups, and `verification.json`.
+Open the HTML report with `npx playwright show-report output/playwright/report`.
+Compile-time fixtures check invalid card, schedule, and review branches.
+
+### Japanese furigana
+
+Add a hiragana reading on the answer side of a Japanese card:
+
+```markdown
+小麦粉
+?
+Wheat flour
+**Reading:** こむぎこ
+```
+
+Study and Library display the reading above the kanji with native ruby text.
+For mixed text, supply the full reading, including kana and punctuation:
+`混ぜてください。` uses `**Reading:** まぜてください。` and annotates only `混`.
+Katakana in readings is converted to hiragana. Cards with missing or unaligned
+readings keep their original text. Readings do not change stored answers or grading.
+
+### Word context and phrase translations
+
+After revealing an answer, open **Word context** or **English translation**.
+The drawers use shadcn's Base UI primitives, adapted to the existing theme.
+Escape closes the drawer and restores focus. Phrase numbers provide a second
+way to match phrases without relying on color.
+
+Add one JSON line to the answer's metadata to author an example:
+
+```markdown
+**Context:** {"usage":"を marks the ingredient. Japanese puts the action last.","phrases":[{"id":1,"ja":"小麦粉を","reading":"こむぎこを","en":"the flour"},{"id":2,"ja":"ふるってください。","reading":"","en":"Please sift"}],"englishOrder":[2,1]}
+```
+
+`phrases` preserves Japanese order. `englishOrder` lists each phrase ID once
+in English order. Use 1–6 unique IDs. `reading` is required; use an empty string
+for kana-only phrases. Match meaningful groups, including particles, rather
+than forcing one-to-one word matches. Examples remain separate from the answer
+used for evaluation. Cards without this metadata show an explicit empty state.
+The baking ingredients deck includes examples for flour, sugar, and eggs.
+Reimport the edited Markdown file to sync new examples while retaining card IDs.
+
+### Multiple-choice reviews
+
+Select **Multiple choice** in the card's **Answer format** menu. Choose an answer
+with a click, or focus a choice with Tab and press Enter. The server checks the
+choice against the saved answer without calling Jev. Correct and incorrect
+results use the existing recall ratings, review history, and FSRS schedule.
+
+Choices use up to four distinct answers from active cards in the same deck,
+card kind, and language direction. Their order stays stable during a review.
+Cards with too few choices or rich/long answers fall back to typing. Alternative
+answers separated by `/` or `;` are excluded from distractors when they overlap.
+Authors should keep deck answers unambiguous; semantic synonyms are not inferred.

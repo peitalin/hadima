@@ -1,0 +1,118 @@
+---
+deck_id: n5-manual-10
+title: "N5 · 10 · Likes, wants and abilities"
+parent_deck_id: n5-conversation-manual
+prompt_language: ja
+answer_language: en
+tags: [japanese, n5, conversation, manual]
+---
+
+# Chapter notes
+
+# **10\. Likes, wants and abilities**
+
+Talk about your likes and needs
+
+## **すき / きらい**
+
+| ねこ が すき です。 neko ga suki desu. I like cats. |
+| :---- |
+
+| さかな が あまり すき では ありません。 sakana ga amari suki dewa arimasen. I do not like fish very much. |
+| :---- |
+
+With すき, きらい, じょうず, へた, が is often used for what is liked / what someone is good at.
+
+## **Wanting an object: ほしい**
+
+| みず が ほしい です。 mizu ga hoshii desu. I want some water. |
+| :---- |
+
+## **Wanting to do something: 〜たい**
+
+| にほん へ いきたい です。 nihon e ikitai desu. I want to go to Japan. |
+| :---- |
+
+| きょう は はたらきたく ない です。 kyou wa hatarakitaku nai desu. I do not want to work today. |
+| :---- |
+
+## **Being good / bad at something**
+
+| にほんご が じょうず ですね。 nihongo ga jouzu desu ne. You are good at Japanese. |
+| :---- |
+
+| りょうり が へた です。 ryouri ga heta desu. I am bad at cooking. |
+| :---- |
+
+## **Expressing ability at N5: できます**
+
+| にほんご が すこし できます。 nihongo ga sukoshi dekimasu. I can speak / use a little Japanese. |
+| :---- |
+
+| カード で はらう こと が できますか。 kaado de harau koto ga dekimasu ka. Can I pay by card? |
+| :---- |
+
+# Review cards
+
+<!-- card id="n5-c10-ebef6fc1cdcaf7e4" kind="recognition" prompt_language="ja" answer_language="en" -->
+ねこ が すき です。
+?
+I like cats.
+**Romaji:** neko ga suki desu.
+**Source:** Chapter 10 · すき / きらい · line 520.
+
+<!-- card id="n5-c10-8e0d963cbeea190d" kind="recognition" prompt_language="ja" answer_language="en" -->
+さかな が あまり すき では ありません。
+?
+I do not like fish very much.
+**Romaji:** sakana ga amari suki dewa arimasen.
+**Source:** Chapter 10 · すき / きらい · line 523.
+
+<!-- card id="n5-c10-2ee15a4476b2ea87" kind="recognition" prompt_language="ja" answer_language="en" -->
+みず が ほしい です。
+?
+I want some water.
+**Romaji:** mizu ga hoshii desu.
+**Source:** Chapter 10 · Wanting an object: ほしい · line 530.
+
+<!-- card id="n5-c10-de6b1f9f2d599337" kind="recognition" prompt_language="ja" answer_language="en" -->
+にほん へ いきたい です。
+?
+I want to go to Japan.
+**Romaji:** nihon e ikitai desu.
+**Source:** Chapter 10 · Wanting to do something: 〜たい · line 535.
+
+<!-- card id="n5-c10-1f8f0231ed67db61" kind="recognition" prompt_language="ja" answer_language="en" -->
+きょう は はたらきたく ない です。
+?
+I do not want to work today.
+**Romaji:** kyou wa hatarakitaku nai desu.
+**Source:** Chapter 10 · Wanting to do something: 〜たい · line 538.
+
+<!-- card id="n5-c10-1a74bf0e7e5f2754" kind="recognition" prompt_language="ja" answer_language="en" -->
+にほんご が じょうず ですね。
+?
+You are good at Japanese.
+**Romaji:** nihongo ga jouzu desu ne.
+**Source:** Chapter 10 · Being good / bad at something · line 543.
+
+<!-- card id="n5-c10-fa2cd2256f50fa8a" kind="recognition" prompt_language="ja" answer_language="en" -->
+りょうり が へた です。
+?
+I am bad at cooking.
+**Romaji:** ryouri ga heta desu.
+**Source:** Chapter 10 · Being good / bad at something · line 546.
+
+<!-- card id="n5-c10-bf0d6be0460b9863" kind="recognition" prompt_language="ja" answer_language="en" -->
+にほんご が すこし できます。
+?
+I can speak / use a little Japanese.
+**Romaji:** nihongo ga sukoshi dekimasu.
+**Source:** Chapter 10 · Expressing ability at N5: できます · line 551.
+
+<!-- card id="n5-c10-2ffbf5fc694efff4" kind="recognition" prompt_language="ja" answer_language="en" -->
+カード で はらう こと が できますか。
+?
+Can I pay by card?
+**Romaji:** kaado de harau koto ga dekimasu ka.
+**Source:** Chapter 10 · Expressing ability at N5: できます · line 554.

@@ -1,0 +1,49 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hadimar-api",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-10-09",
+  "vars": {
+    "APP_ENV": "production",
+    "ALLOWED_ORIGINS": "https://hadimar-api.n6378056.workers.dev",
+    "ACCESS_TEAM_DOMAIN": "n6378056.cloudflareaccess.com",
+    "ACCESS_AUD": "4eebafa8ee92b86e2be844d68e2b31fadadd93d56b95648bc6ace4127181a4eb",
+    "LEARNER_EMAIL": "n6378056@gmail.com",
+    "JEV_MODEL": "",
+  },
+  "services": [{ "binding": "FRONTEND", "service": "hadimar-web" }],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hadimar",
+      "database_id": "b05dc9d7-1594-48dd-806d-cb94957b5cb9",
+      "migrations_dir": "migrations",
+    },
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "hadimar-media" }],
+  "env": {
+    "local": {
+      "name": "hadimar-api-local",
+      "services": [],
+      "vars": {
+        "APP_ENV": "local",
+        "ALLOWED_ORIGINS": "http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:8788,http://localhost:8788",
+        "ACCESS_TEAM_DOMAIN": "",
+        "ACCESS_AUD": "",
+        "LEARNER_EMAIL": "",
+        "JEV_MODEL": "",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "hadimar",
+          "database_id": "00000000-0000-0000-0000-000000000001",
+          "migrations_dir": "migrations",
+        },
+      ],
+      "r2_buckets": [
+        { "binding": "MEDIA", "bucket_name": "hadimar-media-local" },
+      ],
+    },
+  },
+}
