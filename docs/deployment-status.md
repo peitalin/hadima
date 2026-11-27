@@ -179,3 +179,18 @@ no horizontal overflow at 1280px or 375px. The multiple-choice and large-import
 end-to-end tests passed. The interface and reference-menus tests passed the
 layout, accessibility, and favorite steps, then stopped at their earlier "Notes"
 and "Skip" steps, which fail for reasons unrelated to this change.
+
+## Notes, Skip, and assessment correction — 2026-11-27
+
+Deployed `359b4c0`. The answer view shows card notes again, Skip sits under the
+ratings, and a learner can correct a disputed assessment. Background queue loads
+no longer move the focus. At 320px with 200% text, the Progress range filter and
+the Settings panels wrap. The frontend Worker is version `513eafdc`. The API
+Worker is version `11dd08da`. The production build contains no local API address.
+
+The Baking lesson migrations `0003`, `0004`, `0006`, and `0007` now add content
+only when the Baking collection exists. Production applied them before, so D1
+does not run them again, and production data does not change. A new database no
+longer gets orphan lesson decks.
+
+All six end-to-end tests passed. The typecheck passed.
