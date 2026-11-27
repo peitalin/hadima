@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { themeIdSchema } from "./model";
+import { chartAccentIdSchema, themeIdSchema } from "./model";
 
 const color = z.string().regex(/^#[a-fA-F0-9]{6}$/);
 const baseColors = z.strictObject({
@@ -48,8 +48,29 @@ export const themeSchema = z.strictObject({
   name: z.string(),
   appearance: z.enum(["light", "dark"]),
   colors: z.strictObject({ ...baseColors.shape, ...accentColors.shape }),
+  // The chart accent when the settings choose none.
+  chartAccentId: chartAccentIdSchema,
 });
 export type Theme = z.infer<typeof themeSchema>;
+const chartColors = z.strictObject({
+  // Lines, dots, the current bar, and finished lessons.
+  chart: color,
+  // The other bars, lesson spans, and earlier recall.
+  chartSoft: color,
+  // Heatmap days from few reviews to many. An empty day stays neutral.
+  chartHeat1: color,
+  chartHeat2: color,
+  chartHeat3: color,
+  chartHeat4: color,
+});
+export type ChartColors = z.infer<typeof chartColors>;
+export const chartAccentSchema = z.strictObject({
+  id: chartAccentIdSchema,
+  // Colours for light themes and for dark themes.
+  light: chartColors,
+  dark: chartColors,
+});
+export type ChartAccent = z.infer<typeof chartAccentSchema>;
 
 // Rating colours come from OKLCH ramps with one hue per rating. The solid
 // fills also differ in lightness: amber is light, red and blue are dark, and
@@ -162,6 +183,7 @@ export const themes: Theme[] = z.array(themeSchema).parse([
       onSelected: "#171717",
       accent: "#d99aa9",
     },
+    chartAccentId: "blue",
   },
   {
     id: "dark",
@@ -176,6 +198,7 @@ export const themes: Theme[] = z.array(themeSchema).parse([
       onSelected: "#f4f4f5",
       accent: "#d99aa9",
     },
+    chartAccentId: "blue",
   },
   {
     id: "hollows",
@@ -190,5 +213,156 @@ export const themes: Theme[] = z.array(themeSchema).parse([
       onSelected: "#3d5141",
       accent: "#d99aa9",
     },
+    chartAccentId: "sage",
   },
 ]);
+
+// Each ramp keeps one OKLCH hue and steps by lightness, so the levels stay
+// apart with every colour vision type. Solid and soft marks keep at least
+// 3:1 against the surface of every theme. Heatmap levels keep at least 1.28:1
+// between neighbours, from the empty day to the darkest level. Sage uses the
+// moss of Village of Hollows as its solid colour.
+export const chartAccents: ChartAccent[] = z.array(chartAccentSchema).parse([
+  {
+    id: "blue",
+    light: {
+      chart: "#0f4fc9",
+      chartSoft: "#4886fe",
+      chartHeat1: "#b0ccff",
+      chartHeat2: "#74a3fc",
+      chartHeat3: "#397af7",
+      chartHeat4: "#0f4fc9",
+    },
+    dark: {
+      chart: "#81adfd",
+      chartSoft: "#2968e4",
+      chartHeat1: "#033492",
+      chartHeat2: "#0f4fc9",
+      chartHeat3: "#3171ee",
+      chartHeat4: "#81adfd",
+    },
+  },
+  {
+    id: "teal",
+    light: {
+      chart: "#026363",
+      chartSoft: "#0d9a9b",
+      chartHeat1: "#85dad9",
+      chartHeat2: "#30b5b6",
+      chartHeat3: "#068e8f",
+      chartHeat4: "#026363",
+    },
+    dark: {
+      chart: "#3bbebd",
+      chartSoft: "#077c7d",
+      chartHeat1: "#014545",
+      chartHeat2: "#006363",
+      chartHeat3: "#048585",
+      chartHeat4: "#3bbebd",
+    },
+  },
+  {
+    id: "violet",
+    light: {
+      chart: "#6b38c1",
+      chartSoft: "#9c70fb",
+      chartHeat1: "#d1c4fe",
+      chartHeat2: "#b092ff",
+      chartHeat3: "#9264ef",
+      chartHeat4: "#6b38c1",
+    },
+    dark: {
+      chart: "#b79dff",
+      chartSoft: "#8253dc",
+      chartHeat1: "#510f9f",
+      chartHeat2: "#6b38c1",
+      chartHeat3: "#8a5be5",
+      chartHeat4: "#b79dff",
+    },
+  },
+  {
+    id: "rose",
+    light: {
+      chart: "#ad0d57",
+      chartSoft: "#ea5389",
+      chartHeat1: "#fdb9cb",
+      chartHeat2: "#fb7aa2",
+      chartHeat3: "#de487f",
+      chartHeat4: "#ad0d57",
+    },
+    dark: {
+      chart: "#fd88ab",
+      chartSoft: "#ca346e",
+      chartHeat1: "#7a063b",
+      chartHeat2: "#ad0d57",
+      chartHeat3: "#d23d76",
+      chartHeat4: "#fd88ab",
+    },
+  },
+  {
+    id: "amber",
+    light: {
+      chart: "#7f4e04",
+      chartSoft: "#c37b10",
+      chartHeat1: "#fdc07e",
+      chartHeat2: "#e4921d",
+      chartHeat3: "#b5710b",
+      chartHeat4: "#7f4e04",
+    },
+    dark: {
+      chart: "#f09919",
+      chartSoft: "#9d6209",
+      chartHeat1: "#583502",
+      chartHeat2: "#7e4d04",
+      chartHeat3: "#a9690a",
+      chartHeat4: "#f09919",
+    },
+  },
+  {
+    id: "sage",
+    light: {
+      chart: "#45604a",
+      chartSoft: "#75927a",
+      chartHeat1: "#bbd2be",
+      chartHeat2: "#8eab93",
+      chartHeat3: "#6a876f",
+      chartHeat4: "#45604a",
+    },
+    dark: {
+      chart: "#96b49b",
+      chartSoft: "#5b765f",
+      chartHeat1: "#29432e",
+      chartHeat2: "#445f49",
+      chartHeat3: "#617e66",
+      chartHeat4: "#96b49b",
+    },
+  },
+]);
+
+function hasId(id: string, item: { id: string }): boolean {
+  return item.id === id;
+}
+export function findTheme(id: string): Theme | undefined {
+  return themes.find(hasId.bind(null, id));
+}
+// An unknown theme ID shows Village of Hollows.
+export function themeFor(id: string): Theme {
+  const theme = findTheme(id) ?? findTheme("hollows");
+  if (!theme) throw new Error("Village of Hollows is missing");
+  return theme;
+}
+export function findChartAccent(id: string): ChartAccent | undefined {
+  return chartAccents.find(hasId.bind(null, id));
+}
+// The chosen accent, or the accent of the theme when the settings choose
+// none or an unknown one.
+export function chartAccentFor(theme: Theme, id: string | null): ChartAccent {
+  const accent =
+    (id === null ? undefined : findChartAccent(id)) ??
+    findChartAccent(theme.chartAccentId);
+  if (!accent) throw new Error(`Unknown chart accent ${theme.chartAccentId}`);
+  return accent;
+}
+export function chartColorsFor(theme: Theme, id: string | null): ChartColors {
+  return chartAccentFor(theme, id)[theme.appearance];
+}

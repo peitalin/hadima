@@ -31,7 +31,7 @@ import {
   schedulerConfig,
 } from "../domain/scheduler";
 import type { Env, Learner } from "./auth";
-import { themes, type Theme } from "../domain/themes";
+import { findChartAccent, findTheme } from "../domain/themes";
 import { commit, readCollection } from "./database";
 import { evaluate, evaluatorAvailable } from "./evaluator";
 import { decodeBase64, encodeBase64, hash, prepareImport } from "./importer";
@@ -538,9 +538,14 @@ export async function updateSettings(
   settings: Settings,
 ): Promise<Settings> {
   const current = await readCollection(context.env.DB);
+  // A new theme or chart accent must be in the catalog. An unknown ID that is
+  // already stored can stay, so retired IDs do not block other changes.
   if (
-    settings.themeId !== current.settings.themeId &&
-    !themes.some(knownTheme.bind(null, settings.themeId))
+    (settings.themeId !== current.settings.themeId &&
+      !findTheme(settings.themeId)) ||
+    (settings.chartAccentId !== null &&
+      settings.chartAccentId !== current.settings.chartAccentId &&
+      !findChartAccent(settings.chartAccentId))
   )
     throw new Fault(400, "invalid-settings");
   if (settings.version !== current.settings.version)
@@ -549,6 +554,7 @@ export async function updateSettings(
     version: settings.version + 1,
     locale: settings.locale,
     themeId: settings.themeId,
+    chartAccentId: settings.chartAccentId,
     timezone: settings.timezone,
     favoriteCardIds: settings.favoriteCardIds,
   };
@@ -560,9 +566,6 @@ export async function updateSettings(
   )
     throw new Fault(409, "stale-settings");
   return next;
-}
-function knownTheme(id: string, theme: Theme): boolean {
-  return theme.id === id;
 }
 
 export async function exportBackup(context: Context): Promise<Backup> {
@@ -690,6 +693,7 @@ function restoredCollection(
       version: Math.max(backup.settings.version, current.settings.version) + 1,
       locale: backup.settings.locale,
       themeId: backup.settings.themeId,
+      chartAccentId: backup.settings.chartAccentId,
       timezone: backup.settings.timezone,
       favoriteCardIds: backup.settings.favoriteCardIds,
     },

@@ -20,6 +20,7 @@ import {
   studyItemSchema,
   reviewInputSchema,
   themeIdSchema,
+  chartAccentIdSchema,
   type AnswerAttempt,
   type AssessmentCorrection,
   type AttemptInput,
@@ -44,7 +45,7 @@ import {
 } from "../domain/model";
 import { toast } from "sonner";
 import { copy } from "./copy";
-import { themes } from "../domain/themes";
+import { chartColorsFor, themeFor } from "../domain/themes";
 import * as api from "./api";
 
 const answerFormatSchema = z.enum(["reveal", "typed", "choice"]);
@@ -227,6 +228,7 @@ let displayLocale: Locale = "en";
 const displayPreferencesSchema = z.strictObject({
   locale: localeSchema,
   themeId: themeIdSchema,
+  chartAccentId: chartAccentIdSchema.nullable().default(null),
 });
 
 export function getState(): AppState {
@@ -390,22 +392,21 @@ function applyDisplayPreferences(
 ): void {
   displayLocale = value.locale;
   document.documentElement.lang = value.locale;
-  const theme =
-    themes.find(matchesTheme.bind(null, value.themeId)) ??
-    themes.find(matchesTheme.bind(null, "hollows"));
-  if (!theme) return;
-  for (const [key, color] of Object.entries(theme.colors))
+  const theme = themeFor(value.themeId);
+  const colors = {
+    ...theme.colors,
+    ...chartColorsFor(theme, value.chartAccentId),
+  };
+  for (const [key, color] of Object.entries(colors))
     document.documentElement.style.setProperty(`--${key}`, color);
   document.documentElement.style.colorScheme = theme.appearance;
   document.documentElement.dataset.theme = theme.id;
-}
-function matchesTheme(id: string, theme: (typeof themes)[number]): boolean {
-  return theme.id === id;
 }
 function acceptSnapshot(value: Snapshot): void {
   const display = {
     locale: value.settings.locale,
     themeId: value.settings.themeId,
+    chartAccentId: value.settings.chartAccentId,
   };
   applyDisplayPreferences(display);
   writeStorage("hadimar-display-v1", display);
@@ -1251,23 +1252,21 @@ export function dismiss(): void {
 }
 
 export async function updateLocale(value: string): Promise<void> {
-  const current = snapshot().settings;
   await persistSettings({
-    version: current.version,
+    ...snapshot().settings,
     locale: localeSchema.parse(value),
-    themeId: current.themeId,
-    timezone: current.timezone,
-    favoriteCardIds: current.favoriteCardIds,
   });
 }
 export async function updateTheme(value: string): Promise<void> {
-  const current = snapshot().settings;
   await persistSettings({
-    version: current.version,
-    locale: current.locale,
+    ...snapshot().settings,
     themeId: themeIdSchema.parse(value),
-    timezone: current.timezone,
-    favoriteCardIds: current.favoriteCardIds,
+  });
+}
+export async function updateChartAccent(value: string): Promise<void> {
+  await persistSettings({
+    ...snapshot().settings,
+    chartAccentId: chartAccentIdSchema.parse(value),
   });
 }
 export async function persistSettings(settings: Settings): Promise<void> {
@@ -1665,6 +1664,9 @@ export async function action(name: string, value: string): Promise<void> {
     case "theme":
       await updateTheme(value);
       return;
+    case "chart-accent":
+      await updateChartAccent(value);
+      return;
     case "dismiss":
       dismiss();
       return;
@@ -1797,10 +1799,7 @@ async function toggleFavorite(): Promise<void> {
     favorites.delete(question.item.card.id);
   else favorites.add(question.item.card.id);
   await persistSettings({
-    version: current.version,
-    locale: current.locale,
-    themeId: current.themeId,
-    timezone: current.timezone,
+    ...current,
     favoriteCardIds: Array.from(favorites),
   });
   if (state.notice.kind === "message") dismiss();

@@ -44,6 +44,15 @@
   --selected: #e4e4e7;
   --onSelected: #171717;
   --accent: #d99aa9;
+  --chart: #0f4fc9;
+  --chartSoft: #4886fe;
+  --chartHeat1: #b0ccff;
+  --chartHeat2: #74a3fc;
+  --chartHeat3: #397af7;
+  --chartHeat4: #0f4fc9;
+  /* Chart steps between the theme tokens. */
+  --chart-hover: color-mix(in srgb, var(--chart) 50%, var(--chartSoft));
+  --chart-wash: color-mix(in srgb, var(--chart) 12%, transparent);
   font-family: var(--font-sans);
   font-feature-settings: "cv11", "ss01";
   color: var(--text);
@@ -1089,12 +1098,12 @@ rt {
   background: var(--line-strong);
 }
 .week-dots .studied .week-dot {
-  background: var(--primary);
+  background: var(--chart);
 }
 .week-dots .current .week-dot {
   box-shadow:
     0 0 0 2px var(--surface),
-    0 0 0 3.5px var(--primary);
+    0 0 0 3.5px var(--chart);
 }
 
 .today-section {
@@ -2641,20 +2650,12 @@ blockquote.submitted {
 
 /* ---------- Progress ---------- */
 
-/* Chart marks use one hue: the theme's primary colour, in steps toward the
-   surface. The soft step keeps at least 3:1 against the surface. Text uses
-   the text tokens only. */
+/* Chart marks use the chart accent from src/domain/themes.ts. The solid and
+   soft marks keep at least 3:1 against the surface. An empty day and an empty
+   track stay neutral. Text uses the text tokens only. */
 .progress-page {
-  --mark: var(--primary);
-  --mark-soft: color-mix(in srgb, var(--primary) 70%, var(--surface));
-  --mark-hover: color-mix(in srgb, var(--primary) 85%, var(--surface));
-  --mark-wash: color-mix(in srgb, var(--primary) 11%, transparent);
   --track: color-mix(in srgb, var(--text) 9%, var(--surface));
   --heat-0: color-mix(in srgb, var(--text) 7%, var(--surface));
-  --heat-1: color-mix(in srgb, var(--primary) 26%, var(--surface));
-  --heat-2: color-mix(in srgb, var(--primary) 48%, var(--surface));
-  --heat-3: color-mix(in srgb, var(--primary) 72%, var(--surface));
-  --heat-4: var(--primary);
   width: min(1040px, 100%);
   margin: 0 auto;
   padding: 28px 32px 120px;
@@ -2783,17 +2784,17 @@ blockquote.submitted {
   stroke: var(--muted);
 }
 .chart-bar {
-  fill: var(--mark-soft);
+  fill: var(--chartSoft);
 }
 .chart-bar.active {
-  fill: var(--mark-hover);
+  fill: var(--chart-hover);
 }
 .chart-bar.current {
-  fill: var(--mark);
+  fill: var(--chart);
 }
 .chart-line {
   fill: none;
-  stroke: var(--mark);
+  stroke: var(--chart);
   stroke-width: 2;
   stroke-linejoin: round;
   stroke-linecap: round;
@@ -2802,10 +2803,10 @@ blockquote.submitted {
   stroke: var(--muted);
 }
 .chart-area {
-  fill: var(--mark-wash);
+  fill: var(--chart-wash);
 }
 .chart-dot {
-  fill: var(--mark);
+  fill: var(--chart);
   stroke: var(--surface);
   stroke-width: 2;
 }
@@ -2831,7 +2832,7 @@ blockquote.submitted {
   width: 14px;
   height: 2px;
   border-radius: 2px;
-  background: var(--mark);
+  background: var(--chart);
 }
 .chart-key i.quiet {
   background: var(--muted);
@@ -2861,20 +2862,20 @@ blockquote.submitted {
   background: var(--heat-0);
 }
 .heat-1 {
-  fill: var(--heat-1);
-  background: var(--heat-1);
+  fill: var(--chartHeat1);
+  background: var(--chartHeat1);
 }
 .heat-2 {
-  fill: var(--heat-2);
-  background: var(--heat-2);
+  fill: var(--chartHeat2);
+  background: var(--chartHeat2);
 }
 .heat-3 {
-  fill: var(--heat-3);
-  background: var(--heat-3);
+  fill: var(--chartHeat3);
+  background: var(--chartHeat3);
 }
 .heat-4 {
-  fill: var(--heat-4);
-  background: var(--heat-4);
+  fill: var(--chartHeat4);
+  background: var(--chartHeat4);
 }
 .heat-today {
   fill: none;
@@ -3010,11 +3011,11 @@ blockquote.submitted {
   content: "";
   width: 7px;
   height: 7px;
-  border: 1.5px solid var(--mark);
+  border: 1.5px solid var(--chart);
   border-radius: 50%;
 }
 .lesson-state.done::before {
-  background: var(--mark);
+  background: var(--chart);
 }
 .lesson-track {
   position: relative;
@@ -3039,11 +3040,11 @@ blockquote.submitted {
   height: 8px;
   min-width: 8px;
   border-radius: 4px;
-  background: var(--mark-soft);
+  background: var(--chartSoft);
 }
 .lesson-span.open {
   background: var(--track);
-  box-shadow: inset 0 0 0 1px var(--mark-soft);
+  box-shadow: inset 0 0 0 1px var(--chartSoft);
 }
 .lesson-end {
   position: absolute;
@@ -3052,14 +3053,14 @@ blockquote.submitted {
   height: 10px;
   translate: -50% -50%;
   border-radius: 50%;
-  background: var(--mark);
+  background: var(--chart);
   box-shadow: 0 0 0 2px var(--surface);
 }
 .lesson-end.open {
   background: var(--surface);
   box-shadow:
     0 0 0 2px var(--surface),
-    inset 0 0 0 2px var(--mark);
+    inset 0 0 0 2px var(--chart);
 }
 .lesson-cell-label {
   display: none;
@@ -3083,7 +3084,7 @@ blockquote.submitted {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--mark);
+  background: var(--chart);
 }
 .meter strong {
   font-size: 0.875rem;
@@ -3110,7 +3111,7 @@ blockquote.submitted {
   position: absolute;
   top: 6px;
   height: 2px;
-  background: var(--mark-soft);
+  background: var(--chartSoft);
 }
 .dumbbell-from,
 .dumbbell-to {
@@ -3123,10 +3124,10 @@ blockquote.submitted {
   box-shadow: 0 0 0 2px var(--surface);
 }
 .dumbbell-from {
-  background: var(--mark-soft);
+  background: var(--chartSoft);
 }
 .dumbbell-to {
-  background: var(--mark);
+  background: var(--chart);
 }
 .recall-change {
   margin-top: 4px;
@@ -3171,10 +3172,10 @@ blockquote.submitted {
   width: 100%;
   min-height: 3px;
   border-radius: 6px;
-  background: color-mix(in srgb, var(--text) 22%, transparent);
+  background: var(--chartSoft);
 }
 .activity-chart .current .activity-bar {
-  background: var(--text);
+  background: var(--chart);
 }
 .activity-bar span {
   position: absolute;
@@ -3381,7 +3382,7 @@ blockquote.submitted {
   box-shadow: 0 0 0 2px var(--text);
   font-weight: 600;
 }
-.theme-option > span:not(.theme-preview) {
+.theme-option > span:not(.theme-preview, .accent-preview) {
   flex: 1;
   min-width: 0;
 }
@@ -3403,6 +3404,33 @@ blockquote.submitted {
   width: 8px;
   height: 8px;
   border-radius: 50%;
+}
+.accent-options .theme-option {
+  gap: 8px;
+}
+/* Four rising bars show the heatmap levels of the accent. */
+.accent-preview {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  flex-shrink: 0;
+  height: 20px;
+}
+.accent-preview > span {
+  width: 5px;
+  border-radius: 1.5px;
+}
+.accent-preview > span:nth-child(1) {
+  height: 35%;
+}
+.accent-preview > span:nth-child(2) {
+  height: 55%;
+}
+.accent-preview > span:nth-child(3) {
+  height: 78%;
+}
+.accent-preview > span:nth-child(4) {
+  height: 100%;
 }
 .segmented {
   display: inline-flex;
@@ -3948,6 +3976,10 @@ blockquote.submitted {
   }
   .theme-options {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* Accent names are short, so the swatches keep two columns. */
+  .accent-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .today-pill {
     height: 40px;

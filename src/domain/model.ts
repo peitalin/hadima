@@ -247,6 +247,8 @@ export function validTimezone(value: string): boolean {
 }
 export const themeIdSchema = identitySchema.brand<"ThemeId">();
 export type ThemeId = z.infer<typeof themeIdSchema>;
+export const chartAccentIdSchema = identitySchema.brand<"ChartAccentId">();
+export type ChartAccentId = z.infer<typeof chartAccentIdSchema>;
 function normalizeStoredSettings(value: unknown): unknown {
   if (typeof value === "object" && value !== null && "dailyNewLimit" in value) {
     const { dailyNewLimit, ...settings } = value;
@@ -260,6 +262,8 @@ export const settingsSchema = z.preprocess(
     version: z.number().int().nonnegative(),
     locale: localeSchema,
     themeId: themeIdSchema,
+    // Null uses the chart accent of the theme.
+    chartAccentId: chartAccentIdSchema.nullable().default(null),
     timezone: z.string().refine(validTimezone),
     favoriteCardIds: z.array(cardIdSchema).max(10000).default([]),
   }),

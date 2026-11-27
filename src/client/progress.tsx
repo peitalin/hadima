@@ -592,7 +592,7 @@ function HeatLegend(props: { levels: number[] }) {
   return (
     <div className="heat-legend">
       <span aria-hidden="true">{t("heatLess")}</span>
-      {[0, 1, 2, 3, 4].map(legendSwatch)}
+      {[0, 1, 2, 3, 4].map(legendSwatch.bind(null, ranges))}
       <span aria-hidden="true">{t("heatMore")}</span>
       <span className="sr-only">
         {format("heatSteps", { steps: ranges.join(", ") })}
@@ -600,8 +600,17 @@ function HeatLegend(props: { levels: number[] }) {
     </div>
   );
 }
-function legendSwatch(level: number) {
-  return <i key={level} className={`heat-swatch heat-${level}`} />;
+// A pointer shows the review range of each level. The hidden text above
+// gives all ranges to screen readers.
+function legendSwatch(ranges: string[], level: number) {
+  const range = ranges[level];
+  return (
+    <i
+      key={level}
+      className={`heat-swatch heat-${level}`}
+      title={range ? format("heatStep", { range }) : undefined}
+    />
+  );
 }
 function monthRows(days: Day[]): string[][] {
   const months = new Map<string, { studied: number; reviews: number }>();

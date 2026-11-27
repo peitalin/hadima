@@ -9,7 +9,15 @@ import {
   Volume2,
   X,
 } from "lucide-react";
-import { themes, type Theme } from "../domain/themes";
+import {
+  chartAccentFor,
+  chartAccents,
+  themeFor,
+  themes,
+  type ChartAccent,
+  type Theme,
+} from "../domain/themes";
+import type { CopyKey } from "./copy";
 import { handleChange } from "./events";
 import { t } from "./i18n";
 import { MajikajaGuide } from "./majikaja-guide";
@@ -50,6 +58,8 @@ export function SettingsDrawer(props: { state: store.AppState }) {
 function Settings(props: { state: store.AppState }) {
   const settings = store.snapshot().settings;
   const busy = props.state.operation !== "idle";
+  const theme = themeFor(settings.themeId);
+  const chosen = chartAccentFor(theme, settings.chartAccentId);
   return (
     <div className="settings-grid">
       <section className="settings-panel">
@@ -60,6 +70,18 @@ function Settings(props: { state: store.AppState }) {
         <div className="theme-options" role="group" aria-label={t("theme")}>
           {themes.map(themeOption.bind(null, busy))}
         </div>
+        <h2>{t("chartAccent")}</h2>
+        <div
+          className="theme-options accent-options"
+          role="group"
+          aria-label={t("chartAccent")}
+          aria-describedby="chart-accent-help"
+        >
+          {chartAccents.map(accentOption.bind(null, busy, theme, chosen))}
+        </div>
+        <p className="small" id="chart-accent-help">
+          {t("chartAccentHelp")}
+        </p>
         <h2>{t("interfaceLanguage")}</h2>
         <div
           className="segmented"
@@ -178,14 +200,14 @@ function Settings(props: { state: store.AppState }) {
     </div>
   );
 }
-const frenchThemeNames: Record<string, string> = {
-  light: "Clair",
-  dark: "Sombre",
-  hollows: "Village des ombres",
+const themeNames: Record<string, CopyKey> = {
+  light: "themeLight",
+  dark: "themeDark",
+  hollows: "themeHollows",
 };
 function themeName(theme: Theme): string {
-  if (store.locale() !== "fr") return theme.name;
-  return frenchThemeNames[theme.id] ?? theme.name;
+  const key = themeNames[theme.id];
+  return key ? t(key) : theme.name;
 }
 function themeOption(busy: boolean, theme: Theme) {
   const selected = store.snapshot().settings.themeId === theme.id;
@@ -208,6 +230,44 @@ function themeOption(busy: boolean, theme: Theme) {
         <span style={{ background: theme.colors.accent }} />
       </span>
       <span>{themeName(theme)}</span>
+      {selected && <Check size={14} aria-hidden="true" />}
+    </Button>
+  );
+}
+const accentNames: Record<string, CopyKey> = {
+  blue: "chartAccentBlue",
+  teal: "chartAccentTeal",
+  violet: "chartAccentViolet",
+  rose: "chartAccentRose",
+  amber: "chartAccentAmber",
+  sage: "chartAccentSage",
+};
+// The preview shows the heatmap levels of the current theme as rising bars.
+function accentOption(
+  busy: boolean,
+  theme: Theme,
+  chosen: ChartAccent,
+  accent: ChartAccent,
+) {
+  const selected = chosen.id === accent.id;
+  const colors = accent[theme.appearance];
+  const key = accentNames[accent.id];
+  return (
+    <Button
+      key={accent.id}
+      action="chart-accent"
+      value={accent.id}
+      className="theme-option"
+      pressed={selected}
+      disabled={busy}
+    >
+      <span className="accent-preview" aria-hidden="true">
+        <span style={{ background: colors.chartHeat1 }} />
+        <span style={{ background: colors.chartHeat2 }} />
+        <span style={{ background: colors.chartHeat3 }} />
+        <span style={{ background: colors.chartHeat4 }} />
+      </span>
+      <span>{key ? t(key) : accent.id}</span>
       {selected && <Check size={14} aria-hidden="true" />}
     </Button>
   );

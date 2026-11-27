@@ -160,6 +160,18 @@ const en = {
   answerLanguageHelp:
     "Card languages come from your Markdown files. Changing the interface keeps them unchanged.",
   theme: "Color theme",
+  themeLight: "Light",
+  themeDark: "Dark",
+  themeHollows: "Village of Hollows",
+  chartAccent: "Chart color",
+  chartAccentHelp:
+    "Colors the charts on Today and Progress. Each theme starts with its own color.",
+  chartAccentBlue: "Blue",
+  chartAccentTeal: "Teal",
+  chartAccentViolet: "Violet",
+  chartAccentRose: "Rose",
+  chartAccentAmber: "Amber",
+  chartAccentSage: "Sage",
   preferencesSaved: "Preferences saved across your devices.",
   saveRejected:
     "A review was not saved, because the card changed on another device.",
@@ -269,6 +281,7 @@ const en = {
   heatLess: "Less",
   heatMore: "More",
   heatSteps: "Colour steps: {steps} reviews a day.",
+  heatStep: "{range} reviews a day",
   monthColumn: "Month",
   daysStudiedColumn: "Days studied",
   effortTitle: "Effort",
@@ -502,6 +515,18 @@ const fr: Record<CopyKey, string> = {
   answerLanguageHelp:
     "Les langues des cartes viennent des fichiers Markdown. La langue de l’interface ne les modifie pas.",
   theme: "Thème de couleurs",
+  themeLight: "Clair",
+  themeDark: "Sombre",
+  themeHollows: "Village des ombres",
+  chartAccent: "Couleur des graphiques",
+  chartAccentHelp:
+    "Colore les graphiques d’Aujourd’hui et de Progression. Chaque thème commence avec sa propre couleur.",
+  chartAccentBlue: "Bleu",
+  chartAccentTeal: "Sarcelle",
+  chartAccentViolet: "Violet",
+  chartAccentRose: "Rose",
+  chartAccentAmber: "Ambre",
+  chartAccentSage: "Sauge",
   preferencesSaved: "Réglages enregistrés pour tous vos appareils.",
   saveRejected:
     "Une révision n’a pas été enregistrée, car la carte a changé sur un autre appareil.",
@@ -612,6 +637,7 @@ const fr: Record<CopyKey, string> = {
   heatLess: "Moins",
   heatMore: "Plus",
   heatSteps: "Niveaux de couleur : {steps} révisions par jour.",
+  heatStep: "{range} révisions par jour",
   monthColumn: "Mois",
   daysStudiedColumn: "Jours d’étude",
   effortTitle: "Effort",

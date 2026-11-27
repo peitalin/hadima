@@ -230,6 +230,27 @@ Theme selection and interface language sync through the same versioned settings 
 A client displays Village of Hollows for an unknown theme ID and preserves the synced preference.
 The browser caches confirmed display preferences for its next initial render.
 
+### Chart accents
+
+The charts on Today and Progress use a chart accent, not the theme's primary colour.
+The accents are Blue, Teal, Violet, Rose, Amber, and Sage. Pick one under Chart color in Settings.
+Each accent defines tokens for light themes and for dark themes:
+
+| Token                         | Use                                            |
+| ----------------------------- | ---------------------------------------------- |
+| `--chart`                     | Lines, dots, the current bar, finished lessons |
+| `--chartSoft`                 | Other bars, lesson spans, earlier recall       |
+| `--chartHeat1`–`--chartHeat4` | Heatmap days from few reviews to many          |
+
+An empty heatmap day and an empty track stay neutral.
+Each ramp keeps one OKLCH hue and steps by lightness, so the levels stay apart with every colour vision type.
+The solid and soft marks keep at least 3:1 against the surface of every theme. Neighbouring heatmap levels keep at least 1.28:1.
+
+The setting `chartAccentId` syncs with the other settings. Its default is `null`, which uses the accent of the theme: Blue for Light and Dark, and Sage for Village of Hollows.
+A chosen accent applies to every theme. Sage uses the Village of Hollows moss, so a Light or Dark user can pick it too.
+The server rejects a new unknown accent ID with `invalid-settings`. An unknown ID that is already stored stays, and the client shows the theme's accent.
+Stored settings and backups without the field read it as `null`, so no database migration is needed.
+
 ## Export and restore
 
 Settings can export one JSON backup containing Markdown sources, media bytes, schedules, attempts, reviews, and preferences.
