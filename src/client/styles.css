@@ -487,6 +487,8 @@ rt {
 
 /* ---------- Sidebar ---------- */
 
+/* The head, the pages, Settings, and Trash stay in place. Only the deck list
+   scrolls. */
 .sidebar {
   grid-row: 1;
   grid-column: 1;
@@ -495,12 +497,7 @@ rt {
   width: var(--sidebar-width);
   min-height: 0;
   padding: 14px 0 12px 12px;
-  overflow-y: auto;
-  /* A scrollbar would sit between the selected row and the panel. */
-  scrollbar-width: none;
-}
-.sidebar::-webkit-scrollbar {
-  display: none;
+  overflow: hidden;
 }
 .sidebar-head {
   display: flex;
@@ -641,7 +638,52 @@ rt {
   box-shadow: -6px -6px 0 6px var(--panel);
 }
 .sidebar-section {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
   margin-top: 22px;
+}
+.sidebar-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  padding-inline-end: 14px;
+}
+.sidebar-section-head .sidebar-label {
+  padding-bottom: 0;
+}
+.sidebar-add {
+  width: 26px;
+  min-height: 26px;
+  border-radius: 7px;
+}
+/* A scrollbar would sit between the selected row and the panel. The list
+   fades at the bottom, and its padding keeps the last row clear of the fade. */
+.sidebar-section > .deck-tree {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-bottom: 20px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 20px), transparent);
+}
+.sidebar-section > .deck-tree::-webkit-scrollbar {
+  display: none;
+}
+/* On a very short window the whole sidebar scrolls instead. */
+@media (max-height: 520px) {
+  .sidebar {
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .sidebar-section,
+  .sidebar-section > .deck-tree {
+    flex: none;
+    overflow: visible;
+  }
 }
 .sidebar-label {
   padding: 0 12px 6px 8px;
@@ -703,7 +745,7 @@ rt {
 .deck-tree ul .deck-row.active .deck-link {
   color: var(--text);
 }
-/* Import, Settings and Trash sit at the bottom, above the sync status. */
+/* Settings and Trash sit at the bottom, above the sync status. */
 .sidebar-tools {
   display: flex;
   flex-direction: column;
@@ -721,8 +763,7 @@ rt {
   font-size: 0.8125rem;
   color: var(--muted);
 }
-.sidebar-nav + .sidebar-foot,
-.sidebar-section + .sidebar-foot {
+.sidebar-nav + .sidebar-foot {
   margin-top: auto;
 }
 .sync-dot {
@@ -1221,6 +1262,27 @@ rt {
     gap: 6px;
     border-radius: 18px;
   }
+}
+
+/* ---------- Toasts ---------- */
+
+/* Sonner toasts use the theme's surface, text, and lines. */
+[data-sonner-toaster] {
+  --normal-bg: var(--surface);
+  --normal-text: var(--text);
+  --normal-border: var(--line);
+  --border-radius: 14px;
+  font-family: var(--font-sans);
+}
+[data-sonner-toast].app-toast {
+  gap: 10px;
+  padding: 12px 16px;
+  box-shadow: var(--float-shadow);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+[data-sonner-toast].app-toast[data-type="success"] [data-icon] {
+  color: var(--onSuccess);
 }
 
 /* ---------- Floating pill ---------- */
@@ -3617,10 +3679,10 @@ blockquote.submitted {
     top: 0;
     z-index: 20;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
     grid-template-areas:
-      "head tools search"
-      "nav nav nav";
+      "head add tools search"
+      "nav nav nav nav";
     width: auto;
     align-items: center;
     gap: 6px 8px;
@@ -3696,9 +3758,26 @@ blockquote.submitted {
   .nav-item .count {
     display: none;
   }
-  .sidebar-section,
   .sidebar-foot {
     display: none;
+  }
+  /* Only the deck list's + button joins the top bar. */
+  .sidebar-section {
+    display: contents;
+  }
+  .sidebar-section-head {
+    grid-area: add;
+    margin: 0;
+    padding: 0;
+  }
+  .sidebar-section-head .sidebar-label,
+  .sidebar-section > .deck-tree {
+    display: none;
+  }
+  .sidebar-add {
+    width: 40px;
+    min-height: 40px;
+    border-radius: 10px;
   }
   .main-column {
     flex: 1;

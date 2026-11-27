@@ -15,6 +15,7 @@ import { Sidebar, SidebarResizer } from "./sidebar";
 import * as store from "./store";
 import { StudySession } from "./study";
 import { TabStrip } from "./tabs";
+import { Toasts } from "./toast";
 import { TodayPage, TodayPill, Welcome } from "./today";
 import { Button } from "./ui/button";
 import "./styles.css";
@@ -45,6 +46,7 @@ function App() {
       <SidebarResizer sidebar={state.sidebar} />
       <DeckSearch state={state} />
       <ImportModal state={state} />
+      <Toasts />
       <div className="main-column">
         <TabStrip state={state} />
         <main

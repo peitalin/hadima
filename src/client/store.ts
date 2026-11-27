@@ -39,6 +39,7 @@ import {
   type StudyMode,
   type StudyResponse,
 } from "../domain/model";
+import { toast } from "sonner";
 import { copy } from "./copy";
 import { themes } from "../domain/themes";
 import * as api from "./api";
@@ -70,11 +71,14 @@ type StudyPreferences = z.infer<typeof studyPreferencesSchema>;
 const pageSchema = z.enum(["study", "library", "stats", "trash"]);
 type Page = z.infer<typeof pageSchema>;
 // A tab keeps its own page, deck and study view. The study session is shared.
+// Each tab keeps its page, deck and study mode. A tab saved before study
+// modes were per tab opens on Today.
 const tabSchema = z.strictObject({
   id: z.string().min(1).max(80),
   page: pageSchema,
   libraryDeck: deckIdSchema.nullable(),
   studying: z.boolean(),
+  studyMode: studyModeSchema.default("scheduled"),
 });
 export type Tab = z.infer<typeof tabSchema>;
 const savedTabsSchema = z.strictObject({
@@ -243,7 +247,8 @@ function update(patch: Partial<AppState>): void {
   const routed =
     patch.page !== undefined ||
     patch.libraryDeck !== undefined ||
-    patch.studying !== undefined;
+    patch.studying !== undefined ||
+    patch.studyMode !== undefined;
   if (routed && patch.tabs === undefined)
     next.tabs = next.tabs.map(followActiveTab.bind(null, next));
   if (
@@ -260,12 +265,13 @@ function update(patch: Partial<AppState>): void {
   state = next;
   listeners.forEach(notify);
 }
-function newTab(): Tab {
+function newTab(studyMode: StudyMode = "scheduled"): Tab {
   return {
     id: crypto.randomUUID(),
     page: "study",
     libraryDeck: null,
     studying: false,
+    studyMode,
   };
 }
 function followActiveTab(value: AppState, tab: Tab): Tab {
@@ -275,6 +281,7 @@ function followActiveTab(value: AppState, tab: Tab): Tab {
     page: value.page,
     libraryDeck: value.libraryDeck,
     studying: value.studying,
+    studyMode: value.studyMode,
   };
 }
 function matchesTab(id: string, tab: Tab): boolean {
@@ -312,12 +319,14 @@ export function restoreTabs(): void {
 }
 function showTab(tabs: Tab[], tab: Tab): void {
   stopAudio();
+  const modeChanged = tab.studyMode !== state.studyMode;
   update({
     tabs,
     activeTab: tab.id,
     page: tab.page,
     libraryDeck: tab.libraryDeck,
     studying: tab.studying,
+    studyMode: tab.studyMode,
     search: "",
     visibleCards: 50,
     history: { kind: "closed" },
@@ -325,10 +334,15 @@ function showTab(tabs: Tab[], tab: Tab): void {
   });
   requestAnimationFrame(focusPage);
   void loadPageData(tab.page);
+  // The study queue follows the tab's mode.
+  if (modeChanged) {
+    persistStudyPreferences();
+    void loadStudy().catch(report);
+  }
 }
-function openTab(): void {
+function openTab(studyMode: StudyMode = "scheduled"): void {
   if (state.tabs.length >= maximumTabs) return;
-  const tab = newTab();
+  const tab = newTab(studyMode);
   showTab([...state.tabs, tab], tab);
 }
 function selectTab(id: string): void {
@@ -969,7 +983,7 @@ export async function reloadCard(): Promise<void> {
     requestAnimationFrame(focusAnswer);
   } else {
     applyQueue(queue);
-    update({ notice: { kind: "message", key: "syncedChanges" } });
+    toast(copy(displayLocale, "syncedChanges"));
   }
 }
 function matchesStudyItem(id: string, item: StudyItem): boolean {
@@ -1165,7 +1179,8 @@ export async function persistSettings(settings: Settings): Promise<void> {
   try {
     await api.saveSettings(settings);
     await refresh();
-    update({ notice: { kind: "message", key: "preferencesSaved" } });
+    // A short confirmation is a toast, not a notice in the page.
+    toast.success(copy(displayLocale, "preferencesSaved"));
   } catch (error) {
     report(error);
     await refresh();
@@ -1360,10 +1375,8 @@ export async function restoreCollection(): Promise<void> {
   try {
     const value = await api.restoreBackup(backup, snapshot().revision);
     acceptSnapshot(value);
-    update({
-      backup: { kind: "none" },
-      notice: { kind: "message", key: "restoreDone" },
-    });
+    update({ backup: { kind: "none" } });
+    toast.success(copy(displayLocale, "restoreDone"));
     await loadStudy();
   } finally {
     update({ operation: "idle" });
@@ -1480,9 +1493,8 @@ export async function action(name: string, value: string): Promise<void> {
       startStudying();
       return;
     case "new-tab":
-      // A new tab opens on Today, as the Today item does.
-      openTab();
-      await openStudyMode("scheduled");
+      // A new tab opens on New cards. Today stays in the sidebar.
+      openTab("new");
       return;
     case "select-tab":
       selectTab(value);

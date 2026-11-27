@@ -15,10 +15,9 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-  Circle,
   FileText,
   Folder,
-  Import,
+  Plus,
   Search,
   Trash2,
   type LucideIcon,
@@ -35,7 +34,7 @@ import {
 import { t } from "./i18n";
 import { SettingsDrawer } from "./settings";
 import * as store from "./store";
-import { Button } from "./ui/button";
+import { Button, IconButton } from "./ui/button";
 
 // On wide screens this is the sidebar. On narrow screens CSS turns it into a
 // top bar with the same buttons, so each action exists once in the page.
@@ -83,14 +82,6 @@ export function Sidebar(props: { state: store.AppState }) {
           active={studyPage && state.studyMode !== "new"}
         />
         <NavItem
-          action="new-cards"
-          icon={Circle}
-          label={t("newCardsNav")}
-          count={state.newCount}
-          quiet
-          active={studyPage && state.studyMode === "new"}
-        />
-        <NavItem
           action="stats"
           icon={ChartColumn}
           label={t("stats")}
@@ -108,10 +99,6 @@ export function Sidebar(props: { state: store.AppState }) {
       )}
       {ready && (
         <div className="sidebar-tools">
-          <Button action="import" className="nav-item" label={t("import")}>
-            <Import size={17} aria-hidden="true" />
-            <span className="nav-label">{t("importNav")}</span>
-          </Button>
           <SettingsDrawer state={state} />
           <NavItem
             action="trash"
@@ -180,7 +167,6 @@ function DeckTree(props: { state: store.AppState; snapshot: Snapshot }) {
     initialOpen.bind(null, snapshot.decks, props.state),
   );
   const roots = childDecks(snapshot.decks, null);
-  if (roots.length === 0) return null;
   const tree: TreeProps = {
     state: props.state,
     decks: snapshot.decks,
@@ -190,10 +176,22 @@ function DeckTree(props: { state: store.AppState; snapshot: Snapshot }) {
   };
   return (
     <section className="sidebar-section" aria-labelledby="sidebar-decks">
-      <h2 id="sidebar-decks" className="sidebar-label">
-        {t("libraryTitle")}
-      </h2>
-      <ul className="deck-tree">{roots.map(deckRow.bind(null, tree, 0))}</ul>
+      <div className="sidebar-section-head">
+        <h2 id="sidebar-decks" className="sidebar-label">
+          {t("libraryTitle")}
+        </h2>
+        <IconButton
+          action="import"
+          className="sidebar-add"
+          label={t("import")}
+          title={t("import")}
+        >
+          <Plus size={16} />
+        </IconButton>
+      </div>
+      {roots.length > 0 && (
+        <ul className="deck-tree">{roots.map(deckRow.bind(null, tree, 0))}</ul>
+      )}
     </section>
   );
 }

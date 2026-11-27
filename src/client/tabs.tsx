@@ -101,7 +101,7 @@ function tabLabel(
     case "study":
       if (tab.studying && store.currentQuestion(state.study))
         return { icon: Layers, title: t("studying") };
-      if (state.studyMode === "new")
+      if (tab.studyMode === "new")
         return { icon: Circle, title: t("newCardsNav") };
       return { icon: CalendarDays, title: t("today") };
     case "library": {
