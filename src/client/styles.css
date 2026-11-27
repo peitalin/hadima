@@ -1872,21 +1872,25 @@ blockquote.submitted {
   --rating-tint: var(--again);
   --rating-ink: var(--onAgain);
   --rating-solid: var(--againSolid);
+  --rating-on-solid: var(--onAgainSolid);
 }
 .hard {
   --rating-tint: var(--hard);
   --rating-ink: var(--onHard);
   --rating-solid: var(--hardSolid);
+  --rating-on-solid: var(--onHardSolid);
 }
 .good {
   --rating-tint: var(--good);
   --rating-ink: var(--onGood);
   --rating-solid: var(--goodSolid);
+  --rating-on-solid: var(--onGoodSolid);
 }
 .easy {
   --rating-tint: var(--easy);
   --rating-ink: var(--onEasy);
   --rating-solid: var(--easySolid);
+  --rating-on-solid: var(--onEasySolid);
 }
 .rating {
   position: relative;
@@ -1932,7 +1936,7 @@ blockquote.submitted {
 }
 /* The suggested rating is the one solid fill in the footer. */
 .rating.suggested {
-  color: var(--onRatingSolid);
+  color: var(--rating-on-solid);
   background: var(--rating-solid);
   box-shadow:
     inset 0 1px 0 color-mix(in srgb, white 18%, transparent),
@@ -1954,8 +1958,11 @@ blockquote.submitted {
   .rating:hover:not(:disabled) {
     background: color-mix(in srgb, var(--rating-ink) 7%, var(--rating-tint));
   }
+  /* Hover adds a ring. The fill stays, so its text keeps its contrast. */
   .rating.suggested:hover:not(:disabled) {
-    background: color-mix(in srgb, black 10%, var(--rating-solid));
+    box-shadow:
+      0 0 0 2px var(--surface),
+      0 0 0 4px var(--rating-solid);
   }
 }
 .rating:focus-visible {
