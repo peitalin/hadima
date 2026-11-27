@@ -144,3 +144,19 @@ The typecheck passed. Large-import and multiple-choice pass. The interface test
 passes its theme contrast, narrow layout, and text resize checks, then stops at
 the old "Notes" step. An open tab from before this release shows the connection
 as interrupted until it reloads, because the new settings field is unknown to it.
+
+## Progress switches — 2026-11-27
+
+Deployed commit `fa3cf03` to the frontend Worker only. The frontend Worker is
+version `b87ff83c`. The API Worker stays at `161d17fa`, because the commit
+changes only `styles.css`.
+
+The Chart/Table, Reviews/Minutes/New cards, and lesson sort switches on the
+Progress page now match the deck and range filter pills: a surface pill with a
+thin ring, 38px high, and the selected fill on the chosen option.
+
+The typecheck passed. The build used `VITE_API_URL=/`, and its JS has no local
+API address. The JS bundle is byte-identical to `adc7a81d`; only the CSS changed.
+Headless checks in Light, Dark, and Village of Hollows found no console errors
+and no horizontal overflow at 1440px or 375px.
+Production was not opened, because Cloudflare Access needs the learner's sign-in.
