@@ -170,7 +170,7 @@ async function reviewInterface(
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
   await page.locator("[data-action=study]").click();
   await page.setViewportSize({ width: 320, height: 800 });
-  expect(await page.evaluate(fitsViewport)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await page.screenshot({
     path: info.outputPath("simplified-review-mobile-fr.png"),
     fullPage: true,
@@ -178,7 +178,7 @@ async function reviewInterface(
   const textResize = await page.addStyleTag({
     content: "html { font-size: 200% !important; }",
   });
-  expect(await page.evaluate(fitsViewport)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await expect(
     page.locator("[data-action=rating][data-value=good]"),
   ).toBeVisible();
@@ -188,7 +188,7 @@ async function reviewInterface(
   });
   await textResize.evaluate(removeStyle);
   await page.evaluate(setRtl);
-  expect(await page.evaluate(fitsViewport)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await page.evaluate(setLtr);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.locator("#feedback-heading").focus();
@@ -214,7 +214,7 @@ async function reviewInterface(
     .poll(completedReviews.bind(null, request))
     .toBe(reviewsBefore + 1);
   await page.setViewportSize({ width: 320, height: 800 });
-  expect(await page.evaluate(fitsViewport)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await page.screenshot({
     path: info.outputPath("furigana-mobile.png"),
     fullPage: true,
@@ -230,8 +230,14 @@ async function reviewInterface(
     "A polite request",
   );
   await page.locator("[data-action=rating][data-value=hard]").click();
-  await expect(page.locator(".review-card")).toHaveCount(0);
+  // This deck has no more cards, so the session continues with another deck
+  // when one has cards. Return to this deck before changing the mode.
+  await expect(page.locator(".notice.message")).toBeVisible();
+  await expect
+    .poll(completedReviews.bind(null, request))
+    .toBe(reviewsBefore + 2);
   await page.locator(".study-options-trigger").click();
+  await page.locator("#collection").selectOption("interface-review");
   await page.locator('input[name="study-mode"][value="hard"]').check();
   await page.locator(".apply-study-options").click();
   await expect(page.locator(".prompt rt")).toHaveText(["すこ", "はな"]);
@@ -276,17 +282,17 @@ async function reviewInterface(
     fullPage: true,
   });
   await page.locator("[data-action=stats]").click();
-  // The year heatmap ends today, and today has reviews.
+  // The year heatmap ends today, and today has reviews. The page is French.
   await expect(page.locator(".heatmap .heat-today")).toHaveCount(1);
   await expect(page.locator(".heatmap .chart-readout")).toHaveText(
-    /: \d+ reviews?$/,
+    /: \d+ révisions?$/,
   );
   await page.screenshot({
     path: info.outputPath("focused-progress-desktop.png"),
     fullPage: true,
   });
   await page.setViewportSize({ width: 320, height: 800 });
-  expect(await page.evaluate(fitsViewport)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await page.screenshot({
     path: info.outputPath("focused-progress-mobile.png"),
     fullPage: true,
@@ -299,7 +305,7 @@ async function reviewInterface(
     const enlarged = await page.addStyleTag({
       content: "html { font-size: 200% !important; }",
     });
-    expect(await page.evaluate(fitsViewport), destination).toBeTruthy();
+    await expect.poll(pageFits.bind(null, page), destination).toBe(true);
     await page.screenshot({
       path: info.outputPath(`polish-${destination}-mobile.png`),
       fullPage: true,
@@ -330,13 +336,17 @@ async function reviewInterface(
   const enlargedPreview = await page.addStyleTag({
     content: "html { font-size: 200% !important; }",
   });
-  expect(await page.evaluate(fitsViewport)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await page.screenshot({
     path: info.outputPath("polish-import-preview-mobile.png"),
     fullPage: true,
   });
   await enlargedPreview.evaluate(removeStyle);
+  // Cancel returns to the file choice. The import dialog stays open.
   await page.locator("[data-action=cancel-import]").click();
+  await expect(page.locator(".import-preview")).toHaveCount(0);
+  await page.keyboard.press("Escape");
+  await expect(page.locator(".import-modal")).not.toBeVisible();
   await page.locator("[data-action=library]").click();
   await page.locator("input[name=search]").fill("no-matching-card-12345");
   await expect(page.locator(".library-card")).toHaveCount(0);
@@ -362,7 +372,7 @@ async function reviewInterface(
     .getByRole("dialog")
     .getByRole("searchbox")
     .fill("interface-review");
-  expect(await page.evaluate(fitsViewport)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await page.screenshot({
     path: info.outputPath("deck-search-mobile-fr.png"),
     fullPage: true,
@@ -409,6 +419,11 @@ function inputIsInvalid(element: HTMLElement): boolean {
 }
 function fitsViewport(): boolean {
   return document.documentElement.scrollWidth <= innerWidth;
+}
+// Charts take their width from a resize observer, so a check right after a
+// resize waits for the next layout.
+async function pageFits(page: Page): Promise<boolean> {
+  return page.evaluate(fitsViewport);
 }
 function setRtl(): void {
   document.documentElement.dir = "rtl";

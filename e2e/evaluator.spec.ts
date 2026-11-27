@@ -70,6 +70,10 @@ async function attempt(
   expect(response.ok()).toBeTruthy();
   return attemptSchema.parse(await response.json());
 }
+async function savedReviews(request: APIRequestContext): Promise<number> {
+  const response = await request.get(`${base}/api/export`);
+  return backupSchema.parse(await response.json()).collection.reviews.length;
+}
 async function queue(request: APIRequestContext) {
   const response = await request.get(`${base}/api/study`);
   expect(response.ok()).toBeTruthy();
@@ -86,6 +90,10 @@ function readingTag(card: { id: string }): boolean {
 }
 function documentWidth(): boolean {
   return document.documentElement.scrollWidth <= innerWidth;
+}
+// The page lays out again after a resize, so the check waits for it.
+async function pageFits(page: Page): Promise<boolean> {
+  return page.evaluate(documentWidth);
 }
 
 test(
@@ -233,7 +241,7 @@ async function evaluatorAcceptance(
     .click();
   await page.keyboard.press("Escape");
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Étudier", exact: true }).click();
+  // Settings is a drawer, so the session stays under it.
   await expect(page.locator(".submitted p")).toHaveText("A glass of water.");
   await page.screenshot({
     path: info.outputPath("hollows-french-correction.png"),
@@ -241,6 +249,8 @@ async function evaluatorAcceptance(
   });
   await page.locator("[data-action=rating][data-value=good]").click();
   await expect(page.locator("#answer")).toBeVisible();
+  // The review saves in the background.
+  await expect.poll(savedReviews.bind(null, request)).toBe(1);
   const savedResponse = await request.get(`${base}/api/export`);
   const saved = backupSchema.parse(await savedResponse.json());
   expect(saved.collection.reviews).toHaveLength(1);
@@ -317,7 +327,9 @@ async function evaluatorAcceptance(
     .getByRole("button", { name: "Voir la réponse", exact: true })
     .click();
   await page.locator("[data-action=rating][data-value=again]").click();
-  await expect(page.locator(".empty")).toBeVisible();
+  // No card is due now, so the session continues with all-word practice.
+  await expect(page.locator(".notice.message")).toBeVisible();
+  await expect.poll(savedReviews.bind(null, request)).toBe(4);
   const afterRatings = backupSchema.parse(
     await (await request.get(`${base}/api/export`)).json(),
   );
@@ -340,15 +352,14 @@ async function evaluatorAcceptance(
   const due = await queue(request);
   expect(due.totalDue).toBe(3);
   expect(due.newAvailable).toBe(0);
-  await page
-    .getByRole("button", {
-      name: "Vérifier les cartes disponibles",
-      exact: true,
-    })
-    .click();
+  // Scheduled mode loads the cards that are due now.
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="scheduled"]').check();
+  await page.locator(".apply-study-options").click();
   await expect(page.locator(".review-card")).toBeVisible();
+  await expect(page.locator(".session-count")).toHaveText("0/3");
   await page.setViewportSize({ width: 390, height: 844 });
-  expect(await page.evaluate(documentWidth)).toBeTruthy();
+  await expect.poll(pageFits.bind(null, page)).toBe(true);
   await page.screenshot({
     path: info.outputPath("hollows-mobile-review.png"),
     fullPage: true,

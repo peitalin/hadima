@@ -18,7 +18,8 @@ export default defineConfig({
   },
   webServer: [
     {
-      command: "node e2e/evaluator-server.ts",
+      // The fixture runs the bundled API, so build it from the current source.
+      command: "npm run build:api && node e2e/evaluator-server.ts",
       wait: { stdout: /Evaluator fixture ready/ },
       reuseExistingServer: false,
       timeout: 60000,

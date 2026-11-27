@@ -181,13 +181,15 @@ async function menus(
   await page.locator('input[name="study-mode"][value="favorites"]').check();
   await page.locator(".apply-study-options").click();
   await page.getByRole("button", { name: "Show answer", exact: true }).click();
+  const favorite = (await snapshot(request)).settings.favoriteCardIds[0];
   await page.locator('[data-action="rating"][data-value="good"]').click();
-  await expect(page.locator(".review-card")).toHaveCount(0);
-  const afterReview = await snapshot(request);
-  const favorite = afterReview.settings.favoriteCardIds[0];
-  expect(
-    afterReview.progress.find(hasId.bind(null, favorite))?.schedule.state,
-  ).not.toBe("new");
+  // The rating saves in the background. The session then continues with
+  // another deck when one has cards, so wait for the saved schedule and the
+  // continue notice instead of the end of the session.
+  await expect
+    .poll(scheduleState.bind(null, request, favorite))
+    .not.toBe("new");
+  await expect(page.locator(".notice.message")).toBeVisible();
   await page.locator(".study-options-trigger").click();
   await page.locator('input[name="study-mode"][value="all"]').check();
   await page.locator(".apply-study-options").click();
@@ -234,6 +236,13 @@ function isN5Root(deck: { id: string }): boolean {
 }
 function hasId(id: string | undefined, progress: { cardId: string }): boolean {
   return progress.cardId === id;
+}
+async function scheduleState(
+  request: APIRequestContext,
+  cardId: string | undefined,
+): Promise<string | undefined> {
+  const current = await snapshot(request);
+  return current.progress.find(hasId.bind(null, cardId))?.schedule.state;
 }
 function horizontalOverflow(): boolean {
   return document.documentElement.scrollWidth > window.innerWidth;

@@ -73,6 +73,9 @@ async function loseFirstReview(
     await route.abort("failed");
   } else await route.continue();
 }
+function sentReviews(state: { ids: string[] }): number {
+  return state.ids.length;
+}
 async function recordConsole(
   errors: string[],
   message: { type(): string; text(): string },
@@ -150,20 +153,13 @@ async function acceptance(
     path: info.outputPath("desktop-feedback.png"),
     fullPage: true,
   });
+  // The first review response is lost. The next card shows at once, and the
+  // outbox sends the same review again until the server answers.
   const lost: { lost: boolean; ids: string[] } = { lost: false, ids: [] };
   await page.route("**/api/reviews", loseFirstReview.bind(null, lost));
   await page.locator('[data-action="rating"][data-value="good"]').click();
-  await expect(page.getByRole("alert")).toContainText(
-    "server could not be reached",
-  );
-  await expect(page.locator(".submitted p")).toHaveText(
-    "Where can I find the station?",
-  );
-  await page
-    .getByRole("button", { name: "Retry saving review", exact: true })
-    .click();
   await expect(page.locator(".listening")).toBeVisible();
-  expect(lost.ids).toHaveLength(2);
+  await expect.poll(sentReviews.bind(null, lost)).toBe(2);
   expect(lost.ids[0]).toBe(lost.ids[1]);
   const afterRetry = await get(request, "/export", backupSchema);
   expect(afterRetry.collection.reviews).toHaveLength(1);
@@ -335,8 +331,11 @@ async function acceptance(
       name: "Remplacer la collection par cette sauvegarde",
     })
     .click();
+  // The confirmation is a toast.
   await expect(
-    page.getByRole("status").filter({ hasText: "Collection restaurée." }),
+    page.locator("[data-sonner-toast]").filter({
+      hasText: "Collection restaurée.",
+    }),
   ).toBeVisible();
   const rejectedDelayed = await request.post(`${api}/reviews`, {
     data: delayedWrite,
@@ -359,8 +358,8 @@ async function acceptance(
   );
   await page.keyboard.press("Escape");
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Bibliothèque", exact: true }).click();
-  await page.getByRole("button", { name: "Archivées", exact: true }).click();
+  // Archived cards are in Trash.
+  await page.getByRole("button", { name: "Corbeille", exact: true }).click();
   await expect(page.locator(".library-card")).toHaveCount(1);
   await page.getByRole("button", { name: "Détails", exact: true }).click();
   await expect(page.locator(".history-list li")).toHaveCount(1);
