@@ -176,6 +176,8 @@ function DeckTree(props: { state: store.AppState; snapshot: Snapshot }) {
   };
   return (
     <section className="sidebar-section" aria-labelledby="sidebar-decks">
+      {/* The + button covers the whole heading row. The label repeats its
+          name for pointer and keyboard users. */}
       <div className="sidebar-section-head">
         <h2 id="sidebar-decks" className="sidebar-label">
           {t("libraryTitle")}
@@ -183,11 +185,13 @@ function DeckTree(props: { state: store.AppState; snapshot: Snapshot }) {
         <IconButton
           action="import"
           className="sidebar-add"
-          label={t("import")}
-          title={t("import")}
+          label={t("addDecks")}
         >
           <Plus size={16} />
         </IconButton>
+        <span className="sidebar-tip" aria-hidden="true">
+          {t("addDecks")}
+        </span>
       </div>
       {roots.length > 0 && (
         <ul className="deck-tree">{roots.map(deckRow.bind(null, tree, 0))}</ul>

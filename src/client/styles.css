@@ -654,6 +654,7 @@ rt {
   margin-top: 22px;
 }
 .sidebar-section-head {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -668,6 +669,50 @@ rt {
   width: 26px;
   min-height: 26px;
   border-radius: 7px;
+}
+/* The whole heading row adds decks, so the target is easy to hit. */
+.sidebar-add::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+/* A dark label left of the + button names it. It stays inside the sidebar,
+   which clips its overflow. */
+.sidebar-tip {
+  position: absolute;
+  top: 50%;
+  inset-inline-end: 48px;
+  translate: 0 -50%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+}
+.sidebar-add:focus-visible ~ .sidebar-tip {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .sidebar-section-head:hover .sidebar-add:not(:disabled) {
+    background-color: var(--pill);
+    color: var(--text);
+  }
+  .sidebar-section-head:hover .sidebar-tip {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar-tip {
+    transition: opacity 120ms ease-out;
+  }
+  .sidebar-section-head:hover .sidebar-tip {
+    transition-delay: 200ms;
+  }
 }
 /* A scrollbar would sit between the selected row and the panel. The list
    fades at the bottom, and its padding keeps the last row clear of the fade. */

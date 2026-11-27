@@ -76,6 +76,7 @@ const en = {
     "Bring your Markdown notes. Each question becomes a card with its own review schedule.",
   example: "Try Everyday Japanese",
   import: "Import Markdown",
+  addDecks: "Add new decks",
   importTitle: "Import decks",
   importBody:
     "Choose Markdown files and their audio or images together. Select a folder to keep relative paths.",
@@ -431,6 +432,7 @@ const fr: Record<CopyKey, string> = {
     "Importez vos notes Markdown. Chaque question devient une carte avec son propre calendrier de révision.",
   example: "Essayer le japonais du quotidien",
   import: "Importer du Markdown",
+  addDecks: "Ajouter des decks",
   importTitle: "Importer des decks",
   importBody:
     "Sélectionnez les fichiers Markdown avec leurs sons et images. Un dossier conserve les chemins relatifs.",
