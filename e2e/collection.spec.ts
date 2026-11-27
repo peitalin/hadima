@@ -237,7 +237,7 @@ async function acceptance(
   );
   await page.getByRole("button", { name: "Library", exact: true }).click();
   await page
-    .getByRole("button", { name: "Import Markdown", exact: true })
+    .getByRole("button", { name: "Add new decks", exact: true })
     .click();
   await page
     .locator("input[type=file][name=import-files]")

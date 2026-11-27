@@ -116,7 +116,10 @@ async function reviewChoices(
   await page.locator("[data-action=rating][data-value=good]").click();
   await expect(page.locator(".answer-choice")).toHaveCount(4);
   // Ratings save in the background, so wait until both reach the server.
-  await expect.poll(choiceReviewCount.bind(null, request)).toBe(2);
+  // A large collection from an earlier test makes each save slower.
+  await expect
+    .poll(choiceReviewCount.bind(null, request), { timeout: 30_000 })
+    .toBe(2);
   const after = backupSchema.parse(
     await (await request.get(`${api}/export`)).json(),
   ).collection;
