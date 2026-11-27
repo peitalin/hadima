@@ -1,7 +1,6 @@
 import { cardCategory, deckScope } from "../domain/categories";
 import type { StudyFilters } from "../domain/model";
-import { answerChoices } from "../domain/answer-choices";
-import { answerContent } from "../domain/card-content";
+import { answerChoices, choiceEvaluation } from "../domain/answer-choices";
 import { addDays, dateKey } from "../domain/dates";
 import {
   assertNever,
@@ -466,7 +465,7 @@ export async function createAttempt(
   if (!pending || !card) throw new Fault(409, "stale-card");
   const evaluation =
     input.answerMode === "choice"
-      ? evaluateChoice(card, pending.submittedText)
+      ? choiceEvaluation(card, pending.submittedText)
       : await evaluate(context.env, card, pending.submittedText);
   const completed: AnswerAttempt = {
     id: pending.id,
@@ -786,28 +785,6 @@ export async function restoreBackup(
   )
     throw new Fault(409, "stale-restore");
   return toSnapshot(await readCollection(context.env.DB), context.env);
-}
-
-function evaluateChoice(
-  card: Card,
-  answer: string,
-): import("../domain/model").Evaluation {
-  const correct = answer === answerContent(card).reference.trim();
-  return {
-    kind: "classified",
-    outcome: correct ? "correct" : "incorrect",
-    evidence: {
-      model: "answer-key-v1",
-      confidence: 1,
-      probabilities: {
-        correct: correct ? 1 : 0,
-        incorrect: correct ? 0 : 1,
-        minor_issue: 0,
-        partially_correct: 0,
-        needs_review: 0,
-      },
-    },
-  };
 }
 
 export function studyCard(collection: Collection, id: CardId): StudyItem {

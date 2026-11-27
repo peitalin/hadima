@@ -198,7 +198,7 @@ function searchKeys(event: KeyboardEvent<HTMLDialogElement>): void {
 }
 async function selectResult(result: SearchResult): Promise<void> {
   const state = store.getState();
-  if (state.study.kind === "saving" || state.study.kind === "checking") return;
+  if (state.study.kind === "checking") return;
   closeDeckSearch();
   try {
     // A result is something to practice, so it opens a session.
@@ -255,7 +255,7 @@ export function DeckSearch(props: { state: store.AppState }) {
   const results = entries
     .filter(matchesQuery.bind(null, query))
     .sort(rankResults.bind(null, query));
-  const busy = state.study.kind === "saving" || state.study.kind === "checking";
+  const busy = state.study.kind === "checking";
   return (
     <dialog
       id="deck-search"

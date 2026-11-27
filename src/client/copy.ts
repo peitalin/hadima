@@ -1,7 +1,6 @@
 import type { Language, Locale } from "../domain/model";
 
 const en = {
-  listenPrompt: "Listen to the prompt",
   testAudio: "Test pronunciation",
   japaneseVoice: "Japanese voice",
   pronounceNewCards: "Pronounce new cards automatically",
@@ -53,7 +52,6 @@ const en = {
   deckSearchBusy:
     "Wait for the current answer to finish before switching decks.",
   enterAnswer: "Enter an answer, or choose Show answer.",
-  retrySave: "Retry saving review",
   playAudio: "Play audio",
   pauseAudio: "Pause audio",
   study: "Study",
@@ -128,7 +126,6 @@ const en = {
   hardHint: "Recalled with difficulty",
   goodHint: "Recalled with some effort",
   easyHint: "Recalled immediately",
-  saving: "Saving review…",
   chooseRating: "Rate your recall to continue",
   nextReview: "Next review",
   details: "Notes",
@@ -164,6 +161,8 @@ const en = {
     "Card languages come from your Markdown files. Changing the interface keeps them unchanged.",
   theme: "Color theme",
   preferencesSaved: "Preferences saved across your devices.",
+  saveRejected:
+    "A review was not saved, because the card changed on another device.",
   backup: "Your collection",
   backupHelp:
     "Export your notes, media, settings, and review history in one portable file.",
@@ -343,7 +342,6 @@ const en = {
 };
 export type CopyKey = keyof typeof en;
 const fr: Record<CopyKey, string> = {
-  listenPrompt: "Écouter la question",
   testAudio: "Tester la prononciation",
   japaneseVoice: "Voix japonaise",
   pronounceNewCards: "Prononcer automatiquement les nouvelles cartes",
@@ -396,7 +394,6 @@ const fr: Record<CopyKey, string> = {
   deckSearchBusy:
     "Attendez la fin de la réponse en cours avant de changer de deck.",
   enterAnswer: "Saisissez une réponse ou choisissez Voir la réponse.",
-  retrySave: "Réessayer l’enregistrement",
   playAudio: "Écouter",
   pauseAudio: "Mettre en pause",
   study: "Étudier",
@@ -471,7 +468,6 @@ const fr: Record<CopyKey, string> = {
   hardHint: "Rappel difficile",
   goodHint: "Rappel avec un effort",
   easyHint: "Rappel immédiat",
-  saving: "Enregistrement…",
   chooseRating: "Évaluez votre rappel pour continuer",
   nextReview: "Prochaine révision",
   details: "Notes",
@@ -507,6 +503,8 @@ const fr: Record<CopyKey, string> = {
     "Les langues des cartes viennent des fichiers Markdown. La langue de l’interface ne les modifie pas.",
   theme: "Thème de couleurs",
   preferencesSaved: "Réglages enregistrés pour tous vos appareils.",
+  saveRejected:
+    "Une révision n’a pas été enregistrée, car la carte a changé sur un autre appareil.",
   backup: "Votre collection",
   backupHelp:
     "Exportez vos notes, médias, réglages et historique dans un seul fichier.",

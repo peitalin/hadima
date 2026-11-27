@@ -1653,10 +1653,54 @@ rt {
   font-size: 0.8125rem;
   color: var(--muted);
 }
-.card-audio {
+/* The prompt and its audio share a row. The play button is large and tinted,
+   and it sits at the middle of the prompt's height. */
+.prompt-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 4px;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+.prompt-row .prompt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.prompt-audio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.play-prompt {
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px 0 16px;
+  border-radius: 999px;
+  color: var(--onSelected);
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--onSelected) 16%, transparent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.play-prompt kbd {
+  min-width: 22px;
+  padding: 1px 6px;
+  border: 0;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--onSelected) 10%, transparent);
+  box-shadow: none;
+  font-size: 0.75rem;
+  color: inherit;
+}
+.play-prompt[aria-pressed="true"] {
+  color: var(--onPrimary);
+  background: var(--primary);
+}
+@media (hover: hover) {
+  .play-prompt:hover:not([aria-pressed="true"]) {
+    background: color-mix(in srgb, var(--onSelected) 8%, var(--selected));
+  }
 }
 .audio-button {
   min-height: 34px;
@@ -2031,9 +2075,6 @@ blockquote.submitted {
   outline-offset: 2px;
   z-index: 1;
 }
-.retry-save {
-  margin: 0 16px 16px;
-}
 .key-hints {
   display: flex;
   align-items: center;
@@ -2045,6 +2086,9 @@ blockquote.submitted {
   box-shadow: 0 0 0 1px var(--line);
   font-size: 0.8125rem;
   color: var(--muted);
+}
+.key-hint-gap {
+  width: 10px;
 }
 .session-footer {
   position: sticky;

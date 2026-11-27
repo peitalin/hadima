@@ -3,7 +3,7 @@ import {
   japaneseAudioPath,
   japaneseVoiceSchema,
 } from "../domain/japanese-audio";
-import { answerChoices } from "../domain/answer-choices";
+import { answerChoices, choiceEvaluation } from "../domain/answer-choices";
 import { categories, deckCollection } from "../domain/categories";
 import { z } from "zod";
 import {
@@ -24,12 +24,15 @@ import {
   type AssessmentCorrection,
   type AttemptInput,
   type Backup,
+  type Card,
   type CardId,
   type DeckId,
+  type Evaluation,
   type Deck,
   type ImportInput,
   type ImportPreview,
   type Locale,
+  type Progress,
   type ProgressReport,
   type RecallRating,
   type ReviewInput,
@@ -104,8 +107,7 @@ export type StudyState =
   | { kind: "failed" }
   | { kind: "question"; question: Question }
   | { kind: "checking"; question: Question; input: AttemptInput }
-  | { kind: "feedback"; feedback: Feedback }
-  | { kind: "saving"; feedback: Feedback; input: ReviewInput };
+  | { kind: "feedback"; feedback: Feedback };
 type ImportState =
   | { kind: "choose" }
   | { kind: "reading" }
@@ -141,7 +143,6 @@ export interface AppState extends StudyPreferences {
   dueCount: number;
   newCount: number;
   study: StudyState;
-  pendingReview: { kind: "none" } | { kind: "ready"; input: ReviewInput };
   import: ImportState;
   importOpen: boolean;
   notice: Notice;
@@ -196,7 +197,6 @@ let state: AppState = {
   dueCount: 0,
   newCount: 0,
   study: { kind: "loading" },
-  pendingReview: { kind: "none" },
   import: { kind: "choose" },
   importOpen: false,
   notice: { kind: "none" },
@@ -624,25 +624,8 @@ export async function initialize(): Promise<void> {
     if (!value) throw new Error("Snapshot missing");
     acceptSnapshot(value);
     restoreStudyPreferences(value);
-    const pending = reviewInputSchema.safeParse(
-      readStorage("hadimar-review-v1"),
-    );
-    if (pending.success) {
-      update({ pendingReview: { kind: "ready", input: pending.data } });
-      try {
-        await api.saveReview(pending.data);
-        clearStorage("hadimar-review-v1");
-        update({ pendingReview: { kind: "none" } });
-        clearStorage("hadimar-draft-v1");
-        await refresh();
-      } catch (error) {
-        report(error);
-        if (error instanceof api.ApiFailure && error.status === 409) {
-          clearStorage("hadimar-review-v1");
-          update({ pendingReview: { kind: "none" } });
-        }
-      }
-    }
+    restoreOutbox();
+    await flushOutbox();
     await loadStudy();
     if (state.page === "stats") await navigate("stats");
   } catch (error) {
@@ -652,6 +635,9 @@ export async function initialize(): Promise<void> {
 }
 export async function refresh(): Promise<void> {
   if (refreshing || state.collection.kind !== "ready") return;
+  // Unsent answers and ratings go first. The outbox refreshes when it is
+  // empty, so the server snapshot never hides a local review.
+  if (outbox.length > 0) return flushOutbox();
   refreshing = true;
   try {
     const next = await api.syncSnapshot(state.collection.value.revision);
@@ -672,6 +658,7 @@ function refreshVisible(): void {
 export function startSync(): void {
   window.addEventListener("popstate", restoreRoute);
   window.addEventListener("focus", refreshVisible);
+  window.addEventListener("online", refreshVisible);
   document.addEventListener("visibilitychange", refreshVisible);
   window.setInterval(refreshVisible, 15000);
 }
@@ -682,7 +669,6 @@ export function currentQuestion(study: StudyState): Question | null {
     case "checking":
       return study.question;
     case "feedback":
-    case "saving":
       return study.feedback;
     case "loading":
     case "empty":
@@ -806,6 +792,14 @@ export async function check(): Promise<void> {
     previous.data.answerMode === input.answerMode
   )
     input = previous.data;
+  // Choices, and typed answers without an evaluator, have a known result.
+  // Show it at once and save the attempt in the background.
+  const evaluation = localEvaluation(question.item.card, input);
+  if (evaluation) {
+    enqueue({ kind: "attempt", input });
+    showFeedback(question, localAttempt(question, input, evaluation), "typed");
+    return;
+  }
   writeStorage("hadimar-attempt-v1", input);
   update({ study: { kind: "checking", question, input } });
   try {
@@ -820,6 +814,33 @@ export async function check(): Promise<void> {
     report(error);
     await refresh();
   }
+}
+// The server grades these answers the same way, so the browser can too.
+// Only the AI evaluator needs the server.
+function localEvaluation(card: Card, input: AttemptInput): Evaluation | null {
+  if (input.answerMode === "choice")
+    return choiceEvaluation(card, input.answer);
+  if (snapshot().evaluator === "unavailable")
+    return { kind: "unavailable", reason: "not-configured" };
+  return null;
+}
+function localAttempt(
+  question: Question,
+  input: AttemptInput,
+  evaluation: Evaluation,
+): AnswerAttempt {
+  const card = question.item.card;
+  return {
+    id: input.id,
+    cardId: card.id,
+    content: card,
+    contentRevision: card.contentRevision,
+    progressVersion: input.expectedVersion,
+    submittedText: input.answer,
+    createdAt: Date.now(),
+    rubricVersion: input.answerMode === "choice" ? "choice-v1" : "meaning-v1",
+    evaluation,
+  };
 }
 export async function retryCheck(): Promise<void> {
   if (
@@ -848,8 +869,7 @@ export async function retryCheck(): Promise<void> {
 }
 export function chooseRating(value: string): boolean {
   const rating = ratingSchema.parse(value);
-  if (state.study.kind !== "feedback" || hasPendingReview(state.study.feedback))
-    return false;
+  if (state.study.kind !== "feedback") return false;
   const old = state.study.feedback;
   const outcome = effectiveOutcome(old);
   if (
@@ -904,60 +924,137 @@ export function effectiveOutcome(feedback: Feedback) {
     ? feedback.attempt.evaluation.outcome
     : null;
 }
-export function hasPendingReview(feedback: Feedback): boolean {
-  return (
-    state.pendingReview.kind === "ready" &&
-    state.pendingReview.input.id === feedback.reviewId
-  );
-}
+// The next card shows at once. The review joins the outbox, and this device
+// applies its new schedule now, so the counts stay right until the server
+// confirms it.
 export async function continueStudy(): Promise<void> {
   if (
     state.study.kind !== "feedback" ||
     state.study.feedback.rating === null ||
-    (isStale(state.study.feedback) && !hasPendingReview(state.study.feedback))
+    isStale(state.study.feedback)
   )
     return;
   const feedback = state.study.feedback;
-  const input = buildReview(feedback, state.study.feedback.rating);
-  writeStorage("hadimar-review-v1", input);
-  update({
-    study: { kind: "saving", feedback, input },
-    pendingReview: { kind: "ready", input },
-    notice: { kind: "none" },
-  });
-  try {
-    await api.saveReview(input);
-    clearStorage("hadimar-review-v1");
-    clearStorage("hadimar-draft-v1");
-    clearStorage("hadimar-attempt-v1");
-    stopAudio();
-    await refresh();
-    const completed = state.completed + 1;
-    const next = state.queue[completed];
-    update({ completed, pendingReview: { kind: "none" } });
-    if (!next) {
-      await loadStudy("continue");
-      return;
-    }
-    update({ study: { kind: "question", question: questionFor(next) } });
-    requestAnimationFrame(focusAnswer);
-    pronounceNewCard();
-  } catch (error) {
-    if (error instanceof api.ApiFailure && error.status === 409) {
-      clearStorage("hadimar-review-v1");
-      update({ pendingReview: { kind: "none" } });
-    }
-    update({ study: { kind: "feedback", feedback } });
-    report(error);
-    await refresh();
+  const rating = state.study.feedback.rating;
+  enqueue({ kind: "review", input: buildReview(feedback, rating) });
+  applyReviewLocally(feedback.item.previews[rating]);
+  clearStorage("hadimar-draft-v1");
+  clearStorage("hadimar-attempt-v1");
+  stopAudio();
+  const completed = state.completed + 1;
+  const next = state.queue[completed];
+  update({ completed, notice: { kind: "none" } });
+  if (!next) {
+    // The next batch comes from the server, so it waits for the saves.
+    await flushOutbox();
+    await loadStudy("continue");
+    return;
   }
+  update({ study: { kind: "question", question: questionFor(next) } });
+  requestAnimationFrame(focusAnswer);
+  pronounceNewCard();
+}
+function applyReviewLocally(after: Progress): void {
+  if (state.collection.kind !== "ready") return;
+  const value = state.collection.value;
+  update({
+    collection: {
+      kind: "ready",
+      value: {
+        ...value,
+        progress: value.progress.map(replaceProgress.bind(null, after)),
+      },
+    },
+  });
+}
+function replaceProgress(after: Progress, entry: Progress): Progress {
+  return entry.cardId === after.cardId ? after : entry;
+}
+
+// ---------- Outbox ----------
+// Answers and ratings save in the background, in order. The study screen does
+// not wait for them. The outbox is stored on this device, so a closed tab
+// sends the rest when the app opens again.
+const outboxSchema = z.array(
+  z.discriminatedUnion("kind", [
+    z.strictObject({ kind: z.literal("attempt"), input: attemptInputSchema }),
+    z.strictObject({ kind: z.literal("review"), input: reviewInputSchema }),
+  ]),
+);
+type Outbox = z.infer<typeof outboxSchema>;
+let outbox: Outbox = [];
+let flushing: Promise<void> | null = null;
+let retryTimer: ReturnType<typeof setTimeout> | null = null;
+let retryDelay = 1000;
+function enqueue(operation: Outbox[number]): void {
+  outbox = [...outbox, operation];
+  writeStorage("hadimar-outbox-v1", outbox);
+  if (state.connection === "synced") update({ connection: "syncing" });
+  void flushOutbox();
+}
+function restoreOutbox(): void {
+  const saved = outboxSchema.safeParse(readStorage("hadimar-outbox-v1"));
+  outbox = saved.success ? saved.data : [];
+  // An older version kept one unsaved review under its own key.
+  const legacy = reviewInputSchema.safeParse(readStorage("hadimar-review-v1"));
+  if (legacy.success)
+    outbox = [...outbox, { kind: "review", input: legacy.data }];
+  clearStorage("hadimar-review-v1");
+  writeStorage("hadimar-outbox-v1", outbox);
+}
+export function flushOutbox(): Promise<void> {
+  flushing ??= sendOutbox().finally(clearFlushing);
+  return flushing;
+}
+function clearFlushing(): void {
+  flushing = null;
+}
+async function sendOutbox(): Promise<void> {
+  if (retryTimer !== null) clearTimeout(retryTimer);
+  retryTimer = null;
+  let sent = false;
+  while (outbox[0]) {
+    const operation = outbox[0];
+    try {
+      if (operation.kind === "attempt") await api.checkAnswer(operation.input);
+      else await api.saveReview(operation.input);
+    } catch (error) {
+      if (!rejected(error)) {
+        // The network or the sign-in failed. Keep the outbox and try later.
+        update({ connection: "offline" });
+        retryTimer = setTimeout(retryOutbox, retryDelay);
+        retryDelay = Math.min(retryDelay * 2, 30_000);
+        return;
+      }
+      // The server refused it, for example because the card changed on
+      // another device. Sending it again cannot help.
+      toast.error(copy(displayLocale, "saveRejected"));
+    }
+    outbox = outbox.slice(1);
+    writeStorage("hadimar-outbox-v1", outbox);
+    sent = true;
+  }
+  retryDelay = 1000;
+  if (sent) await refresh();
+  else if (state.connection === "syncing") update({ connection: "synced" });
+}
+function retryOutbox(): void {
+  retryTimer = null;
+  void flushOutbox();
+}
+function rejected(error: unknown): boolean {
+  return (
+    error instanceof api.ApiFailure &&
+    [400, 404, 409, 422].includes(error.status)
+  );
+}
+export function outboxSize(): number {
+  return outbox.length;
 }
 export async function reloadCard(): Promise<void> {
   const question = currentQuestion(state.study);
   if (!question) return;
   persistDraft(question);
-  clearStorage("hadimar-review-v1");
-  update({ pendingReview: { kind: "none" } });
   await refresh();
   const queue = await api.getStudy(state.selectedDeck, state.studyMode, {
     category: state.category,
@@ -1099,7 +1196,7 @@ export async function applyStudyOptions(form: FormData): Promise<void> {
     studyMode: form.get("study-mode"),
     shuffle: form.get("shuffle") === "on",
   });
-  if (state.study.kind === "checking" || state.study.kind === "saving") return;
+  if (state.study.kind === "checking") return;
   update({
     selectedDeck: options.selectedDeck,
     category: options.category,
@@ -1118,7 +1215,7 @@ export async function selectStudyScope(
   deckId: DeckId | null,
   category: string | null,
 ): Promise<void> {
-  if (state.study.kind === "checking" || state.study.kind === "saving") return;
+  if (state.study.kind === "checking") return;
   update({
     selectedDeck: deckId,
     category,
@@ -1556,9 +1653,6 @@ export async function action(name: string, value: string): Promise<void> {
     case "rating":
       if (chooseRating(value)) await continueStudy();
       return;
-    case "retry-save":
-      await continueStudy();
-      return;
     case "reading":
       toggleReading();
       return;
@@ -1675,7 +1769,7 @@ function restoreRoute(): void {
 }
 
 export function selectAnswerMode(value: string): void {
-  if (state.study.kind === "checking" || state.study.kind === "saving") return;
+  if (state.study.kind === "checking") return;
   const answerMode = answerFormatSchema.parse(value);
   update({ answerMode });
   persistStudyPreferences();
@@ -1805,10 +1899,8 @@ async function resetProgress(): Promise<void> {
       "POST",
       { expectedRevision: snapshot().revision },
     );
-    clearStorage("hadimar-review-v1");
     clearStorage("hadimar-draft-v1");
     clearStorage("hadimar-attempt-v1");
-    update({ pendingReview: { kind: "none" } });
     await refresh();
     await loadStudy();
   } finally {

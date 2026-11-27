@@ -64,9 +64,7 @@ export function StudyOptions(props: { state: store.AppState }) {
       <Popover.Trigger
         className="study-options-trigger"
         aria-label={`${t("studyOptions")}: ${selectedDeckTitle(state)}`}
-        disabled={
-          state.study.kind === "checking" || state.study.kind === "saving"
-        }
+        disabled={state.study.kind === "checking"}
       >
         <SlidersHorizontal size={15} aria-hidden="true" />
         <strong>{selectedDeckTitle(state)}</strong>
@@ -143,7 +141,7 @@ function StudyOptionsForm(props: {
     state.collection.value.decks,
     deck,
   );
-  const busy = state.study.kind === "checking" || state.study.kind === "saving";
+  const busy = state.study.kind === "checking";
   return (
     <form onSubmit={submitStudyOptions.bind(null, props.actions)}>
       <fieldset className="study-options-fields" disabled={busy}>

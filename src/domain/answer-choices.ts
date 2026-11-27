@@ -1,5 +1,5 @@
 import { deckCollection, deckScope } from "./categories";
-import type { Card, Deck } from "./model";
+import type { Card, Deck, Evaluation } from "./model";
 import { answerContent } from "./card-content";
 
 export type AnswerChoices =
@@ -69,5 +69,27 @@ export function answerChoices(
   return {
     kind: "available",
     answers: answers.sort(compare.bind(null, seed + "order:")),
+  };
+}
+
+// A chosen answer is correct when it is the card's reference answer. The
+// server and the browser grade it the same way, so the browser can show the
+// result at once.
+export function choiceEvaluation(card: Card, answer: string): Evaluation {
+  const correct = answer === answerContent(card).reference.trim();
+  return {
+    kind: "classified",
+    outcome: correct ? "correct" : "incorrect",
+    evidence: {
+      model: "answer-key-v1",
+      confidence: 1,
+      probabilities: {
+        correct: correct ? 1 : 0,
+        incorrect: correct ? 0 : 1,
+        minor_issue: 0,
+        partially_correct: 0,
+        needs_review: 0,
+      },
+    },
   };
 }

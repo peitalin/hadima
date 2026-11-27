@@ -115,6 +115,8 @@ async function reviewChoices(
   await expect(page.locator("#feedback-heading")).toContainText("Correct");
   await page.locator("[data-action=rating][data-value=good]").click();
   await expect(page.locator(".answer-choice")).toHaveCount(4);
+  // Ratings save in the background, so wait until both reach the server.
+  await expect.poll(choiceReviewCount.bind(null, request)).toBe(2);
   const after = backupSchema.parse(
     await (await request.get(`${api}/export`)).json(),
   ).collection;
@@ -130,6 +132,12 @@ async function reviewChoices(
   );
   await page.locator('[data-action="answer-mode"][data-value="typed"]').click();
   await expect(page.locator("#answer")).toBeVisible();
+}
+async function choiceReviewCount(request: APIRequestContext): Promise<number> {
+  const backup = backupSchema.parse(
+    await (await request.get(`${api}/export`)).json(),
+  );
+  return backup.collection.reviews.filter(isChoiceReview).length;
 }
 function matchesPrompt(prompt: string, card: { front: string }): boolean {
   return prompt.replaceAll(/\s/g, "").startsWith(card.front);

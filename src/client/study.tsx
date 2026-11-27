@@ -62,7 +62,7 @@ export function StudySession(props: { state: store.AppState }) {
 
 function StudyBar(props: { state: store.AppState }) {
   const state = props.state;
-  const busy = state.study.kind === "checking" || state.study.kind === "saving";
+  const busy = state.study.kind === "checking";
   return (
     <div className="study-bar">
       <IconButton action="end-study" label={t("backToToday")}>
@@ -143,19 +143,13 @@ function ReviewCard(props: { state: store.AppState }) {
   if (!question) return null;
   const card = question.item.card;
   const hasFurigana = cardAnnotation(card).kind === "ruby";
-  const feedback =
-    state.study.kind === "feedback" || state.study.kind === "saving";
-  const canRetry =
-    (state.study.kind === "feedback" || state.study.kind === "saving") &&
-    store.hasPendingReview(state.study.feedback);
-  const stale = store.isStale(question) && !canRetry;
+  const feedback = state.study.kind === "feedback";
+  const stale = store.isStale(question);
   return (
     <article
       ref={panel}
       className={`review-card ${state.answerMode}-mode${stale ? " is-stale" : ""}`}
-      aria-busy={
-        state.study.kind === "checking" || state.study.kind === "saving"
-      }
+      aria-busy={state.study.kind === "checking"}
     >
       {store.snapshot().settings.themeId === "hollows" && (
         <HollowCompanion study={state.study} answerMode={state.answerMode} />
@@ -174,16 +168,6 @@ function ReviewCard(props: { state: store.AppState }) {
             <div className="prompt-area">
               <div className="card-toolbar">
                 <span className="card-category">{cardCategory(card)}</span>
-                <span className="card-audio">
-                  {card.kind !== "listening" &&
-                    !card.recordings.some(promptRecording.bind(null, card)) && (
-                      <PronunciationButton state={state} cardId={card.id} />
-                    )}
-                  {card.kind !== "listening" &&
-                    card.recordings
-                      .filter(promptRecording.bind(null, card))
-                      .map(audioButton.bind(null, state))}
-                </span>
               </div>
               {card.kind === "listening" && !feedback ? (
                 <div className="listening">
@@ -197,12 +181,15 @@ function ReviewCard(props: { state: store.AppState }) {
                   </span>
                 </div>
               ) : (
-                <div
-                  id="card-prompt"
-                  className="prompt"
-                  lang={card.promptLanguage}
-                >
-                  <CardMarkdown card={card} text={card.front} />
+                <div className="prompt-row">
+                  <div
+                    id="card-prompt"
+                    className="prompt"
+                    lang={card.promptLanguage}
+                  >
+                    <CardMarkdown card={card} text={card.front} />
+                  </div>
+                  <PromptAudio state={state} card={card} />
                 </div>
               )}
               {!hasFurigana &&
@@ -215,18 +202,12 @@ function ReviewCard(props: { state: store.AppState }) {
               state.study.kind === "checking") && (
               <AnswerArea state={state} card={card} stale={stale} />
             )}
-            {(state.study.kind === "feedback" ||
-              state.study.kind === "saving") && (
+            {state.study.kind === "feedback" && (
               <FeedbackView feedback={state.study.feedback} state={state} />
             )}
           </div>
-          {(state.study.kind === "feedback" ||
-            state.study.kind === "saving") && (
-            <RatingFooter
-              feedback={state.study.feedback}
-              saving={state.study.kind === "saving"}
-              stale={stale}
-            />
+          {state.study.kind === "feedback" && (
+            <RatingFooter feedback={state.study.feedback} stale={stale} />
           )}
         </div>
       </div>
@@ -414,6 +395,12 @@ function KeyHints(props: { state: store.AppState }) {
           <kbd>1</kbd>–<kbd>4</kbd> {t("chooseAnswer")}
         </>
       )}
+      {state.answerMode !== "typed" && (
+        <>
+          <span className="key-hint-gap" />
+          <kbd>↵</kbd> {t("playAudio")}
+        </>
+      )}
     </p>
   );
 }
@@ -422,8 +409,7 @@ function StudyToolbar(props: { state: store.AppState; card: Card }) {
   const card = props.card;
   const question = store.currentQuestion(state.study);
   const favorite = store.snapshot().settings.favoriteCardIds.includes(card.id);
-  const feedback =
-    state.study.kind === "feedback" || state.study.kind === "saving";
+  const feedback = state.study.kind === "feedback";
   const canShowReading =
     card.kind !== "listening" &&
     cardAnnotation(card).kind !== "ruby" &&
@@ -456,11 +442,7 @@ function StudyToolbar(props: { state: store.AppState; card: Card }) {
         label={t(favorite ? "unfavorite" : "favorite")}
         title={t(favorite ? "unfavorite" : "favorite")}
         pressed={favorite}
-        disabled={
-          state.operation !== "idle" ||
-          state.study.kind === "saving" ||
-          state.study.kind === "checking"
-        }
+        disabled={state.operation !== "idle" || state.study.kind === "checking"}
       >
         <Star size={18} fill={favorite ? "currentColor" : "none"} />
       </IconButton>
@@ -470,7 +452,7 @@ function StudyToolbar(props: { state: store.AppState; card: Card }) {
 
 type HollowMood = "neutral" | "success" | "retry";
 function hollowMood(study: store.AppState["study"]): HollowMood {
-  if (study.kind !== "feedback" && study.kind !== "saving") return "neutral";
+  if (study.kind !== "feedback") return "neutral";
   const outcome = store.effectiveOutcome(study.feedback);
   switch (outcome) {
     case "correct":
@@ -489,10 +471,7 @@ type CompanionReaction =
   | { kind: "idle" }
   | { kind: "rated"; id: store.Feedback["reviewId"]; mood: HollowMood };
 function cardsReaction(study: store.StudyState): CompanionReaction {
-  if (
-    (study.kind !== "feedback" && study.kind !== "saving") ||
-    study.feedback.rating === null
-  )
+  if (study.kind !== "feedback" || study.feedback.rating === null)
     return { kind: "idle" };
   const rating = study.feedback.rating;
   let mood: HollowMood;
@@ -572,23 +551,50 @@ function audioButton(state: store.AppState, recording: Recording) {
     <AudioButton key={recording.language} recording={recording} state={state} />
   );
 }
+// The prompt's audio sits beside the prompt as a large button. Enter plays
+// it. A card without a recording uses the device's voice.
+function PromptAudio(props: { state: store.AppState; card: Card }) {
+  const card = props.card;
+  const recordings = card.recordings.filter(promptRecording.bind(null, card));
+  return (
+    <span className="prompt-audio">
+      {recordings.length === 0 ? (
+        <PronunciationButton state={props.state} cardId={card.id} />
+      ) : (
+        recordings.map(promptAudioButton.bind(null, props.state))
+      )}
+    </span>
+  );
+}
+function promptAudioButton(state: store.AppState, recording: Recording) {
+  return (
+    <AudioButton
+      key={recording.language}
+      recording={recording}
+      state={state}
+      variant="prompt"
+    />
+  );
+}
 function PronunciationButton(props: { state: store.AppState; cardId: string }) {
   const active =
     props.state.audio.kind !== "idle" &&
     props.state.audio.id ===
       `japanese-${props.cardId}-${props.state.japaneseVoice}`;
-  let icon = <Volume2 size={18} />;
-  if (active) icon = <Pause size={18} />;
+  let icon = <Volume2 size={20} />;
+  if (active) icon = <Pause size={20} />;
   if (active && props.state.audio.kind === "loading")
-    icon = <LoaderCircle className="spin" size={18} />;
+    icon = <LoaderCircle className="spin" size={20} />;
   return (
     <Button
       action="speak-prompt"
-      className="icon-button"
-      label={active ? t("pauseAudio") : t("listenPrompt")}
+      className="play-prompt"
+      label={active ? t("pauseAudio") : t("playAudio")}
       pressed={active}
     >
       {icon}
+      <span>{active ? t("pauseAudio") : t("playAudio")}</span>
+      <kbd aria-hidden="true">↵</kbd>
     </Button>
   );
 }
@@ -596,19 +602,24 @@ function AudioButton(props: {
   recording: Recording;
   state: store.AppState;
   large?: boolean;
+  variant?: "prompt";
 }) {
   const active =
     props.state.audio.kind !== "idle" &&
     props.state.audio.id === props.recording.mediaId;
   const loading = props.state.audio.kind === "loading" && active;
   const name = languageName(store.locale(), props.recording.language);
-  const size = props.large ? 27 : 17;
+  const prompt = props.variant === "prompt";
+  const size = props.large ? 27 : prompt ? 20 : 17;
+  const action = active ? t("pauseAudio") : t("playAudio");
   return (
     <Button
       action="audio"
       value={props.recording.mediaId}
-      className={props.large ? "listen-main" : "audio-button"}
-      label={`${name} · ${active ? t("pauseAudio") : t("playAudio")}`}
+      className={
+        props.large ? "listen-main" : prompt ? "play-prompt" : "audio-button"
+      }
+      label={`${name} · ${action}`}
       pressed={active}
     >
       {loading ? (
@@ -618,7 +629,14 @@ function AudioButton(props: {
       ) : (
         <Volume2 size={size} />
       )}
-      {!props.large && <span>{name}</span>}
+      {prompt ? (
+        <>
+          <span>{action}</span>
+          <kbd aria-hidden="true">↵</kbd>
+        </>
+      ) : (
+        !props.large && <span>{name}</span>
+      )}
     </Button>
   );
 }
@@ -748,33 +766,16 @@ function suggestedRating(feedback: store.Feedback): RecallRating | null {
       return assertNever(outcome);
   }
 }
-function RatingFooter(props: {
-  feedback: store.Feedback;
-  saving: boolean;
-  stale: boolean;
-}) {
+function RatingFooter(props: { feedback: store.Feedback; stale: boolean }) {
   const feedback = props.feedback;
   return (
-    <fieldset
-      className="rating-fieldset"
-      disabled={props.saving || props.stale || store.hasPendingReview(feedback)}
-    >
-      <legend className="sr-only">
-        {t("chooseRating")}
-        <span className="save-status" role="status">
-          {props.saving ? t("saving") : ""}
-        </span>
-      </legend>
+    <fieldset className="rating-fieldset" disabled={props.stale}>
+      <legend className="sr-only">{t("chooseRating")}</legend>
       <div className="ratings">
         {ratings.map(
           ratingButton.bind(null, feedback, suggestedRating(feedback)),
         )}
       </div>
-      {!props.saving && store.hasPendingReview(feedback) && (
-        <Button action="retry-save" className="primary retry-save">
-          {t("retrySave")}
-        </Button>
-      )}
     </fieldset>
   );
 }
@@ -859,6 +860,11 @@ function sessionKey(event: KeyboardEvent): void {
   const state = store.getState();
   if (!state.studying || state.page !== "study") return;
   let button: HTMLButtonElement | null = null;
+  if (
+    event.key === "Enter" &&
+    (state.study.kind === "question" || state.study.kind === "feedback")
+  )
+    button = document.querySelector(".play-prompt, .listen-main");
   if (state.study.kind === "question") {
     if (event.key === " " && state.answerMode === "reveal")
       button = document.querySelector('[data-action="reveal"]');
