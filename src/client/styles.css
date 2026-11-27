@@ -2723,28 +2723,91 @@ blockquote.submitted {
   margin: 0 auto;
   padding: 28px 32px 120px;
 }
+/* The filters sit on one line: the deck at the start, the range at the end,
+   in line with the cards below. */
 .progress-controls {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 10px 18px;
+  justify-content: space-between;
+  gap: 10px 16px;
 }
-.progress-control {
+.progress-filter {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 6px 10px;
+  gap: 10px;
   min-width: 0;
-  font-size: 0.8125rem;
+  min-height: 38px;
+  padding: 0 12px 0 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line);
+  font-size: 0.875rem;
+}
+.progress-filter:not(.progress-range) {
+  width: min(320px, 100%);
+}
+/* A thin rule separates the label from the value. */
+.progress-filter-label {
+  flex-shrink: 0;
+  padding-inline-end: 10px;
+  border-inline-end: 1px solid var(--line);
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.progress-filter-value {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.progress-filter > svg {
+  flex-shrink: 0;
   color: var(--muted);
 }
-.progress-control .select-control {
-  min-width: min(260px, 100%);
+.progress-filter select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
 }
-.progress-control .select-control select {
-  background: var(--surface);
-  color: var(--text);
+.progress-filter:has(select:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.progress-range {
+  gap: 4px;
+  padding: 3px 3px 3px 14px;
+}
+.progress-page .progress-range .segmented {
+  flex-wrap: nowrap;
+  padding: 0;
+  background: transparent;
+}
+.progress-range .segmented button {
+  min-height: 32px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+}
+.progress-range .segmented button[aria-pressed="true"] {
+  color: var(--onSelected);
+  background: var(--selected);
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .progress-filter:not(.progress-range):hover {
+    background: color-mix(in srgb, var(--surface) 96%, var(--text));
+  }
 }
 .progress-sections[aria-busy="true"] {
   opacity: 0.6;
@@ -3971,7 +4034,24 @@ blockquote.submitted {
     padding: 20px 16px 100px;
   }
   .progress-controls {
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .progress-filter:not(.progress-range) {
+    width: 100%;
+  }
+  /* The range buttons fill the rest of the pill. The label wraps only when
+     the buttons need its room, as with the long French label. */
+  .progress-range .progress-filter-label {
+    flex: 0 1 auto;
+    white-space: normal;
+  }
+  .progress-page .progress-range .segmented {
+    flex: 1 1 auto;
+  }
+  .progress-range .segmented button {
+    flex: 1 1 auto;
+    padding: 0 8px;
   }
   .progress-pair {
     grid-template-columns: minmax(0, 1fr);

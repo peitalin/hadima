@@ -89,30 +89,40 @@ function deckOption(deck: Deck) {
     </option>
   );
 }
+// The deck filter and the range are two pills of the same height, each with
+// its label inside. A transparent select covers the deck pill, so a click
+// anywhere on it opens the native list.
 function Controls(props: {
   deck: DeckId | null;
   range: Range;
   setRange: Setter<Range>;
 }) {
+  const decks = store.snapshot().decks.filter(rootDeck);
+  const chosen = decks.find(matchesDeck.bind(null, props.deck));
   return (
     <div className="progress-controls">
-      <div className="progress-control">
-        <label htmlFor="progress-deck">{t("progressDecks")}</label>
-        <div className="select-control">
-          <select
-            id="progress-deck"
-            name="progress-deck"
-            value={props.deck ?? ""}
-            onChange={handleChange}
-          >
-            <option value="">{t("allDecks")}</option>
-            {store.snapshot().decks.filter(rootDeck).map(deckOption)}
-          </select>
-          <ChevronDown size={14} aria-hidden="true" />
-        </div>
+      <div className="progress-filter">
+        <label htmlFor="progress-deck" className="progress-filter-label">
+          {t("progressDecks")}
+        </label>
+        <span className="progress-filter-value" aria-hidden="true">
+          {chosen?.title ?? t("allDecks")}
+        </span>
+        <ChevronDown size={15} aria-hidden="true" />
+        <select
+          id="progress-deck"
+          name="progress-deck"
+          value={props.deck ?? ""}
+          onChange={handleChange}
+        >
+          <option value="">{t("allDecks")}</option>
+          {decks.map(deckOption)}
+        </select>
       </div>
-      <div className="progress-control">
-        <span id="progress-range">{t("weeklyCharts")}</span>
+      <div className="progress-filter progress-range">
+        <span id="progress-range" className="progress-filter-label">
+          {t("weeklyCharts")}
+        </span>
         <Segmented
           labelledBy="progress-range"
           value={props.range}
