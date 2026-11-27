@@ -160,3 +160,9 @@ API address. The JS bundle is byte-identical to `adc7a81d`; only the CSS changed
 Headless checks in Light, Dark, and Village of Hollows found no console errors
 and no horizontal overflow at 1440px or 375px.
 Production was not opened, because Cloudflare Access needs the learner's sign-in.
+
+## Main in sync with production — 2026-11-27
+
+Merged the chart-accent branch into main (fast-forward to `9e00615`) and deployed
+main to both Workers. The frontend Worker is version `8d41b6b4`. The API Worker is
+version `7209f0ce`. The production build contains no local API address.
