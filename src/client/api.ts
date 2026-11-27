@@ -4,6 +4,7 @@ import {
   attemptSchema,
   backupSchema,
   importPreviewSchema,
+  progressReportSchema,
   reviewSchema,
   settingsSchema,
   snapshotSchema,
@@ -103,6 +104,12 @@ export function getStudy(
   return request(
     `/study?mode=${mode}${deck === null ? "" : `&deck=${encodeURIComponent(deck)}`}&shuffle=${filters.shuffle}${filters.category === null ? "" : `&category=${encodeURIComponent(filters.category)}`}`,
     studyResponseSchema,
+  );
+}
+export function getProgress(deck: DeckId | null) {
+  return request(
+    `/progress${deck === null ? "" : `?deck=${encodeURIComponent(deck)}`}`,
+    progressReportSchema,
   );
 }
 export function checkAnswer(input: AttemptInput) {

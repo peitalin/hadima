@@ -2,6 +2,7 @@ import { cardCategory, deckScope } from "../domain/categories";
 import type { StudyFilters } from "../domain/model";
 import { answerChoices } from "../domain/answer-choices";
 import { answerContent } from "../domain/card-content";
+import { addDays, dateKey } from "../domain/dates";
 import {
   assertNever,
   newOperationId,
@@ -94,31 +95,20 @@ function assertVersion(
   if (progress.version !== version || card.contentRevision !== revision)
     throw new Fault(409, "stale-card");
 }
-function sameDay(time: number, timezone: string): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone: timezone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(new Date(time));
-}
 export function reviewActivity(
   collection: Collection,
   now: number,
 ): { date: string; count: number }[] {
-  const today = new Date(
-    `${sameDay(now, collection.settings.timezone)}T12:00:00Z`,
-  );
+  const timezone = collection.settings.timezone;
+  const today = dateKey(now, timezone);
   const counts = new Map<string, number>();
   for (const review of collection.reviews) {
-    const key = sameDay(review.reviewedAt, collection.settings.timezone);
+    const key = dateKey(review.reviewedAt, timezone);
     counts.set(key, (counts.get(key) ?? 0) + 1);
   }
   const days: { date: string; count: number }[] = [];
   for (let offset = 6; offset >= 0; offset--) {
-    const day = new Date(today);
-    day.setUTCDate(day.getUTCDate() - offset);
-    const date = day.toISOString().slice(0, 10);
+    const date = addDays(today, -offset);
     days.push({ date, count: counts.get(date) ?? 0 });
   }
   return days;

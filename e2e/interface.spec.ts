@@ -276,10 +276,10 @@ async function reviewInterface(
     fullPage: true,
   });
   await page.locator("[data-action=stats]").click();
-  await expect(page.locator(".activity-chart li")).toHaveCount(7);
-  await expect(page.locator(".activity-chart li").last()).not.toHaveAttribute(
-    "aria-label",
-    /: 0$/,
+  // The year heatmap ends today, and today has reviews.
+  await expect(page.locator(".heatmap .heat-today")).toHaveCount(1);
+  await expect(page.locator(".heatmap .chart-readout")).toHaveText(
+    /: \d+ reviews?$/,
   );
   await page.screenshot({
     path: info.outputPath("focused-progress-desktop.png"),
@@ -295,7 +295,7 @@ async function reviewInterface(
   for (const destination of ["settings", "library", "stats", "import"]) {
     await page.locator(`[data-action=${destination}]`).first().click();
     if (destination === "stats")
-      await expect(page.locator(".activity-chart li")).toHaveCount(7);
+      await expect(page.locator(".heatmap .heat-today")).toHaveCount(1);
     const enlarged = await page.addStyleTag({
       content: "html { font-size: 200% !important; }",
     });

@@ -1,5 +1,6 @@
 import {
   createEmptyCard,
+  forgetting_curve,
   fsrs,
   generatorParameters,
   Rating,
@@ -27,6 +28,18 @@ export const schedulerConfig = schedulerConfigSchema.parse({
   learningSteps: parameters.learning_steps,
   relearningSteps: parameters.relearning_steps,
 });
+
+// The chance of recall at `now`, from the ts-fsrs forgetting curve and the
+// scheduler's own parameters. Like get_retrievability, it counts whole days.
+// It skips the Card conversion, because progress reports call it often.
+export function retrievability(schedule: Schedule, now: number): number {
+  if (schedule.state === "new" || schedule.stability <= 0) return 0;
+  const days = Math.max(
+    0,
+    Math.floor((now - schedule.lastReview) / 86_400_000),
+  );
+  return forgetting_curve(parameters.w, days, schedule.stability);
+}
 
 export function initialProgress(cardId: CardId, now: number): Progress {
   return decodeSchedule(cardId, 0, createEmptyCard(new Date(now)));

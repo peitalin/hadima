@@ -30,6 +30,7 @@ import {
   type ImportInput,
   type ImportPreview,
   type Locale,
+  type ProgressReport,
   type RecallRating,
   type ReviewInput,
   type Settings,
@@ -152,6 +153,10 @@ export interface AppState extends StudyPreferences {
         value: z.infer<typeof api.historySchema>;
       };
   stats: Remote<z.infer<typeof api.statsSchema>>;
+  // The Progress page's deck filter, and the report for that deck. The last
+  // report stays visible while the next one loads.
+  progressDeck: DeckId | null;
+  progress: Remote<{ deck: DeckId | null; report: ProgressReport }>;
   backup: { kind: "none" } | { kind: "ready"; value: Backup };
   operation: "idle" | "settings" | "export" | "restore";
   audio:
@@ -196,6 +201,8 @@ let state: AppState = {
   visibleCards: 50,
   history: { kind: "closed" },
   stats: { kind: "loading" },
+  progressDeck: null,
+  progress: { kind: "loading" },
   backup: { kind: "none" },
   operation: "idle",
   audio: { kind: "idle" },
@@ -211,6 +218,7 @@ let audioGeneration = 0;
 let refreshing = false;
 let studyGeneration = 0;
 let statsGeneration = 0;
+let progressGeneration = 0;
 let displayLocale: Locale = "en";
 const displayPreferencesSchema = z.strictObject({
   locale: localeSchema,
@@ -316,7 +324,7 @@ function showTab(tabs: Tab[], tab: Tab): void {
     notice: { kind: "none" },
   });
   requestAnimationFrame(focusPage);
-  if (tab.page === "study" || tab.page === "stats") void loadStats();
+  void loadPageData(tab.page);
 }
 function openTab(): void {
   if (state.tabs.length >= maximumTabs) return;
@@ -636,6 +644,8 @@ export async function refresh(): Promise<void> {
     if (next) acceptSnapshot(next);
     else if (state.connection !== "synced") update({ connection: "synced" });
     if (state.page === "study" || state.page === "stats") await loadStats();
+    // The report is larger. It reloads only when the collection changed.
+    if (next && state.page === "stats") await loadProgress();
   } catch {
     update({ connection: "offline" });
   } finally {
@@ -985,7 +995,12 @@ export async function navigate(page: Page): Promise<void> {
     ...(page === "trash" ? { search: "", visibleCards: 50 } : {}),
   });
   requestAnimationFrame(focusPage);
-  if (page === "stats" || page === "study") await loadStats();
+  await loadPageData(page);
+}
+// Today and Progress use the stats. Progress also loads its report.
+async function loadPageData(page: Page): Promise<void> {
+  if (page === "study") await loadStats();
+  if (page === "stats") await Promise.all([loadStats(), loadProgress()]);
 }
 export function startStudying(): void {
   if (state.studying) return;
@@ -1043,6 +1058,24 @@ export async function loadStats(): Promise<void> {
   } catch {
     if (generation === statsGeneration) update({ stats: { kind: "failed" } });
   }
+}
+export async function loadProgress(): Promise<void> {
+  const generation = ++progressGeneration;
+  const deck = state.progressDeck;
+  try {
+    const report = await api.getProgress(deck);
+    if (generation === progressGeneration)
+      update({ progress: { kind: "ready", value: { deck, report } } });
+  } catch {
+    if (generation === progressGeneration)
+      update({ progress: { kind: "failed" } });
+  }
+}
+export function selectProgressDeck(value: string): void {
+  const deck = value ? deckIdSchema.parse(value) : null;
+  if (deck === state.progressDeck) return;
+  update({ progressDeck: deck });
+  void loadProgress();
 }
 
 export async function applyStudyOptions(form: FormData): Promise<void> {
@@ -1626,12 +1659,7 @@ export function pageFromLocation(): void {
 function restoreRoute(): void {
   stopAudio();
   pageFromLocation();
-  if (
-    state.collection.kind === "ready" &&
-    (state.page === "study" || state.page === "stats")
-  ) {
-    void loadStats();
-  }
+  if (state.collection.kind === "ready") void loadPageData(state.page);
 }
 
 export function selectAnswerMode(value: string): void {

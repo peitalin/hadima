@@ -88,3 +88,24 @@ Evidence: `output/playwright/lesson4-verification.json`,
 `output/playwright/lesson4-croissant-mobile.png`, and
 `output/deploy/lesson4-production-verification.json`.
 The production backup is `output/deploy/pre-lesson-04.sql`.
+
+## Interface redesign — 2026-11-27
+
+Deployed commit `413a0db` to both Workers at https://hadima.app/. The frontend
+Worker is version `71b962fe`. The API Worker is version `6c933f9a`.
+
+The release adds the sidebar layout with tabs, the collapsible and resizable
+sidebar, the Trash page, the new Today page with lesson suggestions, compact
+Library rows, the sticky study bar, and the new rating colours. The themes are
+now Light, Dark, and Village of Hollows. `/api/stats` also returns a `struggling`
+count for each deck.
+
+The learner applied `0008_retire_themes.sql` to production D1. It moves Night to
+Dark, and Sage, Plum, and Pastel to Village of Hollows. Production has no pending
+migrations.
+
+The build and typecheck passed. Of the six end-to-end tests, large-import and
+multiple-choice pass. The other four stop at steps that were already broken
+before this release: the seeded baking lessons, the removed assessment
+correction control, the "Notes" disclosure, and the "Skip" button.
+Production was not opened, because Cloudflare Access needs the learner's sign-in.

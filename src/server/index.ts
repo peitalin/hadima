@@ -12,10 +12,12 @@ import {
   settingsSchema,
   studyModeSchema,
   studyFiltersSchema,
+  type DeckId,
 } from "../domain/model";
 import { themes } from "../domain/themes";
 import { authenticate, allowedOrigins, type Env } from "./auth";
 import { readCollection } from "./database";
+import { progressReport } from "./progress";
 import {
   applyImport,
   createAttempt,
@@ -148,6 +150,14 @@ async function mediaResponse(
   return new Response(object.body, { headers });
 }
 
+// The optional ?deck= of a request. No deck means every deck.
+function deckParameter(url: URL): DeckId | null {
+  const raw = url.searchParams.get("deck");
+  if (!raw) return null;
+  const parsed = deckIdSchema.safeParse(raw);
+  if (!parsed.success) throw new Fault(400, "invalid-request");
+  return parsed.data;
+}
 async function route(context: Context, request: Request): Promise<Response> {
   const url = new URL(request.url);
   const path = url.pathname;
@@ -237,10 +247,9 @@ async function route(context: Context, request: Request): Promise<Response> {
         cards.push(card);
     return response(cards);
   }
+  if (path === "/api/progress")
+    return response(progressReport(collection, deckParameter(url), Date.now()));
   if (path === "/api/study") {
-    const raw = url.searchParams.get("deck");
-    const parsed = raw ? deckIdSchema.safeParse(raw) : null;
-    if (parsed && !parsed.success) throw new Fault(400, "invalid-request");
     const mode = studyModeSchema.safeParse(
       url.searchParams.get("mode") ?? "scheduled",
     );
@@ -248,7 +257,7 @@ async function route(context: Context, request: Request): Promise<Response> {
     return response(
       study(
         collection,
-        parsed?.success ? parsed.data : null,
+        deckParameter(url),
         Date.now(),
         mode.data,
         studyFiltersSchema.parse({

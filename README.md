@@ -136,6 +136,15 @@ Today shows the session, the last seven days, and what to study next:
   Practice studies only the cards rated Terrible or Hard.
 - **Coming up:** the due reviews for the next seven days. New cards are not counted.
 
+Progress shows your study over time. A deck menu limits the page to one collection.
+
+- **Activity:** a calendar of reviews for the past year, with the current and longest streak.
+- **Effort:** reviews, minutes, and new cards for each week. Minutes are an estimate from the time between reviews.
+- **Recall:** the share of due reviews not rated Terrible, against the 90% target, and the cards you would recall today.
+- **Lessons:** when you started and learned each lesson, its mean FSRS difficulty, and its recall in the first and last 25 due reviews.
+
+Each chart has a table view with the same numbers.
+
 Library lists one compact row per card: the prompt, the answer, the card kind, the lesson,
 and the due date. Select a row to open its schedule and history. The play button studies the card.
 
@@ -263,6 +272,7 @@ The collection belongs to one configured learner. Devices and apps share that co
 | `GET /api/themes`               | Complete theme catalog                                   |
 | `GET /api/media/HASH`           | Authenticated media with byte ranges                     |
 | `GET /api/stats`                | Review, rating, and due counts; weak cards per deck      |
+| `GET /api/progress?deck=ID`     | Daily, weekly, streak, and lesson progress for a deck    |
 | `GET /api/export`               | Portable backup                                          |
 | `POST /api/restore`             | Validated replacement at an expected collection revision |
 

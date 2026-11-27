@@ -337,6 +337,60 @@ export const studyResponseSchema = z.strictObject({
 });
 export type StudyResponse = z.infer<typeof studyResponseSchema>;
 
+// The Progress page. Days and weeks use the collection's time zone, and weeks
+// start on Monday. A "scheduled" review is a review of a due card in the
+// review state: the reviews that the 90% retention target is about.
+const countSchema = z.number().int().nonnegative();
+const shareSchema = z.number().min(0).max(1);
+export const progressReportSchema = z.strictObject({
+  today: z.iso.date(),
+  // From the Monday 53 weeks before this week, to today: 53 columns of a
+  // year's calendar, with at least 365 days.
+  days: z.array(z.strictObject({ date: z.iso.date(), reviews: countSchema })),
+  streak: z.strictObject({
+    current: countSchema,
+    longest: countSchema,
+    longestFrom: z.iso.date().nullable(),
+    longestTo: z.iso.date().nullable(),
+  }),
+  weeks: z
+    .array(
+      z.strictObject({
+        start: z.iso.date(),
+        reviews: countSchema,
+        // An estimate from the gaps between review times.
+        seconds: countSchema,
+        newCards: countSchema,
+        scheduled: countSchema,
+        recalled: countSchema,
+        // At the end of the week: the sum of each card's chance of recall,
+        // the cards with an interval of 21 days or more, and the cards seen.
+        wouldRecall: z.number().nonnegative(),
+        longTerm: countSchema,
+        learned: countSchema,
+      }),
+    )
+    .length(52),
+  lessons: z.array(
+    z.strictObject({
+      deckId: deckIdSchema,
+      cards: countSchema,
+      seen: countSchema,
+      started: z.iso.date().nullable(),
+      // The day each card had been recalled once.
+      learned: z.iso.date().nullable(),
+      // The mean FSRS difficulty (1 to 10) of the cards seen.
+      difficulty: z.number().nullable(),
+      // Recall in the first and the last scheduled reviews of the lesson,
+      // and the number of reviews in each of the two windows.
+      recallWindow: countSchema,
+      recallFirst: shareSchema.nullable(),
+      recallLast: shareSchema.nullable(),
+    }),
+  ),
+});
+export type ProgressReport = z.infer<typeof progressReportSchema>;
+
 export const sourceFileSchema = z.strictObject({
   path: z.string().min(1).max(500),
   content: z.string().max(250000),

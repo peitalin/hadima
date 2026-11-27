@@ -14,8 +14,9 @@ import {
   CalendarDays,
   type LucideIcon,
 } from "lucide-react";
+import { addDays, dateKey } from "../domain/dates";
 import type { Snapshot } from "../domain/model";
-import { addDays, dateKey, DayChart, type ChartDay } from "./day-chart";
+import { DayChart, type ChartDay } from "./day-chart";
 import { shortDeckTitle } from "./decks";
 import { t } from "./i18n";
 import {
@@ -407,8 +408,8 @@ export function TodayPill(props: { state: store.AppState }) {
   const stats = props.state.stats;
   if (stats.kind !== "ready") return null;
   const today = stats.value.activity.at(-1)?.count ?? 0;
-  // Today shows the same count in its week line.
-  const count = props.state.page !== "study" || props.state.studyMode === "new";
+  // Today and Progress show the same count, so only New cards shows the pill.
+  const count = props.state.page === "study" && props.state.studyMode === "new";
   const hollows =
     props.state.collection.kind === "ready" &&
     props.state.collection.value.settings.themeId === "hollows";

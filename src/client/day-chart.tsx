@@ -39,19 +39,3 @@ function chartDay(maximum: number, day: ChartDay) {
     </li>
   );
 }
-
-// Calendar dates in the collection's time zone, as YYYY-MM-DD.
-export function dateKey(time: number, timeZone: string): string {
-  return new Intl.DateTimeFormat("en-CA", {
-    timeZone,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-  }).format(time);
-}
-export function addDays(key: string, days: number): string {
-  const [year, month, day] = key.split("-").map(Number);
-  return new Date(Date.UTC(year ?? 1970, (month ?? 1) - 1, (day ?? 1) + days))
-    .toISOString()
-    .slice(0, 10);
-}
