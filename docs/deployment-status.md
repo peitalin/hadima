@@ -166,3 +166,16 @@ Production was not opened, because Cloudflare Access needs the learner's sign-in
 Merged the chart-accent branch into main (fast-forward to `9e00615`) and deployed
 main to both Workers. The frontend Worker is version `8d41b6b4`. The API Worker is
 version `7209f0ce`. The production build contains no local API address.
+
+## Audio speed beside the play button — 2026-11-27
+
+Deployed `05bd6c9`. The playback speed joins the prompt's play button, and the
+reading toggle and the favorite star move to the card's top row. The floating
+pill under the card is gone. The frontend Worker is version `6c5b955e`. The API
+Worker is version `1387252f`. The production build contains no local API address.
+
+The typecheck passed. Headless checks in Light, Dark, and Village of Hollows found
+no horizontal overflow at 1280px or 375px. The multiple-choice and large-import
+end-to-end tests passed. The interface and reference-menus tests passed the
+layout, accessibility, and favorite steps, then stopped at their earlier "Notes"
+and "Skip" steps, which fail for reasons unrelated to this change.
