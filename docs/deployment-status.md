@@ -43,3 +43,48 @@ progress reset. Category selection preserves existing card IDs and schedules.
 The new E2E scenario covers the N5 import, category scoping, a second device,
 skipping without changes, rating persistence, and reset cancellation/confirmation.
 Screenshots: `output/category-flashcards.png` and `output/category-menus-mobile.png`.
+
+## Baking Lesson 3 — 2026-10-25
+
+Added **Baking · Lesson 3: Mixing, folding, and batter consistency** under the
+Baking collection at https://hadima.app/. The lesson contains 34 cards across
+seven categories, with Japanese readings, romaji, grammar notes, and classroom
+dialogue. Both Aoede and Charon have recordings for all 34 prompts.
+
+Deployed 54 new audio assets to the frontend Worker. Applied
+`0006_baking_lesson_03.sql` to production D1. The collection now contains 33 decks,
+1,122 cards, and 1,122 progress records. Existing reviews remain at 299.
+
+The build passed. Browser checks covered lesson search, category filters,
+correct and incorrect choices, audio playback, saved reviews after reload, and
+the mobile layout. A migration rehearsal preserved every existing payload.
+Production queries confirmed all 34 card payloads and their initial schedules.
+A fresh production browser session requires Google sign-in through Cloudflare Access.
+
+Evidence: `output/playwright/lesson3-verification.json`,
+`output/playwright/lesson3-classroom-mobile.png`, and
+`output/deploy/lesson3-production-verification.json`.
+The production backup is `output/deploy/pre-lesson-03.sql`.
+
+## Baking Lesson 4 — 2026-10-26
+
+Added **Baking · Lesson 4: Rolling, folding, and handling pastry dough** under
+the Baking collection at https://hadima.app/. The lesson contains 36 cards across
+seven categories. It includes readings, romaji, grammar notes, meat-pie and
+croissant instructions, and speaking practice. Both pronunciation voices cover
+all 36 prompts.
+
+Deployed 67 new audio assets to the frontend Worker. Applied
+`0007_baking_lesson_04.sql` to production D1. Production now contains 34 decks,
+1,158 cards, and 1,158 progress records. All 1,122 earlier progress records match
+the backup. Existing reviews remain at 304 and answer attempts at 270.
+
+The build passed. Browser checks used an isolated copy of the production
+collection. They covered lesson search, category filters, correct and incorrect
+choices, reveal mode, saved reviews after reload, audio playback, and the mobile
+layout. Production queries confirmed all 36 card payloads and their initial schedules.
+
+Evidence: `output/playwright/lesson4-verification.json`,
+`output/playwright/lesson4-croissant-mobile.png`, and
+`output/deploy/lesson4-production-verification.json`.
+The production backup is `output/deploy/pre-lesson-04.sql`.

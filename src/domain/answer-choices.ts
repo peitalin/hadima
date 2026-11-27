@@ -1,4 +1,5 @@
-import type { Card } from "./model";
+import { deckCollection, deckScope } from "./categories";
+import type { Card, Deck } from "./model";
 import { answerContent } from "./card-content";
 
 export type AnswerChoices =
@@ -26,6 +27,7 @@ function compare(seed: string, left: string, right: string): number {
 export function answerChoices(
   card: Card,
   cards: Card[],
+  decks: Deck[],
   version: number,
 ): AnswerChoices {
   const correct = answerContent(card).reference.trim();
@@ -34,11 +36,14 @@ export function answerChoices(
   const answers = [correct];
   const known = new Set(alternatives(correct));
   const candidates: string[] = [];
+  const related: string[] = [];
+  const collection = deckCollection(decks, cards, card.deckId);
+  const scope = deckScope(decks, collection?.root.id ?? card.deckId);
   for (const candidate of cards) {
     if (
       candidate.id === card.id ||
       candidate.status !== "active" ||
-      candidate.deckId !== card.deckId ||
+      !scope.has(candidate.deckId) ||
       candidate.kind !== card.kind ||
       candidate.answerLanguage !== card.answerLanguage ||
       candidate.promptLanguage !== card.promptLanguage ||
@@ -46,12 +51,15 @@ export function answerChoices(
     )
       continue;
     const answer = answerContent(candidate).reference.trim();
-    if (answer && answer.length <= 240 && !/[\n!\[\]<>]/.test(answer))
-      candidates.push(answer);
+    if (answer && answer.length <= 240 && !/[\n!\[\]<>]/.test(answer)) {
+      if (candidate.deckId === card.deckId) candidates.push(answer);
+      else related.push(answer);
+    }
   }
   const seed = `${card.id}:${version}:`;
   candidates.sort(compare.bind(null, seed));
-  for (const candidate of candidates) {
+  related.sort(compare.bind(null, seed));
+  for (const candidate of [...candidates, ...related]) {
     if (overlaps(known, candidate)) continue;
     answers.push(candidate);
     for (const alternative of alternatives(candidate)) known.add(alternative);

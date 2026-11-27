@@ -168,54 +168,6 @@ likely refusal / hesitation
 **Notes:** Context: Drill 4 — Understanding chunks.
 **Source:** Chapter 21 · Drill 4 — Understanding chunks · line 1774.
 
-<!-- card id="n5-c21-e01edc72e15cc097" kind="production" prompt_language="en" answer_language="ja" -->
-I want to drink water.
-?
-みず を のみたい です。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
-<!-- card id="n5-c21-5f9c629adb47f5af" kind="production" prompt_language="en" answer_language="ja" -->
-Where are the toilets?
-?
-トイレ は どこ ですか。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
-<!-- card id="n5-c21-27c3290c56b35ae7" kind="production" prompt_language="en" answer_language="ja" -->
-I am not working tomorrow.
-?
-あした はたらきません。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
-<!-- card id="n5-c21-0f6160027fe88d2a" kind="production" prompt_language="en" answer_language="ja" -->
-Yesterday was fun.
-?
-きのう は たのしかった です。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
-<!-- card id="n5-c21-620c124552a1db27" kind="production" prompt_language="en" answer_language="ja" -->
-May I take a photo?
-?
-しゃしん を とっても いい ですか。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
-<!-- card id="n5-c21-20cf1eb090b7c7ea" kind="production" prompt_language="en" answer_language="ja" -->
-There is a convenience store near the station.
-?
-えき の ちかく に コンビニ が あります。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
-<!-- card id="n5-c21-f901e56256434723" kind="production" prompt_language="en" answer_language="ja" -->
-How much is this?
-?
-これ は いくら ですか。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
-<!-- card id="n5-c21-2ca3f8e6abac7068" kind="production" prompt_language="en" answer_language="ja" -->
-I understand a little Japanese.
-?
-にほんご が すこし わかります。
-**Source:** Chapter 21 · Translate aloud · line 1803.
-
 <!-- card id="n5-c21-9a1c7d828628ef9f" kind="production" prompt_language="ja" answer_language="ja" -->
 Fill the blank(s), in order: カフェ ___ コーヒー ___ のみます。
 ?

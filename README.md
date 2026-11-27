@@ -106,6 +106,16 @@ Each media file can contain up to 4 MB. A request can contain up to 12 MB, inclu
 Backup restore uses the same 12 MB request limit in this release.
 The provided syntax is a Hadimar contract inspired by Obsidian. It does not import arbitrary Obsidian plugin metadata.
 
+## Sidebar and tabs
+
+The sidebar holds search, the main pages, the deck tree, and Import, Settings, and Trash.
+Trash lists the archived cards of every deck. Restore a card by importing its file again.
+Drag the sidebar edge to change its width, or focus the edge and use the arrow keys.
+Double-click the edge to restore the default width.
+Hide the sidebar with « or ⌘\ (Ctrl+\ on Windows and Linux). Show it again from the tab strip.
+The width, the hidden state, and the open tabs are saved on each device.
+On narrow screens, the sidebar is a top bar and does not hide.
+
 ## Study menus
 
 Choose a deck and a category independently. Categories include the subsection names
@@ -117,6 +127,17 @@ After revealing an answer, choose an FSRS rating or skip without changing its sc
 Star a card to save it in synced Favorites. Shuffle changes the session order.
 Cards without recordings can use the device's speech voices. Available voices depend
 on the browser and device. Search results in Library can open an individual card.
+
+Today shows the session, the last seven days, and what to study next:
+
+- **Continue:** the lesson with the most recent review that still has new cards.
+- **Suggested lessons:** at most three. A suggestion is the next lesson of a collection,
+  a lesson with three or more cards rated Terrible or Hard, or the lesson with the most due cards.
+  Practice studies only the cards rated Terrible or Hard.
+- **Coming up:** the due reviews for the next seven days. New cards are not counted.
+
+Library lists one compact row per card: the prompt, the answer, the card kind, the lesson,
+and the due date. Select a row to open its schedule and history. The play button studies the card.
 
 Settings includes a pronunciation test and a confirmed progress reset. A reset keeps
 cards, decks, and favorites, clears review history, and makes all cards new again.
@@ -187,14 +208,17 @@ No confidence threshold is treated as an accuracy guarantee.
 
 ## Define themes
 
-Edit `src/domain/themes.ts` to define a complete semantic palette.
+Edit `src/domain/themes.ts` to add a theme.
 Use a unique ID containing letters, numbers, dots, hyphens, or underscores.
-The catalog contains Sage, Plum, Pastel, and Night.
-Sage follows the approved study desk mockup. Pastel follows the original visual reference.
-Themes define text, surfaces, focus, selection, errors, success, recall ratings, and illustration colors.
+The catalog contains Light, Dark, and Village of Hollows.
+A theme has a base palette and accents. The base defines the frame, panel, surfaces, text, lines, errors, success, and recall ratings.
+Each recall rating has a tint, text on that tint, and a solid fill. The suggested rating uses the solid fill.
+The accents are focus, primary, selection, and the wordmark accent.
+Light and Dark share neutral bases with neutral accents.
+Village of Hollows has a warm parchment base, the village art behind the page, and the companion on the study card.
 The frontend applies these values as root CSS variables.
 Theme selection and interface language sync through the same versioned settings API.
-An older client displays Sage for an unknown theme ID and preserves the synced preference.
+A client displays Village of Hollows for an unknown theme ID and preserves the synced preference.
 The browser caches confirmed display preferences for its next initial render.
 
 ## Export and restore
@@ -238,7 +262,7 @@ The collection belongs to one configured learner. Devices and apps share that co
 | `GET, PUT /api/settings`        | Versioned shared preferences                             |
 | `GET /api/themes`               | Complete theme catalog                                   |
 | `GET /api/media/HASH`           | Authenticated media with byte ranges                     |
-| `GET /api/stats`                | Review counts, recall ratings, and due counts            |
+| `GET /api/stats`                | Review, rating, and due counts; weak cards per deck      |
 | `GET /api/export`               | Portable backup                                          |
 | `POST /api/restore`             | Validated replacement at an expected collection revision |
 
@@ -375,3 +399,27 @@ card kind, and language direction. Their order stays stable during a review.
 Cards with too few choices or rich/long answers fall back to typing. Alternative
 answers separated by `/` or `;` are excluded from distractors when they overlap.
 Authors should keep deck answers unambiguous; semantic synonyms are not inferred.
+
+### Japanese pronunciation
+
+Japanese prompts use cached Google Chirp 3 HD MP3 recordings. Settings offers Aoede
+(default) and Charon. The selected voice stays in this browser after reload.
+Uploaded prompt recordings take precedence. Other languages use browser speech.
+
+To generate audio after changing the syllabus, save the authenticated `/api/sync`
+response to a local file, then run:
+
+```sh
+node chirp-audition.ts --project seams-501403 --collection /path/to/snapshot.json
+```
+
+The command validates the collection, selects explicit Japanese readings, removes
+exercise notation, and generates both voices under `public/audio/japanese/`.
+Unknown kanji require a `**Reading:**` entry or a reviewed reading in
+`src/domain/japanese-audio.ts`. Review readings before generation.
+Existing files are reused by a hash of the complete synthesis request. Playback
+uses static assets and does not call Google. Keep these assets with the deployment.
+Google credentials stay on the machine running the command (`gcloud auth login`).
+
+For a small voice comparison, omit `--collection`. Open the resulting
+`output/chirp-audition/index.html` through a local HTTP server.

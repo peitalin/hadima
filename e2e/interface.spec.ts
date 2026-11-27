@@ -40,7 +40,7 @@ Could you speak a little more slowly?
 `;
 
 test(
-  "Compact review: exact answer, keyboard save, five themes, French, narrow layout, text resize, and accessibility",
+  "Compact review: exact answer, keyboard save, three themes, French, narrow layout, text resize, and accessibility",
   reviewInterface,
 );
 
@@ -54,8 +54,7 @@ async function reviewInterface(
   const preferences = settingsSchema.parse({
     ...before.settings,
     locale: "en",
-    themeId: "sage",
-    dailyNewLimit: 100,
+    themeId: "light",
   });
   expect(
     (await request.put(`${api}/settings`, { data: preferences })).ok(),
@@ -83,7 +82,7 @@ async function reviewInterface(
   await expect(finder.getByRole("searchbox")).toBeFocused();
   await finder.getByRole("searchbox").fill("no-matching-lesson-12345");
   await expect(finder.locator("[role=status]")).toContainText(
-    "No lessons or decks match",
+    "No decks or categories match",
   );
   await page.keyboard.press("Escape");
   await expect(finder).not.toBeVisible();
@@ -110,27 +109,20 @@ async function reviewInterface(
   await expect(finder.locator(".deck-search-result")).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(finder).not.toBeVisible();
+  await page.locator(".study-options-trigger").click();
   await expect(page.locator("#deck")).toHaveValue("interface-review");
+  await page.keyboard.press("Escape");
   await expect(page.locator(".prompt")).toHaveText("なに / なん");
-  await expect(
-    page.locator(".progress-widget").nth(1).locator("strong"),
-  ).not.toHaveText("—");
-  const reviewsBefore = Number(
-    (
-      await page
-        .locator(".progress-widget")
-        .nth(1)
-        .locator("strong")
-        .innerText()
-    ).replaceAll(",", ""),
-  );
+  const reviewsBefore = await completedReviews(request);
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "0");
+  await page.locator('[data-action="answer-mode"][data-value="typed"]').click();
   await page.locator("[data-action=check]").click();
   await expect(page.locator("#answer")).toBeFocused();
   expect(await page.locator("#answer").evaluate(inputIsInvalid)).toBeTruthy();
   await page.locator("#answer").fill("what");
-  await expect(page.locator(".header #deck")).toHaveValue("interface-review");
-  await expect(page.locator(".header #study-mode")).toHaveValue("scheduled");
+  await expect(page.locator(".study-options-trigger")).toContainText(
+    "Scheduled",
+  );
   await page.locator("#answer").press("Enter");
   await expect(page.locator("#feedback-heading")).toBeFocused();
   await expect(page.locator(".reference-row")).toHaveText("what");
@@ -140,53 +132,13 @@ async function reviewInterface(
   await expect(
     page.getByRole("button", { name: "Continue", exact: true }),
   ).toHaveCount(0);
-  await expect(page.locator("#deck")).toHaveCount(1);
+  await expect(page.locator(".study-options-trigger")).toHaveCount(1);
   await page.screenshot({
     path: info.outputPath("simplified-review-desktop.png"),
     fullPage: true,
   });
-  await page.getByRole("button", { name: "Word context", exact: true }).click();
-  await expect(page.getByRole("dialog")).toContainText("何を");
-  await expect(page.getByRole("dialog").locator("ruby")).toHaveCount(3);
-  await page.keyboard.press("Escape");
-  await expect(
-    page.getByRole("button", { name: "Word context", exact: true }),
-  ).toBeFocused();
-  await page
-    .getByRole("button", { name: "English translation", exact: true })
-    .click();
-  const translation = page.getByRole("dialog");
-  await expect(
-    translation.locator('[lang="ja"] [data-phrase="1"]'),
-  ).toContainText("何を");
-  await expect(
-    translation.locator('[lang="en"] [data-phrase="1"]'),
-  ).toContainText("What");
-  await expect(translation.locator('[lang="en"] .phrase-chip')).toHaveText([
-    "1What",
-    "3will you make",
-    "2tomorrow?",
-  ]);
-  const drawerAudit = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa"])
-    .analyze();
-  expect(drawerAudit.violations).toEqual([]);
-  await page.screenshot({
-    path: info.outputPath("translation-drawer.png"),
-    fullPage: true,
-  });
-  await page.setViewportSize({ width: 320, height: 740 });
-  await expect(translation).toBeVisible();
-  await translation.getByRole("button", { name: "Close", exact: true }).click();
-  await page.setViewportSize({ width: 1280, height: 900 });
   const evidence = [];
-  for (const theme of [
-    "Sage",
-    "Plum",
-    "Pastel",
-    "Night",
-    "Village of Hollows",
-  ]) {
+  for (const theme of ["Light", "Dark", "Village of Hollows"]) {
     await page.locator("[data-action=settings]").click();
     await page.getByRole("button", { name: theme, exact: true }).click();
     const settingsAudit = await new AxeBuilder({ page })
@@ -211,7 +163,9 @@ async function reviewInterface(
   }
   await page.locator("[data-action=settings]").click();
   await page.getByRole("button", { name: "Français", exact: true }).click();
-  await page.getByRole("button", { name: "Pastel", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Village des ombres", exact: true })
+    .click();
   await page.keyboard.press("Escape");
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
   await page.locator("[data-action=study]").click();
@@ -240,14 +194,6 @@ async function reviewInterface(
   await page.locator("#feedback-heading").focus();
   await page.keyboard.press("Tab");
   await expect(
-    page.getByRole("button", { name: "En contexte", exact: true }),
-  ).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(
-    page.getByRole("button", { name: "Traduction anglaise", exact: true }),
-  ).toBeFocused();
-  await page.keyboard.press("Tab");
-  await expect(
     page.locator("[data-action=rating][data-value=again]"),
   ).toBeFocused();
   await page.keyboard.press("Tab");
@@ -264,9 +210,9 @@ async function reviewInterface(
   await expect(page.locator("#answer")).toBeFocused();
   await expect(page.locator(".prompt rt")).toHaveText(["すこ", "はな"]);
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "1");
-  await expect(
-    page.locator(".progress-widget").nth(1).locator("strong"),
-  ).toHaveText(String(reviewsBefore + 1));
+  await expect
+    .poll(completedReviews.bind(null, request))
+    .toBe(reviewsBefore + 1);
   await page.setViewportSize({ width: 320, height: 800 });
   expect(await page.evaluate(fitsViewport)).toBeTruthy();
   await page.screenshot({
@@ -285,17 +231,25 @@ async function reviewInterface(
   );
   await page.locator("[data-action=rating][data-value=hard]").click();
   await expect(page.locator(".review-card")).toHaveCount(0);
-  await page.locator("#study-mode").selectOption("hard");
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="hard"]').check();
+  await page.locator(".apply-study-options").click();
   await expect(page.locator(".prompt rt")).toHaveText(["すこ", "はな"]);
-  await page.locator("#study-mode").selectOption("new");
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="new"]').check();
+  await page.locator(".apply-study-options").click();
   await expect(
     page.getByRole("heading", { name: "Aucun mot dans ce mode" }),
   ).toBeVisible();
-  await page.locator("#study-mode").selectOption("scheduled");
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="scheduled"]').check();
+  await page.locator(".apply-study-options").click();
   await expect(
     page.getByRole("heading", { name: "Vous êtes à jour." }),
   ).toBeVisible();
-  await page.locator("#study-mode").selectOption("all");
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="all"]').check();
+  await page.locator(".apply-study-options").click();
   await expect(page.locator(".prompt")).toHaveText("なに / なん");
   await page.screenshot({
     path: info.outputPath("study-modes.png"),
@@ -310,6 +264,10 @@ async function reviewInterface(
   expect((await request.get(`${api}/study?mode=unknown`)).status()).toBe(400);
   await page.locator("[data-action=library]").click();
   await expect(page.locator("#main")).toBeFocused();
+  await page
+    .locator('[data-action="open-deck"][data-value="interface-review"]')
+    .first()
+    .click();
   await expect(page.locator(".library-card")).toHaveCount(2);
   await expect(page.locator(".library-prompt rt")).toHaveText(["すこ", "はな"]);
   await expect(page.locator(".deck-sources")).not.toHaveAttribute("open", "");
@@ -431,6 +389,17 @@ async function reviewInterface(
       2,
     ),
   );
+}
+async function completedReviews(request: APIRequestContext): Promise<number> {
+  const stats: unknown = await (await request.get(`${api}/stats`)).json();
+  if (
+    typeof stats !== "object" ||
+    stats === null ||
+    !("reviews" in stats) ||
+    typeof stats.reviews !== "number"
+  )
+    throw new Error("Unexpected stats response");
+  return stats.reviews;
 }
 function isReviewedCard(progress: { cardId: string }): boolean {
   return progress.cardId === "interface-what";

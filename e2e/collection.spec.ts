@@ -108,6 +108,7 @@ async function acceptance(
   ).toBeVisible();
   await expect(page.locator(".import-counts")).toContainText("3");
   await page.getByRole("button", { name: "Apply import", exact: true }).click();
+  await page.locator('[data-action="start-study"]').click();
   await expect(page.locator(".prompt")).toContainText("えきは どこですか。");
   const initial = await get(request, "/sync", snapshotSchema);
   expect(initial.cards).toHaveLength(3);
@@ -129,10 +130,11 @@ async function acceptance(
   ).toBeVisible();
   await page.getByRole("button", { name: "Playback speed" }).click();
   await expect(page.getByRole("button", { name: "Playback speed" })).toHaveText(
-    "0.75×",
+    "0.8×",
   );
   await page.getByRole("button", { name: "Show reading" }).click();
   await expect(page.locator(".reading")).toHaveText("eki wa doko desu ka.");
+  await page.locator('[data-action="answer-mode"][data-value="typed"]').click();
   await page.locator("#answer").fill("Where can I find the station?");
   await page.locator("#answer").press("Enter");
   await expect(page.getByRole("heading", { name: "Answer" })).toBeVisible();
@@ -179,7 +181,11 @@ async function acceptance(
   const secondContext = await browser.newContext();
   const second = await secondContext.newPage();
   await second.goto("http://127.0.0.1:8788");
+  await second.locator('[data-action="start-study"]').click();
   await expect(second.locator(".prompt")).toContainText("いま なんじですか。");
+  await second
+    .locator('[data-action="answer-mode"][data-value="typed"]')
+    .click();
   await second.locator("#answer").fill("What time is it now?");
   const queue = await get(request, "/study", studyResponseSchema);
   const time = queue.items.find(timeCard);
@@ -229,7 +235,7 @@ async function acceptance(
     "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=",
     "base64",
   );
-  await page.getByRole("button", { name: "Decks", exact: true }).click();
+  await page.getByRole("button", { name: "Library", exact: true }).click();
   await page
     .getByRole("button", { name: "Import Markdown", exact: true })
     .click();
@@ -247,6 +253,7 @@ async function acceptance(
   await expect(page.locator(".import-changes")).toContainText("everyday-time");
   await expect(page.locator(".import-changes")).toContainText("Archived");
   await page.getByRole("button", { name: "Apply import", exact: true }).click();
+  await page.locator('[data-action="start-study"]').click();
   await expect(page.locator(".prompt")).toContainText("Water, please.");
   await expect(page.locator(".prompt img")).toBeVisible();
   const changed = await get(request, "/sync", snapshotSchema);
@@ -280,17 +287,17 @@ async function acceptance(
   expect(afterInvalid.contentRevision).toBe(changed.contentRevision);
 
   await page.getByRole("button", { name: "Settings", exact: true }).click();
-  await page.getByRole("button", { name: "Night", exact: true }).click();
-  await expect.poll(page.evaluate.bind(page, themeId)).toBe("night");
+  await page.getByRole("button", { name: "Dark", exact: true }).click();
+  await expect.poll(page.evaluate.bind(page, themeId)).toBe("dark");
   await page.getByRole("button", { name: "Français", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Réglages" })).toBeVisible();
   await page.screenshot({
-    path: info.outputPath("night-french-settings.png"),
+    path: info.outputPath("dark-french-settings.png"),
     fullPage: true,
   });
   await page.keyboard.press("Escape");
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Étudier", exact: true }).click();
+  await page.getByRole("button", { name: "Aujourd’hui", exact: true }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".prompt")).toContainText("Water, please.");
   await expect(page.locator("label[for=answer]")).toContainText("japonais");
@@ -316,15 +323,11 @@ async function acceptance(
   if (!productionItem) throw new Error("Expected production card");
   const delayedWrite = selfReview(productionItem);
   const currentSettings = await get(request, "/settings", settingsSchema);
-  const limitResponse = await request.put(`${api}/settings`, {
-    data: { ...currentSettings, dailyNewLimit: 0 },
+  const settingsResponse = await request.put(`${api}/settings`, {
+    data: { ...currentSettings, timezone: "UTC" },
   });
-  expect(limitResponse.ok()).toBeTruthy();
-  const limited = await get(request, "/study", studyResponseSchema);
-  expect(limited.newAvailable).toBe(0);
-  expect(limited.items.every(isLearned)).toBeTruthy();
+  expect(settingsResponse.ok()).toBeTruthy();
   await page.evaluate(dispatchFocus);
-  await expect(page.locator("#dailyNewLimit")).toHaveValue("0");
   await page.locator("input[name=backup-file]").setInputFiles(backupPath);
   await expect(page.locator(".restore-preview")).toBeVisible();
   await page
@@ -341,7 +344,9 @@ async function acceptance(
   expect(rejectedDelayed.status()).toBe(409);
   const restored = await get(request, "/export", backupSchema);
   expect(restored.collection.reviews).toHaveLength(3);
-  expect(restored.collection.settings.dailyNewLimit).toBe(20);
+  expect(restored.collection.settings.timezone).toBe(
+    backup.collection.settings.timezone,
+  );
   expect(restored.collection.settings.version).toBeGreaterThan(
     backup.collection.settings.version,
   );
@@ -354,10 +359,10 @@ async function acceptance(
   );
   await page.keyboard.press("Escape");
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Decks", exact: true }).click();
+  await page.getByRole("button", { name: "Bibliothèque", exact: true }).click();
   await page.getByRole("button", { name: "Archivées", exact: true }).click();
   await expect(page.locator(".library-card")).toHaveCount(1);
-  await page.getByRole("button", { name: "Historique des révisions" }).click();
+  await page.getByRole("button", { name: "Détails", exact: true }).click();
   await expect(page.locator(".history-list li")).toHaveCount(1);
   expect(await page.evaluate(noScript)).toBeTruthy();
   const artifact = {
@@ -394,9 +399,6 @@ function productionCard(item: StudyItem): boolean {
 }
 function isUnchanged(change: { kind: string }): boolean {
   return change.kind === "unchanged";
-}
-function isLearned(item: StudyItem): boolean {
-  return item.progress.schedule.state !== "new";
 }
 function responseStatus(response: { status(): number }): number {
   return response.status();

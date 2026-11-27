@@ -25,6 +25,7 @@ import {
   recoverAttempt,
   reviewActivity,
   restoreBackup,
+  strugglingByDeck,
   study,
   studyCard,
   resetProgress,
@@ -296,6 +297,7 @@ async function route(context: Context, request: Request): Promise<Response> {
       ratings: counts,
       due: queue.totalDue,
       newAvailable: queue.newAvailable,
+      struggling: strugglingByDeck(collection),
     });
   }
   throw new Fault(404, "route-not-found");

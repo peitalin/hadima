@@ -247,14 +247,23 @@ export function validTimezone(value: string): boolean {
 }
 export const themeIdSchema = identitySchema.brand<"ThemeId">();
 export type ThemeId = z.infer<typeof themeIdSchema>;
-export const settingsSchema = z.strictObject({
-  version: z.number().int().nonnegative(),
-  locale: localeSchema,
-  themeId: themeIdSchema,
-  timezone: z.string().refine(validTimezone),
-  dailyNewLimit: z.number().int().min(0).max(100),
-  favoriteCardIds: z.array(cardIdSchema).max(10000).default([]),
-});
+function normalizeStoredSettings(value: unknown): unknown {
+  if (typeof value === "object" && value !== null && "dailyNewLimit" in value) {
+    const { dailyNewLimit, ...settings } = value;
+    return settings;
+  }
+  return value;
+}
+export const settingsSchema = z.preprocess(
+  normalizeStoredSettings,
+  z.strictObject({
+    version: z.number().int().nonnegative(),
+    locale: localeSchema,
+    themeId: themeIdSchema,
+    timezone: z.string().refine(validTimezone),
+    favoriteCardIds: z.array(cardIdSchema).max(10000).default([]),
+  }),
+);
 export type Settings = z.infer<typeof settingsSchema>;
 export const mediaSchema = z.strictObject({
   id: mediaIdSchema,

@@ -1,0 +1,198 @@
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { parseArgs } from "node:util";
+import { z } from "zod";
+import { setTimeout as delay } from "node:timers/promises";
+import { snapshotSchema } from "./src/domain/model.ts";
+import {
+  japaneseReading,
+  japaneseAudioRequest,
+  type JapaneseVoice,
+} from "./src/domain/japanese-audio.ts";
+
+const samples = [
+  { label: "小麦粉 · wheat flour", reading: "こむぎこ" },
+  { label: "強力粉 · bread flour", reading: "きょうりきこ" },
+  { label: "隣 · next to", reading: "となり" },
+  { label: "八分 · eight minutes", reading: "はっぷん" },
+  {
+    label: "Please speak a little more slowly",
+    reading: "もうすこしゆっくりおねがいします。",
+  },
+];
+const voices: JapaneseVoice[] = ["Aoede", "Charon"];
+const output = resolve("output/chirp-audition");
+const responseSchema = z.object({ audioContent: z.base64().min(1) });
+const errorSchema = z.object({ error: z.object({ message: z.string() }) });
+
+function accessToken(): string {
+  try {
+    return execFileSync("gcloud", ["auth", "print-access-token"], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "pipe"],
+    }).trim();
+  } catch {
+    throw new Error("Google authentication failed. Run gcloud auth login.");
+  }
+}
+
+async function cachedAudio(file: string): Promise<boolean> {
+  try {
+    return (await readFile(file)).length > 0;
+  } catch (error) {
+    if (error instanceof Error && "code" in error && error.code === "ENOENT")
+      return false;
+    throw error;
+  }
+}
+
+async function audition(): Promise<void> {
+  const { values } = parseArgs({
+    options: { project: { type: "string" }, collection: { type: "string" } },
+  });
+  const project = z
+    .string()
+    .regex(/^[a-z][a-z0-9-]{4,28}[a-z0-9]$/)
+    .parse(values.project);
+  if (values.collection) {
+    await generateCollection(project, values.collection);
+    return;
+  }
+  const token = accessToken();
+  await mkdir(output, { recursive: true });
+  const rows: string[] = [];
+  let generated = 0;
+  for (const sample of samples) {
+    const cells = [`<th>${sample.label}<small>${sample.reading}</small></th>`];
+    for (const voice of voices) {
+      const body = japaneseAudioRequest(sample.reading, voice);
+      const digest = createHash("sha256").update(body).digest("hex");
+      const filename = `${digest}.mp3`;
+      const file = resolve(output, filename);
+      if (!(await cachedAudio(file))) {
+        await synthesize(project, token, body, file);
+        generated++;
+      }
+      cells.push(
+        `<td><audio controls preload="none" src="${filename}" aria-label="${voice}: ${sample.reading}"></audio></td>`,
+      );
+    }
+    rows.push(`<tr>${cells.join("")}</tr>`);
+  }
+  const headers = voices.map(voiceHeading).join("");
+  await writeFile(
+    resolve(output, "index.html"),
+    `<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Japanese voice audition · Hadimar</title>
+<style>body{margin:40px auto;padding:0 24px;max-width:1200px;background:#fffaf0;color:#344038;font:16px system-ui}h1{font:32px Georgia}p,small{color:#667063}small{display:block;margin-top:8px}table{border-collapse:collapse;width:100%}th,td{padding:20px 12px;text-align:left;border-bottom:1px solid #ddd7c8}audio{width:240px;max-width:100%}.table{overflow:auto}</style>
+<h1>Choose a Japanese voice</h1><p>Compare the same readings in two Chirp 3 HD voices. These recordings are cached; replaying them does not generate more audio.</p>
+<div class="table"><table><thead><tr><th>Word / phrase</th>${headers}</tr></thead><tbody>${rows.join("")}</tbody></table></div></html>`,
+  );
+  console.log(
+    JSON.stringify({
+      generated,
+      cached: samples.length * voices.length - generated,
+      preview: resolve(output, "index.html"),
+    }),
+  );
+}
+
+function voiceHeading(voice: string): string {
+  return `<th>${voice}</th>`;
+}
+
+async function synthesize(
+  project: string,
+  token: string,
+  body: string,
+  file: string,
+): Promise<void> {
+  const response = await fetch(
+    "https://texttospeech.googleapis.com/v1/text:synthesize",
+    {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "x-goog-user-project": project,
+        "Content-Type": "application/json",
+      },
+      body,
+      signal: AbortSignal.timeout(30_000),
+    },
+  );
+  const raw: unknown = await response.json();
+  if (!response.ok) {
+    const error = errorSchema.safeParse(raw);
+    throw new Error(
+      error.success
+        ? error.data.error.message
+        : `Google TTS returned ${response.status}`,
+    );
+  }
+  const audio = responseSchema.parse(raw);
+  await writeFile(file, Buffer.from(audio.audioContent, "base64"), {
+    flag: "wx",
+  });
+}
+
+async function generateCollection(
+  project: string,
+  source: string,
+): Promise<void> {
+  const collection = snapshotSchema.parse(
+    JSON.parse(await readFile(source, "utf8")),
+  );
+  const texts = new Set<string>(["こんにちは"]);
+  for (const card of collection.cards) {
+    if (card.status === "active" && card.promptLanguage === "ja")
+      texts.add(japaneseReading(card));
+  }
+  const destination = resolve("public/audio/japanese");
+  await mkdir(destination, { recursive: true });
+  const token = accessToken();
+  let generated = 0;
+  let cached = 0;
+  let characters = 0;
+  for (const reading of texts) characters += [...reading].length;
+  console.log(
+    JSON.stringify({
+      recordings: texts.size * voices.length,
+      characters: characters * voices.length,
+    }),
+  );
+  let pending: Promise<void>[] = [];
+  for (const reading of texts) {
+    for (const voice of voices) {
+      const body = japaneseAudioRequest(reading, voice);
+      const filename = `${createHash("sha256").update(body).digest("hex")}.mp3`;
+      const file = resolve(destination, filename);
+      if (await cachedAudio(file)) {
+        cached++;
+        continue;
+      }
+      const sample = resolve(output, filename);
+      if (await cachedAudio(sample)) {
+        await writeFile(file, await readFile(sample), { flag: "wx" });
+        cached++;
+        continue;
+      }
+      pending.push(synthesize(project, token, body, file));
+      generated++;
+      if (pending.length === 8) {
+        // Eight requests every three seconds stays below the 200/minute quota.
+        const results = await Promise.allSettled([...pending, delay(3_000)]);
+        for (const result of results)
+          if (result.status === "rejected") throw result.reason;
+        pending = [];
+        console.log(JSON.stringify({ generated, cached }));
+      }
+    }
+  }
+  await Promise.all(pending);
+  console.log(JSON.stringify({ generated, cached, destination }));
+}
+
+await audition();

@@ -157,15 +157,17 @@ async function evaluatorAcceptance(
     .click();
   await page.keyboard.press("Escape");
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
-  await page.getByRole("button", { name: "Study", exact: true }).click();
+  await page.getByRole("button", { name: "Today", exact: true }).click();
+  await page.locator('[data-action="start-study"]').click();
   await expect(page.locator(".hollow-companion")).toHaveClass(/mood-neutral/);
   await expect(page.locator(".prompt")).toContainText("えきは どこですか。");
+  await page.locator('[data-action="answer-mode"][data-value="typed"]').click();
   await page.locator("#answer").fill("A glass of water.");
   await page.locator("#answer").press("Enter");
   await expect(page.getByRole("heading", { name: "Incorrect" })).toBeVisible();
   await expect(page.locator(".pose-retry")).toHaveCSS("opacity", "1");
   await expect(page.locator(".pose-retry")).not.toHaveCSS("transform", "none");
-  await expect(page.locator(".prompt")).toHaveCSS("text-align", "center");
+  await expect(page.locator(".prompt")).toHaveCSS("text-align", "start");
   const retryMotion = await page
     .locator(".hollow-companion")
     .evaluate(sampleMaaMotion);
@@ -226,13 +228,15 @@ async function evaluatorAcceptance(
   ).toBeEnabled();
   await page.getByRole("button", { name: "Settings", exact: true }).click();
   await page.getByRole("button", { name: "Français", exact: true }).click();
-  await page.getByRole("button", { name: "Pastel", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Village des ombres", exact: true })
+    .click();
   await page.keyboard.press("Escape");
   await expect(page.locator(".settings-drawer")).toHaveCount(0);
   await page.getByRole("button", { name: "Étudier", exact: true }).click();
   await expect(page.locator(".submitted p")).toHaveText("A glass of water.");
   await page.screenshot({
-    path: info.outputPath("pastel-french-correction.png"),
+    path: info.outputPath("hollows-french-correction.png"),
     fullPage: true,
   });
   await page.locator("[data-action=rating][data-value=good]").click();
@@ -346,7 +350,7 @@ async function evaluatorAcceptance(
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(documentWidth)).toBeTruthy();
   await page.screenshot({
-    path: info.outputPath("pastel-mobile-review.png"),
+    path: info.outputPath("hollows-mobile-review.png"),
     fullPage: true,
   });
   const dueStation = due.items.find(findStation);

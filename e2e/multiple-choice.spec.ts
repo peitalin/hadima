@@ -65,8 +65,13 @@ async function reviewChoices(
     ).ok(),
   ).toBeTruthy();
   await page.goto("/");
-  await page.locator("#deck").selectOption("choice-review");
-  await page.locator("#study-mode").selectOption("all");
+  await page.locator(".study-options-trigger").click();
+  await page.locator("#collection").selectOption("choice-review");
+  await page.locator(".apply-study-options").click();
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="all"]').check();
+  await page.locator(".apply-study-options").click();
+  await page.locator('[data-action="start-study"]').click();
   await page
     .locator('[data-action="answer-mode"][data-value="choice"]')
     .click();

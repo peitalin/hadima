@@ -67,7 +67,6 @@ async function menus(
           locale: "en",
           themeId: "hollows",
           timezone: settings.timezone,
-          dailyNewLimit: settings.dailyNewLimit,
           favoriteCardIds: [],
         },
       })
@@ -114,9 +113,26 @@ async function menus(
     audit.push({ category, returned: queue.items.length });
   }
   await page.goto("/");
-  await page.locator("#deck").selectOption(parent.id);
-  await page.locator("#study-mode").selectOption("all");
-  await page.locator("#category").selectOption("Questions · interrogatives");
+  await page.locator(".study-options-trigger").click();
+  await page.locator("#collection").selectOption(parent.id);
+  await page.locator(".apply-study-options").click();
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="all"]').check();
+  await page.locator(".apply-study-options").click();
+  await page.locator(".deck-search-trigger").click();
+  await page.locator("#deck-search input").fill("questions interrogatives");
+  const categoryResult = page
+    .locator(".deck-search-result")
+    .filter({
+      has: page.locator(".search-result-kind", { hasText: "Category" }),
+    })
+    .first();
+  await expect(categoryResult).toContainText("Questions · interrogatives");
+  await page.screenshot({
+    path: info.outputPath("category-search.png"),
+    fullPage: true,
+  });
+  await categoryResult.click();
   await page
     .locator('[data-action="answer-mode"][data-value="reveal"]')
     .click();
@@ -144,17 +160,26 @@ async function menus(
   });
   const second = await browser.newPage();
   await second.goto("http://127.0.0.1:8788/");
-  await second.locator("#study-mode").selectOption("favorites");
+  await second.locator(".study-options-trigger").click();
+  await second.locator('input[name="study-mode"][value="favorites"]').check();
+  await second.locator(".apply-study-options").click();
+  await second.locator('[data-action="start-study"]').click();
   await expect(second.locator("#card-prompt")).toContainText("なに");
   await second.close();
-  await page.getByRole("button", { name: "Shuffle", exact: true }).click();
+  await page.locator(".study-options-trigger").click();
+  await page.getByRole("switch", { name: "Shuffle cards" }).check();
+  await page.locator(".apply-study-options").click();
+  await page.locator(".study-options-trigger").click();
   await expect(
-    page.getByRole("button", { name: "Shuffle", exact: true }),
-  ).toHaveAttribute("aria-pressed", "true");
+    page.getByRole("switch", { name: "Shuffle cards" }),
+  ).toBeChecked();
+  await page.keyboard.press("Escape");
   await expect(page.locator(".card-category")).toHaveText(
     "Questions · interrogatives",
   );
-  await page.locator("#study-mode").selectOption("favorites");
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="favorites"]').check();
+  await page.locator(".apply-study-options").click();
   await page.getByRole("button", { name: "Show answer", exact: true }).click();
   await page.locator('[data-action="rating"][data-value="good"]').click();
   await expect(page.locator(".review-card")).toHaveCount(0);
@@ -163,7 +188,9 @@ async function menus(
   expect(
     afterReview.progress.find(hasId.bind(null, favorite))?.schedule.state,
   ).not.toBe("new");
-  await page.locator("#study-mode").selectOption("all");
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="all"]').check();
+  await page.locator(".apply-study-options").click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({
     path: info.outputPath("menus-mobile.png"),

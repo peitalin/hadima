@@ -2,7 +2,10 @@ interface FrontendEnv {
   ASSETS: Fetcher;
 }
 
-function handle(request: Request, env: FrontendEnv): Promise<Response> | Response {
+function handle(
+  request: Request,
+  env: FrontendEnv,
+): Promise<Response> | Response {
   const url = new URL(request.url);
   if (url.hostname === "hadimar-web.n6378056.workers.dev") {
     url.hostname = "hadimar-api.n6378056.workers.dev";

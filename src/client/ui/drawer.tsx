@@ -7,7 +7,6 @@ export const Drawer = Primitive.Root;
 export const DrawerTrigger = Primitive.Trigger;
 export const DrawerClose = Primitive.Close;
 export const DrawerTitle = Primitive.Title;
-export const DrawerDescription = Primitive.Description;
 
 export function DrawerContent({
   children,

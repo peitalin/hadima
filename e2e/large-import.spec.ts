@@ -57,8 +57,7 @@ async function largeImport(
   expect(queue.items.length).toBeGreaterThan(0);
   expect(queue.items.length).toBeLessThanOrEqual(20);
   expect(queue.totalDue).toBe(0);
-  await page.goto("/?page=library");
-  await page.locator("select[name=deck]").selectOption("bulk-n5");
+  await page.goto("/decks/bulk-n5");
   await expect(page.locator(".library-card")).toHaveCount(50);
   await page.locator("[data-action=more-cards]").click();
   await expect(page.locator(".library-card")).toHaveCount(100);

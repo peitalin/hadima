@@ -1,5 +1,10 @@
-import { answerContent } from "../domain/card-content";
+import {
+  japaneseReading,
+  japaneseAudioPath,
+  japaneseVoiceSchema,
+} from "../domain/japanese-audio";
 import { answerChoices } from "../domain/answer-choices";
+import { categories, deckCollection } from "../domain/categories";
 import { z } from "zod";
 import {
   assertNever,
@@ -8,15 +13,12 @@ import {
   deckIdSchema,
   cardIdSchema,
   localeSchema,
-  outcomeSchema,
   mediaSchema,
   newOperationId,
   ratingSchema,
   studyModeSchema,
   studyItemSchema,
-  type StudyMode,
   reviewInputSchema,
-  settingsSchema,
   themeIdSchema,
   type AnswerAttempt,
   type AssessmentCorrection,
@@ -24,6 +26,7 @@ import {
   type Backup,
   type CardId,
   type DeckId,
+  type Deck,
   type ImportInput,
   type ImportPreview,
   type Locale,
@@ -32,6 +35,7 @@ import {
   type Settings,
   type Snapshot,
   type StudyItem,
+  type StudyMode,
   type StudyResponse,
 } from "../domain/model";
 import { copy } from "./copy";
@@ -39,7 +43,44 @@ import { themes } from "../domain/themes";
 import * as api from "./api";
 
 const answerFormatSchema = z.enum(["reveal", "typed", "choice"]);
-type Page = "study" | "library" | "import" | "stats";
+const studyOptionsSchema = z.object({
+  selectedDeck: deckIdSchema.nullable(),
+  category: z.string().trim().min(1).nullable(),
+  studyMode: studyModeSchema,
+  shuffle: z.boolean(),
+});
+export const playbackSpeedSchema = z.union([
+  z.literal(0.6),
+  z.literal(0.8),
+  z.literal(1),
+]);
+type PlaybackSpeed = z.infer<typeof playbackSpeedSchema>;
+function normalizeSavedSpeed(value: unknown): unknown {
+  return value === 0.75 ? 0.8 : value;
+}
+const studyPreferencesSchema = studyOptionsSchema.extend({
+  answerMode: answerFormatSchema,
+  japaneseVoice: japaneseVoiceSchema.default("Aoede"),
+  pronounceNewCards: z.boolean().default(true),
+  speed: z.preprocess(normalizeSavedSpeed, playbackSpeedSchema),
+});
+type StudyPreferences = z.infer<typeof studyPreferencesSchema>;
+// The trash lists the archived cards of every deck.
+const pageSchema = z.enum(["study", "library", "stats", "trash"]);
+type Page = z.infer<typeof pageSchema>;
+// A tab keeps its own page, deck and study view. The study session is shared.
+const tabSchema = z.strictObject({
+  id: z.string().min(1).max(80),
+  page: pageSchema,
+  libraryDeck: deckIdSchema.nullable(),
+  studying: z.boolean(),
+});
+export type Tab = z.infer<typeof tabSchema>;
+const savedTabsSchema = z.strictObject({
+  tabs: z.array(tabSchema).min(1).max(12),
+  active: z.string(),
+});
+export const maximumTabs = 12;
 type Remote<T> =
   | { kind: "loading" }
   | { kind: "ready"; value: T }
@@ -59,8 +100,7 @@ export type StudyState =
   | { kind: "question"; question: Question }
   | { kind: "checking"; question: Question; input: AttemptInput }
   | { kind: "feedback"; feedback: Feedback }
-  | { kind: "saving"; feedback: Feedback; input: ReviewInput }
-  | { kind: "complete" };
+  | { kind: "saving"; feedback: Feedback; input: ReviewInput };
 type ImportState =
   | { kind: "choose" }
   | { kind: "reading" }
@@ -71,16 +111,25 @@ type Notice =
   | { kind: "error"; code: string; details: string[] }
   | {
       kind: "message";
-      key: "preferencesSaved" | "restoreDone" | "syncedChanges";
+      key:
+        | "preferencesSaved"
+        | "restoreDone"
+        | "syncedChanges"
+        | "noPracticeCards"
+        | "continuingAllWords"
+        | "continuingPractice";
     };
-export interface AppState {
+export interface AppState extends StudyPreferences {
   collection: Remote<Snapshot>;
   page: Page;
-  selectedDeck: DeckId | null;
-  studyMode: StudyMode;
-  answerMode: z.infer<typeof answerFormatSchema>;
-  category: string | null;
-  shuffle: boolean;
+  // The Today page shows the session summary until the learner starts it.
+  studying: boolean;
+  studyStartedAt: number;
+  // The deck open in the library. Null shows every collection.
+  libraryDeck: DeckId | null;
+  // page, studying and libraryDeck always mirror the active tab.
+  tabs: Tab[];
+  activeTab: string;
   queue: StudyItem[];
   sessionTotal: number;
   completed: number;
@@ -89,10 +138,10 @@ export interface AppState {
   study: StudyState;
   pendingReview: { kind: "none" } | { kind: "ready"; input: ReviewInput };
   import: ImportState;
+  importOpen: boolean;
   notice: Notice;
   connection: "synced" | "syncing" | "offline";
   search: string;
-  showArchived: boolean;
   visibleCards: number;
   history:
     | { kind: "closed" }
@@ -109,14 +158,27 @@ export interface AppState {
     | { kind: "idle" }
     | { kind: "loading"; id: string }
     | { kind: "playing"; id: string };
-  speed: 1 | 0.75;
+  sidebar: Sidebar;
 }
+// The sidebar width and its collapsed state belong to this device.
+export const sidebarWidths = { min: 200, initial: 280, max: 420 } as const;
+const sidebarSchema = z.strictObject({
+  width: z.number().int().min(sidebarWidths.min).max(sidebarWidths.max),
+  collapsed: z.boolean(),
+});
+export type Sidebar = z.infer<typeof sidebarSchema>;
+const firstTab = newTab();
 let state: AppState = {
   collection: { kind: "loading" },
   page: "study",
+  studying: false,
+  studyStartedAt: 0,
+  libraryDeck: null,
+  tabs: [firstTab],
+  activeTab: firstTab.id,
   selectedDeck: null,
   studyMode: "scheduled",
-  answerMode: "typed",
+  answerMode: "reveal",
   category: null,
   shuffle: false,
   queue: [],
@@ -127,17 +189,20 @@ let state: AppState = {
   study: { kind: "loading" },
   pendingReview: { kind: "none" },
   import: { kind: "choose" },
+  importOpen: false,
   notice: { kind: "none" },
   connection: "syncing",
   search: "",
-  showArchived: false,
   visibleCards: 50,
   history: { kind: "closed" },
   stats: { kind: "loading" },
   backup: { kind: "none" },
   operation: "idle",
   audio: { kind: "idle" },
+  sidebar: { width: sidebarWidths.initial, collapsed: false },
   speed: 1,
+  japaneseVoice: "Aoede",
+  pronounceNewCards: true,
 };
 const listeners = new Set<() => void>();
 let audioElement: HTMLAudioElement | null = null;
@@ -166,8 +231,117 @@ function notify(listener: () => void): void {
   listener();
 }
 function update(patch: Partial<AppState>): void {
-  state = { ...state, ...patch };
+  const next = { ...state, ...patch };
+  const routed =
+    patch.page !== undefined ||
+    patch.libraryDeck !== undefined ||
+    patch.studying !== undefined;
+  if (routed && patch.tabs === undefined)
+    next.tabs = next.tabs.map(followActiveTab.bind(null, next));
+  if (
+    (patch.page !== undefined || patch.libraryDeck !== undefined) &&
+    window.location.pathname !== pagePath(next)
+  ) {
+    window.history.pushState(null, "", pagePath(next));
+  }
+  if (next.tabs !== state.tabs || next.activeTab !== state.activeTab)
+    writeStorage("hadimar-tabs-v1", {
+      tabs: next.tabs,
+      active: next.activeTab,
+    });
+  state = next;
   listeners.forEach(notify);
+}
+function newTab(): Tab {
+  return {
+    id: crypto.randomUUID(),
+    page: "study",
+    libraryDeck: null,
+    studying: false,
+  };
+}
+function followActiveTab(value: AppState, tab: Tab): Tab {
+  if (tab.id !== value.activeTab) return tab;
+  return {
+    id: tab.id,
+    page: value.page,
+    libraryDeck: value.libraryDeck,
+    studying: value.studying,
+  };
+}
+function matchesTab(id: string, tab: Tab): boolean {
+  return tab.id === id;
+}
+function otherTab(id: string, tab: Tab): boolean {
+  return tab.id !== id;
+}
+function restingTab(tab: Tab): Tab {
+  return { ...tab, studying: false };
+}
+// Reopen this device's tabs. The address bar decides the active tab's page.
+export function restoreSidebar(): void {
+  const saved = sidebarSchema.safeParse(readStorage("hadimar-sidebar-v1"));
+  if (saved.success) update({ sidebar: saved.data });
+}
+export function sidebarWidth(width: number): number {
+  return Math.round(
+    Math.min(sidebarWidths.max, Math.max(sidebarWidths.min, width)),
+  );
+}
+export function setSidebar(patch: Partial<Sidebar>): void {
+  const sidebar = { ...state.sidebar, ...patch };
+  sidebar.width = sidebarWidth(sidebar.width);
+  writeStorage("hadimar-sidebar-v1", sidebar);
+  update({ sidebar });
+}
+export function restoreTabs(): void {
+  const saved = savedTabsSchema.safeParse(readStorage("hadimar-tabs-v1"));
+  if (!saved.success) return;
+  const tabs = saved.data.tabs.map(restingTab);
+  const active = tabs.find(matchesTab.bind(null, saved.data.active)) ?? tabs[0];
+  if (!active) return;
+  update({ tabs, activeTab: active.id });
+}
+function showTab(tabs: Tab[], tab: Tab): void {
+  stopAudio();
+  update({
+    tabs,
+    activeTab: tab.id,
+    page: tab.page,
+    libraryDeck: tab.libraryDeck,
+    studying: tab.studying,
+    search: "",
+    visibleCards: 50,
+    history: { kind: "closed" },
+    notice: { kind: "none" },
+  });
+  requestAnimationFrame(focusPage);
+  if (tab.page === "study" || tab.page === "stats") void loadStats();
+}
+function openTab(): void {
+  if (state.tabs.length >= maximumTabs) return;
+  const tab = newTab();
+  showTab([...state.tabs, tab], tab);
+}
+function selectTab(id: string): void {
+  const tab = state.tabs.find(matchesTab.bind(null, id));
+  if (tab && tab.id !== state.activeTab) showTab(state.tabs, tab);
+}
+function closeTab(id: string): void {
+  const index = state.tabs.findIndex(matchesTab.bind(null, id));
+  if (index < 0) return;
+  const tabs = state.tabs.filter(otherTab.bind(null, id));
+  const fallback = newTab();
+  if (tabs.length === 0) return showTab([fallback], fallback);
+  if (id !== state.activeTab) return update({ tabs });
+  const next = tabs[Math.min(index, tabs.length - 1)] ?? fallback;
+  showTab(tabs, next);
+}
+// Cmd-click, Ctrl-click or middle-click opens a page in a new tab.
+export async function openInNewTab(name: string, value: string) {
+  if (state.tabs.length >= maximumTabs) return action(name, value);
+  openTab();
+  await action(name, value);
 }
 export function locale(): Locale {
   return state.collection.kind === "ready"
@@ -195,7 +369,8 @@ function applyDisplayPreferences(
   displayLocale = value.locale;
   document.documentElement.lang = value.locale;
   const theme =
-    themes.find(matchesTheme.bind(null, value.themeId)) ?? themes[0];
+    themes.find(matchesTheme.bind(null, value.themeId)) ??
+    themes.find(matchesTheme.bind(null, "hollows"));
   if (!theme) return;
   for (const [key, color] of Object.entries(theme.colors))
     document.documentElement.style.setProperty(`--${key}`, color);
@@ -242,6 +417,53 @@ function clearStorage(key: string): void {
     /* The server remains authoritative. */
   }
 }
+function persistStudyPreferences(): void {
+  const preferences: StudyPreferences = {
+    selectedDeck: state.selectedDeck,
+    category: state.category,
+    studyMode: state.studyMode,
+    shuffle: state.shuffle,
+    answerMode: state.answerMode,
+    speed: state.speed,
+    japaneseVoice: state.japaneseVoice,
+    pronounceNewCards: state.pronounceNewCards,
+  };
+  writeStorage("hadimar-study-preferences-v1", preferences);
+}
+
+function restoreStudyPreferences(collection: Snapshot): void {
+  const cached = studyPreferencesSchema.safeParse(
+    readStorage("hadimar-study-preferences-v1"),
+  );
+  if (!cached.success) return;
+  const preferences = cached.data;
+  let selectedDeck: DeckId | null = null;
+  for (const deck of collection.decks) {
+    if (deck.id === preferences.selectedDeck) selectedDeck = deck.id;
+  }
+  const availableCategories = categories(
+    collection.cards,
+    collection.decks,
+    selectedDeck,
+  );
+  const category =
+    preferences.category !== null &&
+    availableCategories.includes(preferences.category)
+      ? preferences.category
+      : null;
+  update({
+    selectedDeck,
+    category,
+    studyMode: preferences.studyMode,
+    shuffle: preferences.shuffle,
+    answerMode: preferences.answerMode,
+    speed: preferences.speed,
+    japaneseVoice: preferences.japaneseVoice,
+    pronounceNewCards: preferences.pronounceNewCards,
+  });
+  persistStudyPreferences();
+}
+
 function persistDraft(question: Question): void {
   writeStorage("hadimar-draft-v1", {
     cardId: question.item.card.id,
@@ -281,20 +503,88 @@ function applyQueue(queue: StudyResponse): void {
       : { kind: "empty" },
   });
   requestAnimationFrame(focusAnswer);
+  pronounceNewCard();
 }
-export async function loadStudy(): Promise<void> {
+function continuationDecks(): DeckId[] {
+  const data = snapshot();
+  const collection = deckCollection(data.decks, data.cards, state.selectedDeck);
+  const candidates = new Set<DeckId>();
+  if (collection) {
+    const current = collection.decks.findIndex(matchesDeckSelection);
+    for (let offset = 1; offset <= collection.decks.length; offset++) {
+      const deck =
+        collection.decks[(current + offset) % collection.decks.length];
+      if (deck) candidates.add(deck.id);
+    }
+  }
+  for (const card of data.cards) {
+    if (card.status === "active") candidates.add(card.deckId);
+  }
+  return [...candidates];
+}
+
+export async function loadStudy(
+  scope: "current" | "continue" = "current",
+): Promise<void> {
   const generation = ++studyGeneration;
   stopAudio();
-  update({ study: { kind: "loading" } });
+  update({ study: { kind: "loading" }, notice: { kind: "none" } });
   try {
-    const queue = await api.getStudy(state.selectedDeck, state.studyMode, {
-      category: state.category,
-      shuffle: state.shuffle,
-    });
-    if (generation === studyGeneration) {
-      applyQueue(queue);
-      await loadStats();
+    const requests: z.infer<typeof studyOptionsSchema>[] = [];
+    if (scope === "continue") {
+      const decks = continuationDecks();
+      const modes = ["scheduled", "all"] as const;
+      for (const studyMode of modes) {
+        for (const selectedDeck of decks) {
+          requests.push({
+            selectedDeck,
+            studyMode,
+            category: null,
+            shuffle: state.shuffle,
+          });
+        }
+      }
     }
+    if (requests.length === 0) {
+      requests.push({
+        selectedDeck: state.selectedDeck,
+        studyMode: state.studyMode,
+        category: state.category,
+        shuffle: state.shuffle,
+      });
+    }
+    for (const request of requests) {
+      const queue = await api.getStudy(
+        request.selectedDeck,
+        request.studyMode,
+        {
+          category: request.category,
+          shuffle: request.shuffle,
+        },
+      );
+      if (generation !== studyGeneration) return;
+      if (queue.items.length === 0 && request !== requests[requests.length - 1])
+        continue;
+      update({
+        selectedDeck: request.selectedDeck,
+        studyMode: request.studyMode,
+        category: request.category,
+        visibleCards: 50,
+      });
+      persistStudyPreferences();
+      applyQueue(queue);
+      if (scope === "continue") {
+        if (queue.items.length === 0) {
+          update({ notice: { kind: "message", key: "noPracticeCards" } });
+        } else if (request.studyMode === "all") {
+          update({ notice: { kind: "message", key: "continuingAllWords" } });
+        } else {
+          update({ notice: { kind: "message", key: "continuingPractice" } });
+        }
+      }
+      break;
+    }
+    await loadStats();
   } catch (error) {
     if (generation === studyGeneration) {
       update({ study: { kind: "failed" } });
@@ -311,6 +601,7 @@ export async function initialize(): Promise<void> {
     const value = await api.syncSnapshot(null);
     if (!value) throw new Error("Snapshot missing");
     acceptSnapshot(value);
+    restoreStudyPreferences(value);
     const pending = reviewInputSchema.safeParse(
       readStorage("hadimar-review-v1"),
     );
@@ -355,6 +646,7 @@ function refreshVisible(): void {
   if (document.visibilityState === "visible") void refresh();
 }
 export function startSync(): void {
+  window.addEventListener("popstate", restoreRoute);
   window.addEventListener("focus", refreshVisible);
   document.addEventListener("visibilitychange", refreshVisible);
   window.setInterval(refreshVisible, 15000);
@@ -371,7 +663,6 @@ export function currentQuestion(study: StudyState): Question | null {
     case "loading":
     case "empty":
     case "failed":
-    case "complete":
       return null;
     default:
       return assertNever(study);
@@ -471,6 +762,7 @@ export async function check(): Promise<void> {
       answerChoices(
         question.item.card,
         snapshot().cards,
+        snapshot().decks,
         question.item.progress.version,
       ).kind === "available"
         ? "choice"
@@ -588,36 +880,6 @@ export function effectiveOutcome(feedback: Feedback) {
     ? feedback.attempt.evaluation.outcome
     : null;
 }
-export function correctAssessment(value: string): void {
-  if (
-    state.study.kind !== "feedback" ||
-    state.study.feedback.attempt?.evaluation.kind !== "classified" ||
-    hasPendingReview(state.study.feedback)
-  )
-    return;
-  const outcome = outcomeSchema.parse(value);
-  const old = state.study.feedback;
-  if (old.attempt?.evaluation.kind !== "classified") return;
-  const correction: AssessmentCorrection =
-    outcome === old.attempt.evaluation.outcome
-      ? { kind: "none" }
-      : { kind: "corrected", outcome };
-  update({
-    study: {
-      kind: "feedback",
-      feedback: {
-        item: old.item,
-        answer: old.answer,
-        reading: old.reading,
-        attempt: old.attempt,
-        reviewId: old.reviewId,
-        source: old.source,
-        correction,
-        rating: null,
-      },
-    },
-  });
-}
 export function hasPendingReview(feedback: Feedback): boolean {
   return (
     state.pendingReview.kind === "ready" &&
@@ -642,20 +904,20 @@ export async function continueStudy(): Promise<void> {
   try {
     await api.saveReview(input);
     clearStorage("hadimar-review-v1");
-    update({ pendingReview: { kind: "none" } });
     clearStorage("hadimar-draft-v1");
     clearStorage("hadimar-attempt-v1");
     stopAudio();
     await refresh();
     const completed = state.completed + 1;
     const next = state.queue[completed];
-    update({
-      completed,
-      study: next
-        ? { kind: "question", question: questionFor(next) }
-        : { kind: "complete" },
-    });
+    update({ completed, pendingReview: { kind: "none" } });
+    if (!next) {
+      await loadStudy("continue");
+      return;
+    }
+    update({ study: { kind: "question", question: questionFor(next) } });
     requestAnimationFrame(focusAnswer);
+    pronounceNewCard();
   } catch (error) {
     if (error instanceof api.ApiFailure && error.status === 409) {
       clearStorage("hadimar-review-v1");
@@ -710,14 +972,67 @@ function otherStudyItem(id: string, item: StudyItem): boolean {
 function focusPage(): void {
   const main = document.getElementById("main");
   document.title = `${main?.querySelector("h1")?.textContent ?? "Hadimar"} · Hadimar`;
-  main?.focus();
+  main?.focus({ preventScroll: true });
 }
 
 export async function navigate(page: Page): Promise<void> {
   stopAudio();
-  update({ page, history: { kind: "closed" }, notice: { kind: "none" } });
+  update({
+    page,
+    history: { kind: "closed" },
+    notice: { kind: "none" },
+    ...(page === "library" || page === "trash" ? { libraryDeck: null } : {}),
+    ...(page === "trash" ? { search: "", visibleCards: 50 } : {}),
+  });
   requestAnimationFrame(focusPage);
   if (page === "stats" || page === "study") await loadStats();
+}
+export function startStudying(): void {
+  if (state.studying) return;
+  update({ studying: true, studyStartedAt: Date.now() });
+  requestAnimationFrame(focusAnswer);
+  pronounceNewCard();
+}
+function stopStudying(): void {
+  stopAudio();
+  update({ studying: false, notice: { kind: "none" } });
+  requestAnimationFrame(focusPage);
+}
+// Today practices the schedule. New cards practices unseen cards only.
+async function openStudyMode(mode: "scheduled" | "new"): Promise<void> {
+  const changed =
+    mode === "new" ? state.studyMode !== "new" : state.studyMode === "new";
+  await navigate("study");
+  if (!changed) return;
+  update({ studyMode: mode, studying: false });
+  persistStudyPreferences();
+  await loadStudy();
+}
+async function openDeck(value: string): Promise<void> {
+  stopAudio();
+  update({
+    page: "library",
+    libraryDeck: value ? deckIdSchema.parse(value) : null,
+    search: "",
+    visibleCards: 50,
+    history: { kind: "closed" },
+    notice: { kind: "none" },
+  });
+  requestAnimationFrame(focusPage);
+}
+// A lesson from Today starts in a fixed mode: "scheduled" learns and reviews
+// it, and "hard" practises its cards rated Terrible or Hard.
+async function studyLesson(id: DeckId, mode: StudyMode): Promise<void> {
+  if (state.studyMode !== mode) update({ studyMode: mode });
+  await studyDeck(id);
+}
+export async function studyDeck(id: DeckId | null): Promise<void> {
+  await selectStudyScope(id, null);
+  await navigate("study");
+  startStudying();
+}
+function cycleSpeed(): void {
+  setPlaybackSpeed(state.speed === 1 ? 0.8 : state.speed === 0.8 ? 0.6 : 1);
 }
 export async function loadStats(): Promise<void> {
   const generation = ++statsGeneration;
@@ -730,25 +1045,43 @@ export async function loadStats(): Promise<void> {
   }
 }
 
-export async function selectStudyMode(value: string): Promise<void> {
-  const mode = studyModeSchema.parse(value);
+export async function applyStudyOptions(form: FormData): Promise<void> {
+  const options = studyOptionsSchema.parse({
+    selectedDeck: form.get("deck") || null,
+    category: form.get("category") || null,
+    studyMode: form.get("study-mode"),
+    shuffle: form.get("shuffle") === "on",
+  });
   if (state.study.kind === "checking" || state.study.kind === "saving") return;
-  update({ studyMode: mode });
-  await loadStudy();
-}
-export async function selectDeck(value: string): Promise<void> {
   update({
-    selectedDeck: value ? deckIdSchema.parse(value) : null,
-    category: null,
+    selectedDeck: options.selectedDeck,
+    category: options.category,
+    studyMode: options.studyMode,
+    shuffle: options.shuffle,
     visibleCards: 50,
   });
-  if (state.page === "study") await loadStudy();
+  persistStudyPreferences();
+  await loadStudy();
+}
+function matchesDeckSelection(deck: Deck): boolean {
+  return deck.id === state.selectedDeck;
+}
+
+export async function selectStudyScope(
+  deckId: DeckId | null,
+  category: string | null,
+): Promise<void> {
+  if (state.study.kind === "checking" || state.study.kind === "saving") return;
+  update({
+    selectedDeck: deckId,
+    category,
+    visibleCards: 50,
+  });
+  persistStudyPreferences();
+  await loadStudy();
 }
 export function changeSearch(value: string): void {
   update({ search: value, visibleCards: 50 });
-}
-export function toggleArchived(): void {
-  update({ showArchived: !state.showArchived, visibleCards: 50 });
 }
 export async function showHistory(id: CardId): Promise<void> {
   update({ history: { kind: "loading", cardId: id } });
@@ -757,7 +1090,7 @@ export async function showHistory(id: CardId): Promise<void> {
   requestAnimationFrame(focusHistory);
 }
 function focusHistory(): void {
-  document.getElementById("history-panel")?.focus();
+  document.getElementById("history-panel")?.focus({ preventScroll: true });
 }
 export function closeHistory(): void {
   if (state.history.kind === "closed") return;
@@ -780,7 +1113,6 @@ export async function updateLocale(value: string): Promise<void> {
     locale: localeSchema.parse(value),
     themeId: current.themeId,
     timezone: current.timezone,
-    dailyNewLimit: current.dailyNewLimit,
     favoriteCardIds: current.favoriteCardIds,
   });
 }
@@ -791,7 +1123,6 @@ export async function updateTheme(value: string): Promise<void> {
     locale: current.locale,
     themeId: themeIdSchema.parse(value),
     timezone: current.timezone,
-    dailyNewLimit: current.dailyNewLimit,
     favoriteCardIds: current.favoriteCardIds,
   });
 }
@@ -808,20 +1139,6 @@ export async function persistSettings(settings: Settings): Promise<void> {
   } finally {
     update({ operation: "idle" });
   }
-}
-export async function submitPreferences(form: HTMLFormElement): Promise<void> {
-  const fields = new FormData(form);
-  const old = snapshot().settings;
-  const parsed = settingsSchema.safeParse({
-    version: old.version,
-    locale: old.locale,
-    themeId: old.themeId,
-    timezone: fields.get("timezone"),
-    dailyNewLimit: Number(fields.get("dailyNewLimit")),
-    favoriteCardIds: old.favoriteCardIds,
-  });
-  if (!parsed.success) throw new api.ApiFailure("invalid-settings", [], 400);
-  await persistSettings(parsed.data);
 }
 function filePath(file: File, folderRoot: string): string {
   const path = file.webkitRelativePath || file.name;
@@ -886,11 +1203,11 @@ export async function importFiles(files: File[]): Promise<void> {
 }
 async function preparePreview(input: ImportInput): Promise<void> {
   const preview = await api.previewImport(input);
-  update({ page: "import", import: { kind: "preview", input, preview } });
+  update({ importOpen: true, import: { kind: "preview", input, preview } });
 }
 export async function exampleDeck(): Promise<void> {
   update({
-    page: "import",
+    importOpen: true,
     import: { kind: "reading" },
     notice: { kind: "none" },
   });
@@ -942,7 +1259,12 @@ export async function applyPreparedImport(): Promise<void> {
       prepared.preview.contentRevision,
     );
     acceptSnapshot(value);
-    update({ import: { kind: "choose" }, page: "study" });
+    update({
+      import: { kind: "choose" },
+      importOpen: false,
+      page: "study",
+      studying: false,
+    });
     await loadStudy();
   } catch (error) {
     update({
@@ -1033,6 +1355,14 @@ function audioEnded(): void {
   stopAudio();
 }
 export async function playAudio(id: string): Promise<void> {
+  await playRecording(id, `${api.apiUrl}/api/media/${id}`);
+}
+
+async function playRecording(
+  id: string,
+  url: string | Promise<string>,
+  automatic = false,
+): Promise<void> {
   if (state.audio.kind !== "idle" && state.audio.id === id) {
     stopAudio();
     return;
@@ -1041,45 +1371,115 @@ export async function playAudio(id: string): Promise<void> {
   const generation = audioGeneration;
   update({ audio: { kind: "loading", id } });
   try {
-    const response = await fetch(`${api.apiUrl}/api/media/${id}`, {
+    const resolvedUrl = await url;
+    if (generation !== audioGeneration) return;
+    const response = await fetch(resolvedUrl, {
       credentials: "include",
     });
-    if (!response.ok) throw new Error("Audio unavailable");
+    if (
+      !response.ok ||
+      !response.headers.get("content-type")?.startsWith("audio/")
+    )
+      throw new Error("Audio unavailable");
     const blob = await response.blob();
     if (generation !== audioGeneration) return;
     audioUrl = URL.createObjectURL(blob);
     audioElement = new Audio(audioUrl);
+    audioElement.preservesPitch = true;
     audioElement.playbackRate = state.speed;
     audioElement.addEventListener("ended", audioEnded);
     await audioElement.play();
     if (generation === audioGeneration)
       update({ audio: { kind: "playing", id } });
-  } catch {
+  } catch (error) {
     if (generation === audioGeneration) {
       stopAudio();
+      if (
+        automatic &&
+        error instanceof DOMException &&
+        error.name === "NotAllowedError"
+      )
+        return;
       throw new api.ApiFailure("audio-failed", [], 0);
     }
   }
 }
-export function toggleSpeed(): void {
-  const speed = state.speed === 1 ? 0.75 : 1;
+export function setPlaybackSpeed(speed: PlaybackSpeed): void {
   if (audioElement) audioElement.playbackRate = speed;
   update({ speed });
+  persistStudyPreferences();
 }
 
 export async function action(name: string, value: string): Promise<void> {
   switch (name) {
+    case "japanese-voice":
+      stopAudio();
+      update({ japaneseVoice: japaneseVoiceSchema.parse(value) });
+      persistStudyPreferences();
+      return;
     case "study":
+      await openStudyMode("scheduled");
+      return;
+    case "new-cards":
+      await openStudyMode("new");
+      return;
     case "library":
-    case "import":
     case "stats":
+    case "trash":
       await navigate(name);
+      return;
+    case "open-deck":
+      await openDeck(value);
+      return;
+    case "toggle-sidebar":
+      setSidebar({ collapsed: !state.sidebar.collapsed });
+      return;
+    case "study-deck":
+      await studyDeck(value ? deckIdSchema.parse(value) : null);
+      return;
+    case "study-lesson":
+      await studyLesson(deckIdSchema.parse(value), "scheduled");
+      return;
+    case "practice-lesson":
+      await studyLesson(deckIdSchema.parse(value), "hard");
+      return;
+    case "start-study":
+      startStudying();
+      return;
+    case "new-tab":
+      // A new tab opens on Today, as the Today item does.
+      openTab();
+      await openStudyMode("scheduled");
+      return;
+    case "select-tab":
+      selectTab(value);
+      return;
+    case "close-tab":
+      closeTab(value);
+      return;
+    case "end-study":
+      stopStudying();
+      return;
+    case "playback-speed":
+      cycleSpeed();
+      return;
+    case "import":
+      update({ importOpen: true });
+      return;
+    case "close-import":
+      if (state.import.kind === "reading" || state.import.kind === "applying")
+        return;
+      update({ importOpen: false, import: { kind: "choose" } });
       return;
     case "study-stats":
       await loadStats();
       return;
     case "initialize":
       await initialize();
+      return;
+    case "continue-practice":
+      await loadStudy("continue");
+      startStudying();
       return;
     case "load-study":
       await loadStudy();
@@ -1096,22 +1496,14 @@ export async function action(name: string, value: string): Promise<void> {
       await openCard(value);
       return;
     case "speak-prompt":
-    case "speak-answer":
     case "test-audio":
-      speak(name);
+      await speak(name);
       return;
     case "reset-progress":
       await resetProgress();
       return;
     case "favorite":
       await toggleFavorite();
-      return;
-    case "shuffle":
-      update({ shuffle: !state.shuffle });
-      await loadStudy();
-      return;
-    case "skip":
-      skipCard();
       return;
     case "reveal":
       reveal();
@@ -1127,9 +1519,6 @@ export async function action(name: string, value: string): Promise<void> {
       return;
     case "audio":
       await playAudio(value);
-      return;
-    case "speed":
-      toggleSpeed();
       return;
     case "locale":
       await updateLocale(value);
@@ -1159,11 +1548,7 @@ export async function action(name: string, value: string): Promise<void> {
       cancelImport();
       return;
     case "clear-filters":
-      update({ search: "", showArchived: false, visibleCards: 50 });
-      await selectDeck("");
-      break;
-    case "archived":
-      toggleArchived();
+      update({ search: "", visibleCards: 50 });
       return;
     case "more-cards":
       update({ visibleCards: state.visibleCards + 50 });
@@ -1193,16 +1578,67 @@ function operationCardId(value: string): CardId {
   return card.id;
 }
 
+function pagePath(value: Pick<AppState, "page" | "libraryDeck">): string {
+  switch (value.page) {
+    case "study":
+      return "/study";
+    case "library":
+      return value.libraryDeck
+        ? `/decks/${encodeURIComponent(value.libraryDeck)}`
+        : "/decks";
+    case "stats":
+      return "/progress";
+    case "trash":
+      return "/trash";
+    default:
+      return assertNever(value.page);
+  }
+}
+
+function routeAtPath(path: string): Pick<AppState, "page" | "libraryDeck"> {
+  if (path === "/progress") return { page: "stats", libraryDeck: null };
+  if (path === "/trash") return { page: "trash", libraryDeck: null };
+  if (path === "/decks" || path === "/decks/import")
+    return { page: "library", libraryDeck: null };
+  const deck = /^\/decks\/([^/]+)$/.exec(path)?.[1];
+  if (deck) {
+    const id = deckIdSchema.safeParse(decodeURIComponent(deck));
+    return { page: "library", libraryDeck: id.success ? id.data : null };
+  }
+  return { page: "study", libraryDeck: null };
+}
+
 export function pageFromLocation(): void {
-  const page = new URL(window.location.href).searchParams.get("page");
-  if (page === "library" || page === "stats" || page === "import")
-    update({ page });
+  const requestedPath = window.location.pathname.replace(/\/$/, "");
+  const route = routeAtPath(requestedPath);
+  const path = pagePath(route);
+  if (window.location.pathname !== path)
+    window.history.replaceState(null, "", path);
+  update({
+    ...route,
+    importOpen: requestedPath === "/decks/import",
+    history: { kind: "closed" },
+    notice: { kind: "none" },
+  });
+  requestAnimationFrame(focusPage);
+}
+
+function restoreRoute(): void {
+  stopAudio();
+  pageFromLocation();
+  if (
+    state.collection.kind === "ready" &&
+    (state.page === "study" || state.page === "stats")
+  ) {
+    void loadStats();
+  }
 }
 
 export function selectAnswerMode(value: string): void {
   if (state.study.kind === "checking" || state.study.kind === "saving") return;
   const answerMode = answerFormatSchema.parse(value);
   update({ answerMode });
+  persistStudyPreferences();
   if (state.study.kind === "question") changeAnswer("");
 }
 export async function chooseAnswer(answer: string): Promise<void> {
@@ -1210,6 +1646,7 @@ export async function chooseAnswer(answer: string): Promise<void> {
   const options = answerChoices(
     state.study.question.item.card,
     snapshot().cards,
+    snapshot().decks,
     state.study.question.item.progress.version,
   );
   if (options.kind !== "available" || !options.answers.includes(answer)) return;
@@ -1217,11 +1654,6 @@ export async function chooseAnswer(answer: string): Promise<void> {
   await check();
 }
 
-export async function selectCategory(value: string): Promise<void> {
-  if (state.study.kind === "saving" || state.study.kind === "checking") return;
-  update({ category: value || null, visibleCards: 50 });
-  if (state.page === "study") await loadStudy();
-}
 async function toggleFavorite(): Promise<void> {
   const question = currentQuestion(state.study);
   if (!question || state.operation !== "idle") return;
@@ -1235,31 +1667,10 @@ async function toggleFavorite(): Promise<void> {
     locale: current.locale,
     themeId: current.themeId,
     timezone: current.timezone,
-    dailyNewLimit: current.dailyNewLimit,
     favoriteCardIds: Array.from(favorites),
   });
   if (state.notice.kind === "message") dismiss();
 }
-function skipCard(): void {
-  if (state.study.kind !== "question" && state.study.kind !== "feedback")
-    return;
-  if (state.pendingReview.kind !== "none") return;
-  stopAudio();
-  clearStorage("hadimar-draft-v1");
-  clearStorage("hadimar-attempt-v1");
-  const queue = state.queue.slice();
-  queue.splice(state.completed, 1);
-  const next = queue[state.completed];
-  update({
-    queue,
-    sessionTotal: queue.length,
-    study: next
-      ? { kind: "question", question: questionFor(next) }
-      : { kind: "complete" },
-  });
-  requestAnimationFrame(focusAnswer);
-}
-
 async function openCard(value: string): Promise<void> {
   const id = cardIdSchema.parse(value);
   const item = await api.request(
@@ -1269,6 +1680,8 @@ async function openCard(value: string): Promise<void> {
   stopAudio();
   update({
     page: "study",
+    studying: true,
+    studyStartedAt: Date.now(),
     selectedDeck: item.card.deckId,
     category: null,
     queue: [item],
@@ -1276,35 +1689,65 @@ async function openCard(value: string): Promise<void> {
     completed: 0,
     study: { kind: "question", question: questionFor(item) },
   });
+  persistStudyPreferences();
   requestAnimationFrame(focusAnswer);
+  pronounceNewCard();
 }
-function speak(action: "test-audio" | "speak-prompt" | "speak-answer"): void {
-  if (!("speechSynthesis" in window)) {
-    report(new api.ApiFailure("audio-failed", [], 0));
+export function setPronounceNewCards(enabled: boolean): void {
+  update({ pronounceNewCards: enabled });
+  persistStudyPreferences();
+  if (!enabled) stopAudio();
+}
+
+function pronounceNewCard(): void {
+  if (
+    !state.pronounceNewCards ||
+    !state.studying ||
+    state.page !== "study" ||
+    state.study.kind !== "question"
+  )
     return;
-  }
+  void speak("speak-prompt", true).catch(report);
+}
+
+async function speak(
+  action: "test-audio" | "speak-prompt",
+  automatic = false,
+): Promise<void> {
   let text = "こんにちは";
   let language = "ja";
+  let id = "japanese-test";
   if (action !== "test-audio") {
     const question = currentQuestion(state.study);
     if (!question) return;
     const card = question.item.card;
-    if (action === "speak-answer") {
-      text = answerContent(card).reference;
-      language = card.answerLanguage;
-    } else {
-      text = card.front;
-      language = card.promptLanguage;
+    for (const recording of card.recordings) {
+      if (recording.language === card.promptLanguage) {
+        await playRecording(
+          recording.mediaId,
+          `${api.apiUrl}/api/media/${recording.mediaId}`,
+          automatic,
+        );
+        return;
+      }
     }
+    language = card.promptLanguage;
+    text = language === "ja" ? japaneseReading(card) : card.front;
+    id = `japanese-${card.id}`;
   }
+  if (language === "ja") {
+    await playRecording(
+      `${id}-${state.japaneseVoice}`,
+      japaneseAudioPath(text, state.japaneseVoice),
+      automatic,
+    );
+    return;
+  }
+  if (!("speechSynthesis" in window))
+    throw new api.ApiFailure("audio-failed", [], 0);
   stopAudio();
   const utterance = new SpeechSynthesisUtterance(text.replace(/[*_#]/g, ""));
-  const locales: Record<string, string> = {
-    ja: "ja-JP",
-    fr: "fr-FR",
-    en: "en-US",
-  };
-  utterance.lang = locales[language] ?? language;
+  utterance.lang = language === "fr" ? "fr-FR" : "en-US";
   utterance.rate = state.speed;
   window.speechSynthesis.speak(utterance);
 }

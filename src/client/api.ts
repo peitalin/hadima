@@ -164,4 +164,7 @@ export const statsSchema = z.strictObject({
   }),
   due: z.number(),
   newAvailable: z.number(),
+  // Cards per deck whose latest rating was Terrible or Hard. An older API
+  // omits it.
+  struggling: z.record(z.string(), z.number().int().nonnegative()).default({}),
 });

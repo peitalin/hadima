@@ -95,66 +95,6 @@ Pages to reread before a conversation
 
 # Review cards
 
-<!-- card id="n5-c22-9023d6cf3c8b46f5" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Identity.
-?
-A は B です。
-**Source:** Chapter 22 · Sentence building · line 1817.
-
-<!-- card id="n5-c22-bc7e460421e32de5" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Action.
-?
-A は B を Vます。
-**Source:** Chapter 22 · Sentence building · line 1818.
-
-<!-- card id="n5-c22-a445ff6ff1a47961" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Place of an action.
-?
-PLACE で Vます。
-**Source:** Chapter 22 · Sentence building · line 1819.
-
-<!-- card id="n5-c22-f915915b49639f7b" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Destination.
-?
-PLACE に / へ いきます。
-**Source:** Chapter 22 · Sentence building · line 1820.
-
-<!-- card id="n5-c22-7e74e884108b7f93" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Time.
-?
-TIME に Vます。
-**Source:** Chapter 22 · Sentence building · line 1821.
-
-<!-- card id="n5-c22-5ac277d88cc82d6e" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Existence.
-?
-PLACE に X が あります / います。
-**Source:** Chapter 22 · Sentence building · line 1822.
-
-<!-- card id="n5-c22-ceb892f507243e86" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Possession.
-?
-A の B
-**Source:** Chapter 22 · Sentence building · line 1823.
-
-<!-- card id="n5-c22-aa8c6127347e94af" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: With someone.
-?
-PERSON と Vます。
-**Source:** Chapter 22 · Sentence building · line 1824.
-
-<!-- card id="n5-c22-fd9c4f7b0b696e5d" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Starting point / limit.
-?
-A から B まで
-**Source:** Chapter 22 · Sentence building · line 1825.
-
-<!-- card id="n5-c22-ca74c8e107922526" kind="production" prompt_language="en" answer_language="ja" -->
-Give the Japanese sentence pattern for: Question.
-?
-…ですか / …ますか
-**Source:** Chapter 22 · Sentence building · line 1826.
-
 <!-- card id="n5-c22-f8d6a50da14cb3d3" kind="recognition" prompt_language="ja" answer_language="en" -->
 〜たい です
 ?

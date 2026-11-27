@@ -2,10 +2,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hadimar-api",
   "main": "src/server/index.ts",
+  "workers_dev": true,
+  "routes": [{ "pattern": "hadima.app", "custom_domain": true }],
   "compatibility_date": "2026-10-09",
   "vars": {
     "APP_ENV": "production",
-    "ALLOWED_ORIGINS": "https://hadimar-api.n6378056.workers.dev",
+    "ALLOWED_ORIGINS": "https://hadima.app,https://hadimar-api.n6378056.workers.dev",
     "ACCESS_TEAM_DOMAIN": "n6378056.cloudflareaccess.com",
     "ACCESS_AUD": "4eebafa8ee92b86e2be844d68e2b31fadadd93d56b95648bc6ace4127181a4eb",
     "LEARNER_EMAIL": "n6378056@gmail.com",
@@ -24,6 +26,7 @@
   "env": {
     "local": {
       "name": "hadimar-api-local",
+      "routes": [],
       "services": [],
       "vars": {
         "APP_ENV": "local",

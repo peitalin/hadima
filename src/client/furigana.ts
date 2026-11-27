@@ -1,5 +1,6 @@
 import type { Element, Root, RootContent } from "hast";
 import type { Card } from "../domain/model";
+import { japaneseReadingText } from "../domain/japanese-audio";
 import { answerContent } from "../domain/card-content";
 
 type RubySegment = { base: string; reading: string };
@@ -18,9 +19,9 @@ function escapePattern(text: string): string {
 }
 
 export function cardAnnotation(card: Card): Annotation {
-  const metadata = /(?:^|\n)\*\*Reading:\*\*\s*([^\n]+)/i.exec(card.back);
-  if (!metadata?.[1]) return { kind: "none" };
-  const reading = hiragana(metadata[1].trim());
+  const readingText = japaneseReadingText(card);
+  if (!readingText) return { kind: "none" };
+  const reading = hiragana(readingText);
   const text =
     card.promptLanguage === "ja"
       ? card.front.trim()

@@ -123,17 +123,6 @@ export function reviewActivity(
   }
   return days;
 }
-function introductionsToday(collection: Collection, now: number): number {
-  let count = 0;
-  const today = sameDay(now, collection.settings.timezone);
-  for (const review of collection.reviews)
-    if (
-      review.before.schedule.state === "new" &&
-      sameDay(review.reviewedAt, collection.settings.timezone) === today
-    )
-      count++;
-  return count;
-}
 function stateRank(progress: Progress): number {
   switch (progress.schedule.state) {
     case "learning":
@@ -205,6 +194,35 @@ function sortMode(
   }
   return sortStudy(a, b);
 }
+// The rating of each card's latest review.
+export function latestRatings(
+  collection: Collection,
+): Map<CardId, RecallRating> {
+  const latest = new Map<CardId, Review>();
+  for (const review of collection.reviews) {
+    const previous = latest.get(review.input.cardId);
+    if (!previous || review.after.version > previous.after.version)
+      latest.set(review.input.cardId, review);
+  }
+  const ratings = new Map<CardId, RecallRating>();
+  for (const [id, review] of latest) ratings.set(id, review.input.rating);
+  return ratings;
+}
+// Active cards per deck whose latest rating was Terrible or Hard. The "hard"
+// study mode selects the same cards.
+export function strugglingByDeck(
+  collection: Collection,
+): Record<string, number> {
+  const ratings = latestRatings(collection);
+  const counts: Record<string, number> = {};
+  for (const card of collection.cards) {
+    const rating = ratings.get(card.id);
+    if (card.status !== "active" || (rating !== "again" && rating !== "hard"))
+      continue;
+    counts[card.deckId] = (counts[card.deckId] ?? 0) + 1;
+  }
+  return counts;
+}
 export function study(
   collection: Collection,
   deckId: DeckId | null,
@@ -217,18 +235,9 @@ export function study(
   const progressByCard = new Map<CardId, Progress>();
   for (const progress of collection.progress)
     progressByCard.set(progress.cardId, progress);
-  const latestReviews = new Map<CardId, Review>();
-  for (const review of collection.reviews) {
-    const previous = latestReviews.get(review.input.cardId);
-    if (!previous || review.after.version > previous.after.version)
-      latestReviews.set(review.input.cardId, review);
-  }
+  const lastRatings = latestRatings(collection);
   let totalDue = 0;
   let newCount = 0;
-  const remaining = Math.max(
-    0,
-    collection.settings.dailyNewLimit - introductionsToday(collection, now),
-  );
   for (const card of collection.cards) {
     if (card.status !== "active" || !scope.has(card.deckId)) continue;
     if (filters.category !== null && cardCategory(card) !== filters.category)
@@ -243,7 +252,7 @@ export function study(
     const isNew = progress.schedule.state === "new";
     if (isNew) newCount++;
     else if (progress.schedule.due <= now) totalDue++;
-    const lastRating = latestReviews.get(card.id)?.input.rating ?? null;
+    const lastRating = lastRatings.get(card.id) ?? null;
     if (matchesStudyMode(mode, progress, lastRating, now))
       items.push({ card, progress });
   }
@@ -257,13 +266,7 @@ export function study(
     }
   }
   const selected: StudyItem[] = [];
-  let newSelected = 0;
   for (const item of items) {
-    if (item.progress.schedule.state === "new") {
-      if ((mode === "scheduled" || mode === "new") && newSelected >= remaining)
-        continue;
-      newSelected++;
-    }
     selected.push({
       card: item.card,
       progress: item.progress,
@@ -274,7 +277,7 @@ export function study(
   return {
     items: selected,
     totalDue,
-    newAvailable: Math.min(newCount, remaining),
+    newAvailable: newCount,
     revision: collection.revision,
   };
 }
@@ -390,11 +393,6 @@ export async function submitReview(
         throw new Fault(400, "rating-mismatch");
     }
     const now = Date.now();
-    if (
-      before.schedule.state === "new" &&
-      introductionsToday(collection, now) >= collection.settings.dailyNewLimit
-    )
-      throw new Fault(409, "daily-limit");
     const after = advance(before, input.rating, now);
     const review: Review = {
       input,
@@ -443,7 +441,12 @@ export async function createAttempt(
       input.contentRevision,
     );
     if (input.answerMode === "choice") {
-      const options = answerChoices(card, current.cards, input.expectedVersion);
+      const options = answerChoices(
+        card,
+        current.cards,
+        current.decks,
+        input.expectedVersion,
+      );
       if (
         options.kind !== "available" ||
         !options.answers.includes(input.answer)
@@ -558,7 +561,6 @@ export async function updateSettings(
     locale: settings.locale,
     themeId: settings.themeId,
     timezone: settings.timezone,
-    dailyNewLimit: settings.dailyNewLimit,
     favoriteCardIds: settings.favoriteCardIds,
   };
   if (
@@ -700,7 +702,6 @@ function restoredCollection(
       locale: backup.settings.locale,
       themeId: backup.settings.themeId,
       timezone: backup.settings.timezone,
-      dailyNewLimit: backup.settings.dailyNewLimit,
       favoriteCardIds: backup.settings.favoriteCardIds,
     },
     decks: backup.decks,

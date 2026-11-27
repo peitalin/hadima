@@ -1,0 +1,113 @@
+import { z } from "zod";
+import type { Card } from "./model.ts";
+
+export const japaneseVoiceSchema = z.enum(["Aoede", "Charon"]);
+export type JapaneseVoice = z.infer<typeof japaneseVoiceSchema>;
+
+// Reviewed readings for syllabus prompts without explicit Reading metadata.
+const readings: Record<string, string> = {
+  "まず、バターを溶かしてください。": "まず、バターをとかしてください。",
+  絞り袋: "しぼりぶくろ",
+  型: "かた",
+  泡立て器: "あわだてき",
+  "薄力粉をふるってください。": "はくりきこをふるってください。",
+  "よく混ぜてください。": "よくまぜてください。",
+  "180度で15分焼いてください。":
+    "ひゃくはちじゅうどでじゅうごふんやいてください。",
+  "バターを溶かしてください。": "バターをとかしてください。",
+  "もう一度お願いします。": "もういちどおねがいします。",
+  "これで合っていますか？": "これであっていますか？",
+  "何分焼きますか？": "なんぷんやきますか？",
+  "もう少しゆっくりお願いします。": "もうすこしゆっくりおねがいします。",
+  "これで大丈夫ですか？": "これでだいじょうぶですか？",
+  "どのくらい混ぜますか？": "どのくらいまぜますか？",
+  "何度で焼きますか？": "なんどでやきますか？",
+  "どうやって作りますか？": "どうやってつくりますか？",
+  "これは何ですか？": "これはなんですか？",
+  型から外す: "かたからはずす",
+  切るように混ぜる: "きるようにまぜる",
+  生地を休ませる: "きじをやすませる",
+  粉っぽさがなくなるまで: "こなっぽさがなくなるまで",
+  粗熱を取る: "あらねつをとる",
+  焼き色がつくまで: "やきいろがつくまで",
+  さっくり混ぜる: "さっくりまぜる",
+};
+
+export function japaneseReadingText(
+  card: Pick<Card, "front" | "back">,
+): string | null {
+  return (
+    card.back.match(/\*\*Reading:\*\*\s*([^\n]+)/i)?.[1]?.trim() ??
+    readings[card.front.trim()] ??
+    null
+  );
+}
+
+export function japaneseReading(card: Pick<Card, "front" | "back">): string {
+  const metadata = card.back.match(/\*\*Reading:\*\*\s*([^\n]+)/)?.[1];
+  let text = japaneseReadingText(card) ?? card.front;
+  if (
+    !metadata &&
+    card.front === "は" &&
+    card.back.startsWith("topic / contrast")
+  )
+    text = "わ";
+  if (!metadata && card.front === "へ" && card.back.startsWith("direction"))
+    text = "え";
+  if (!metadata && card.front === "を" && card.back.startsWith("direct object"))
+    text = "お";
+  text = text
+    .replace(
+      /^(?:Give the て form|Give the full form of this spoken contraction|Change to the past tense|Fill the blank(?:s|\(s\))?, in order):\s*/,
+      "",
+    )
+    .replace(/\s*\+\s*(?:noun|negative)/g, "")
+    .replace(/\s*\/\s*irregular forms/g, "")
+    .replace(/M/g, "エム")
+    .replace(/9じ/g, "くじ")
+    .replace(/7じ/g, "しちじ")
+    .replace(/5じ/g, "ごじ")
+    .replace(/4じ/g, "よじ")
+    .replace(/3じ/g, "さんじ")
+    .replace(/5ふん/g, "ごふん")
+    .replace(/3ばん/g, "さんばん")
+    .replace(/2,400えん/g, "にせんよんひゃくえん")
+    .replace(/3,800えん/g, "さんぜんはっぴゃくえん")
+    .replace(/[_]{2,}/g, "、")
+    .replace(/[~〜～*#]/g, "")
+    .replace(/\s*\/\s*/g, "。")
+    .replace(/\s+/g, "")
+    .trim();
+  if (!text || /[\p{Script=Han}a-zA-Z]/u.test(text)) {
+    throw new Error(`Add an explicit Japanese Reading for: ${card.front}`);
+  }
+  return text;
+}
+
+export function japaneseAudioRequest(
+  reading: string,
+  voice: JapaneseVoice,
+): string {
+  // Keep the verb intact for TTS phrasing; kana-only とかして introduces a pause.
+  const text =
+    reading === "まず、バターをとかしてください。"
+      ? "まず、バターを溶かしてください。"
+      : reading;
+  return JSON.stringify({
+    input: { text },
+    voice: { languageCode: "ja-JP", name: `ja-JP-Chirp3-HD-${voice}` },
+    audioConfig: { audioEncoding: "MP3" },
+  });
+}
+
+export async function japaneseAudioPath(
+  reading: string,
+  voice: JapaneseVoice,
+): Promise<string> {
+  const body = new TextEncoder().encode(japaneseAudioRequest(reading, voice));
+  const digest = await crypto.subtle.digest("SHA-256", body);
+  let hash = "";
+  for (const byte of new Uint8Array(digest))
+    hash += byte.toString(16).padStart(2, "0");
+  return `/audio/japanese/${hash}.mp3`;
+}
