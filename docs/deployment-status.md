@@ -123,3 +123,24 @@ from the stored reviews. Study time is an estimate from the gaps between reviews
 The typecheck passed. Large-import and multiple-choice pass. Headless checks in
 Light, Dark, and Village of Hollows found no console errors and no horizontal
 overflow at 1440px, at 375px, or at 320px with 200% text.
+
+## Study speed, colour-blind ratings, and chart accents — 2026-11-27
+
+Deployed commit `5d3d076` to both Workers at https://hadima.app/. The frontend
+Worker is version `adc7a81d`. The API Worker is version `161d17fa`. No
+migration was needed.
+
+- Answers show in about 14 ms. Choices, and typed answers without an
+  evaluator, are graded in the browser. Answers and ratings save through an
+  ordered outbox on the device, and the next card shows at once.
+- Rating colours stay distinct with deuteranopia, protanopia, and tritanopia.
+- The sidebar keeps Settings and Trash fixed; the Decks heading adds decks;
+  new tabs open on New cards. Confirmations are toasts.
+- Charts on Today and Progress use a pickable accent colour. Settings store
+  `chartAccentId`; null uses the theme's accent.
+- The prompt's audio is a large Play audio button, and Enter plays it.
+
+The typecheck passed. Large-import and multiple-choice pass. The interface test
+passes its theme contrast, narrow layout, and text resize checks, then stops at
+the old "Notes" step. An open tab from before this release shows the connection
+as interrupted until it reloads, because the new settings field is unknown to it.
