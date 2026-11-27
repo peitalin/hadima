@@ -1575,7 +1575,7 @@ rt {
   flex-direction: column;
   align-items: center;
   min-height: 100%;
-  padding: 18px 28px 0;
+  padding: 18px 28px 28px;
 }
 .session-top {
   position: sticky;
@@ -1725,6 +1725,18 @@ rt {
   font-size: 0.8125rem;
   color: var(--muted);
 }
+.card-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.card-tools .icon-button {
+  border-radius: 999px;
+}
+.favorite-button[aria-pressed="true"] {
+  color: var(--onHard);
+  background: transparent;
+}
 /* The prompt and its audio share a row. The play button is large and tinted,
    and it sits at the middle of the prompt's height. */
 .prompt-row {
@@ -1738,20 +1750,22 @@ rt {
   flex: 1 1 auto;
   min-width: 0;
 }
+/* The play button and the speed form one tinted pill. */
 .prompt-audio {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--onSelected);
+  background: var(--selected);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--onSelected) 16%, transparent);
 }
 .play-prompt {
   gap: 10px;
   min-height: 48px;
   padding: 0 14px 0 16px;
   border-radius: 999px;
-  color: var(--onSelected);
-  background: var(--selected);
-  box-shadow: inset 0 0 0 1px
-    color-mix(in srgb, var(--onSelected) 16%, transparent);
+  color: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
 }
@@ -1769,8 +1783,35 @@ rt {
   color: var(--onPrimary);
   background: var(--primary);
 }
+.speed-button {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--onSelected);
+  background: var(--selected);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.prompt-audio .speed-button {
+  position: relative;
+  min-height: 48px;
+  padding-inline: 12px 14px;
+  background: transparent;
+}
+/* A thin line splits the speed from the play button. */
+.prompt-audio .speed-button::before {
+  content: "";
+  position: absolute;
+  inset-block: 14px;
+  inset-inline-start: 0;
+  width: 1px;
+  background: color-mix(in srgb, var(--onSelected) 22%, transparent);
+}
 @media (hover: hover) {
-  .play-prompt:hover:not([aria-pressed="true"]) {
+  .play-prompt:hover:not([aria-pressed="true"]),
+  .speed-button:hover:not(:disabled) {
     background: color-mix(in srgb, var(--onSelected) 8%, var(--selected));
   }
 }
@@ -1810,6 +1851,11 @@ rt {
   align-items: flex-start;
   gap: 18px;
   padding-block: 8px;
+}
+.listening-audio {
+  display: flex;
+  align-items: center;
+  gap: 14px;
 }
 .listen-main {
   width: 76px;
@@ -2162,63 +2208,6 @@ blockquote.submitted {
 .key-hint-gap {
   width: 10px;
 }
-.session-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 5;
-  align-self: stretch;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding: 28px 0 20px;
-  pointer-events: none;
-}
-.session-footer > * {
-  max-width: 100%;
-  pointer-events: auto;
-}
-/* On short or narrow screens the footer follows the card instead. */
-@media (max-height: 720px), (max-width: 860px) {
-  .session-footer {
-    position: static;
-    padding-top: 20px;
-  }
-}
-.study-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px;
-  border-radius: 999px;
-  background: var(--surface);
-  box-shadow: var(--float-shadow);
-}
-.study-toolbar .icon-button,
-.speed-button {
-  min-height: 40px;
-  border-radius: 999px;
-  color: var(--text);
-}
-.speed-button {
-  min-width: 52px;
-  padding: 0 10px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.favorite-button[aria-pressed="true"] {
-  color: var(--onHard);
-  background: transparent;
-}
-.toolbar-separator {
-  width: 1px;
-  height: 22px;
-  margin-inline: 4px;
-  background: var(--line-strong);
-}
-
 /* The Village of Hollows companion looks over the card's top edge. */
 .hollow-companion {
   position: absolute;
@@ -3990,7 +3979,7 @@ blockquote.submitted {
     box-shadow: none;
   }
   .session {
-    padding: 12px 12px 0;
+    padding: 12px 12px 20px;
   }
   /* On phones the bar wraps to two rows, so it stays in the page flow. */
   .session-top {

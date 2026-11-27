@@ -124,7 +124,7 @@ on its answer side. Categories filter the study queue before the 20-card session
 
 The answer format menu supports reveal-only flashcards, typing, and multiple choice.
 After revealing an answer, choose an FSRS rating or skip without changing its schedule.
-Star a card to save it in synced Favorites. Shuffle changes the session order.
+Star a card at the top of the review card to save it in synced Favorites. Shuffle changes the session order.
 Cards without recordings can use the device's speech voices. Available voices depend
 on the browser and device. Search results in Library can open an individual card.
 
@@ -163,7 +163,7 @@ The app pins `ts-fsrs@5.4.2`, its default parameters, learning steps, and a 90% 
 Review records preserve the card content, previous state, resulting state, rating, and scheduler configuration ID.
 The SDK adapter supplies its required `elapsed_days` field. This deprecated field does not enter the domain or database.
 
-Japanese and English recordings play on request. Playback supports 1× and 0.75× speed.
+Japanese and English recordings play on request. The speed button beside the play button cycles 1×, 0.8×, and 0.6×.
 Listening cards hide the transcript until you reveal the answer.
 The interface supports English and French. Each card declares its own prompt and answer languages.
 

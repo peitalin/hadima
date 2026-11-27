@@ -53,9 +53,6 @@ export function StudySession(props: { state: store.AppState }) {
       </div>
       <ReviewCard state={state} />
       <KeyHints state={state} />
-      <footer className="session-footer">
-        <StudyToolbar state={state} card={question.item.card} />
-      </footer>
     </section>
   );
 }
@@ -168,14 +165,18 @@ function ReviewCard(props: { state: store.AppState }) {
             <div className="prompt-area">
               <div className="card-toolbar">
                 <span className="card-category">{cardCategory(card)}</span>
+                <CardTools state={state} card={card} />
               </div>
               {card.kind === "listening" && !feedback ? (
                 <div className="listening">
-                  <AudioButton
-                    recording={card.promptAudio}
-                    state={state}
-                    large
-                  />
+                  <div className="listening-audio">
+                    <AudioButton
+                      recording={card.promptAudio}
+                      state={state}
+                      large
+                    />
+                    <SpeedButton state={state} />
+                  </div>
                   <span className="sound-wave" aria-hidden="true">
                     ▂ ▅ ▃ ▇ ▄ ▆ ▃ ▅ ▂
                   </span>
@@ -404,27 +405,20 @@ function KeyHints(props: { state: store.AppState }) {
     </p>
   );
 }
-function StudyToolbar(props: { state: store.AppState; card: Card }) {
+// The reading and favorite buttons sit at the card's top edge, across from
+// the category.
+function CardTools(props: { state: store.AppState; card: Card }) {
   const state = props.state;
   const card = props.card;
   const question = store.currentQuestion(state.study);
   const favorite = store.snapshot().settings.favoriteCardIds.includes(card.id);
-  const feedback = state.study.kind === "feedback";
   const canShowReading =
     card.kind !== "listening" &&
     cardAnnotation(card).kind !== "ruby" &&
     readingFrom(card) &&
-    !feedback;
+    state.study.kind !== "feedback";
   return (
-    <div className="study-toolbar">
-      <Button
-        action="playback-speed"
-        className="speed-button"
-        label={t("playbackSpeed")}
-        title={t("speakingSpeed")}
-      >
-        {state.speed}×
-      </Button>
+    <div className="card-tools">
       {canShowReading && (
         <IconButton
           action="reading"
@@ -435,7 +429,6 @@ function StudyToolbar(props: { state: store.AppState; card: Card }) {
           <Type size={18} />
         </IconButton>
       )}
-      <span className="toolbar-separator" aria-hidden="true" />
       <IconButton
         action="favorite"
         className="favorite-button"
@@ -447,6 +440,20 @@ function StudyToolbar(props: { state: store.AppState; card: Card }) {
         <Star size={18} fill={favorite ? "currentColor" : "none"} />
       </IconButton>
     </div>
+  );
+}
+// The speed applies to every recording and to the device's voice. It sits
+// beside the prompt's play button.
+function SpeedButton(props: { state: store.AppState }) {
+  return (
+    <Button
+      action="playback-speed"
+      className="speed-button"
+      label={t("playbackSpeed")}
+      title={t("speakingSpeed")}
+    >
+      {props.state.speed}×
+    </Button>
   );
 }
 
@@ -551,8 +558,8 @@ function audioButton(state: store.AppState, recording: Recording) {
     <AudioButton key={recording.language} recording={recording} state={state} />
   );
 }
-// The prompt's audio sits beside the prompt as a large button. Enter plays
-// it. A card without a recording uses the device's voice.
+// The prompt's audio sits beside the prompt as a large button, joined to the
+// speed. Enter plays it. A card without a recording uses the device's voice.
 function PromptAudio(props: { state: store.AppState; card: Card }) {
   const card = props.card;
   const recordings = card.recordings.filter(promptRecording.bind(null, card));
@@ -563,6 +570,7 @@ function PromptAudio(props: { state: store.AppState; card: Card }) {
       ) : (
         recordings.map(promptAudioButton.bind(null, props.state))
       )}
+      <SpeedButton state={props.state} />
     </span>
   );
 }
