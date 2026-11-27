@@ -15,6 +15,7 @@ import {
   localeSchema,
   mediaSchema,
   newOperationId,
+  outcomeSchema,
   ratingSchema,
   studyModeSchema,
   studyItemSchema,
@@ -222,6 +223,8 @@ let audioUrl: string | null = null;
 let audioGeneration = 0;
 let refreshing = false;
 let studyGeneration = 0;
+// Cards skipped in this session stay out of the batches that continue it.
+let skippedCards = new Set<CardId>();
 let statsGeneration = 0;
 let progressGeneration = 0;
 let displayLocale: Locale = "en";
@@ -525,7 +528,9 @@ function applyQueue(queue: StudyResponse): void {
       ? { kind: "question", question: questionFor(first) }
       : { kind: "empty" },
   });
-  requestAnimationFrame(focusAnswer);
+  // A queue that loads behind Today or a dialog leaves the focus where it is.
+  if (state.studying && state.page === "study")
+    requestAnimationFrame(focusAnswer);
   pronounceNewCard();
 }
 function continuationDecks(): DeckId[] {
@@ -550,6 +555,7 @@ export async function loadStudy(
   scope: "current" | "continue" = "current",
 ): Promise<void> {
   const generation = ++studyGeneration;
+  if (scope === "current") skippedCards = new Set();
   stopAudio();
   update({ study: { kind: "loading" }, notice: { kind: "none" } });
   try {
@@ -577,7 +583,7 @@ export async function loadStudy(
       });
     }
     for (const request of requests) {
-      const queue = await api.getStudy(
+      const response = await api.getStudy(
         request.selectedDeck,
         request.studyMode,
         {
@@ -586,6 +592,10 @@ export async function loadStudy(
         },
       );
       if (generation !== studyGeneration) return;
+      const queue = {
+        ...response,
+        items: response.items.filter(notSkipped),
+      };
       if (queue.items.length === 0 && request !== requests[requests.length - 1])
         continue;
       update({
@@ -895,6 +905,20 @@ export function chooseRating(value: string): boolean {
   });
   return true;
 }
+// The learner can correct a disputed classification before rating. History
+// keeps the correction and the classifier's outcome apart.
+export function correctAssessment(value: string): void {
+  if (state.study.kind !== "feedback") return;
+  const old = state.study.feedback;
+  const evaluation = old.attempt?.evaluation;
+  if (evaluation?.kind !== "classified") return;
+  const outcome = outcomeSchema.parse(value);
+  const correction: AssessmentCorrection =
+    outcome === evaluation.outcome
+      ? { kind: "none" }
+      : { kind: "corrected", outcome };
+  update({ study: { kind: "feedback", feedback: { ...old, correction } } });
+}
 function buildReview(feedback: Feedback, rating: RecallRating): ReviewInput {
   const card = feedback.item.card;
   if (feedback.attempt?.evaluation.kind === "classified")
@@ -954,6 +978,34 @@ export async function continueStudy(): Promise<void> {
   update({ study: { kind: "question", question: questionFor(next) } });
   requestAnimationFrame(focusAnswer);
   pronounceNewCard();
+}
+// Skip moves to the next card. The skipped card keeps its schedule, and an
+// answer already checked stays in its history.
+async function skipCard(): Promise<void> {
+  if (state.study.kind !== "question" && state.study.kind !== "feedback")
+    return;
+  const card =
+    state.study.kind === "question"
+      ? state.study.question.item.card
+      : state.study.feedback.item.card;
+  skippedCards.add(card.id);
+  clearStorage("hadimar-draft-v1");
+  clearStorage("hadimar-attempt-v1");
+  stopAudio();
+  const queue = state.queue.filter(notSkipped);
+  const next = queue[state.completed];
+  update({ queue, sessionTotal: queue.length, notice: { kind: "none" } });
+  if (!next) {
+    await flushOutbox();
+    await loadStudy("continue");
+    return;
+  }
+  update({ study: { kind: "question", question: questionFor(next) } });
+  requestAnimationFrame(focusAnswer);
+  pronounceNewCard();
+}
+function notSkipped(item: StudyResponse["items"][number]): boolean {
+  return !skippedCards.has(item.card.id);
 }
 function applyReviewLocally(after: Progress): void {
   if (state.collection.kind !== "ready") return;
@@ -1648,6 +1700,9 @@ export async function action(name: string, value: string): Promise<void> {
       return;
     case "reveal":
       reveal();
+      return;
+    case "skip":
+      await skipCard();
       return;
     case "rating":
       if (chooseRating(value)) await continueStudy();

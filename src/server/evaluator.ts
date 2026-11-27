@@ -48,7 +48,7 @@ export async function evaluate(
         state: JSON.stringify({
           prompt: card.front,
           referenceAnswer: content.reference,
-          authoredContext: content.notes,
+          authoredContext: content.authoredContext,
           reading: content.reading,
           cardKind: card.kind,
           promptLanguage: card.promptLanguage,

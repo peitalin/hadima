@@ -56,6 +56,8 @@ export function handleChange(event: { target: EventTarget }): void {
     store.changeSearch(target.value);
   if (target instanceof HTMLSelectElement && target.name === "progress-deck")
     store.selectProgressDeck(target.value);
+  if (target instanceof HTMLSelectElement && target.name === "assessment")
+    store.correctAssessment(target.value);
   if (target instanceof HTMLInputElement && target.files) {
     if (target.name === "import-files")
       void store.importFiles(Array.from(target.files)).catch(store.report);

@@ -8,7 +8,9 @@ import {
   type SetStateAction,
 } from "react";
 import {
+  ArrowRight,
   Check,
+  ChevronDown,
   ChevronLeft,
   CircleHelp,
   Clock,
@@ -29,7 +31,12 @@ import {
   type Recording,
   type Schedule,
 } from "../domain/model";
-import { CardMarkdown, readingFrom, referenceFrom } from "./card-markdown";
+import {
+  CardMarkdown,
+  notesFrom,
+  readingFrom,
+  referenceFrom,
+} from "./card-markdown";
 import { languageName, type CopyKey } from "./copy";
 import { handleChange } from "./events";
 import { cardAnnotation } from "./furigana";
@@ -708,6 +715,7 @@ function FeedbackView(props: {
   const differentAnswer =
     feedback.answer.trim().normalize("NFC") !==
     referenceFrom(card).trim().normalize("NFC");
+  const notes = notesFrom(card);
   return (
     <div className="feedback">
       <hr className="card-divider" />
@@ -749,7 +757,34 @@ function FeedbackView(props: {
             <p lang={card.answerLanguage}>{feedback.answer}</p>
           </div>
         )}
+        {notes && (
+          <details className="card-notes">
+            <summary>{t("notes")}</summary>
+            <CardMarkdown card={card} text={notes} />
+          </details>
+        )}
       </div>
+      {feedback.attempt?.evaluation.kind === "classified" && (
+        <details className="assessment-correction">
+          <summary>{t("correctAssessment")}</summary>
+          <label htmlFor="assessment">{t("assessment")}</label>
+          <div className="select-control">
+            <select
+              onChange={handleChange}
+              id="assessment"
+              name="assessment"
+              value={store.effectiveOutcome(feedback) ?? "correct"}
+            >
+              <option value="correct">{t("correctLabel")}</option>
+              <option value="minor_issue">{t("minorLabel")}</option>
+              <option value="partially_correct">{t("partialLabel")}</option>
+              <option value="incorrect">{t("incorrectLabel")}</option>
+            </select>
+            <ChevronDown size={16} aria-hidden="true" />
+          </div>
+          <p className="small">{t("ratingMismatch")}</p>
+        </details>
+      )}
       {feedback.attempt?.evaluation.kind === "pending" && (
         <Button action="retry-check" className="text-button">
           {t("retry")}
@@ -774,17 +809,24 @@ function suggestedRating(feedback: store.Feedback): RecallRating | null {
       return assertNever(outcome);
   }
 }
+// Skip follows the ratings, so Tab reaches the ratings first. It stays
+// available on a stale card.
 function RatingFooter(props: { feedback: store.Feedback; stale: boolean }) {
   const feedback = props.feedback;
   return (
-    <fieldset className="rating-fieldset" disabled={props.stale}>
-      <legend className="sr-only">{t("chooseRating")}</legend>
-      <div className="ratings">
-        {ratings.map(
-          ratingButton.bind(null, feedback, suggestedRating(feedback)),
-        )}
-      </div>
-    </fieldset>
+    <div className="rating-footer">
+      <fieldset className="rating-fieldset" disabled={props.stale}>
+        <legend className="sr-only">{t("chooseRating")}</legend>
+        <div className="ratings">
+          {ratings.map(
+            ratingButton.bind(null, feedback, suggestedRating(feedback)),
+          )}
+        </div>
+      </fieldset>
+      <Button action="skip" className="text-button skip" title={t("skipHelp")}>
+        {t("skip")} <ArrowRight size={16} aria-hidden="true" />
+      </Button>
+    </div>
   );
 }
 const ratingHints: Record<RecallRating, CopyKey> = {

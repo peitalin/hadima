@@ -1535,6 +1535,12 @@ rt {
   font-size: 0.875rem;
   cursor: pointer;
 }
+/* With large text a long word breaks, so the switch stays in the row. */
+.shuffle-option > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
 .shuffle-option input {
   flex-shrink: 0;
   width: 32px;
@@ -2062,6 +2068,18 @@ rt {
 .feedback select {
   margin-top: 6px;
 }
+/* Notes stay closed until the learner opens them. */
+.card-notes summary {
+  width: fit-content;
+  font-weight: 500;
+}
+.card-notes[open] summary {
+  margin-bottom: 6px;
+}
+.card-notes p {
+  margin: 0 0 6px;
+  line-height: 1.55;
+}
 .submitted {
   padding: 10px 14px;
   border-radius: 12px;
@@ -2076,15 +2094,26 @@ blockquote.submitted {
   margin: 8px 0;
 }
 
-.rating-fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 12px;
-  border: 0;
+.rating-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 12px 6px;
   border-top: 1px solid var(--line);
   border-end-start-radius: var(--radius-card);
   border-end-end-radius: var(--radius-card);
   background: color-mix(in srgb, var(--panel) 55%, var(--surface));
+}
+.rating-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.rating-footer .skip {
+  align-self: flex-end;
+  gap: 6px;
+  color: var(--muted);
 }
 .ratings {
   display: grid;
@@ -3455,8 +3484,10 @@ blockquote.submitted {
   width: 100%;
   margin: 0 0 16px;
 }
+/* The column follows the drawer, so large text wraps inside the panels. */
 .settings-grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .settings-panel {
@@ -4029,14 +4060,19 @@ blockquote.submitted {
   .progress-filter:not(.progress-range) {
     width: 100%;
   }
-  /* The range buttons fill the rest of the pill. The label wraps only when
-     the buttons need its room, as with the long French label. */
+  /* The label takes the room the buttons leave and wraps when it must, as
+     with the long French label. With large text the buttons move to their
+     own row and wrap there too. */
+  .progress-range {
+    flex-wrap: wrap;
+  }
   .progress-range .progress-filter-label {
-    flex: 0 1 auto;
+    flex: 1 1 0;
     white-space: normal;
   }
   .progress-page .progress-range .segmented {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
   }
   .progress-range .segmented button {
     flex: 1 1 auto;
