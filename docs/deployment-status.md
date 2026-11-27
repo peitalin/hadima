@@ -109,3 +109,17 @@ multiple-choice pass. The other four stop at steps that were already broken
 before this release: the seeded baking lessons, the removed assessment
 correction control, the "Notes" disclosure, and the "Skip" button.
 Production was not opened, because Cloudflare Access needs the learner's sign-in.
+
+## Progress page — 2026-11-27
+
+Deployed commit `c9aee8f` to both Workers at https://hadima.app/. The frontend
+Worker is version `fc84bac5`. The API Worker is version `0ef13608`.
+
+The Progress page shows a year heatmap with streaks, weekly effort, recall on
+due cards against the 90% target, an FSRS estimate of what the learner knows,
+and a lesson timeline. The new `GET /api/progress?deck=ID` endpoint computes it
+from the stored reviews. Study time is an estimate from the gaps between reviews.
+
+The typecheck passed. Large-import and multiple-choice pass. Headless checks in
+Light, Dark, and Village of Hollows found no console errors and no horizontal
+overflow at 1440px, at 375px, or at 320px with 200% text.
