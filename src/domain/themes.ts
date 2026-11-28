@@ -217,105 +217,111 @@ export const themes: Theme[] = z.array(themeSchema).parse([
   },
 ]);
 
-// Each ramp keeps one OKLCH hue and steps by lightness, so the levels stay
-// apart with every colour vision type. Solid and soft marks keep at least
-// 3:1 against the surface of every theme. Heatmap levels keep at least 1.28:1
-// between neighbours, from the empty day to the darkest level. Sage uses the
-// moss of Village of Hollows as its solid colour.
+// Blue, Teal, Violet, Rose, and Amber use the Radix scales as oklch.fyi lists
+// them (Blue, Teal, Purple, Pink, Amber), mapped into sRGB. A light theme
+// takes steps 11 and 9 for the marks and steps 7, 9, 11, 12 for the heatmap.
+// A dark theme takes steps 11 and 9 for the marks and steps 5, 7, 9, 11 for
+// the heatmap. Light Amber takes one step darker (10, and 8 to start the
+// heatmap), because yellow hues are light. Each scale keeps one hue and steps
+// by lightness, so the levels stay apart with every colour vision type.
+// Marks keep at least 3:1 against the surface of every theme, except the soft
+// Amber mark on Village of Hollows (2.9:1). Heatmap levels keep at least
+// 1.28:1 between neighbours, from the empty day to the darkest level. Sage is
+// not a Radix scale: it uses the moss of Village of Hollows.
 export const chartAccents: ChartAccent[] = z.array(chartAccentSchema).parse([
   {
     id: "blue",
     light: {
-      chart: "#0f4fc9",
-      chartSoft: "#4886fe",
-      chartHeat1: "#b0ccff",
-      chartHeat2: "#74a3fc",
-      chartHeat3: "#397af7",
-      chartHeat4: "#0f4fc9",
+      chart: "#005ca7",
+      chartSoft: "#048af5",
+      chartHeat1: "#a2cdfe",
+      chartHeat2: "#048af5",
+      chartHeat3: "#005ca7",
+      chartHeat4: "#033c6f",
     },
     dark: {
-      chart: "#81adfd",
-      chartSoft: "#2968e4",
-      chartHeat1: "#033492",
-      chartHeat2: "#0f4fc9",
-      chartHeat3: "#3171ee",
-      chartHeat4: "#81adfd",
+      chart: "#aad1fe",
+      chartSoft: "#048af5",
+      chartHeat1: "#004179",
+      chartHeat2: "#0162b1",
+      chartHeat3: "#048af5",
+      chartHeat4: "#aad1fe",
     },
   },
   {
     id: "teal",
     light: {
-      chart: "#026363",
-      chartSoft: "#0d9a9b",
-      chartHeat1: "#85dad9",
-      chartHeat2: "#30b5b6",
-      chartHeat3: "#068e8f",
-      chartHeat4: "#026363",
+      chart: "#02675a",
+      chartSoft: "#019b88",
+      chartHeat1: "#45dfc6",
+      chartHeat2: "#019b88",
+      chartHeat3: "#02675a",
+      chartHeat4: "#02443b",
     },
     dark: {
-      chart: "#3bbebd",
-      chartSoft: "#077c7d",
-      chartHeat1: "#014545",
-      chartHeat2: "#006363",
-      chartHeat3: "#048585",
-      chartHeat4: "#3bbebd",
+      chart: "#70e2cd",
+      chartSoft: "#019b88",
+      chartHeat1: "#00493f",
+      chartHeat2: "#016e60",
+      chartHeat3: "#019b88",
+      chartHeat4: "#70e2cd",
     },
   },
   {
     id: "violet",
     light: {
-      chart: "#6b38c1",
-      chartSoft: "#9c70fb",
-      chartHeat1: "#d1c4fe",
-      chartHeat2: "#b092ff",
-      chartHeat3: "#9264ef",
-      chartHeat4: "#6b38c1",
+      chart: "#6645a9",
+      chartSoft: "#966eee",
+      chartHeat1: "#cfc1ff",
+      chartHeat2: "#966eee",
+      chartHeat3: "#6645a9",
+      chartHeat4: "#412f6b",
     },
     dark: {
-      chart: "#b79dff",
-      chartSoft: "#8253dc",
-      chartHeat1: "#510f9f",
-      chartHeat2: "#6b38c1",
-      chartHeat3: "#8a5be5",
-      chartHeat4: "#b79dff",
+      chart: "#d2c5ff",
+      chartSoft: "#966eee",
+      chartHeat1: "#482d7d",
+      chartHeat2: "#6c45b7",
+      chartHeat3: "#966eee",
+      chartHeat4: "#d2c5ff",
     },
   },
   {
     id: "rose",
     light: {
-      chart: "#ad0d57",
-      chartSoft: "#ea5389",
-      chartHeat1: "#fdb9cb",
-      chartHeat2: "#fb7aa2",
-      chartHeat3: "#de487f",
-      chartHeat4: "#ad0d57",
+      chart: "#953175",
+      chartSoft: "#d555aa",
+      chartHeat1: "#ffb1df",
+      chartHeat2: "#d555aa",
+      chartHeat3: "#953175",
+      chartHeat4: "#60234b",
     },
     dark: {
-      chart: "#fd88ab",
-      chartSoft: "#ca346e",
-      chartHeat1: "#7a063b",
-      chartHeat2: "#ad0d57",
-      chartHeat3: "#d23d76",
-      chartHeat4: "#fd88ab",
+      chart: "#ffb6e1",
+      chartSoft: "#d555aa",
+      chartHeat1: "#6c1e53",
+      chartHeat2: "#9f2e7b",
+      chartHeat3: "#d555aa",
+      chartHeat4: "#ffb6e1",
     },
   },
   {
     id: "amber",
     light: {
-      chart: "#7f4e04",
-      chartSoft: "#c37b10",
-      chartHeat1: "#fdc07e",
-      chartHeat2: "#e4921d",
-      chartHeat3: "#b5710b",
-      chartHeat4: "#7f4e04",
+      chart: "#926202",
+      chartSoft: "#c98803",
+      chartHeat1: "#ffbb54",
+      chartHeat2: "#c98803",
+      chartHeat3: "#926202",
+      chartHeat4: "#5e3d00",
     },
     dark: {
-      chart: "#f09919",
-      chartSoft: "#9d6209",
-      chartHeat1: "#583502",
-      chartHeat2: "#7e4d04",
-      chartHeat3: "#a9690a",
-      chartHeat4: "#f09919",
+      chart: "#ffd49a",
+      chartSoft: "#e09804",
+      chartHeat1: "#5c3c00",
+      chartHeat2: "#865902",
+      chartHeat3: "#e09804",
+      chartHeat4: "#ffd49a",
     },
   },
   {

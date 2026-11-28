@@ -243,8 +243,9 @@ Each accent defines tokens for light themes and for dark themes:
 | `--chartHeat1`–`--chartHeat4` | Heatmap days from few reviews to many          |
 
 An empty heatmap day and an empty track stay neutral.
-Each ramp keeps one OKLCH hue and steps by lightness, so the levels stay apart with every colour vision type.
-The solid and soft marks keep at least 3:1 against the surface of every theme. Neighbouring heatmap levels keep at least 1.28:1.
+Blue, Teal, Violet, Rose, and Amber use the Radix scales that [oklch.fyi](https://oklch.fyi/color-palettes) lists as Blue, Teal, Purple, Pink, and Amber.
+Each scale keeps one OKLCH hue and steps by lightness, so the levels stay apart with every colour vision type.
+The solid and soft marks keep at least 3:1 against the surface of every theme, except the soft Amber mark on Village of Hollows (2.9:1). Neighbouring heatmap levels keep at least 1.28:1.
 
 The setting `chartAccentId` syncs with the other settings. Its default is `null`, which uses the accent of the theme: Blue for Light and Dark, and Sage for Village of Hollows.
 A chosen accent applies to every theme. Sage uses the Village of Hollows moss, so a Light or Dark user can pick it too.
