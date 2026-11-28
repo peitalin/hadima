@@ -9,13 +9,14 @@ import {
   type SetStateAction,
 } from "react";
 import { Popover } from "@base-ui/react/popover";
-import { ChevronDown, SlidersHorizontal } from "lucide-react";
+import { Check, ChevronDown, SlidersHorizontal } from "lucide-react";
 import { categories, deckCollection } from "../domain/categories";
 import {
   assertNever,
   deckIdSchema,
   type Deck,
   type DeckId,
+  type Snapshot,
   type StudyMode,
 } from "../domain/model";
 import type { CopyKey } from "./copy";
@@ -55,8 +56,11 @@ const practiceModes: StudyMode[] = [
 ];
 
 // One trigger opens the study options: under "Start studying" on Today, and
-// above the toolbar during a session.
-export function StudyOptions(props: { state: store.AppState }) {
+// as the title of the bar during a session, where it shows no icon.
+export function StudyOptions(props: {
+  state: store.AppState;
+  title?: boolean;
+}) {
   const actions = useRef<Popover.Root.Actions | null>(null);
   const state = props.state;
   return (
@@ -66,7 +70,7 @@ export function StudyOptions(props: { state: store.AppState }) {
         aria-label={`${t("studyOptions")}: ${selectedDeckTitle(state)}`}
         disabled={state.study.kind === "checking"}
       >
-        <SlidersHorizontal size={15} aria-hidden="true" />
+        {!props.title && <SlidersHorizontal size={15} aria-hidden="true" />}
         <strong>{selectedDeckTitle(state)}</strong>
         {state.category && (
           <>
@@ -82,8 +86,10 @@ export function StudyOptions(props: { state: store.AppState }) {
         <Popover.Positioner
           className="study-options-positioner"
           sideOffset={10}
-          align="center"
+          align={props.title ? "start" : "center"}
           collisionPadding={12}
+          // The popup stays under its trigger and scrolls when it is too tall.
+          collisionAvoidance={{ side: "none", align: "shift" }}
         >
           <Popover.Popup className="study-options-popup">
             <div className="study-options-heading">
@@ -109,8 +115,13 @@ async function submitStudyOptions(
 ): Promise<void> {
   event.preventDefault();
   event.stopPropagation();
+  const form = new FormData(event.currentTarget);
+  // A deck row is a submit button: one click selects the deck and applies.
+  const submitter = (event.nativeEvent as SubmitEvent).submitter;
+  if (submitter instanceof HTMLButtonElement && submitter.name === "deck")
+    form.set("deck", submitter.value);
   try {
-    await store.applyStudyOptions(new FormData(event.currentTarget));
+    await store.applyStudyOptions(form);
     actions.current?.close();
   } catch (error) {
     store.report(error);
@@ -145,7 +156,17 @@ function StudyOptionsForm(props: {
   return (
     <form onSubmit={submitStudyOptions.bind(null, props.actions)}>
       <fieldset className="study-options-fields" disabled={busy}>
-        <CollectionNavigation selected={deck} setDeck={setDeck} />
+        <fieldset className="practice-options">
+          <legend>{t("practice")}</legend>
+          <div className="practice-grid">
+            {practiceModes.map(practiceOption.bind(null, state.studyMode))}
+          </div>
+        </fieldset>
+        <CollectionNavigation
+          selected={deck}
+          applied={state.selectedDeck}
+          setDeck={setDeck}
+        />
         <StudySelect
           key={deck ?? "all"}
           label={t("category")}
@@ -158,12 +179,6 @@ function StudyOptionsForm(props: {
           <option value="">{t("allCategories")}</option>
           {items.map(categoryOption)}
         </StudySelect>
-        <fieldset className="practice-options">
-          <legend>{t("practice")}</legend>
-          <div className="practice-grid">
-            {practiceModes.map(practiceOption.bind(null, state.studyMode))}
-          </div>
-        </fieldset>
         <label className="shuffle-option">
           <span>{t("shuffleCards")}</span>
           <input
@@ -215,15 +230,68 @@ function StudySelect({
     </label>
   );
 }
+// Reviews that are due now, for each deck that holds them.
+function dueCounts(snapshot: Snapshot): Map<DeckId, number> {
+  const now = Date.now();
+  const deckOf = new Map<string, DeckId>();
+  for (const card of snapshot.cards)
+    if (card.status === "active") deckOf.set(card.id, card.deckId);
+  const counts = new Map<DeckId, number>();
+  for (const entry of snapshot.progress) {
+    const deck = deckOf.get(entry.cardId);
+    if (!deck || entry.schedule.state === "new" || entry.schedule.due > now)
+      continue;
+    counts.set(deck, (counts.get(deck) ?? 0) + 1);
+  }
+  return counts;
+}
+function deckRow(
+  applied: DeckId | null,
+  due: Map<DeckId, number> | null,
+  id: DeckId,
+  title: string,
+) {
+  const count = due?.get(id) ?? 0;
+  const current = id === applied;
+  return (
+    <li key={id}>
+      <button
+        type="submit"
+        name="deck"
+        value={id}
+        className="deck-row"
+        aria-current={current ? "true" : undefined}
+      >
+        <span>{title}</span>
+        {count > 0 && (
+          <small>
+            {count} {t("due")}
+          </small>
+        )}
+        {current && <Check size={14} aria-hidden="true" />}
+      </button>
+    </li>
+  );
+}
+function childDeckRow(
+  applied: DeckId | null,
+  due: Map<DeckId, number>,
+  deck: Deck,
+) {
+  return deckRow(applied, due, deck.id, deck.title);
+}
 function CollectionNavigation({
   selected,
+  applied,
   setDeck,
 }: {
   selected: DeckId | null;
+  applied: DeckId | null;
   setDeck: Dispatch<SetStateAction<DeckId | null>>;
 }) {
   const snapshot = store.snapshot();
   const collection = deckCollection(snapshot.decks, snapshot.cards, selected);
+  const due = dueCounts(snapshot);
   return (
     <>
       <StudySelect
@@ -236,19 +304,19 @@ function CollectionNavigation({
         <option value="">{t("allCollections")}</option>
         {snapshot.decks.filter(rootDeck).map(collectionOption)}
       </StudySelect>
-      <StudySelect
-        label={t("deck")}
-        id="deck"
-        name="deck"
-        value={selected ?? ""}
-        onChange={changeOptionsDeck.bind(null, setDeck)}
-        disabled={!collection}
-      >
-        <option value={collection?.root.id ?? ""}>{t("allDecks")}</option>
-        {collection?.decks
-          .filter(childOf.bind(null, collection.root.id))
-          .map(collectionOption)}
-      </StudySelect>
+      {/* The Apply button sends this value. A deck row sends its own. */}
+      <input type="hidden" id="deck" name="deck" value={selected ?? ""} />
+      {collection && (
+        <div className="study-option-field">
+          <span id="deck-list-label">{t("deck")}</span>
+          <ul className="deck-list" aria-labelledby="deck-list-label">
+            {deckRow(applied, null, collection.root.id, t("allDecks"))}
+            {collection.decks
+              .filter(childOf.bind(null, collection.root.id))
+              .map(childDeckRow.bind(null, applied, due))}
+          </ul>
+        </div>
+      )}
     </>
   );
 }

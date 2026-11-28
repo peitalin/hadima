@@ -44,12 +44,12 @@
   --selected: #e4e4e7;
   --onSelected: #171717;
   --accent: #d99aa9;
-  --chart: #0f4fc9;
-  --chartSoft: #4886fe;
-  --chartHeat1: #b0ccff;
-  --chartHeat2: #74a3fc;
-  --chartHeat3: #397af7;
-  --chartHeat4: #0f4fc9;
+  --chart: #005ca7;
+  --chartSoft: #048af5;
+  --chartHeat1: #a2cdfe;
+  --chartHeat2: #048af5;
+  --chartHeat3: #005ca7;
+  --chartHeat4: #033c6f;
   /* Chart steps between the theme tokens. */
   --chart-hover: color-mix(in srgb, var(--chart) 50%, var(--chartSoft));
   --chart-wash: color-mix(in srgb, var(--chart) 12%, transparent);
@@ -1457,7 +1457,8 @@ rt {
   padding: 0;
   border: 0;
 }
-.study-option-field {
+.study-option-field,
+.practice-options {
   display: block;
   margin-bottom: 14px;
 }
@@ -1469,6 +1470,46 @@ rt {
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--muted);
+}
+.deck-list {
+  max-height: 216px;
+  margin: 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 10px;
+  background: var(--panel);
+  list-style: none;
+}
+.deck-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 0.8125rem;
+  text-align: start;
+}
+.deck-row > span {
+  flex: 1;
+  min-width: 0;
+}
+.deck-row small {
+  flex-shrink: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.deck-row[aria-current="true"] {
+  background: var(--surface);
+  font-weight: 600;
+}
+@media (hover: hover) {
+  .deck-row:hover {
+    background: var(--surface);
+  }
 }
 .select-control {
   position: relative;
@@ -1583,67 +1624,62 @@ rt {
   min-height: 100%;
   padding: 18px 28px 28px;
 }
-.session-top {
+/* One bar floats at the top while the page scrolls: back, the deck title,
+   the answer format, and the count, over a thin line of progress. */
+.study-bar {
   position: sticky;
   top: 12px;
   z-index: 6;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
+  flex-shrink: 0;
   width: 100%;
-  max-width: 1080px;
-}
-.session-top > * {
-  max-width: 100%;
-}
-.session-top .study-options-trigger {
-  min-height: 52px;
-  padding: 6px 18px;
-  background: var(--surface);
-  box-shadow: var(--card-shadow);
-}
-.session-top .study-options-trigger[data-popup-open] {
-  background: var(--surface);
-}
-.study-bar {
-  display: flex;
-  flex: 1 1 520px;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
   max-width: 720px;
-  min-height: 52px;
-  padding: 6px 10px 6px 6px;
-  border-radius: 999px;
+  border-radius: 20px;
   background: var(--surface);
   box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.study-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 16px 6px 6px;
 }
 .study-bar .icon-button {
+  flex-shrink: 0;
   border-radius: 50%;
   color: var(--text);
 }
+.study-bar .study-options-trigger {
+  flex: 1 1 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 40px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+}
+.study-bar .study-options-trigger > span:not(.dot-separator) {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
 .session-progress {
-  flex: 1;
-  min-width: 40px;
-  height: 6px;
+  display: block;
+  width: 100%;
+  height: 3px;
   appearance: none;
   border: 0;
-  border-radius: 999px;
   background: var(--pill);
-  overflow: hidden;
 }
 .session-progress::-webkit-progress-bar {
   background: var(--pill);
 }
 .session-progress::-webkit-progress-value {
-  border-radius: 999px;
   background: var(--text);
   transition: inline-size 300ms var(--ease-out);
 }
 .session-progress::-moz-progress-bar {
-  border-radius: 999px;
   background: var(--text);
 }
 .session-count {
@@ -1676,15 +1712,6 @@ rt {
   background: var(--primary);
   box-shadow: var(--cta-shadow);
 }
-.session-timer {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding-inline: 4px 6px;
-  font-size: 0.84rem;
-  font-variant-numeric: tabular-nums;
-}
-
 .review-card {
   position: relative;
   width: 100%;
@@ -4013,13 +4040,16 @@ blockquote.submitted {
     padding: 12px 12px 20px;
   }
   /* On phones the bar wraps to two rows, so it stays in the page flow. */
-  .session-top {
+  .study-bar {
     position: static;
   }
-  .study-bar {
+  .study-bar-row {
     flex-wrap: wrap;
-    border-radius: 20px;
-    padding: 6px;
+    padding: 6px 12px 8px 6px;
+  }
+  /* The deck name gets the full width of the title. */
+  .study-bar .study-options-trigger > span {
+    display: none;
   }
   .answer-format {
     order: 5;
@@ -4135,9 +4165,6 @@ blockquote.submitted {
   }
   .ratings {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .session-timer svg {
-    display: none;
   }
   .backup-actions {
     grid-template-columns: minmax(0, 1fr);

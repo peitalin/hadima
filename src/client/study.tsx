@@ -13,7 +13,6 @@ import {
   ChevronDown,
   ChevronLeft,
   CircleHelp,
-  Clock,
   LoaderCircle,
   Pause,
   Star,
@@ -53,11 +52,8 @@ export function StudySession(props: { state: store.AppState }) {
   return (
     <section className="session">
       <h1 className="sr-only">{t("study")}</h1>
-      {/* The bar and the deck options float at the top while the page scrolls. */}
-      <div className="session-top">
-        <StudyBar state={state} />
-        <StudyOptions state={state} />
-      </div>
+      {/* The bar floats at the top while the page scrolls. */}
+      <StudyBar state={state} />
       <ReviewCard state={state} />
       <KeyHints state={state} />
     </section>
@@ -69,70 +65,49 @@ function StudyBar(props: { state: store.AppState }) {
   const busy = state.study.kind === "checking";
   return (
     <div className="study-bar">
-      <IconButton action="end-study" label={t("backToToday")}>
-        <ChevronLeft size={19} />
-      </IconButton>
+      <div className="study-bar-row">
+        <IconButton action="end-study" label={t("backToToday")}>
+          <ChevronLeft size={19} />
+        </IconButton>
+        <StudyOptions state={state} title />
+        <div
+          className="answer-format"
+          role="group"
+          aria-label={t("answerFormat")}
+        >
+          {formatButton(state, busy, "reveal", "formatCards")}
+          {formatButton(state, busy, "typed", "formatWriting")}
+          {formatButton(state, busy, "choice", "formatChoice")}
+        </div>
+        <span className="session-count">
+          <strong>{state.completed}</strong>/{state.sessionTotal}
+        </span>
+      </div>
       <progress
         className="session-progress"
         aria-label={t("sessionProgress")}
         value={state.completed}
         max={Math.max(1, state.sessionTotal)}
       />
-      <span className="session-count">
-        <strong>{state.completed}</strong>/{state.sessionTotal}
-      </span>
-      <div
-        className="answer-format"
-        role="group"
-        aria-label={t("answerFormat")}
-      >
-        <Button
-          action="answer-mode"
-          value="reveal"
-          pressed={state.answerMode === "reveal"}
-          disabled={busy}
-        >
-          {t("formatCards")}
-        </Button>
-        <Button
-          action="answer-mode"
-          value="typed"
-          pressed={state.answerMode === "typed"}
-          disabled={busy}
-        >
-          {t("formatWriting")}
-        </Button>
-        <Button
-          action="answer-mode"
-          value="choice"
-          pressed={state.answerMode === "choice"}
-          disabled={busy}
-        >
-          {t("formatChoice")}
-        </Button>
-      </div>
-      <SessionTimer startedAt={state.studyStartedAt} />
     </div>
   );
 }
-function SessionTimer(props: { startedAt: number }) {
-  const [now, setNow] = useState(Date.now);
-  useEffect(startClock.bind(null, setNow), []);
-  const seconds = Math.max(0, Math.floor((now - props.startedAt) / 1000));
-  const text = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+function formatButton(
+  state: store.AppState,
+  busy: boolean,
+  mode: store.AppState["answerMode"],
+  label: CopyKey,
+) {
   return (
-    <span className="session-timer" role="timer" aria-label={t("sessionTime")}>
-      <Clock size={15} aria-hidden="true" />
-      {text}
-    </span>
+    <Button
+      action="answer-mode"
+      value={mode}
+      pressed={state.answerMode === mode}
+      disabled={busy}
+    >
+      {t(label)}
+    </Button>
   );
-}
-function startClock(setNow: Dispatch<SetStateAction<number>>) {
-  const timer = window.setInterval(tick.bind(null, setNow), 1000);
-  return window.clearInterval.bind(window, timer);
-}
-function tick(setNow: Dispatch<SetStateAction<number>>): void {
-  setNow(Date.now());
 }
 
 function ReviewCard(props: { state: store.AppState }) {

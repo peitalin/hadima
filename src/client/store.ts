@@ -133,7 +133,6 @@ export interface AppState extends StudyPreferences {
   page: Page;
   // The Today page shows the session summary until the learner starts it.
   studying: boolean;
-  studyStartedAt: number;
   // The deck open in the library. Null shows every collection.
   libraryDeck: DeckId | null;
   // page, studying and libraryDeck always mirror the active tab.
@@ -184,7 +183,6 @@ let state: AppState = {
   collection: { kind: "loading" },
   page: "study",
   studying: false,
-  studyStartedAt: 0,
   libraryDeck: null,
   tabs: [firstTab],
   activeTab: firstTab.id,
@@ -1168,7 +1166,7 @@ async function loadPageData(page: Page): Promise<void> {
 }
 export function startStudying(): void {
   if (state.studying) return;
-  update({ studying: true, studyStartedAt: Date.now() });
+  update({ studying: true });
   requestAnimationFrame(focusAnswer);
   pronounceNewCard();
 }
@@ -1869,7 +1867,6 @@ async function openCard(value: string): Promise<void> {
   update({
     page: "study",
     studying: true,
-    studyStartedAt: Date.now(),
     selectedDeck: item.card.deckId,
     category: null,
     queue: [item],
