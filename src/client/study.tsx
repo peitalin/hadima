@@ -10,11 +10,12 @@ import {
 import {
   ArrowRight,
   Check,
-  ChevronDown,
   ChevronLeft,
   CircleHelp,
   LoaderCircle,
+  Minus,
   Pause,
+  Plus,
   Star,
   Type,
   Volume2,
@@ -43,6 +44,7 @@ import { t } from "./i18n";
 import * as store from "./store";
 import { StudyOptions } from "./study-options";
 import { Button, IconButton } from "./ui/button";
+import { Select } from "./ui/select";
 
 export function StudySession(props: { state: store.AppState }) {
   const state = props.state;
@@ -158,7 +160,7 @@ function ReviewCard(props: { state: store.AppState }) {
                       state={state}
                       large
                     />
-                    <SpeedButton state={state} />
+                    <SpeedControl state={state} />
                   </div>
                   <span className="sound-wave" aria-hidden="true">
                     ▂ ▅ ▃ ▇ ▄ ▆ ▃ ▅ ▂
@@ -383,6 +385,8 @@ function KeyHints(props: { state: store.AppState }) {
         <>
           <span className="key-hint-gap" />
           <kbd>↵</kbd> {t("playAudio")}
+          <span className="key-hint-gap" />
+          <kbd>&lt;</kbd> <kbd>&gt;</kbd> {t("speed")}
         </>
       )}
     </p>
@@ -426,17 +430,32 @@ function CardTools(props: { state: store.AppState; card: Card }) {
   );
 }
 // The speed applies to every recording and to the device's voice. It sits
-// beside the prompt's play button.
-function SpeedButton(props: { state: store.AppState }) {
+// beside the prompt's play button. The < and > keys step it too.
+function SpeedControl(props: { state: store.AppState }) {
+  const speed = props.state.speed;
   return (
-    <Button
-      action="playback-speed"
-      className="speed-button"
-      label={t("playbackSpeed")}
+    <span
+      className="speed-control"
+      role="group"
+      aria-label={t("playbackSpeed")}
       title={t("speakingSpeed")}
     >
-      {props.state.speed}×
-    </Button>
+      <Button
+        action="speed-down"
+        label={t("slower")}
+        disabled={speed === store.playbackSpeeds[0]}
+      >
+        <Minus size={15} aria-hidden="true" />
+      </Button>
+      <output className="speed-value">{speed}×</output>
+      <Button
+        action="speed-up"
+        label={t("faster")}
+        disabled={speed === store.playbackSpeeds.at(-1)}
+      >
+        <Plus size={15} aria-hidden="true" />
+      </Button>
+    </span>
   );
 }
 
@@ -553,7 +572,7 @@ function PromptAudio(props: { state: store.AppState; card: Card }) {
       ) : (
         recordings.map(promptAudioButton.bind(null, props.state))
       )}
-      <SpeedButton state={props.state} />
+      <SpeedControl state={props.state} />
     </span>
   );
 }
@@ -744,20 +763,17 @@ function FeedbackView(props: {
         <details className="assessment-correction">
           <summary>{t("correctAssessment")}</summary>
           <label htmlFor="assessment">{t("assessment")}</label>
-          <div className="select-control">
-            <select
-              onChange={handleChange}
-              id="assessment"
-              name="assessment"
-              value={store.effectiveOutcome(feedback) ?? "correct"}
-            >
-              <option value="correct">{t("correctLabel")}</option>
-              <option value="minor_issue">{t("minorLabel")}</option>
-              <option value="partially_correct">{t("partialLabel")}</option>
-              <option value="incorrect">{t("incorrectLabel")}</option>
-            </select>
-            <ChevronDown size={16} aria-hidden="true" />
-          </div>
+          <Select
+            id="assessment"
+            value={store.effectiveOutcome(feedback) ?? "correct"}
+            onValueChange={store.correctAssessment}
+            options={[
+              { value: "correct", label: t("correctLabel") },
+              { value: "minor_issue", label: t("minorLabel") },
+              { value: "partially_correct", label: t("partialLabel") },
+              { value: "incorrect", label: t("incorrectLabel") },
+            ]}
+          />
           <p className="small">{t("ratingMismatch")}</p>
         </details>
       )}
@@ -876,6 +892,21 @@ function sessionKey(event: KeyboardEvent): void {
   )
     return;
   const target = event.target;
+  const state = store.getState();
+  if (!state.studying || state.page !== "study") return;
+  // The speed keys work with the focus on a button too, as after a click on
+  // the speed control. They stay out of text fields and dialogs.
+  if (
+    (event.key === "<" || event.key === ">") &&
+    !(
+      target instanceof Element &&
+      target.closest("input, textarea, select, [role=dialog], dialog")
+    )
+  ) {
+    event.preventDefault();
+    store.stepSpeed(event.key === "<" ? -1 : 1);
+    return;
+  }
   if (
     target instanceof Element &&
     target.closest(
@@ -883,8 +914,6 @@ function sessionKey(event: KeyboardEvent): void {
     )
   )
     return;
-  const state = store.getState();
-  if (!state.studying || state.page !== "study") return;
   let button: HTMLButtonElement | null = null;
   if (
     event.key === "Enter" &&

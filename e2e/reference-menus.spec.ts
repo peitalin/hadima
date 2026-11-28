@@ -114,7 +114,8 @@ async function menus(
   }
   await page.goto("/");
   await page.locator(".study-options-trigger").click();
-  await page.locator("#collection").selectOption(parent.id);
+  await page.locator("#collection").click();
+  await page.locator(`[role="option"][data-value="${parent.id}"]`).click();
   await page.locator(".apply-study-options").click();
   await page.locator(".study-options-trigger").click();
   await page.locator('input[name="study-mode"][value="all"]').check();

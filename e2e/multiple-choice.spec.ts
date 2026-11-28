@@ -66,7 +66,8 @@ async function reviewChoices(
   ).toBeTruthy();
   await page.goto("/");
   await page.locator(".study-options-trigger").click();
-  await page.locator("#collection").selectOption("choice-review");
+  await page.locator("#collection").click();
+  await page.locator('[role="option"][data-value="choice-review"]').click();
   await page.locator(".apply-study-options").click();
   await page.locator(".study-options-trigger").click();
   await page.locator('input[name="study-mode"][value="all"]').check();

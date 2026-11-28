@@ -9,7 +9,7 @@ import {
   type RefObject,
   type SetStateAction,
 } from "react";
-import { ChevronDown, Cloud, LoaderCircle } from "lucide-react";
+import { Cloud, LoaderCircle } from "lucide-react";
 import { keyTime } from "../domain/dates";
 import {
   assertNever,
@@ -19,9 +19,9 @@ import {
 } from "../domain/model";
 import type { CopyKey } from "./copy";
 import { matchesDeck, shortDeckTitle } from "./decks";
-import { handleChange } from "./events";
 import { counted, format, t } from "./i18n";
 import * as store from "./store";
+import { Select, type SelectOption } from "./ui/select";
 import { Button } from "./ui/button";
 
 // Progress shows four questions over time: how often you study (Activity),
@@ -82,43 +82,33 @@ export function Progress(props: { state: store.AppState }) {
 function rootDeck(deck: Deck): boolean {
   return deck.parent.kind === "root";
 }
-function deckOption(deck: Deck) {
-  return (
-    <option key={deck.id} value={deck.id}>
-      {deck.title}
-    </option>
-  );
+function deckOption(deck: Deck): SelectOption {
+  return { value: deck.id, label: deck.title };
 }
 // The deck filter and the range are two pills of the same height, each with
-// its label inside. A transparent select covers the deck pill, so a click
-// anywhere on it opens the native list.
+// its label inside. The whole deck pill is the trigger of its list.
 function Controls(props: {
   deck: DeckId | null;
   range: Range;
   setRange: Setter<Range>;
 }) {
   const decks = store.snapshot().decks.filter(rootDeck);
-  const chosen = decks.find(matchesDeck.bind(null, props.deck));
   return (
     <div className="progress-controls">
-      <div className="progress-filter">
-        <label htmlFor="progress-deck" className="progress-filter-label">
-          {t("progressDecks")}
-        </label>
-        <span className="progress-filter-value" aria-hidden="true">
-          {chosen?.title ?? t("allDecks")}
-        </span>
-        <ChevronDown size={15} aria-hidden="true" />
-        <select
-          id="progress-deck"
-          name="progress-deck"
-          value={props.deck ?? ""}
-          onChange={handleChange}
-        >
-          <option value="">{t("allDecks")}</option>
-          {decks.map(deckOption)}
-        </select>
-      </div>
+      <Select
+        id="progress-deck"
+        className="progress-filter"
+        label={t("progressDecks")}
+        lead={
+          <span className="progress-filter-label">{t("progressDecks")}</span>
+        }
+        value={props.deck ?? ""}
+        onValueChange={store.selectProgressDeck}
+        options={[
+          { value: "", label: t("allDecks") },
+          ...decks.map(deckOption),
+        ]}
+      />
       <div className="progress-filter progress-range">
         <span id="progress-range" className="progress-filter-label">
           {t("weeklyCharts")}

@@ -2,14 +2,14 @@ import {
   useRef,
   useState,
   type ChangeEvent,
+  type KeyboardEvent,
   type Dispatch,
   type FormEvent,
   type RefObject,
-  type SelectHTMLAttributes,
   type SetStateAction,
 } from "react";
 import { Popover } from "@base-ui/react/popover";
-import { Check, ChevronDown, SlidersHorizontal } from "lucide-react";
+import { Check, ChevronDown, Search, SlidersHorizontal } from "lucide-react";
 import { categories, deckCollection } from "../domain/categories";
 import {
   assertNever,
@@ -22,6 +22,7 @@ import {
 import type { CopyKey } from "./copy";
 import { t } from "./i18n";
 import * as store from "./store";
+import { Select, type SelectOption } from "./ui/select";
 
 export function selectedDeckTitle(state: store.AppState): string {
   if (state.collection.kind !== "ready" || state.selectedDeck === null)
@@ -111,9 +112,9 @@ export function StudyOptions(props: {
 }
 function changeOptionsDeck(
   setDeck: Dispatch<SetStateAction<DeckId | null>>,
-  event: ChangeEvent<HTMLSelectElement>,
+  value: string,
 ): void {
-  setDeck(event.target.value ? deckIdSchema.parse(event.target.value) : null);
+  setDeck(value ? deckIdSchema.parse(value) : null);
 }
 async function submitStudyOptions(
   actions: RefObject<Popover.Root.Actions | null>,
@@ -178,11 +179,12 @@ function StudyOptionsForm(props: {
               id="collection"
               name="collection"
               value={collection?.root.id ?? ""}
-              onChange={changeOptionsDeck.bind(null, setDeck)}
-            >
-              <option value="">{t("allCollections")}</option>
-              {snapshot.decks.filter(rootDeck).map(collectionOption)}
-            </StudySelect>
+              onValueChange={changeOptionsDeck.bind(null, setDeck)}
+              options={[
+                { value: "", label: t("allCollections") },
+                ...snapshot.decks.filter(rootDeck).map(collectionOption),
+              ]}
+            />
             {/* The Apply button sends this value. A deck row sends its own. */}
             <input type="hidden" id="deck" name="deck" value={deck ?? ""} />
             <StudySelect
@@ -193,10 +195,11 @@ function StudyOptionsForm(props: {
               defaultValue={
                 deck === state.selectedDeck ? (state.category ?? "") : ""
               }
-            >
-              <option value="">{t("allCategories")}</option>
-              {items.map(categoryOption)}
-            </StudySelect>
+              options={[
+                { value: "", label: t("allCategories") },
+                ...items.map(categoryOption),
+              ]}
+            />
             <label className="shuffle-option">
               <span>{t("shuffleCards")}</span>
               <input
@@ -210,51 +213,38 @@ function StudyOptionsForm(props: {
               {t("applySession")}
             </button>
           </div>
-          {collection && (
-            <DeckList
-              snapshot={snapshot}
-              collection={collection}
-              applied={state.selectedDeck}
-            />
-          )}
+          <DeckList
+            key={collection?.root.id ?? "all"}
+            snapshot={snapshot}
+            collection={collection}
+            applied={state.selectedDeck}
+          />
         </div>
       </fieldset>
     </form>
   );
 }
-function categoryOption(label: string) {
-  return (
-    <option key={label} value={label}>
-      {label}
-    </option>
-  );
+function categoryOption(label: string): SelectOption {
+  return { value: label, label };
 }
 function rootDeck(deck: Deck): boolean {
   return deck.parent.kind === "root";
 }
-function collectionOption(deck: Deck) {
-  return (
-    <option key={deck.id} value={deck.id}>
-      {deck.title}
-    </option>
-  );
+function collectionOption(deck: Deck): SelectOption {
+  return { value: deck.id, label: deck.title };
 }
 function childOf(parent: DeckId, deck: Deck): boolean {
   return deck.parent.kind === "child" && deck.parent.deckId === parent;
 }
 function StudySelect({
   label,
-  children,
   ...props
-}: SelectHTMLAttributes<HTMLSelectElement> & { label: string; id: string }) {
+}: Parameters<typeof Select>[0] & { label: string }) {
   return (
-    <label className="study-option-field" htmlFor={props.id}>
-      <span>{label}</span>
-      <div className="select-control">
-        <select {...props}>{children}</select>
-        <ChevronDown size={14} aria-hidden="true" />
-      </div>
-    </label>
+    <div className="study-option-field">
+      <label htmlFor={props.id}>{label}</label>
+      <Select {...props} />
+    </div>
   );
 }
 // Reviews that are due now, for each deck that holds them.
@@ -286,7 +276,7 @@ function deckRow(
         type="submit"
         name="deck"
         value={id}
-        className="deck-row"
+        className="deck-option"
         aria-current={current ? "true" : undefined}
       >
         <span>{title}</span>
@@ -307,22 +297,73 @@ function childDeckRow(
 ) {
   return deckRow(applied, due, deck.id, deck.title);
 }
+// The decks of the collection, or the decks of every collection when none
+// is chosen. A search field filters the rows by title.
 function DeckList(props: {
   snapshot: Snapshot;
-  collection: { root: Deck; decks: Deck[] };
+  collection: { root: Deck; decks: Deck[] } | null;
   applied: DeckId | null;
 }) {
-  const root = props.collection.root.id;
+  const [query, setQuery] = useState("");
   const due = dueCounts(props.snapshot);
+  const decks = props.collection
+    ? props.collection.decks.filter(
+        childOf.bind(null, props.collection.root.id),
+      )
+    : everyDeck(props.snapshot);
+  const needle = query.trim().toLocaleLowerCase();
+  const matches = decks.filter(titleHas.bind(null, needle));
   return (
     <div className="deck-column">
-      <span id="deck-list-label">{t("deck")}</span>
-      <ul className="deck-list" aria-labelledby="deck-list-label">
-        {deckRow(props.applied, null, root, t("allDecks"))}
-        {props.collection.decks
-          .filter(childOf.bind(null, root))
-          .map(childDeckRow.bind(null, props.applied, due))}
+      <label htmlFor="deck-search-field">{t("deck")}</label>
+      <div className="deck-search-field">
+        <Search size={14} aria-hidden="true" />
+        <input
+          id="deck-search-field"
+          type="search"
+          autoComplete="off"
+          placeholder={t("searchDeckList")}
+          value={query}
+          onChange={changeQuery.bind(null, setQuery)}
+          onKeyDown={chooseFirstDeck}
+        />
+      </div>
+      <ul className="deck-list" aria-label={t("deck")}>
+        {props.collection &&
+          !needle &&
+          deckRow(props.applied, null, props.collection.root.id, t("allDecks"))}
+        {matches.map(childDeckRow.bind(null, props.applied, due))}
+        {matches.length === 0 && (
+          <li className="deck-list-empty">{t("noDeckMatches")}</li>
+        )}
       </ul>
     </div>
   );
+}
+function everyDeck(snapshot: Snapshot): Deck[] {
+  const all: Deck[] = [];
+  for (const root of snapshot.decks.filter(rootDeck)) {
+    const collection = deckCollection(snapshot.decks, snapshot.cards, root.id);
+    if (collection) all.push(...collection.decks);
+  }
+  return all;
+}
+function titleHas(needle: string, deck: Deck): boolean {
+  return deck.title.toLocaleLowerCase().includes(needle);
+}
+function changeQuery(
+  setQuery: Dispatch<SetStateAction<string>>,
+  event: ChangeEvent<HTMLInputElement>,
+): void {
+  setQuery(event.target.value);
+}
+// Enter in the search field chooses the first deck in the list. Without this,
+// the form would send the Apply button.
+function chooseFirstDeck(event: KeyboardEvent<HTMLInputElement>): void {
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  event.currentTarget
+    .closest(".deck-column")
+    ?.querySelector<HTMLButtonElement>(".deck-option")
+    ?.click();
 }

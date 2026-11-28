@@ -237,7 +237,8 @@ async function reviewInterface(
     .poll(completedReviews.bind(null, request))
     .toBe(reviewsBefore + 2);
   await page.locator(".study-options-trigger").click();
-  await page.locator("#collection").selectOption("interface-review");
+  await page.locator("#collection").click();
+  await page.locator('[role="option"][data-value="interface-review"]').click();
   await page.locator('input[name="study-mode"][value="hard"]').check();
   await page.locator(".apply-study-options").click();
   await expect(page.locator(".prompt rt")).toHaveText(["すこ", "はな"]);

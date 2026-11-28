@@ -56,10 +56,14 @@ const studyOptionsSchema = z.object({
   studyMode: studyModeSchema,
   shuffle: z.boolean(),
 });
+// The speeds from slowest to fastest. A step moves to the neighbour.
+export const playbackSpeeds = [0.6, 0.8, 1, 1.25, 1.5] as const;
 export const playbackSpeedSchema = z.union([
   z.literal(0.6),
   z.literal(0.8),
   z.literal(1),
+  z.literal(1.25),
+  z.literal(1.5),
 ]);
 type PlaybackSpeed = z.infer<typeof playbackSpeedSchema>;
 function normalizeSavedSpeed(value: unknown): unknown {
@@ -1208,8 +1212,10 @@ export async function studyDeck(id: DeckId | null): Promise<void> {
   await navigate("study");
   startStudying();
 }
-function cycleSpeed(): void {
-  setPlaybackSpeed(state.speed === 1 ? 0.8 : state.speed === 0.8 ? 0.6 : 1);
+// Moves the speed one step slower (-1) or faster (1), and stops at the ends.
+export function stepSpeed(direction: -1 | 1): void {
+  const next = playbackSpeeds[playbackSpeeds.indexOf(state.speed) + direction];
+  if (next !== undefined) setPlaybackSpeed(next);
 }
 export async function loadStats(): Promise<void> {
   const generation = ++statsGeneration;
@@ -1651,8 +1657,11 @@ export async function action(name: string, value: string): Promise<void> {
     case "end-study":
       stopStudying();
       return;
-    case "playback-speed":
-      cycleSpeed();
+    case "speed-down":
+      stepSpeed(-1);
+      return;
+    case "speed-up":
+      stepSpeed(1);
       return;
     case "import":
       update({ importOpen: true });

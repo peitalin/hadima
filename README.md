@@ -163,7 +163,7 @@ The app pins `ts-fsrs@5.4.2`, its default parameters, learning steps, and a 90% 
 Review records preserve the card content, previous state, resulting state, rating, and scheduler configuration ID.
 The SDK adapter supplies its required `elapsed_days` field. This deprecated field does not enter the domain or database.
 
-Japanese and English recordings play on request. The speed button beside the play button cycles 1×, 0.8×, and 0.6×.
+Japanese and English recordings play on request. The speed control beside the play button has a slower and a faster button. The steps are 0.6×, 0.8×, 1×, 1.25×, and 1.5×. The `<` and `>` keys step the speed too.
 Listening cards hide the transcript until you reveal the answer.
 The interface supports English and French. Each card declares its own prompt and answer languages.
 

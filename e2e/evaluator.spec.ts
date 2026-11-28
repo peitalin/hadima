@@ -198,7 +198,8 @@ async function evaluatorAcceptance(
     page.locator("[data-action=rating][data-value=good]"),
   ).toBeDisabled();
   await page.getByText("Correct this assessment", { exact: true }).click();
-  await page.locator("#assessment").selectOption("correct");
+  await page.locator("#assessment").click();
+  await page.locator('[role="option"][data-value="correct"]').click();
   await expect(page.locator(".pose-success")).toHaveCSS("opacity", "1");
   await expect(page.locator(".pose-success")).not.toHaveCSS(
     "transform",
