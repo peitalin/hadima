@@ -216,3 +216,18 @@ The API Worker is version `cdc07d6d`. The production build contains no local API
 address.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Select lists, deck search, and speed steps — 2026-11-28
+
+Deployed `35fbfc9`. Collection, Category, the assessment correction, and the
+Progress deck filter use the app's own select list. The deck list in the study
+options has a search field. The speed control has a slower and a faster button,
+the steps 0.6×, 0.8×, 1×, 1.25×, and 1.5×, and the `<` and `>` keys. The frontend
+Worker is version `3a665e9c`. The API Worker is version `7a58bbbf`. The production
+build contains no local API address.
+
+This deploy also fixes a fault from the study bar deploy `cd556c8`. The deck list
+rows shared the class name `deck-row` with the sidebar rows, which pushed the
+sidebar lessons to the right. The deck list rows now use `deck-option`.
+
+All six end-to-end tests passed. The typecheck passed.
