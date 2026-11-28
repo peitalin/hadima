@@ -205,3 +205,14 @@ scales. The frontend Worker is version `f2ba5121`. The API Worker is version
 `526e4bee`. The production build contains no local API address.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Wide study options — 2026-11-28
+
+Deployed `4883069`. The study options panel hangs from the study bar at the full
+width of the bar. Practice is one row. Collection, Category, Shuffle, and Apply
+are in the left column, and the decks of the collection are in the right column.
+On a phone the panel uses one column. The frontend Worker is version `b0b53153`.
+The API Worker is version `cdc07d6d`. The production build contains no local API
+address.
+
+All six end-to-end tests passed. The typecheck passed.
