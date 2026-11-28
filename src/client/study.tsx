@@ -63,13 +63,14 @@ export function StudySession(props: { state: store.AppState }) {
 function StudyBar(props: { state: store.AppState }) {
   const state = props.state;
   const busy = state.study.kind === "checking";
+  const bar = useRef<HTMLDivElement | null>(null);
   return (
-    <div className="study-bar">
+    <div className="study-bar" ref={bar}>
       <div className="study-bar-row">
         <IconButton action="end-study" label={t("backToToday")}>
           <ChevronLeft size={19} />
         </IconButton>
-        <StudyOptions state={state} title />
+        <StudyOptions state={state} bar={bar} />
         <div
           className="answer-format"
           role="group"

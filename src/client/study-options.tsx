@@ -56,10 +56,11 @@ const practiceModes: StudyMode[] = [
 ];
 
 // One trigger opens the study options: under "Start studying" on Today, and
-// as the title of the bar during a session, where it shows no icon.
+// as the title of the bar during a session. There it shows no icon, and its
+// panel hangs from the bar at the full width of the bar.
 export function StudyOptions(props: {
   state: store.AppState;
-  title?: boolean;
+  bar?: RefObject<HTMLDivElement | null>;
 }) {
   const actions = useRef<Popover.Root.Actions | null>(null);
   const state = props.state;
@@ -70,7 +71,7 @@ export function StudyOptions(props: {
         aria-label={`${t("studyOptions")}: ${selectedDeckTitle(state)}`}
         disabled={state.study.kind === "checking"}
       >
-        {!props.title && <SlidersHorizontal size={15} aria-hidden="true" />}
+        {!props.bar && <SlidersHorizontal size={15} aria-hidden="true" />}
         <strong>{selectedDeckTitle(state)}</strong>
         {state.category && (
           <>
@@ -86,12 +87,17 @@ export function StudyOptions(props: {
         <Popover.Positioner
           className="study-options-positioner"
           sideOffset={10}
-          align={props.title ? "start" : "center"}
+          anchor={props.bar}
+          align="center"
           collisionPadding={12}
           // The popup stays under its trigger and scrolls when it is too tall.
           collisionAvoidance={{ side: "none", align: "shift" }}
         >
-          <Popover.Popup className="study-options-popup">
+          <Popover.Popup
+            className={
+              props.bar ? "study-options-popup bar-wide" : "study-options-popup"
+            }
+          >
             <div className="study-options-heading">
               <Popover.Title>{t("studyOptions")}</Popover.Title>
               <span>{t("personalPractice")}</span>
@@ -153,6 +159,8 @@ function StudyOptionsForm(props: {
     deck,
   );
   const busy = state.study.kind === "checking";
+  const snapshot = store.snapshot();
+  const collection = deckCollection(snapshot.decks, snapshot.cards, deck);
   return (
     <form onSubmit={submitStudyOptions.bind(null, props.actions)}>
       <fieldset className="study-options-fields" disabled={busy}>
@@ -162,35 +170,54 @@ function StudyOptionsForm(props: {
             {practiceModes.map(practiceOption.bind(null, state.studyMode))}
           </div>
         </fieldset>
-        <CollectionNavigation
-          selected={deck}
-          applied={state.selectedDeck}
-          setDeck={setDeck}
-        />
-        <StudySelect
-          key={deck ?? "all"}
-          label={t("category")}
-          id="category"
-          name="category"
-          defaultValue={
-            deck === state.selectedDeck ? (state.category ?? "") : ""
-          }
-        >
-          <option value="">{t("allCategories")}</option>
-          {items.map(categoryOption)}
-        </StudySelect>
-        <label className="shuffle-option">
-          <span>{t("shuffleCards")}</span>
-          <input
-            type="checkbox"
-            name="shuffle"
-            role="switch"
-            defaultChecked={state.shuffle}
-          />
-        </label>
-        <button type="submit" className="primary apply-study-options">
-          {t("applySession")}
-        </button>
+        {/* The settings stay on the left, and the decks get the right. */}
+        <div className="study-options-columns">
+          <div>
+            <StudySelect
+              label={t("collectionLabel")}
+              id="collection"
+              name="collection"
+              value={collection?.root.id ?? ""}
+              onChange={changeOptionsDeck.bind(null, setDeck)}
+            >
+              <option value="">{t("allCollections")}</option>
+              {snapshot.decks.filter(rootDeck).map(collectionOption)}
+            </StudySelect>
+            {/* The Apply button sends this value. A deck row sends its own. */}
+            <input type="hidden" id="deck" name="deck" value={deck ?? ""} />
+            <StudySelect
+              key={deck ?? "all"}
+              label={t("category")}
+              id="category"
+              name="category"
+              defaultValue={
+                deck === state.selectedDeck ? (state.category ?? "") : ""
+              }
+            >
+              <option value="">{t("allCategories")}</option>
+              {items.map(categoryOption)}
+            </StudySelect>
+            <label className="shuffle-option">
+              <span>{t("shuffleCards")}</span>
+              <input
+                type="checkbox"
+                name="shuffle"
+                role="switch"
+                defaultChecked={state.shuffle}
+              />
+            </label>
+            <button type="submit" className="primary apply-study-options">
+              {t("applySession")}
+            </button>
+          </div>
+          {collection && (
+            <DeckList
+              snapshot={snapshot}
+              collection={collection}
+              applied={state.selectedDeck}
+            />
+          )}
+        </div>
       </fieldset>
     </form>
   );
@@ -280,43 +307,22 @@ function childDeckRow(
 ) {
   return deckRow(applied, due, deck.id, deck.title);
 }
-function CollectionNavigation({
-  selected,
-  applied,
-  setDeck,
-}: {
-  selected: DeckId | null;
+function DeckList(props: {
+  snapshot: Snapshot;
+  collection: { root: Deck; decks: Deck[] };
   applied: DeckId | null;
-  setDeck: Dispatch<SetStateAction<DeckId | null>>;
 }) {
-  const snapshot = store.snapshot();
-  const collection = deckCollection(snapshot.decks, snapshot.cards, selected);
-  const due = dueCounts(snapshot);
+  const root = props.collection.root.id;
+  const due = dueCounts(props.snapshot);
   return (
-    <>
-      <StudySelect
-        label={t("collectionLabel")}
-        id="collection"
-        name="collection"
-        value={collection?.root.id ?? ""}
-        onChange={changeOptionsDeck.bind(null, setDeck)}
-      >
-        <option value="">{t("allCollections")}</option>
-        {snapshot.decks.filter(rootDeck).map(collectionOption)}
-      </StudySelect>
-      {/* The Apply button sends this value. A deck row sends its own. */}
-      <input type="hidden" id="deck" name="deck" value={selected ?? ""} />
-      {collection && (
-        <div className="study-option-field">
-          <span id="deck-list-label">{t("deck")}</span>
-          <ul className="deck-list" aria-labelledby="deck-list-label">
-            {deckRow(applied, null, collection.root.id, t("allDecks"))}
-            {collection.decks
-              .filter(childOf.bind(null, collection.root.id))
-              .map(childDeckRow.bind(null, applied, due))}
-          </ul>
-        </div>
-      )}
-    </>
+    <div className="deck-column">
+      <span id="deck-list-label">{t("deck")}</span>
+      <ul className="deck-list" aria-labelledby="deck-list-label">
+        {deckRow(props.applied, null, root, t("allDecks"))}
+        {props.collection.decks
+          .filter(childOf.bind(null, root))
+          .map(childDeckRow.bind(null, props.applied, due))}
+      </ul>
+    </div>
   );
 }
