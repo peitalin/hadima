@@ -194,3 +194,14 @@ does not run them again, and production data does not change. A new database no
 longer gets orphan lesson decks.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## One study bar and Radix chart accents — 2026-11-28
+
+Deployed `cd556c8`. The study screen has one bar: back, the deck name, the answer
+format, and the count, over a thin line of progress. The deck name opens the study
+options, where a deck row selects and applies in one click. The session timer is
+removed. The Blue, Teal, Violet, Rose, and Amber chart accents use the Radix
+scales. The frontend Worker is version `f2ba5121`. The API Worker is version
+`526e4bee`. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed.
