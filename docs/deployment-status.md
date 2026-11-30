@@ -247,3 +247,15 @@ is version `5cf71b0b`. The production build contains no local API address.
 
 All six end-to-end tests passed. The typecheck passed. The production backup is
 `output/deploy/pre-genki-1.sql`.
+
+## Genki I recordings — 2026-11-30
+
+Deployed `042dc67`. Added Aoede and Charon recordings for the 241 new Genki I
+prompt readings: 482 MP3 files, uploaded as frontend assets. Every Japanese
+prompt in the collection now has a recording in both voices. A full-width slash
+in a reading is now a pause, like an ASCII slash. A Japanese prompt without a
+cached recording now uses the device voice instead of showing an error. The
+frontend Worker is version `ef06b8da`. The API Worker is version `ccaf9872`.
+Production served sample recordings, including `〜度`, as valid MP3.
+
+All six end-to-end tests passed. The typecheck passed.
