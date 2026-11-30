@@ -26,7 +26,6 @@ import type { Deck, DeckId, Snapshot } from "../domain/model";
 import { openDeckSearch } from "./deck-search";
 import {
   childDecks,
-  deckAncestors,
   deckCounts,
   shortDeckTitle,
   type DeckCounts,
@@ -163,9 +162,8 @@ function DeckTree(props: { state: store.AppState; snapshot: Snapshot }) {
     ),
     [snapshot],
   );
-  const [open, setOpen] = useState(
-    initialOpen.bind(null, snapshot.decks, props.state),
-  );
+  // Every collection starts closed. The learner opens the ones they want.
+  const [open, setOpen] = useState<Set<DeckId>>(emptySet);
   const roots = childDecks(snapshot.decks, null);
   const tree: TreeProps = {
     state: props.state,
@@ -199,9 +197,8 @@ function DeckTree(props: { state: store.AppState; snapshot: Snapshot }) {
     </section>
   );
 }
-function initialOpen(decks: Deck[], state: store.AppState): Set<DeckId> {
-  const focus = state.libraryDeck ?? state.selectedDeck;
-  return new Set([...deckAncestors(decks, focus), ...(focus ? [focus] : [])]);
+function emptySet(): Set<DeckId> {
+  return new Set();
 }
 function toggleDeck(
   setOpen: Dispatch<SetStateAction<Set<DeckId>>>,
@@ -236,7 +233,7 @@ function deckRow(tree: TreeProps, depth: number, deck: Deck) {
             aria-label={`${t("expandDeck")}: ${deck.title}`}
             onClick={toggleDeck.bind(null, tree.setOpen, deck.id)}
           >
-            <ChevronRight size={13} aria-hidden="true" />
+            <ChevronRight size={16} aria-hidden="true" />
           </button>
         ) : (
           <span className="deck-caret" aria-hidden="true" />

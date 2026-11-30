@@ -337,8 +337,10 @@ rt {
   .deck-row .deck-caret:hover:not(:disabled) {
     background-color: transparent;
   }
+  /* The caret shows its own target inside the row hover. */
   .deck-row .deck-caret:hover:not(:disabled) {
     color: var(--text);
+    background-color: color-mix(in oklab, var(--text) 8%, transparent);
   }
   .deck-row:not(.active):hover {
     background-color: var(--hover);
@@ -769,12 +771,12 @@ rt {
 .deck-caret {
   display: grid;
   place-items: center;
-  flex: 0 0 22px;
-  width: 22px;
+  flex: 0 0 32px;
+  width: 32px;
   min-height: 36px;
   padding: 0;
-  margin-inline-end: -8px;
-  border-radius: 6px;
+  margin-inline-end: -4px;
+  border-radius: 8px;
   color: var(--muted);
 }
 .deck-caret svg {
