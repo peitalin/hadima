@@ -75,7 +75,7 @@ export function japaneseReading(card: Pick<Card, "front" | "back">): string {
     .replace(/3,800えん/g, "さんぜんはっぴゃくえん")
     .replace(/[_]{2,}/g, "、")
     .replace(/[~〜～*#]/g, "")
-    .replace(/\s*\/\s*/g, "。")
+    .replace(/\s*[/／]\s*/g, "。")
     .replace(/\s+/g, "")
     .trim();
   if (!text || /[\p{Script=Han}a-zA-Z]/u.test(text)) {

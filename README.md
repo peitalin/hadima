@@ -437,6 +437,7 @@ Authors should keep deck answers unambiguous; semantic synonyms are not inferred
 Japanese prompts use cached Google Chirp 3 HD MP3 recordings. Settings offers Aoede
 (default) and Charon. The selected voice stays in this browser after reload.
 Uploaded prompt recordings take precedence. Other languages use browser speech.
+A Japanese prompt without a cached recording also uses browser speech.
 
 To generate audio after changing the syllabus, save the authenticated `/api/sync`
 response to a local file, then run:

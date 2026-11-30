@@ -1930,18 +1930,27 @@ async function speak(
     id = `japanese-${card.id}`;
   }
   if (language === "ja") {
-    await playRecording(
-      `${id}-${state.japaneseVoice}`,
-      japaneseAudioPath(text, state.japaneseVoice),
-      automatic,
-    );
+    try {
+      await playRecording(
+        `${id}-${state.japaneseVoice}`,
+        japaneseAudioPath(text, state.japaneseVoice),
+        automatic,
+      );
+    } catch (error) {
+      // A card without a cached recording uses the device voice instead.
+      if (!("speechSynthesis" in window)) throw error;
+      speakText(text, "ja-JP");
+    }
     return;
   }
   if (!("speechSynthesis" in window))
     throw new api.ApiFailure("audio-failed", [], 0);
+  speakText(text, language === "fr" ? "fr-FR" : "en-US");
+}
+function speakText(text: string, lang: string): void {
   stopAudio();
   const utterance = new SpeechSynthesisUtterance(text.replace(/[*_#]/g, ""));
-  utterance.lang = language === "fr" ? "fr-FR" : "en-US";
+  utterance.lang = lang;
   utterance.rate = state.speed;
   window.speechSynthesis.speak(utterance);
 }
