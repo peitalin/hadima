@@ -231,3 +231,19 @@ rows shared the class name `deck-row` with the sidebar rows, which pushed the
 sidebar lessons to the right. The deck list rows now use `deck-option`.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Genki I Lessons 8 to 12 and a closed deck tree — 2026-11-30
+
+Deployed `187d17f`. Added the **Genki I** collection: three decks for each of
+Lessons 8 to 12 (Words 1, Words 2, and Grammar), with 415 cards. Each card has a
+reading and romaji. Applied `0009_genki_1_lessons_08_12.sql` to production D1.
+Production now contains 50 decks, 1,573 cards, and 1,573 progress records.
+Reviews remain at 380 and answer attempts at 341. The migration adds content
+only to a database that already has decks.
+
+The sidebar deck tree starts closed. The expand button is 32 px wide and shows
+its own hover target. The frontend Worker is version `49884fa5`. The API Worker
+is version `5cf71b0b`. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed. The production backup is
+`output/deploy/pre-genki-1.sql`.
