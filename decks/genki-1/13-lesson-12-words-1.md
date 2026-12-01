@@ -40,7 +40,7 @@ Throat
 ?
 Tooth
 **Reading:** は
-**Romaji:** wa
+**Romaji:** ha
 **Category:** Body and health
 
 <!-- card id="genki1-l12-infuruenza" kind="recognition" -->

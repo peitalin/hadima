@@ -58,21 +58,24 @@ I have something to take care of today. (explanation)
 **Romaji:** kyou wa youji ga arun desu.
 **Category:** 〜んです
 
-<!-- card id="genki1-l12-g-kippu-nakushita" kind="production" prompt_language="en" answer_language="ja" -->
-I lost my ticket. (explanation)
+<!-- card id="genki1-l12-d-kippu-nakushita" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: 切符をなくしました。
 ?
 切符をなくしたんです。
-**Reading:** きっぷをなくしたんです。
-**Romaji:** kippu o nakushitan desu.
+**Reading:** きっぷをなくしました。
+**Romaji:** kippu o nakushimashita.
 **Category:** 〜んです
+**Notes:** Answer: きっぷをなくしたんです。 · kippu o nakushitan desu.
+**Notes:** Short form + んです.
 
-<!-- card id="genki1-l12-g-doushite-kinchou" kind="production" prompt_language="en" answer_language="ja" -->
-Why are you nervous? (asking for an explanation)
+<!-- card id="genki1-l12-d-doushite-kinchou" kind="production" prompt_language="ja" answer_language="ja" -->
+Ask why, with んですか: どうして・緊張しています
 ?
 どうして緊張しているんですか。
-**Reading:** どうしてきんちょうしているんですか。
-**Romaji:** doushite kinchou shite irun desu ka.
+**Reading:** どうして・きんちょうしています
+**Romaji:** doushite / kinchou shite imasu
 **Category:** 〜んです
+**Notes:** Answer: どうしてきんちょうしているんですか。 · doushite kinchou shite irun desu ka.
 
 ## 〜すぎる
 
@@ -103,21 +106,25 @@ This town is too quiet.
 **Category:** 〜すぎる
 **Notes:** な-adjective: drop な.
 
-<!-- card id="genki1-l12-g-nomisugi" kind="production" prompt_language="en" answer_language="ja" -->
-I drank too much.
+<!-- card id="genki1-l12-d-nomisugi" kind="production" prompt_language="ja" answer_language="ja" -->
+Add すぎました: 飲みます
 ?
 飲みすぎました。
-**Reading:** のみすぎました。
-**Romaji:** nomisugimashita.
+**Reading:** のみます
+**Romaji:** nomimasu
 **Category:** 〜すぎる
+**Notes:** Answer: のみすぎました。 · nomisugimashita.
+**Notes:** Verb stem + すぎる.
 
-<!-- card id="genki1-l12-g-amasugi" kind="production" prompt_language="en" answer_language="ja" -->
-This cake is too sweet.
+<!-- card id="genki1-l12-d-amasugi" kind="production" prompt_language="ja" answer_language="ja" -->
+Add すぎます: このケーキは甘いです。
 ?
 このケーキは甘すぎます。
-**Reading:** このケーキはあますぎます。
-**Romaji:** kono keeki wa amasugimasu.
+**Reading:** このケーキはあまいです。
+**Romaji:** kono keeki wa amai desu.
 **Category:** 〜すぎる
+**Notes:** Answer: このケーキはあますぎます。 · kono keeki wa amasugimasu.
+**Notes:** い-adjective: drop い.
 
 ## 〜ほうがいいです
 
@@ -139,21 +146,25 @@ You had better not go out today.
 **Category:** 〜ほうがいいです
 **Notes:** Negative advice uses the present short negative.
 
-<!-- card id="genki1-l12-g-neta-hou" kind="production" prompt_language="en" answer_language="ja" -->
-You had better go to bed early.
+<!-- card id="genki1-l12-d-neta-hou" kind="production" prompt_language="ja" answer_language="ja" -->
+Give advice with ほうがいいですよ: 早く寝ます。
 ?
 早く寝たほうがいいですよ。
-**Reading:** はやくねたほうがいいですよ。
-**Romaji:** hayaku neta hou ga ii desu yo.
+**Reading:** はやくねます。
+**Romaji:** hayaku nemasu.
 **Category:** 〜ほうがいいです
+**Notes:** Answer: はやくねたほうがいいですよ。 · hayaku neta hou ga ii desu yo.
+**Notes:** Positive advice uses the past short form.
 
-<!-- card id="genki1-l12-g-shinpai-hou" kind="production" prompt_language="en" answer_language="ja" -->
-You had better not worry.
+<!-- card id="genki1-l12-d-shinpai-hou" kind="production" prompt_language="ja" answer_language="ja" -->
+Advise against it, with ほうがいいですよ: 心配します。
 ?
 心配しないほうがいいですよ。
-**Reading:** しんぱいしないほうがいいですよ。
-**Romaji:** shinpai shinai hou ga ii desu yo.
+**Reading:** しんぱいします。
+**Romaji:** shinpai shimasu.
 **Category:** 〜ほうがいいです
+**Notes:** Answer: しんぱいしないほうがいいですよ。 · shinpai shinai hou ga ii desu yo.
+**Notes:** Negative advice uses the present short negative.
 
 ## 〜ので
 
@@ -182,13 +193,15 @@ The bank is closed, because today is Sunday.
 **Category:** 〜ので
 **Notes:** A noun takes な before ので.
 
-<!-- card id="genki1-l12-g-nodo-node" kind="production" prompt_language="en" answer_language="ja" -->
-I will buy juice, because I am thirsty.
+<!-- card id="genki1-l12-d-nodo-node" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with ので: のどが渇きました。ジュースを買います。
 ?
 のどが渇いたので、ジュースを買います。
-**Reading:** のどがかわいたので、ジュースをかいます。
-**Romaji:** nodo ga kawaita node, juusu o kaimasu.
+**Reading:** のどがかわきました。ジュースをかいます。
+**Romaji:** nodo ga kawakimashita. juusu o kaimasu.
 **Category:** 〜ので
+**Notes:** Answer: のどがかわいたので、ジュースをかいます。 · nodo ga kawaita node, juusu o kaimasu.
+**Notes:** Use the short form before ので.
 
 ## 〜なければいけません
 
@@ -219,21 +232,25 @@ I had to get up at six o'clock yesterday.
 **Category:** 〜なければいけません
 **Notes:** いけませんでした makes “had to”.
 
-<!-- card id="genki1-l12-g-harau-nakereba" kind="production" prompt_language="en" answer_language="ja" -->
-I must pay.
+<!-- card id="genki1-l12-d-harau-nakereba" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it なければいけません: 払います。
 ?
 払わなければいけません。
-**Reading:** はらわなければいけません。
-**Romaji:** harawanakereba ikemasen.
+**Reading:** はらいます。
+**Romaji:** haraimasu.
 **Category:** 〜なければいけません
+**Notes:** Answer: はらわなければいけません。 · harawanakereba ikemasen.
+**Notes:** 払わない → 払わなければ.
 
-<!-- card id="genki1-l12-g-souji-nakya" kind="production" prompt_language="en" answer_language="ja" -->
-I must clean my room. (casual)
+<!-- card id="genki1-l12-d-souji-nakya" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it なきゃいけません: 部屋を掃除します。
 ?
 部屋を掃除しなきゃいけません。
-**Reading:** へやをそうじしなきゃいけません。
-**Romaji:** heya o souji shinakya ikemasen.
+**Reading:** へやをそうじします。
+**Romaji:** heya o souji shimasu.
 **Category:** 〜なければいけません
+**Notes:** Answer: へやをそうじしなきゃいけません。 · heya o souji shinakya ikemasen.
+**Notes:** なきゃ is casual.
 
 ## 〜でしょうか and get well
 

@@ -45,21 +45,25 @@ Which is cheaper, the train or the bus?
 **Romaji:** densha to basu to dochira no hou ga yasui desu ka.
 **Category:** Comparing two items
 
-<!-- card id="genki1-l10-g-sushi-tenpura" kind="production" prompt_language="en" answer_language="ja" -->
-Which do you like better, sushi or tempura?
+<!-- card id="genki1-l10-d-sushi-tenpura" kind="production" prompt_language="ja" answer_language="ja" -->
+Ask which one you like more: すし・天ぷら
 ?
 すしと天ぷらとどちらのほうが好きですか。
-**Reading:** すしとてんぷらとどちらのほうがすきですか。
-**Romaji:** sushi to tenpura to dochira no hou ga suki desu ka.
+**Reading:** すし・てんぷら
+**Romaji:** sushi / tenpura
 **Category:** Comparing two items
+**Notes:** Answer: すしとてんぷらとどちらのほうがすきですか。 · sushi to tenpura to dochira no hou ga suki desu ka.
+**Notes:** A と B とどちらのほうが.
 
-<!-- card id="genki1-l10-g-sushi-hou" kind="production" prompt_language="en" answer_language="ja" -->
-I like sushi better.
+<!-- card id="genki1-l10-d-sushi-hou" kind="production" prompt_language="ja" answer_language="ja" -->
+Compare with のほうが〜より: 夏・冬・好き
 ?
-すしのほうが好きです。
-**Reading:** すしのほうがすきです。
-**Romaji:** sushi no hou ga suki desu.
+夏のほうが冬より好きです。
+**Reading:** なつ・ふゆ・すき
+**Romaji:** natsu / fuyu / suki
 **Category:** Comparing two items
+**Notes:** Answer: なつのほうがふゆよりすきです。 · natsu no hou ga fuyu yori suki desu.
+**Notes:** A のほうが B より.
 
 ## Comparing three or more items
 
@@ -80,13 +84,15 @@ Which is the most delicious among these?
 **Category:** Comparing three or more items
 **Notes:** Use どれ for a list of items and 何 for a category.
 
-<!-- card id="genki1-l10-g-dare-ichiban" kind="production" prompt_language="en" answer_language="ja" -->
-Who is the tallest in the class?
+<!-- card id="genki1-l10-d-dare-ichiban" kind="production" prompt_language="ja" answer_language="ja" -->
+Ask with いちばん: クラスの中・だれ・背が高い
 ?
 クラスの中でだれがいちばん背が高いですか。
-**Reading:** クラスのなかでだれがいちばんせがたかいですか。
-**Romaji:** kurasu no naka de dare ga ichiban se ga takai desu ka.
+**Reading:** クラスのなか・だれ・せがたかい
+**Romaji:** kurasu no naka / dare / se ga takai
 **Category:** Comparing three or more items
+**Notes:** Answer: クラスのなかでだれがいちばんせがたかいですか。 · kurasu no naka de dare ga ichiban se ga takai desu ka.
+**Notes:** A question word that is the subject takes が.
 
 ## Adjective or noun + の
 
@@ -125,13 +131,15 @@ I intend not to go out today.
 **Romaji:** kyou wa dekakenai tsumori desu.
 **Category:** 〜つもりです
 
-<!-- card id="genki1-l10-g-renshuu-tsumori" kind="production" prompt_language="en" answer_language="ja" -->
-I intend to practice every day.
+<!-- card id="genki1-l10-d-renshuu-tsumori" kind="production" prompt_language="ja" answer_language="ja" -->
+Add つもりです: 毎日練習します。
 ?
 毎日練習するつもりです。
-**Reading:** まいにちれんしゅうするつもりです。
-**Romaji:** mainichi renshuu suru tsumori desu.
+**Reading:** まいにちれんしゅうします。
+**Romaji:** mainichi renshuu shimasu.
 **Category:** 〜つもりです
+**Notes:** Answer: まいにちれんしゅうするつもりです。 · mainichi renshuu suru tsumori desu.
+**Notes:** Use the dictionary form before つもり.
 
 ## Adjective or noun + なる
 
@@ -162,21 +170,25 @@ My older brother became a doctor.
 **Category:** Adjective or noun + なる
 **Notes:** Noun + に + なる.
 
-<!-- card id="genki1-l10-g-nemuku-naru" kind="production" prompt_language="en" answer_language="ja" -->
-I have become sleepy.
+<!-- card id="genki1-l10-d-nemuku-naru" kind="production" prompt_language="ja" answer_language="ja" -->
+Add なりました: 眠いです。
 ?
 眠くなりました。
-**Reading:** ねむくなりました。
-**Romaji:** nemuku narimashita.
+**Reading:** ねむいです。
+**Romaji:** nemui desu.
 **Category:** Adjective or noun + なる
+**Notes:** Answer: ねむくなりました。 · nemuku narimashita.
+**Notes:** い-adjective: い → く + なる.
 
-<!-- card id="genki1-l10-g-shizuka-naru" kind="production" prompt_language="en" answer_language="ja" -->
-The room became quiet.
+<!-- card id="genki1-l10-d-shizuka-naru" kind="production" prompt_language="ja" answer_language="ja" -->
+Add なりました: 部屋が静かです。
 ?
 部屋が静かになりました。
-**Reading:** へやがしずかになりました。
-**Romaji:** heya ga shizuka ni narimashita.
+**Reading:** へやがしずかです。
+**Romaji:** heya ga shizuka desu.
 **Category:** Adjective or noun + なる
+**Notes:** Answer: へやがしずかになりました。 · heya ga shizuka ni narimashita.
+**Notes:** な-adjective + に + なる.
 
 ## どこかに and どこにも
 
@@ -205,13 +217,15 @@ Did you see anybody?
 **Romaji:** dareka ni aimashita ka.
 **Category:** どこかに and どこにも
 
-<!-- card id="genki1-l10-g-nanimo-shinai" kind="production" prompt_language="en" answer_language="ja" -->
-I didn't do anything.
+<!-- card id="genki1-l10-d-nanimo-shinai" kind="production" prompt_language="ja" answer_language="ja" -->
+Answer in the negative: 何かしましたか。
 ?
-何もしませんでした。
-**Reading:** なにもしませんでした。
-**Romaji:** nanimo shimasen deshita.
+いいえ、何もしませんでした。
+**Reading:** なにかしましたか。
+**Romaji:** nanika shimashita ka.
 **Category:** どこかに and どこにも
+**Notes:** Answer: いいえ、なにもしませんでした。 · iie, nanimo shimasen deshita.
+**Notes:** 何も + negative.
 
 ## で and time needed
 
@@ -239,10 +253,11 @@ How long does it take from Tokyo to Kyoto?
 **Romaji:** toukyou kara kyouto made donogurai kakarimasu ka.
 **Category:** で and time needed
 
-<!-- card id="genki1-l10-g-hashi-de" kind="production" prompt_language="en" answer_language="ja" -->
-I eat with chopsticks.
+<!-- card id="genki1-l10-d-hashi-de" kind="production" prompt_language="ja" answer_language="ja" -->
+Say the tool with で: はし・食べます
 ?
 はしで食べます。
-**Reading:** はしでたべます。
-**Romaji:** hashi de tabemasu.
+**Reading:** はし・たべます
+**Romaji:** hashi / tabemasu
 **Category:** で and time needed
+**Notes:** Answer: はしでたべます。 · hashi de tabemasu.

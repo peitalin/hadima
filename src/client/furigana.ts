@@ -1,6 +1,6 @@
 import type { Element, Root, RootContent } from "hast";
 import type { Card } from "../domain/model";
-import { japaneseReadingText } from "../domain/japanese-audio";
+import { japaneseReadingText, promptText } from "../domain/japanese-audio";
 import { answerContent } from "../domain/card-content";
 
 type RubySegment = { base: string; reading: string };
@@ -24,7 +24,7 @@ export function cardAnnotation(card: Card): Annotation {
   const reading = hiragana(readingText);
   const text =
     card.promptLanguage === "ja"
-      ? card.front.trim()
+      ? promptText(card.front.trim())
       : card.answerLanguage === "ja"
         ? answerContent(card).reference.trim()
         : "";
@@ -64,7 +64,13 @@ function annotateTree(annotation: Annotation, tree: Root | Element): void {
     ) {
       annotateTree(annotation, child);
     }
-    if (child.type === "text" && child.value === annotation.text) {
+    // The text can follow an English instruction in the same text node.
+    if (child.type === "text" && child.value.endsWith(annotation.text)) {
+      const instruction = child.value.slice(
+        0,
+        child.value.length - annotation.text.length,
+      );
+      if (instruction) children.push({ type: "text", value: instruction });
       for (const segment of annotation.segments) {
         if (!segment.reading)
           children.push({ type: "text", value: segment.base });

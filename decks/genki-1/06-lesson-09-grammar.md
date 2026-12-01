@@ -27,88 +27,99 @@ For each negative, replace the last い of ない with かった (食べない �
 
 ## Past short forms
 
-<!-- card id="genki1-l09-g-tabeta" kind="production" prompt_language="en" answer_language="ja" -->
-ate (short form of 食べました)
+<!-- card id="genki1-l09-d-tabeta" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: 食べます
 ?
 食べた
-**Reading:** たべた
-**Romaji:** tabeta
+**Reading:** たべます
+**Romaji:** tabemasu
 **Category:** Past short forms
+**Notes:** Answer: たべた · tabeta
 **Notes:** Change the て of the て-form to た.
 
-<!-- card id="genki1-l09-g-yonda" kind="production" prompt_language="en" answer_language="ja" -->
-read, past (short form of 読みました)
+<!-- card id="genki1-l09-d-yonda" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: 読みます
 ?
 読んだ
-**Reading:** よんだ
-**Romaji:** yonda
+**Reading:** よみます
+**Romaji:** yomimasu
 **Category:** Past short forms
+**Notes:** Answer: よんだ · yonda
 **Notes:** 読んで → 読んだ.
 
-<!-- card id="genki1-l09-g-itta" kind="production" prompt_language="en" answer_language="ja" -->
-went (short form of 行きました)
+<!-- card id="genki1-l09-d-itta" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: 行きます
 ?
 行った
-**Reading:** いった
-**Romaji:** itta
+**Reading:** いきます
+**Romaji:** ikimasu
 **Category:** Past short forms
+**Notes:** Answer: いった · itta
 **Notes:** 行って → 行った.
 
-<!-- card id="genki1-l09-g-shita" kind="production" prompt_language="en" answer_language="ja" -->
-did (short form of しました)
+<!-- card id="genki1-l09-d-shita" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: します
 ?
 した
-**Romaji:** shita
+**Romaji:** shimasu
 **Category:** Past short forms
+**Notes:** Answer: shita
 
-<!-- card id="genki1-l09-g-kita" kind="production" prompt_language="en" answer_language="ja" -->
-came (short form of 来ました)
+<!-- card id="genki1-l09-d-kita" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: 来ます
 ?
 来た
-**Reading:** きた
-**Romaji:** kita
+**Reading:** きます
+**Romaji:** kimasu
 **Category:** Past short forms
+**Notes:** Answer: きた · kita
 
-<!-- card id="genki1-l09-g-nomanakatta" kind="production" prompt_language="en" answer_language="ja" -->
-didn't drink (short form of 飲みませんでした)
+<!-- card id="genki1-l09-d-nomanakatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: 飲みません
 ?
 飲まなかった
-**Reading:** のまなかった
-**Romaji:** nomanakatta
+**Reading:** のみません
+**Romaji:** nomimasen
 **Category:** Past short forms
+**Notes:** Answer: のまなかった · nomanakatta
 **Notes:** 飲まない → 飲まなかった.
 
-<!-- card id="genki1-l09-g-kawaikatta" kind="production" prompt_language="en" answer_language="ja" -->
-was cute (short form of かわいかったです)
+<!-- card id="genki1-l09-d-kawaikatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: かわいいです
 ?
 かわいかった
-**Romaji:** kawaikatta
+**Romaji:** kawaii desu
 **Category:** Past short forms
-**Notes:** い-adjective: drop です.
+**Notes:** Answer: kawaikatta
+**Notes:** い-adjective: replace い with かった.
 
-<!-- card id="genki1-l09-g-omoshirokunakatta" kind="production" prompt_language="en" answer_language="ja" -->
-was not interesting (short form of おもしろくなかったです)
+<!-- card id="genki1-l09-d-omoshirokunakatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: おもしろくないです
 ?
 おもしろくなかった
-**Romaji:** omoshirokunakatta
+**Romaji:** omoshirokunai desu
 **Category:** Past short forms
+**Notes:** Answer: omoshirokunakatta
+**Notes:** Replace the last い of ない with かった.
 
-<!-- card id="genki1-l09-g-shizukadatta" kind="production" prompt_language="en" answer_language="ja" -->
-was quiet (short form of 静かでした)
+<!-- card id="genki1-l09-d-shizukadatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: 静かです
 ?
 静かだった
-**Reading:** しずかだった
-**Romaji:** shizukadatta
+**Reading:** しずかです
+**Romaji:** shizuka desu
 **Category:** Past short forms
-**Notes:** な-adjective: でした → だった.
+**Notes:** Answer: しずかだった · shizukadatta
+**Notes:** な-adjective: use だった.
 
-<!-- card id="genki1-l09-g-gakuseijanakatta" kind="production" prompt_language="en" answer_language="ja" -->
-was not a student (short form of 学生じゃなかったです)
+<!-- card id="genki1-l09-d-gakuseijanakatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Short past: 学生じゃないです
 ?
 学生じゃなかった
-**Reading:** がくせいじゃなかった
-**Romaji:** gakusei janakatta
+**Reading:** がくせいじゃないです
+**Romaji:** gakusei janai desu
 **Category:** Past short forms
+**Notes:** Answer: がくせいじゃなかった · gakusei janakatta
 
 ## Casual speech in the past
 
@@ -170,13 +181,15 @@ The teacher said that the exam was not difficult.
 **Romaji:** sensei wa shiken wa muzukashikunakatta to itte imashita.
 **Category:** Past + と思います／と言っていました
 
-<!-- card id="genki1-l09-g-tegami-omou" kind="production" prompt_language="en" answer_language="ja" -->
-I think Mary got a letter.
+<!-- card id="genki1-l09-d-tegami-omou" kind="production" prompt_language="ja" answer_language="ja" -->
+Add と思います: メアリーさんは手紙をもらいました。
 ?
 メアリーさんは手紙をもらったと思います。
-**Reading:** メアリーさんはてがみをもらったとおもいます。
-**Romaji:** meariisan wa tegami o moratta to omoimasu.
+**Reading:** メアリーさんはてがみをもらいました。
+**Romaji:** meariisan wa tegami o moraimashita.
 **Category:** Past + と思います／と言っていました
+**Notes:** Answer: メアリーさんはてがみをもらったとおもいます。 · meariisan wa tegami o moratta to omoimasu.
+**Notes:** Use the past short form before と.
 
 ## Describing a noun
 
@@ -197,13 +210,15 @@ The person who wears glasses is my older brother.
 **Romaji:** megane o kakete iru hito wa watashi no ani desu.
 **Category:** Describing a noun
 
-<!-- card id="genki1-l09-g-odotte-hito" kind="production" prompt_language="en" answer_language="ja" -->
-The person who is dancing over there is my friend.
+<!-- card id="genki1-l09-d-odotte-hito" kind="production" prompt_language="ja" answer_language="ja" -->
+Make a phrase that describes 人: あそこで踊っています。
 ?
-あそこで踊っている人は私の友だちです。
-**Reading:** あそこでおどっているひとはわたしのともだちです。
-**Romaji:** asoko de odotte iru hito wa watashi no tomodachi desu.
+あそこで踊っている人
+**Reading:** あそこでおどっています。
+**Romaji:** asoko de odotte imasu.
 **Category:** Describing a noun
+**Notes:** Answer: あそこでおどっているひと · asoko de odotte iru hito
+**Notes:** Use the short form before the noun.
 
 ## もう and まだ
 
@@ -232,13 +247,15 @@ I haven't memorized the vocabulary yet.
 **Romaji:** mada tango o oboete imasen.
 **Category:** もう and まだ
 
-<!-- card id="genki1-l09-g-mada-sakubun" kind="production" prompt_language="en" answer_language="ja" -->
-I haven't written the essay yet.
+<!-- card id="genki1-l09-d-mada-sakubun" kind="production" prompt_language="ja" answer_language="ja" -->
+Answer with まだ: もう作文を書きましたか。
 ?
-まだ作文を書いていません。
-**Reading:** まださくぶんをかいていません。
-**Romaji:** mada sakubun o kaite imasen.
+いいえ、まだ書いていません。
+**Reading:** もうさくぶんをかきましたか。
+**Romaji:** mou sakubun o kakimashita ka.
 **Category:** もう and まだ
+**Notes:** Answer: いいえ、まだかいていません。 · iie, mada kaite imasen.
+**Notes:** Use 〜ていません, not 〜ませんでした, for “not yet”.
 
 ## 〜から and counting
 
@@ -260,13 +277,15 @@ I have tickets, so let's go together.
 **Category:** 〜から and counting
 **Notes:** The long form before から is more polite.
 
-<!-- card id="genki1-l09-g-samukatta-kara" kind="production" prompt_language="en" answer_language="ja" -->
-I didn't go out, because it was cold.
+<!-- card id="genki1-l09-d-samukatta-kara" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with から: 寒かったです。出かけませんでした。
 ?
 寒かったから、出かけませんでした。
-**Reading:** さむかったから、でかけませんでした。
-**Romaji:** samukatta kara, dekakemasen deshita.
+**Reading:** さむかったです。でかけませんでした。
+**Romaji:** samukatta desu. dekakemasen deshita.
 **Category:** 〜から and counting
+**Notes:** Answer: さむかったから、でかけませんでした。 · samukatta kara, dekakemasen deshita.
+**Notes:** The reason comes before から.
 
 <!-- card id="genki1-l09-g-obentou-futatsu" kind="recognition" -->
 お弁当を二つください。

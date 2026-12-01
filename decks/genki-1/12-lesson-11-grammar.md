@@ -76,36 +76,42 @@ Robert wants to drink beer. (It seems so.)
 **Category:** 〜たい
 **Notes:** たがっています reports a wish that you observe. The object takes を.
 
-<!-- card id="genki1-l11-g-gitaa-naraitai" kind="production" prompt_language="en" answer_language="ja" -->
-I want to learn the guitar.
+<!-- card id="genki1-l11-d-gitaa-naraitai" kind="production" prompt_language="ja" answer_language="ja" -->
+Add たいです: ギターを習います。
 ?
 ギターを習いたいです。
-**Reading:** ギターをならいたいです。
-**Romaji:** gitaa o naraitai desu.
+**Reading:** ギターをならいます。
+**Romaji:** gitaa o naraimasu.
 **Category:** 〜たい
+**Notes:** Answer: ギターをならいたいです。 · gitaa o naraitai desu.
+**Notes:** Verb stem + たいです.
 
-<!-- card id="genki1-l11-g-kenka-shitakunai" kind="production" prompt_language="en" answer_language="ja" -->
-I don't want to have a fight.
+<!-- card id="genki1-l11-d-kenka-shitakunai" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it 〜たくないです: けんかします。
 ?
 けんかしたくないです。
-**Romaji:** kenka shitakunai desu.
+**Romaji:** kenka shimasu.
 **Category:** 〜たい
+**Notes:** Answer: kenka shitakunai desu.
+**Notes:** たい changes like an い-adjective.
 
-<!-- card id="genki1-l11-g-inu-kaitakatta" kind="production" prompt_language="en" answer_language="ja" -->
-I wanted to own a dog.
+<!-- card id="genki1-l11-d-inu-kaitakatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it 〜たかったです: 犬を飼います。
 ?
 犬を飼いたかったです。
-**Reading:** いぬをかいたかったです。
-**Romaji:** inu o kaitakatta desu.
+**Reading:** いぬをかいます。
+**Romaji:** inu o kaimasu.
 **Category:** 〜たい
+**Notes:** Answer: いぬをかいたかったです。 · inu o kaitakatta desu.
 
-<!-- card id="genki1-l11-g-bijutsukan-ikitai" kind="production" prompt_language="en" answer_language="ja" -->
-I want to go to an art museum.
+<!-- card id="genki1-l11-d-bijutsukan-ikitai" kind="production" prompt_language="ja" answer_language="ja" -->
+Add たいです: 美術館に行きます。
 ?
 美術館に行きたいです。
-**Reading:** びじゅつかんにいきたいです。
-**Romaji:** bijutsukan ni ikitai desu.
+**Reading:** びじゅつかんにいきます。
+**Romaji:** bijutsukan ni ikimasu.
 **Category:** 〜たい
+**Notes:** Answer: びじゅつかんにいきたいです。 · bijutsukan ni ikitai desu.
 
 ## 〜たり〜たりする
 
@@ -126,13 +132,15 @@ On weekends, I do things like relaxing at home and meeting friends.
 **Romaji:** shuumatsu wa, uchi de gorogoro shitari, tomodachi ni attari shimasu.
 **Category:** 〜たり〜たりする
 
-<!-- card id="genki1-l11-g-hashittari" kind="production" prompt_language="en" answer_language="ja" -->
-On weekends, I do things like running and reading books.
+<!-- card id="genki1-l11-d-hashittari" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with 〜たり〜たりします: 走ります・本を読みます
 ?
-週末は、走ったり、本を読んだりします。
-**Reading:** しゅうまつは、はしったり、ほんをよんだりします。
-**Romaji:** shuumatsu wa, hashittari, hon o yondari shimasu.
+走ったり、本を読んだりします。
+**Reading:** はしります・ほんをよみます
+**Romaji:** hashirimasu / hon o yomimasu
 **Category:** 〜たり〜たりする
+**Notes:** Answer: はしったり、ほんをよんだりします。 · hashittari, hon o yondari shimasu.
+**Notes:** Add り to the past short form of each verb.
 
 ## 〜ことがある
 
@@ -162,20 +170,24 @@ Have you ever been to a foreign country?
 **Category:** 〜ことがある
 **Notes:** A short answer is はい、あります.
 
-<!-- card id="genki1-l11-g-uso-koto" kind="production" prompt_language="en" answer_language="ja" -->
-Have you ever told a lie?
+<!-- card id="genki1-l11-d-uso-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Ask with ことがありますか: うそをつきます。
 ?
 うそをついたことがありますか。
-**Romaji:** uso o tsuita koto ga arimasu ka.
+**Romaji:** uso o tsukimasu.
 **Category:** 〜ことがある
+**Notes:** Answer: uso o tsuita koto ga arimasu ka.
+**Notes:** Past short form + ことがある.
 
-<!-- card id="genki1-l11-g-chikoku-koto" kind="production" prompt_language="en" answer_language="ja" -->
-I have never been late.
+<!-- card id="genki1-l11-d-chikoku-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you never did it: 遅刻します。
 ?
 遅刻したことがありません。
-**Reading:** ちこくしたことがありません。
-**Romaji:** chikoku shita koto ga arimasen.
+**Reading:** ちこくします。
+**Romaji:** chikoku shimasu.
 **Category:** 〜ことがある
+**Notes:** Answer: ちこくしたことがありません。 · chikoku shita koto ga arimasen.
+**Notes:** Past short form + ことがありません.
 
 ## A や B and introductions
 
@@ -196,13 +208,15 @@ I bought things like sweets and toys at the festival.
 **Romaji:** omatsuri de okashi ya omocha o kaimashita.
 **Category:** A や B and introductions
 
-<!-- card id="genki1-l11-g-sushi-ya" kind="production" prompt_language="en" answer_language="ja" -->
-I ate things like sushi and tempura.
+<!-- card id="genki1-l11-d-sushi-ya" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with や: すし・天ぷら・食べました
 ?
 すしや天ぷらを食べました。
-**Reading:** すしやてんぷらをたべました。
-**Romaji:** sushi ya tenpura o tabemashita.
+**Reading:** すし・てんぷら・たべました
+**Romaji:** sushi / tenpura / tabemashita
 **Category:** A や B and introductions
+**Notes:** Answer: すしやてんぷらをたべました。 · sushi ya tenpura o tabemashita.
+**Notes:** や gives examples, not a complete list.
 
 <!-- card id="genki1-l11-g-shusshin" kind="recognition" -->
 私は大阪の出身です。

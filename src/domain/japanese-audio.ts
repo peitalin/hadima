@@ -33,6 +33,12 @@ const readings: Record<string, string> = {
   さっくり混ぜる: "さっくりまぜる",
 };
 
+// A drill prompt can start with an English instruction and a colon, as in
+// "Give the て form: かう". Audio and furigana use only the Japanese after it.
+export function promptText(text: string): string {
+  return text.replace(/^[A-Za-z][^:\n]*:\s*/, "");
+}
+
 export function japaneseReadingText(
   card: Pick<Card, "front" | "back">,
 ): string | null {
@@ -56,11 +62,7 @@ export function japaneseReading(card: Pick<Card, "front" | "back">): string {
     text = "え";
   if (!metadata && card.front === "を" && card.back.startsWith("direct object"))
     text = "お";
-  text = text
-    .replace(
-      /^(?:Give the て form|Give the full form of this spoken contraction|Change to the past tense|Fill the blank(?:s|\(s\))?, in order):\s*/,
-      "",
-    )
+  text = promptText(text)
     .replace(/\s*\+\s*(?:noun|negative)/g, "")
     .replace(/\s*\/\s*irregular forms/g, "")
     .replace(/M/g, "エム")

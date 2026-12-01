@@ -31,91 +31,101 @@ For the short negative of a ru-verb, replace る with ない. For a u-verb, chan
 
 ## Short forms
 
-<!-- card id="genki1-l08-g-tabenai" kind="production" prompt_language="en" answer_language="ja" -->
-don't eat (short form of 食べません)
+<!-- card id="genki1-l08-d-tabenai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: 食べます
 ?
 食べない
-**Reading:** たべない
-**Romaji:** tabenai
+**Reading:** たべます
+**Romaji:** tabemasu
 **Category:** Short forms
+**Notes:** Answer: たべない · tabenai
 **Notes:** Ru-verb: replace る with ない.
 
-<!-- card id="genki1-l08-g-kakanai" kind="production" prompt_language="en" answer_language="ja" -->
-don't write (short form of 書きません)
+<!-- card id="genki1-l08-d-kakanai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: 書きます
 ?
 書かない
-**Reading:** かかない
-**Romaji:** kakanai
+**Reading:** かきます
+**Romaji:** kakimasu
 **Category:** Short forms
+**Notes:** Answer: かかない · kakanai
 **Notes:** U-verb: く changes to か. Add ない.
 
-<!-- card id="genki1-l08-g-kawanai" kind="production" prompt_language="en" answer_language="ja" -->
-don't buy (short form of 買いません)
+<!-- card id="genki1-l08-d-kawanai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: 買います
 ?
 買わない
-**Reading:** かわない
-**Romaji:** kawanai
+**Reading:** かいます
+**Romaji:** kaimasu
 **Category:** Short forms
+**Notes:** Answer: かわない · kawanai
 **Notes:** A final う changes to わ.
 
-<!-- card id="genki1-l08-g-shinai" kind="production" prompt_language="en" answer_language="ja" -->
-don't do (short form of しません)
+<!-- card id="genki1-l08-d-shinai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: します
 ?
 しない
-**Romaji:** shinai
+**Romaji:** shimasu
 **Category:** Short forms
+**Notes:** Answer: shinai
 **Notes:** Irregular: する → しない.
 
-<!-- card id="genki1-l08-g-konai" kind="production" prompt_language="en" answer_language="ja" -->
-don't come (short form of 来ません)
+<!-- card id="genki1-l08-d-konai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: 来ます
 ?
 来ない
-**Reading:** こない
-**Romaji:** konai
+**Reading:** きます
+**Romaji:** kimasu
 **Category:** Short forms
+**Notes:** Answer: こない · konai
 **Notes:** Irregular: 来る（くる）→ 来ない（こない）.
 
-<!-- card id="genki1-l08-g-nai" kind="production" prompt_language="en" answer_language="ja" -->
-there is not (short form of ありません)
+<!-- card id="genki1-l08-d-nai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: あります
 ?
 ない
-**Romaji:** nai
+**Romaji:** arimasu
 **Category:** Short forms
+**Notes:** Answer: nai
 **Notes:** ある has no regular negative. Use ない.
 
-<!-- card id="genki1-l08-g-kawaikunai" kind="production" prompt_language="en" answer_language="ja" -->
-is not cute (short form of かわいくないです)
+<!-- card id="genki1-l08-d-kawaikunai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: かわいいです
 ?
 かわいくない
-**Romaji:** kawaikunai
+**Romaji:** kawaii desu
 **Category:** Short forms
-**Notes:** い-adjective: drop です.
+**Notes:** Answer: kawaikunai
+**Notes:** い-adjective: replace い with くない.
 
-<!-- card id="genki1-l08-g-yokunai" kind="production" prompt_language="en" answer_language="ja" -->
-is not good (short form of よくないです)
+<!-- card id="genki1-l08-d-yokunai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: いいです
 ?
 よくない
-**Romaji:** yokunai
+**Romaji:** ii desu
 **Category:** Short forms
+**Notes:** Answer: yokunai
 **Notes:** いい is irregular: よくない.
 
-<!-- card id="genki1-l08-g-shizukada" kind="production" prompt_language="en" answer_language="ja" -->
-is quiet (short form of 静かです)
+<!-- card id="genki1-l08-d-shizukada" kind="production" prompt_language="ja" answer_language="ja" -->
+Short form: 静かです
 ?
 静かだ
-**Reading:** しずかだ
-**Romaji:** shizukada
+**Reading:** しずかです
+**Romaji:** shizuka desu
 **Category:** Short forms
+**Notes:** Answer: しずかだ · shizukada
 **Notes:** な-adjective: replace です with だ.
 
-<!-- card id="genki1-l08-g-gakuseijanai" kind="production" prompt_language="en" answer_language="ja" -->
-is not a student (short form of 学生じゃないです)
+<!-- card id="genki1-l08-d-gakuseijanai" kind="production" prompt_language="ja" answer_language="ja" -->
+Short negative: 学生です
 ?
 学生じゃない
-**Reading:** がくせいじゃない
-**Romaji:** gakusei janai
+**Reading:** がくせいです
+**Romaji:** gakusei desu
 **Category:** Short forms
-**Notes:** Noun: drop です.
+**Notes:** Answer: がくせいじゃない · gakusei janai
+**Notes:** Noun: use じゃない.
 
 ## Casual speech
 
@@ -175,13 +185,14 @@ I don't think Takeshi will come.
 **Category:** 〜と思います
 **Notes:** Japanese puts the negative inside the quote.
 
-<!-- card id="genki1-l08-g-hare-omou" kind="production" prompt_language="en" answer_language="ja" -->
-I think it will be sunny tomorrow.
+<!-- card id="genki1-l08-d-hare-omou" kind="production" prompt_language="ja" answer_language="ja" -->
+Add と思います: あしたは晴れです。
 ?
 あしたは晴れだと思います。
-**Reading:** あしたははれだとおもいます。
-**Romaji:** ashita wa hare da to omoimasu.
+**Reading:** あしたははれです。
+**Romaji:** ashita wa hare desu.
 **Category:** 〜と思います
+**Notes:** Answer: あしたははれだとおもいます。 · ashita wa hare da to omoimasu.
 **Notes:** A noun keeps だ before と.
 
 ## 〜と言っていました
@@ -203,13 +214,15 @@ My friend said that they are busy this month.
 **Romaji:** tomodachi wa kongetsu isogashii to itte imashita.
 **Category:** 〜と言っていました
 
-<!-- card id="genki1-l08-g-kamera-itte" kind="production" prompt_language="en" answer_language="ja" -->
-My friend said that they will take a camera.
+<!-- card id="genki1-l08-d-kamera-itte" kind="production" prompt_language="ja" answer_language="ja" -->
+Report with と言っていました: カメラを持っていきます。
 ?
-友だちはカメラを持っていくと言っていました。
-**Reading:** ともだちはカメラをもっていくといっていました。
-**Romaji:** tomodachi wa kamera o motte iku to itte imashita.
+カメラを持っていくと言っていました。
+**Reading:** カメラをもっていきます。
+**Romaji:** kamera o motte ikimasu.
 **Category:** 〜と言っていました
+**Notes:** Answer: カメラをもっていくといっていました。 · kamera o motte iku to itte imashita.
+**Notes:** Use the short form before と.
 
 ## 〜ないでください
 
@@ -230,13 +243,15 @@ Please don't throw it away yet.
 **Romaji:** mada sutenaide kudasai.
 **Category:** 〜ないでください
 
-<!-- card id="genki1-l08-g-osokunaranaide" kind="production" prompt_language="en" answer_language="ja" -->
-Please don't be late.
+<!-- card id="genki1-l08-d-osokunaranaide" kind="production" prompt_language="ja" answer_language="ja" -->
+Ask the person not to do it: 遅くなります。
 ?
 遅くならないでください。
-**Reading:** おそくならないでください。
-**Romaji:** osoku naranaide kudasai.
+**Reading:** おそくなります。
+**Romaji:** osoku narimasu.
 **Category:** 〜ないでください
+**Notes:** Answer: おそくならないでください。 · osoku naranaide kudasai.
+**Notes:** Short negative + でください.
 
 ## Verb + のが好きです
 
@@ -257,13 +272,14 @@ My father is poor at driving.
 **Romaji:** chichi wa unten suru no ga heta desu.
 **Category:** Verb + のが好きです
 
-<!-- card id="genki1-l08-g-uta-suki" kind="production" prompt_language="en" answer_language="ja" -->
-I like singing songs.
+<!-- card id="genki1-l08-d-uta-suki" kind="production" prompt_language="ja" answer_language="ja" -->
+Add のが好きです: 歌を歌う
 ?
 歌を歌うのが好きです。
-**Reading:** うたをうたうのがすきです。
-**Romaji:** uta o utau no ga suki desu.
+**Reading:** うたをうたう
+**Romaji:** uta o utau
 **Category:** Verb + のが好きです
+**Notes:** Answer: うたをうたうのがすきです。 · uta o utau no ga suki desu.
 **Notes:** Do not use the て-form before の.
 
 ## が and 何か／何も
