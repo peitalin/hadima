@@ -315,3 +315,21 @@ The production build contains no local API address.
 
 All six end-to-end tests passed. The typecheck passed. The production backup is
 `output/deploy/pre-food-final.sql`.
+
+## Food hygiene test audio — 2026-12-07
+
+Deployed `1bc282f`. The 76 food hygiene practice-test questions now have
+recorded audio in both voices: the question, the statements and the four
+options. A card can give an `**Audio:**` line with the exact text for speech
+synthesis, with kanji allowed. Learners do not see it. Applied
+`0013_food_hygiene_test_audio.sql` to production D1. It updated the 76 cards in
+place, so their IDs and history stay. Every Japanese prompt in the collection
+now has a recording. Counts are unchanged: 62 decks, 1,958 cards, 381 reviews
+and 341 answer attempts.
+
+Deployed 152 new recordings. The frontend Worker is version `6ac1309a`. The API
+Worker is version `433a6f87`. The production build contains no local API
+address.
+
+All six end-to-end tests passed. The typecheck passed. The production backup is
+`output/deploy/pre-food-audio.sql`.
