@@ -333,3 +333,22 @@ address.
 
 All six end-to-end tests passed. The typecheck passed. The production backup is
 `output/deploy/pre-food-audio.sql`.
+
+## Genki I listening and kanji decks — 2026-12-08
+
+Deployed `77fd91e`. Each Genki I lesson from 8 to 12 now has a Listening deck
+and a Kanji deck: 80 listening cards and 243 kanji cards. Listening cards reuse
+the grammar sentences and play their cached recordings, with no uploaded media.
+Kanji cards give the meaning and readings of each kanji, the reading of each
+word, and the word in kanji. A Japanese prompt with kanji and no Reading line
+no longer plays audio by itself. Applied `0014_genki_1_listening_kanji.sql` to
+production D1. The Genki I collection now has 26 decks and 738 cards.
+Production contains 72 decks, 2,281 cards (2,200 active), and 2,281 progress
+records. Reviews remain at 381 and answer attempts at 341.
+
+Deployed 188 new recordings. The frontend Worker is version `18cf7dd9`. The API
+Worker is version `6bb16b45`. The production build contains no local API
+address.
+
+All six end-to-end tests passed. The typecheck passed. The production backup is
+`output/deploy/before-0014-genki-listening-kanji.sql`.
