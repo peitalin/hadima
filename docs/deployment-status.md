@@ -278,3 +278,23 @@ no local API address.
 All six end-to-end tests passed. The typecheck passed. The production backup is
 `output/deploy/pre-genki-drills.sql`. The browser check of production needs a
 Google sign-in through Cloudflare Access, so it used D1 queries instead.
+
+## Food hygiene collection — 2026-12-07
+
+Deployed `6544e69`. Added the **Food hygiene · 食品衛生責任者** collection for the
+Tokyo food hygiene supervisor e-learning course: 11 decks and 257 cards. The
+decks cover question words, question stems, and the terms and a 10-question
+practice test for each of four study lessons. Applied
+`0011_food_hygiene_course.sql` to production D1. Production now contains 61
+decks, 1,883 cards (1,802 active), and 1,883 progress records. Reviews remain at
+381 and answer attempts at 341.
+
+The practice tests show Japanese with no furigana and use the device voice.
+Choice mode keeps option numbers in order. Long prompts use a reading size. New
+reading rules cover HACCP, number ranges, the minus sign and 4月1日. Deployed 428
+new recordings. The frontend Worker is version `82092172`. The API Worker is
+version `610c8442`. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed. The production backup is
+`output/deploy/pre-food-hygiene.sql`. The browser check of production needs a
+Google sign-in through Cloudflare Access, so it used D1 queries instead.
