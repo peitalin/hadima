@@ -73,7 +73,9 @@ const listeningSchema = z
   .strictObject({
     ...cardFields,
     kind: z.literal("listening"),
-    promptAudio: recordingSchema,
+    // An uploaded prompt recording. Without one, a Japanese listening card
+    // plays its cached recording or the device voice.
+    promptAudio: recordingSchema.optional(),
   })
   .brand<"ListeningCard">();
 export const cardSchema = z.discriminatedUnion("kind", [

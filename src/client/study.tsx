@@ -159,11 +159,19 @@ function ReviewCard(props: { state: store.AppState }) {
               {card.kind === "listening" && !feedback ? (
                 <div className="listening">
                   <div className="listening-audio">
-                    <AudioButton
-                      recording={card.promptAudio}
-                      state={state}
-                      large
-                    />
+                    {card.promptAudio ? (
+                      <AudioButton
+                        recording={card.promptAudio}
+                        state={state}
+                        large
+                      />
+                    ) : (
+                      <PronunciationButton
+                        state={state}
+                        cardId={card.id}
+                        large
+                      />
+                    )}
                     <SpeedControl state={state} />
                   </div>
                   <span className="sound-wave" aria-hidden="true">
@@ -590,25 +598,35 @@ function promptAudioButton(state: store.AppState, recording: Recording) {
     />
   );
 }
-function PronunciationButton(props: { state: store.AppState; cardId: string }) {
+function PronunciationButton(props: {
+  state: store.AppState;
+  cardId: string;
+  large?: boolean;
+}) {
   const active =
     props.state.audio.kind !== "idle" &&
     props.state.audio.id ===
       `japanese-${props.cardId}-${props.state.japaneseVoice}`;
-  let icon = <Volume2 size={20} />;
-  if (active) icon = <Pause size={20} />;
+  const size = props.large ? 27 : 20;
+  let icon = <Volume2 size={size} />;
+  if (active) icon = <Pause size={size} />;
   if (active && props.state.audio.kind === "loading")
-    icon = <LoaderCircle className="spin" size={20} />;
+    icon = <LoaderCircle className="spin" size={size} />;
+  const label = active ? t("pauseAudio") : t("playAudio");
   return (
     <Button
       action="speak-prompt"
-      className="play-prompt"
-      label={active ? t("pauseAudio") : t("playAudio")}
+      className={props.large ? "listen-main" : "play-prompt"}
+      label={label}
       pressed={active}
     >
       {icon}
-      <span>{active ? t("pauseAudio") : t("playAudio")}</span>
-      <kbd aria-hidden="true">↵</kbd>
+      {!props.large && (
+        <>
+          <span>{label}</span>
+          <kbd aria-hidden="true">↵</kbd>
+        </>
+      )}
     </Button>
   );
 }

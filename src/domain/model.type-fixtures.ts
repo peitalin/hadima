@@ -8,7 +8,7 @@ declare const selfRated: Extract<ReviewInput, { kind: "self-rated" }>;
 
 // @ts-expect-error A recognition card cannot have listening-only audio.
 const invalidCard: Card = { ...card, promptAudio: listening.promptAudio };
-// @ts-expect-error A listening card must have prompt audio.
+// @ts-expect-error A validated recognition card cannot change its kind.
 const missingAudio: Card = { ...card, kind: "listening" };
 // @ts-expect-error A direct assertion cannot change a validated card branch.
 const invalidCast = { ...card, kind: "listening" } as Card;

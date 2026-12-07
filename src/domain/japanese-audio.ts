@@ -39,6 +39,19 @@ export function promptText(text: string): string {
   return text.replace(/^[A-Za-z][^:\n]*:\s*/, "");
 }
 
+// A Japanese prompt with kanji and no known reading shows no furigana. Such
+// a prompt tests reading, so automatic audio would give the answer away.
+export function hidesReading(
+  card: Pick<Card, "kind" | "front" | "back" | "promptLanguage">,
+): boolean {
+  return (
+    card.promptLanguage === "ja" &&
+    card.kind !== "listening" &&
+    /[\p{Script=Han}々]/u.test(promptText(card.front)) &&
+    japaneseReadingText(card) === null
+  );
+}
+
 export function japaneseReadingText(
   card: Pick<Card, "front" | "back">,
 ): string | null {

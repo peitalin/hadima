@@ -1,0 +1,143 @@
+---
+deck_id: genki-1-l11-listening
+title: "Genki I · Lesson 11 · Listening"
+parent_deck_id: genki-1
+prompt_language: ja
+answer_language: en
+tags: [japanese, genki, lesson-11]
+---
+
+# Lesson 11 · Listening
+
+Listen to each sentence, then choose or say its English meaning. Play it again as often as you need.
+The sentence, its furigana and its romaji show after you answer.
+The sentences come from the Lesson 11 grammar deck, so they use only the words and the grammar of this lesson and the lessons before it.
+
+<!-- card id="genki1-l11-listen-onsen-ikitai" kind="listening" audio_language="ja" -->
+週末は温泉に行きたいです。
+?
+I want to go to a hot spring on the weekend.
+**Reading:** しゅうまつはおんせんにいきたいです。
+**Romaji:** shuumatsu wa onsen ni ikitai desu.
+**Category:** 〜たい
+**Notes:** Verb stem + たいです.
+
+<!-- card id="genki1-l11-listen-tabetakunai" kind="listening" audio_language="ja" -->
+今日は何も食べたくないです。
+?
+I don't want to eat anything today.
+**Reading:** きょうはなにもたべたくないです。
+**Romaji:** kyou wa nanimo tabetakunai desu.
+**Category:** 〜たい
+**Notes:** たい changes like an い-adjective.
+
+<!-- card id="genki1-l11-listen-kashu-naritakatta" kind="listening" audio_language="ja" -->
+子供の時、歌手になりたかったです。
+?
+When I was a child, I wanted to become a singer.
+**Reading:** こどものとき、かしゅになりたかったです。
+**Romaji:** kodomo no toki, kashu ni naritakatta desu.
+**Category:** 〜たい
+
+<!-- card id="genki1-l11-listen-ryuugaku-omotte" kind="listening" audio_language="ja" -->
+日本に留学したいと思っています。
+?
+I have wanted to study abroad in Japan.
+**Reading:** にほんにりゅうがくしたいとおもっています。
+**Romaji:** nihon ni ryuugaku shitai to omotte imasu.
+**Category:** 〜たい
+**Notes:** たいと思っています shows a wish that you have had for some time.
+
+<!-- card id="genki1-l11-listen-yama-itte" kind="listening" audio_language="ja" -->
+メアリーさんは山に登りたいと言っていました。
+?
+Mary said that she wants to climb a mountain.
+**Reading:** メアリーさんはやまにのぼりたいといっていました。
+**Romaji:** meariisan wa yama ni noboritai to itte imashita.
+**Category:** 〜たい
+**Notes:** Use a quote for the wish of another person.
+
+<!-- card id="genki1-l11-listen-biiru-tagatte" kind="listening" audio_language="ja" -->
+ロバートさんはビールを飲みたがっています。
+?
+Robert wants to drink beer. (It seems so.)
+**Reading:** ロバートさんはビールをのみたがっています。
+**Romaji:** robaatosan wa biiru o nomitagatte imasu.
+**Category:** 〜たい
+**Notes:** たがっています reports a wish that you observe. The object takes を.
+
+<!-- card id="genki1-l11-listen-tsuri-kyanpu" kind="listening" audio_language="ja" -->
+休みに、釣りをしたり、キャンプをしたりしました。
+?
+During the holiday, I did things like fishing and camping.
+**Reading:** やすみに、つりをしたり、キャンプをしたりしました。
+**Romaji:** yasumi ni, tsuri o shitari, kyanpu o shitari shimashita.
+**Category:** 〜たり〜たりする
+**Notes:** The last する shows the past tense.
+
+<!-- card id="genki1-l11-listen-gorogoro-tari" kind="listening" audio_language="ja" -->
+週末は、うちでごろごろしたり、友だちに会ったりします。
+?
+On weekends, I do things like relaxing at home and meeting friends.
+**Reading:** しゅうまつは、うちでごろごろしたり、ともだちにあったりします。
+**Romaji:** shuumatsu wa, uchi de gorogoro shitari, tomodachi ni attari shimasu.
+**Category:** 〜たり〜たりする
+
+<!-- card id="genki1-l11-listen-onsen-koto" kind="listening" audio_language="ja" -->
+温泉に行ったことがあります。
+?
+I have been to a hot spring.
+**Reading:** おんせんにいったことがあります。
+**Romaji:** onsen ni itta koto ga arimasu.
+**Category:** 〜ことがある
+**Notes:** Past short form + ことがある.
+
+<!-- card id="genki1-l11-listen-saboru-koto" kind="listening" audio_language="ja" -->
+授業をサボったことがありません。
+?
+I have never cut a class.
+**Reading:** じゅぎょうをサボったことがありません。
+**Romaji:** jugyou o sabotta koto ga arimasen.
+**Category:** 〜ことがある
+
+<!-- card id="genki1-l11-listen-gaikoku-koto" kind="listening" audio_language="ja" -->
+外国に行ったことがありますか。
+?
+Have you ever been to a foreign country?
+**Reading:** がいこくにいったことがありますか。
+**Romaji:** gaikoku ni itta koto ga arimasu ka.
+**Category:** 〜ことがある
+**Notes:** A short answer is はい、あります.
+
+<!-- card id="genki1-l11-listen-jinja-ya" kind="listening" audio_language="ja" -->
+神社やお寺に行きました。
+?
+I went to shrines, temples, and other places.
+**Reading:** じんじゃやおてらにいきました。
+**Romaji:** jinja ya otera ni ikimashita.
+**Category:** A や B and introductions
+**Notes:** や gives examples, not a complete list.
+
+<!-- card id="genki1-l11-listen-okashi-ya" kind="listening" audio_language="ja" -->
+お祭りでお菓子やおもちゃを買いました。
+?
+I bought things like sweets and toys at the festival.
+**Reading:** おまつりでおかしやおもちゃをかいました。
+**Romaji:** omatsuri de okashi ya omocha o kaimashita.
+**Category:** A や B and introductions
+
+<!-- card id="genki1-l11-listen-shusshin" kind="listening" audio_language="ja" -->
+私は大阪の出身です。
+?
+I come from Osaka.
+**Reading:** わたしはおおさかのしゅっしんです。
+**Romaji:** watashi wa oosaka no shusshin desu.
+**Category:** A や B and introductions
+
+<!-- card id="genki1-l11-listen-kochira" kind="listening" audio_language="ja" -->
+こちらは私のルームメイトです。
+?
+This is my roommate. (introduction)
+**Reading:** こちらはわたしのルームメイトです。
+**Romaji:** kochira wa watashi no ruumumeito desu.
+**Category:** A や B and introductions

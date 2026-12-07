@@ -1,0 +1,157 @@
+---
+deck_id: genki-1-l10-listening
+title: "Genki I · Lesson 10 · Listening"
+parent_deck_id: genki-1
+prompt_language: ja
+answer_language: en
+tags: [japanese, genki, lesson-10]
+---
+
+# Lesson 10 · Listening
+
+Listen to each sentence, then choose or say its English meaning. Play it again as often as you need.
+The sentence, its furigana and its romaji show after you answer.
+The sentences come from the Lesson 10 grammar deck, so they use only the words and the grammar of this lesson and the lessons before it.
+
+<!-- card id="genki1-l10-listen-shinkansen-hayai" kind="listening" audio_language="ja" -->
+新幹線のほうがバスより速いです。
+?
+The Shinkansen is faster than the bus.
+**Reading:** しんかんせんのほうがバスよりはやいです。
+**Romaji:** shinkansen no hou ga basu yori hayai desu.
+**Category:** Comparing two items
+**Notes:** A のほうが B より.
+
+<!-- card id="genki1-l10-listen-dochira-yasui" kind="listening" audio_language="ja" -->
+電車とバスとどちらのほうが安いですか。
+?
+Which is cheaper, the train or the bus?
+**Reading:** でんしゃとバスとどちらのほうがやすいですか。
+**Romaji:** densha to basu to dochira no hou ga yasui desu ka.
+**Category:** Comparing two items
+
+<!-- card id="genki1-l10-listen-haru-ichiban" kind="listening" audio_language="ja" -->
+季節の中で春がいちばん好きです。
+?
+Of the seasons, I like spring the best.
+**Reading:** きせつのなかではるがいちばんすきです。
+**Romaji:** kisetsu no naka de haru ga ichiban suki desu.
+**Category:** Comparing three or more items
+
+<!-- card id="genki1-l10-listen-dore-ichiban" kind="listening" audio_language="ja" -->
+この中でどれがいちばんおいしいですか。
+?
+Which is the most delicious among these?
+**Reading:** このなかでどれがいちばんおいしいですか。
+**Romaji:** kono naka de dore ga ichiban oishii desu ka.
+**Category:** Comparing three or more items
+**Notes:** Use どれ for a list of items and 何 for a category.
+
+<!-- card id="genki1-l10-listen-akai-no" kind="listening" audio_language="ja" -->
+赤いのをください。
+?
+Please give me the red one.
+**Reading:** あかいのをください。
+**Romaji:** akai no o kudasai.
+**Category:** Adjective or noun + の
+**Notes:** の replaces the noun.
+
+<!-- card id="genki1-l10-listen-watashi-no" kind="listening" audio_language="ja" -->
+これは私のです。
+?
+This is mine.
+**Reading:** これはわたしのです。
+**Romaji:** kore wa watashi no desu.
+**Category:** Adjective or noun + の
+
+<!-- card id="genki1-l10-listen-ryokou-tsumori" kind="listening" audio_language="ja" -->
+冬休みに北海道を旅行するつもりです。
+?
+I intend to travel in Hokkaido during the winter break.
+**Reading:** ふゆやすみにほっかいどうをりょこうするつもりです。
+**Romaji:** fuyuyasumi ni hokkaidou o ryokou suru tsumori desu.
+**Category:** 〜つもりです
+
+<!-- card id="genki1-l10-listen-dekakenai-tsumori" kind="listening" audio_language="ja" -->
+今日は出かけないつもりです。
+?
+I intend not to go out today.
+**Reading:** きょうはでかけないつもりです。
+**Romaji:** kyou wa dekakenai tsumori desu.
+**Category:** 〜つもりです
+
+<!-- card id="genki1-l10-listen-atatakaku-naru" kind="listening" audio_language="ja" -->
+暖かくなりました。
+?
+It has become warm.
+**Reading:** あたたかくなりました。
+**Romaji:** atatakaku narimashita.
+**Category:** Adjective or noun + なる
+**Notes:** い-adjective: い → く + なる.
+
+<!-- card id="genki1-l10-listen-jouzu-naru" kind="listening" audio_language="ja" -->
+日本語が上手になりました。
+?
+I have become good at Japanese.
+**Reading:** にほんごがじょうずになりました。
+**Romaji:** nihongo ga jouzu ni narimashita.
+**Category:** Adjective or noun + なる
+**Notes:** な-adjective + に + なる.
+
+<!-- card id="genki1-l10-listen-isha-naru" kind="listening" audio_language="ja" -->
+兄は医者になりました。
+?
+My older brother became a doctor.
+**Reading:** あにはいしゃになりました。
+**Romaji:** ani wa isha ni narimashita.
+**Category:** Adjective or noun + なる
+**Notes:** Noun + に + なる.
+
+<!-- card id="genki1-l10-listen-dokoka" kind="listening" audio_language="ja" -->
+週末、どこかに行きましたか。
+?
+Did you go anywhere on the weekend?
+**Reading:** しゅうまつ、どこかにいきましたか。
+**Romaji:** shuumatsu, dokoka ni ikimashita ka.
+**Category:** どこかに and どこにも
+
+<!-- card id="genki1-l10-listen-dokonimo" kind="listening" audio_language="ja" -->
+いいえ、どこにも行きませんでした。
+?
+No, I didn't go anywhere.
+**Reading:** いいえ、どこにもいきませんでした。
+**Romaji:** iie, doko ni mo ikimasen deshita.
+**Category:** どこかに and どこにも
+**Notes:** The particle に comes between どこ and も.
+
+<!-- card id="genki1-l10-listen-dareka" kind="listening" audio_language="ja" -->
+だれかに会いましたか。
+?
+Did you see anybody?
+**Reading:** だれかにあいましたか。
+**Romaji:** dareka ni aimashita ka.
+**Category:** どこかに and どこにも
+
+<!-- card id="genki1-l10-listen-chikatetsu-de" kind="listening" audio_language="ja" -->
+駅まで地下鉄で行きます。
+?
+I go to the station by subway.
+**Reading:** えきまでちかてつでいきます。
+**Romaji:** eki made chikatetsu de ikimasu.
+**Category:** で and time needed
+
+<!-- card id="genki1-l10-listen-aruite" kind="listening" audio_language="ja" -->
+うちから大学まで歩いて十五分かかります。
+?
+It takes fifteen minutes on foot from home to the university.
+**Reading:** うちからだいがくまであるいてじゅうごふんかかります。
+**Romaji:** uchi kara daigaku made aruite juugofun kakarimasu.
+**Category:** で and time needed
+
+<!-- card id="genki1-l10-listen-donogurai" kind="listening" audio_language="ja" -->
+東京から京都までどのぐらいかかりますか。
+?
+How long does it take from Tokyo to Kyoto?
+**Reading:** とうきょうからきょうとまでどのぐらいかかりますか。
+**Romaji:** toukyou kara kyouto made donogurai kakarimasu ka.
+**Category:** で and time needed

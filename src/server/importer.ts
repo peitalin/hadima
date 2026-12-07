@@ -293,14 +293,19 @@ async function parseDeck(
         ),
       };
       if (marker.kind === "listening") {
+        if (marker.audio_language !== promptLanguage)
+          throw new Error(
+            "Listening cards require an audio_language that matches the prompt",
+          );
         const promptAudio = recordings.find(
           matchesRecordingLanguage.bind(null, marker.audio_language),
         );
-        if (!promptAudio || promptAudio.language !== promptLanguage)
+        // A Japanese prompt can use its cached recording instead.
+        if (promptAudio) raw.promptAudio = promptAudio;
+        else if (promptLanguage !== "ja")
           throw new Error(
             "Listening cards require matching audio_language and prompt recording",
           );
-        raw.promptAudio = promptAudio;
       }
       cards.push(cardSchema.parse(raw));
     } catch (error) {

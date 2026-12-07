@@ -666,6 +666,7 @@ function verifyCardMedia(card: Card, mediaIds: Set<string>): void {
     if (!mediaIds.has(image.mediaId)) throw new Fault(400, "invalid-backup");
   if (
     card.kind === "listening" &&
+    card.promptAudio &&
     (card.promptAudio.language !== card.promptLanguage ||
       !mediaIds.has(card.promptAudio.mediaId))
   )
