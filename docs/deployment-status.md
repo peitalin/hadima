@@ -298,3 +298,20 @@ version `610c8442`. The production build contains no local API address.
 All six end-to-end tests passed. The typecheck passed. The production backup is
 `output/deploy/pre-food-hygiene.sql`. The browser check of production needs a
 Google sign-in through Cloudflare Access, so it used D1 queries instead.
+
+## Food hygiene final practice test — 2026-12-07
+
+Deployed `0853eef`. Added **Food hygiene · Final practice test**: the 36
+questions of the final-test bank, 9 from each lesson. Added their 36 question
+stems to the Reading the question deck, and three terms: the recall classes,
+原産地 and 五十音順. Applied `0012_food_hygiene_final_test.sql` to production D1.
+The Food hygiene collection now has 12 decks and 332 cards. Production contains
+62 decks, 1,958 cards (1,877 active), and 1,958 progress records. Reviews remain
+at 381 and answer attempts at 341.
+
+The audio reads O157 as オーいちごーなな. Deployed 78 new recordings. The
+frontend Worker is version `64dc113b`. The API Worker is version `b4541b4d`.
+The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed. The production backup is
+`output/deploy/pre-food-final.sql`.
