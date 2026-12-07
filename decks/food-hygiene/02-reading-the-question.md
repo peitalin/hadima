@@ -327,3 +327,295 @@ Choose the one that is NOT appropriate
 **Reading:** いんしょくてんできゃくからしょくもつアレルギーについてきかれたときのたいおうとして、てきせつでないものはどれか。
 **Romaji:** inshokuten de kyaku kara shokumotsu arerugii ni tsuite kikareta toki no taiou to shite, tekisetsu de nai mono wa dore ka.
 **Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l1a" kind="recognition" -->
+細菌の増殖について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** さいきんのぞうしょくについて、ただしいものはどれか。
+**Romaji:** saikin no zoushoku ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 1 questions
+
+<!-- card id="food-stem-final-l1b" kind="recognition" -->
+ノロウイルスについて、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** ノロウイルスについて、あやまっているものはどれか。
+**Romaji:** norouirusu ni tsuite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 1 questions
+
+<!-- card id="food-stem-final-l1c" kind="recognition" -->
+「10℃以下」に該当しない温度はどれか。
+?
+Choose the one that does NOT apply
+**Reading:** 「10℃いか」にがいとうしないおんどはどれか。
+**Romaji:** "10°Cika" ni gaitou shinai ondo wa dore ka.
+**Category:** Lesson 1 questions
+**Notes:** 以下 includes 10℃ itself.
+
+<!-- card id="food-stem-final-l1d" kind="recognition" -->
+腸管出血性大腸菌O157について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** ちょうかんしゅっけつせいだいちょうきんO157について、ただしいものはどれか。
+**Romaji:** choukan shukketsusei daichoukin O157 ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 1 questions
+
+<!-- card id="food-stem-final-l1e" kind="recognition" -->
+サルモネラによる食中毒の予防として、最も適切なものはどれか。
+?
+Choose the MOST appropriate one
+**Reading:** サルモネラによるしょくちゅうどくのよぼうとして、もっともてきせつなものはどれか。
+**Romaji:** sarumonera ni yoru shokuchuudoku no yobou to shite, mottomo tekisetsuna mono wa dore ka.
+**Category:** Lesson 1 questions
+
+<!-- card id="food-stem-final-l1f" kind="recognition" -->
+カレーなどを大量に調理したときの対応として、適切でないものはどれか。
+?
+Choose the one that is NOT appropriate
+**Reading:** カレーなどをたいりょうにちょうりしたときのたいおうとして、てきせつでないものはどれか。
+**Romaji:** karee nado o tairyou ni chouri shita toki no taiou to shite, tekisetsu de nai mono wa dore ka.
+**Category:** Lesson 1 questions
+
+<!-- card id="food-stem-final-l1g" kind="recognition" -->
+食中毒の原因と主な原因食品の組み合わせとして、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** しょくちゅうどくのげんいんとおもなげんいんしょくひんのくみあわせとして、ただしいものはどれか。
+**Romaji:** shokuchuudoku no gen'in to omona gen'in shokuhin no kumiawase to shite, tadashii mono wa dore ka.
+**Category:** Lesson 1 questions
+**Notes:** Here 組み合わせ means a cause and its food in one option. It is not a question about statements a–d.
+
+<!-- card id="food-stem-final-l1h" kind="recognition" -->
+温度を表す言葉について、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** おんどをあらわすことばについて、あやまっているものはどれか。
+**Romaji:** ondo o arawasu kotoba ni tsuite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 1 questions
+
+<!-- card id="food-stem-final-l1i" kind="recognition" -->
+食中毒予防の三原則の「やっつける」に当てはまらないものはどれか。
+?
+Choose the one that does NOT apply
+**Reading:** しょくちゅうどくよぼうのさんげんそくの「やっつける」にあてはまらないものはどれか。
+**Romaji:** shokuchuudoku yobou no sangensoku no "yattsukeru" ni atehamaranai mono wa dore ka.
+**Category:** Lesson 1 questions
+
+<!-- card id="food-stem-final-l2a" kind="recognition" -->
+次亜塩素酸ナトリウムの使い方について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** じあえんそさんナトリウムのつかいかたについて、ただしいものはどれか。
+**Romaji:** jiaensosannatoriumu no tsukaikata ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l2b" kind="recognition" -->
+正しい手洗いの方法に含まれないものはどれか。
+?
+Choose the one that is NOT included
+**Reading:** ただしいてあらいのほうほうにふくまれないものはどれか。
+**Romaji:** tadashii tearai no houhou ni fukumarenai mono wa dore ka.
+**Category:** Lesson 2 questions
+**Notes:** 正しい at the start is not the asked-for word. 含まれない is.
+
+<!-- card id="food-stem-final-l2c" kind="recognition" -->
+洗浄と消毒について、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** せんじょうとしょうどくについて、あやまっているものはどれか。
+**Romaji:** senjou to shoudoku ni tsuite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l2d" kind="recognition" -->
+熱による消毒について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** ねつによるしょうどくについて、ただしいものはどれか。
+**Romaji:** netsu ni yoru shoudoku ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l2e" kind="recognition" -->
+冷蔵庫と冷凍庫の使い方として、最も適切なものはどれか。
+?
+Choose the MOST appropriate one
+**Reading:** れいぞうことれいとうこのつかいかたとして、もっともてきせつなものはどれか。
+**Romaji:** reizouko to reitouko no tsukaikata to shite, mottomo tekisetsuna mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l2f" kind="recognition" -->
+HACCPの危害要因の種類に該当しないものはどれか。
+?
+Choose the one that does NOT apply
+**Reading:** HACCPのきがいよういんのしゅるいにがいとうしないものはどれか。
+**Romaji:** HACCP no kigai youin no shurui ni gaitou shinai mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l2g" kind="recognition" -->
+重要管理のメニュー分類で、第2グループ（加熱するもの）として正しいものはどれか。
+?
+Choose the correct one
+**Reading:** じゅうようかんりのメニューぶんるいで、だい2グループ（かねつするもの）としてただしいものはどれか。
+**Romaji:** juuyou kanri no menyuu bunrui de, dai2guruupu(kanetsu suru mono) to shite tadashii mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l2h" kind="recognition" -->
+HACCPの考え方を取り入れた衛生管理について、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** HACCPのかんがえかたをとりいれたえいせいかんりについて、あやまっているものはどれか。
+**Romaji:** HACCP no kangaekata o toriireta eisei kanri ni tsuite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l2i" kind="recognition" -->
+調理従事者の衛生管理として、適切でないものはどれか。
+?
+Choose the one that is NOT appropriate
+**Reading:** ちょうりじゅうじしゃのえいせいかんりとして、てきせつでないものはどれか。
+**Romaji:** chouri juujisha no eisei kanri to shite, tekisetsu de nai mono wa dore ka.
+**Category:** Lesson 2 questions
+
+<!-- card id="food-stem-final-l3a" kind="recognition" -->
+食品衛生監視員について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** しょくひんえいせいかんしいんについて、ただしいものはどれか。
+**Romaji:** shokuhin eisei kanshiin ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l3b" kind="recognition" -->
+食品衛生法で販売が禁止されている食品に該当しないものはどれか。
+?
+Choose the one that does NOT apply
+**Reading:** しょくひんえいせいほうではんばいがきんしされているしょくひんにがいとうしないものはどれか。
+**Romaji:** shokuhin eisei hou de hanbai ga kinshi sarete iru shokuhin ni gaitou shinai mono wa dore ka.
+**Category:** Lesson 3 questions
+**Notes:** 禁止 in the stem is not the asked-for word. 該当しない is.
+
+<!-- card id="food-stem-final-l3c" kind="recognition" -->
+食品衛生責任者になれる人として、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** しょくひんえいせいせきにんしゃになれるひととして、あやまっているものはどれか。
+**Romaji:** shokuhin eisei sekininsha ni nareru hito to shite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l3d" kind="recognition" -->
+営業の許可と届出について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** えいぎょうのきょかととどけでについて、ただしいものはどれか。
+**Romaji:** eigyou no kyoka to todokede ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l3e" kind="recognition" -->
+食中毒の届出と報告の流れとして、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** しょくちゅうどくのとどけでとほうこくのながれとして、ただしいものはどれか。
+**Romaji:** shokuchuudoku no todokede to houkoku no nagare to shite, tadashii mono wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l3f" kind="recognition" -->
+大規模調理施設の保存食について、適切でないものはどれか。
+?
+Choose the one that is NOT appropriate
+**Reading:** だいきぼちょうりしせつのほぞんしょくについて、てきせつでないものはどれか。
+**Romaji:** daikibo chouri shisetsu no hozonshoku ni tsuite, tekisetsu de nai mono wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l3g" kind="recognition" -->
+食品のリコール（自主回収）について、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** しょくひんのリコール（じしゅかいしゅう）について、あやまっているものはどれか。
+**Romaji:** shokuhin no rikooru(jishu kaishuu) ni tsuite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l3h" kind="recognition" -->
+食品衛生法の言葉の意味について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** しょくひんえいせいほうのことばのいみについて、ただしいものはどれか。
+**Romaji:** shokuhin eisei hou no kotoba no imi ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l3i" kind="recognition" -->
+営業者について、正しいものの組み合わせはどれか。
+?
+Choose the correct pair of statements
+**Reading:** えいぎょうしゃについて、ただしいもののくみあわせはどれか。
+**Romaji:** eigyousha ni tsuite, tadashii mono no kumiawase wa dore ka.
+**Category:** Lesson 3 questions
+
+<!-- card id="food-stem-final-l4a" kind="recognition" -->
+消費期限について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** しょうひきげんについて、ただしいものはどれか。
+**Romaji:** shouhi kigen ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4b" kind="recognition" -->
+期限表示を省略できる食品に該当しないものはどれか。
+?
+Choose the one that does NOT apply
+**Reading:** きげんひょうじをしょうりゃくできるしょくひんにがいとうしないものはどれか。
+**Romaji:** kigen hyouji o shouryaku dekiru shokuhin ni gaitou shinai mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4c" kind="recognition" -->
+食品表示法について、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** しょくひんひょうじほうについて、あやまっているものはどれか。
+**Romaji:** shokuhin hyouji hou ni tsuite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4d" kind="recognition" -->
+アレルゲンの表示方法について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** アレルゲンのひょうじほうほうについて、ただしいものはどれか。
+**Romaji:** arerugen no hyouji houhou ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4e" kind="recognition" -->
+特定原材料に準ずるもの（表示を推奨）に該当しないものはどれか。
+?
+Choose the one that does NOT apply
+**Reading:** とくていげんざいりょうにじゅんずるもの（ひょうじをすいしょう）にがいとうしないものはどれか。
+**Romaji:** tokutei genzairyou ni junzuru mono(hyouji o suishou) ni gaitou shinai mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4f" kind="recognition" -->
+栄養成分表示の義務5項目について、表示の順番として正しいものはどれか。
+?
+Choose the correct one
+**Reading:** えいようせいぶんひょうじのぎむ5こうもくについて、ひょうじのじゅんばんとしてただしいものはどれか。
+**Romaji:** eiyou seibun hyouji no gimu 5koumoku ni tsuite, hyouji no junban to shite tadashii mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4g" kind="recognition" -->
+原材料名の表示について、誤っているものはどれか。
+?
+Choose the WRONG one
+**Reading:** げんざいりょうめいのひょうじについて、あやまっているものはどれか。
+**Romaji:** genzairyou mei no hyouji ni tsuite, ayamatte iru mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4h" kind="recognition" -->
+アレルギー表示として、適切でないものはどれか。
+?
+Choose the one that is NOT appropriate
+**Reading:** アレルギーひょうじとして、てきせつでないものはどれか。
+**Romaji:** arerugii hyouji to shite, tekisetsu de nai mono wa dore ka.
+**Category:** Lesson 4 questions
+
+<!-- card id="food-stem-final-l4i" kind="recognition" -->
+アレルギー表示について、正しいものはどれか。
+?
+Choose the correct one
+**Reading:** アレルギーひょうじについて、ただしいものはどれか。
+**Romaji:** arerugii hyouji ni tsuite, tadashii mono wa dore ka.
+**Category:** Lesson 4 questions

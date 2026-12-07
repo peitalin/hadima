@@ -114,6 +114,24 @@ Salt equivalent
 **Romaji:** shokuen soutouryou
 **Category:** The label
 
+<!-- card id="food-l4-gensanchi" kind="recognition" -->
+原産地
+?
+Place of origin
+**Reading:** げんさんち
+**Romaji:** gensanchi
+**Category:** The label
+**Notes:** The origin of the main ingredient follows its name, for example （国産）.
+
+<!-- card id="food-l4-gojuuon-jun" kind="recognition" -->
+五十音順
+?
+Japanese alphabetical order (あいうえお order)
+**Reading:** ごじゅうおんじゅん
+**Romaji:** gojuuon jun
+**Category:** The label
+**Notes:** Ingredients are NOT in this order. They go from the largest weight to the smallest.
+
 ## Two dates
 
 <!-- card id="food-l4-shouhi-kigen" kind="recognition" -->

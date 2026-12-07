@@ -347,3 +347,12 @@ Cancellation of the permit
 **Reading:** きょかのとりけし
 **Romaji:** kyoka no torikeshi
 **Category:** Permits and reports
+
+<!-- card id="food-l3-kaishuu-no-kurasu" kind="recognition" -->
+回収のクラス
+?
+Recall classes
+**Reading:** かいしゅうのクラス
+**Romaji:** kaishuu no kurasu
+**Category:** Permits and reports
+**Notes:** Class I: the food can probably cause serious harm or death. Class II: serious harm, but the chance is low. Class III: almost certainly no harm.

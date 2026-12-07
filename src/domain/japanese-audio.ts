@@ -64,6 +64,7 @@ export function japaneseReading(card: Pick<Card, "front" | "back">): string {
     text = "お";
   text = promptText(text)
     .replace(/HACCP/g, "ハサップ")
+    .replace(/O157/g, "オーいちごーなな")
     .replace(/(\d)\s*[〜~～]\s*(\d)/g, "$1から$2")
     .replace(/−(\d)/g, "マイナス$1")
     .replace(/4がつ1にち/g, "しがつついたち")
