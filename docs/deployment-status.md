@@ -259,3 +259,22 @@ frontend Worker is version `ef06b8da`. The API Worker is version `ccaf9872`.
 Production served sample recordings, including `〜度`, as valid MP3.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Genki I Japanese drills — 2026-12-07
+
+Deployed `19c3a85`. The 53 Genki I grammar cards that asked in English are now
+Japanese drills, such as “Short negative: 食べます”. Applied
+`0010_genki_1_japanese_drills.sql` to production D1. It archived the 53 old
+cards with their history and added the drills as new cards. The 歯 card now
+shows the romaji “ha” and keeps its ID. Production now contains 50 decks,
+1,626 cards (1,545 active), and 1,626 progress records. Reviews remain at 381
+and answer attempts at 341.
+
+Audio and furigana now ignore any English instruction before a colon. Deployed
+92 new recordings for the drill prompts. The frontend Worker is version
+`c1270e8f`. The API Worker is version `c881193c`. The production build contains
+no local API address.
+
+All six end-to-end tests passed. The typecheck passed. The production backup is
+`output/deploy/pre-genki-drills.sql`. The browser check of production needs a
+Google sign-in through Cloudflare Access, so it used D1 queries instead.
