@@ -24,6 +24,12 @@ function hash(text: string): number {
 function compare(seed: string, left: string, right: string): number {
   return hash(seed + left) - hash(seed + right) || left.localeCompare(right);
 }
+function isNumber(text: string): boolean {
+  return /^\d+$/.test(text);
+}
+function byNumber(left: string, right: string): number {
+  return Number(left) - Number(right);
+}
 export function answerChoices(
   card: Card,
   cards: Card[],
@@ -66,10 +72,10 @@ export function answerChoices(
     if (answers.length === 4) break;
   }
   if (answers.length < 2) return { kind: "unavailable" };
-  return {
-    kind: "available",
-    answers: answers.sort(compare.bind(null, seed + "order:")),
-  };
+  // Option numbers, as in a practice test, keep their own order.
+  if (answers.every(isNumber)) answers.sort(byNumber);
+  else answers.sort(compare.bind(null, seed + "order:"));
+  return { kind: "available", answers };
 }
 
 // A chosen answer is correct when it is the card's reference answer. The

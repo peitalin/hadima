@@ -146,10 +146,19 @@ async function generateCollection(
     JSON.parse(await readFile(source, "utf8")),
   );
   const texts = new Set<string>(["こんにちは"]);
+  // A prompt with kanji and no Reading uses the device voice in the app.
+  // List these prompts, so that a missing Reading is easy to see.
+  const withoutReading: string[] = [];
   for (const card of collection.cards) {
-    if (card.status === "active" && card.promptLanguage === "ja")
+    if (card.status !== "active" || card.promptLanguage !== "ja") continue;
+    try {
       texts.add(japaneseReading(card));
+    } catch {
+      withoutReading.push(card.id);
+    }
   }
+  if (withoutReading.length > 0)
+    console.log(JSON.stringify({ deviceVoice: withoutReading }));
   const destination = resolve("public/audio/japanese");
   await mkdir(destination, { recursive: true });
   const token = accessToken();

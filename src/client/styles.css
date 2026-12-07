@@ -2020,6 +2020,22 @@ rt {
 .prompt[lang="ja"] {
   letter-spacing: 0.02em;
 }
+.prompt.long {
+  font-size: clamp(1.25rem, 2.6vw, 1.625rem);
+  font-weight: 500;
+  line-height: 1.6;
+}
+.prompt ol,
+.prompt ul {
+  margin: 12px 0 0;
+  padding-inline-start: 1.6em;
+}
+.prompt li + li {
+  margin-top: 6px;
+}
+.prompt ul + ol {
+  margin-top: 16px;
+}
 .prompt p {
   margin: 0;
 }

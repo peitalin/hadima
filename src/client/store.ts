@@ -1,7 +1,8 @@
 import {
-  japaneseReading,
   japaneseAudioPath,
+  japaneseReading,
   japaneseVoiceSchema,
+  promptText,
 } from "../domain/japanese-audio";
 import { answerChoices, choiceEvaluation } from "../domain/answer-choices";
 import { categories, deckCollection } from "../domain/categories";
@@ -1926,8 +1927,20 @@ async function speak(
       }
     }
     language = card.promptLanguage;
-    text = language === "ja" ? japaneseReading(card) : card.front;
+    text = card.front;
     id = `japanese-${card.id}`;
+    if (language === "ja") {
+      try {
+        text = japaneseReading(card);
+      } catch {
+        // A Japanese prompt without a reading, such as a long test question
+        // with kanji, uses the device voice.
+        if (!("speechSynthesis" in window))
+          throw new api.ApiFailure("audio-failed", [], 0);
+        speakText(promptText(card.front), "ja-JP");
+        return;
+      }
+    }
   }
   if (language === "ja") {
     try {

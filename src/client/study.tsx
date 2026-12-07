@@ -46,6 +46,10 @@ import { StudyOptions } from "./study-options";
 import { Button, IconButton } from "./ui/button";
 import { Select } from "./ui/select";
 
+// A long sentence or a test question with options uses a reading size.
+function longPrompt(card: Card): boolean {
+  return card.front.length > 30 || card.front.includes("\n");
+}
 export function StudySession(props: { state: store.AppState }) {
   const state = props.state;
   useEffect(listenForSessionKeys, []);
@@ -170,7 +174,7 @@ function ReviewCard(props: { state: store.AppState }) {
                 <div className="prompt-row">
                   <div
                     id="card-prompt"
-                    className="prompt"
+                    className={longPrompt(card) ? "prompt long" : "prompt"}
                     lang={card.promptLanguage}
                   >
                     <CardMarkdown card={card} text={card.front} />

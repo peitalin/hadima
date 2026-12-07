@@ -437,7 +437,7 @@ Authors should keep deck answers unambiguous; semantic synonyms are not inferred
 Japanese prompts use cached Google Chirp 3 HD MP3 recordings. Settings offers Aoede
 (default) and Charon. The selected voice stays in this browser after reload.
 Uploaded prompt recordings take precedence. Other languages use browser speech.
-A Japanese prompt without a cached recording also uses browser speech.
+A Japanese prompt without a cached recording, or with kanji and no `**Reading:**`, also uses browser speech.
 
 To generate audio after changing the syllabus, save the authenticated `/api/sync`
 response to a local file, then run:
@@ -450,6 +450,7 @@ The command validates the collection, selects explicit Japanese readings, remove
 exercise notation, and generates both voices under `public/audio/japanese/`.
 Unknown kanji require a `**Reading:**` entry or a reviewed reading in
 `src/domain/japanese-audio.ts`. Review readings before generation.
+The command lists prompts with kanji and no reading as `deviceVoice`. They get no recording.
 Existing files are reused by a hash of the complete synthesis request. Playback
 uses static assets and does not call Google. Keep these assets with the deployment.
 Google credentials stay on the machine running the command (`gcloud auth login`).
