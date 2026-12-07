@@ -1,8 +1,8 @@
 import type { Card } from "./model";
 
 // The back of a card holds the reference answer, then labelled metadata
-// lines. The evaluator reads all metadata except Category, Context, and
-// Romaji as authored context. Learners see only the Notes lines.
+// lines. The evaluator reads all metadata except Category, Context, Audio,
+// and Romaji as authored context. Learners see only the Notes lines.
 export function answerContent(card: Card): {
   reference: string;
   reading: string;
@@ -10,7 +10,7 @@ export function answerContent(card: Card): {
   notes: string;
 } {
   const boundary =
-    /\n\*\*(?:Romaji|Reading|Notes|Source|Context|Category):\*\*/i.exec(
+    /\n\*\*(?:Romaji|Reading|Audio|Notes|Source|Context|Category):\*\*/i.exec(
       card.back,
     );
   if (!boundary)
@@ -33,6 +33,7 @@ export function answerContent(card: Card): {
     authoredContext: metadata
       .replace(/^\*\*Category:\*\*[^\n]*\n?/gim, "")
       .replace(/^\*\*Context:\*\*[^\n]*\n?/gim, "")
+      .replace(/^\*\*Audio:\*\*[^\n]*\n?/gim, "")
       .replace(/^\*\*Romaji:\*\*[^\n]*\n?/im, "")
       .trim(),
     notes: notes.join("\n\n"),

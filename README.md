@@ -451,6 +451,8 @@ exercise notation, and generates both voices under `public/audio/japanese/`.
 Unknown kanji require a `**Reading:**` entry or a reviewed reading in
 `src/domain/japanese-audio.ts`. Review readings before generation.
 The command lists prompts with kanji and no reading as `deviceVoice`. They get no recording.
+For a long prompt such as a test question, add `**Audio:**` with the exact text to synthesize.
+The Audio text can contain kanji. Learners do not see it, and the prompt shows no furigana.
 Existing files are reused by a hash of the complete synthesis request. Playback
 uses static assets and does not call Google. Keep these assets with the deployment.
 Google credentials stay on the machine running the command (`gcloud auth login`).

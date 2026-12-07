@@ -49,7 +49,11 @@ export function japaneseReadingText(
   );
 }
 
+// An Audio line gives the exact text for speech synthesis. It can contain
+// kanji, so a long prompt, such as a test question, needs no kana reading.
 export function japaneseReading(card: Pick<Card, "front" | "back">): string {
+  const audio = card.back.match(/\*\*Audio:\*\*\s*([^\n]+)/)?.[1]?.trim();
+  if (audio) return audio;
   const metadata = card.back.match(/\*\*Reading:\*\*\s*([^\n]+)/)?.[1];
   let text = japaneseReadingText(card) ?? card.front;
   if (
