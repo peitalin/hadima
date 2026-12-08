@@ -352,3 +352,17 @@ address.
 
 All six end-to-end tests passed. The typecheck passed. The production backup is
 `output/deploy/before-0014-genki-listening-kanji.sql`.
+
+## Phone layout polish — 2026-12-09
+
+Deployed `3f926f9`. The change is in the stylesheet only, so only the frontend
+Worker changed. On screens up to 1180px the card details open as a bottom sheet
+that stays on screen. Suggested lessons put their action on its own row on
+phones. Lesson chips with long names keep their count on one line. Card rows
+keep one line with an ellipsis. Touch screens get larger targets, a full-width
+Show answer button on phones, and no keyboard hints.
+
+The frontend Worker is version `5d6b00b3`. The API Worker and production D1 are
+unchanged. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed.
