@@ -509,3 +509,20 @@ came from a read-only D1 query of collection 1.
 All seven end-to-end tests passed, with a new step that plays the cached
 recording of a kanji answer. The production build contains no local API
 address.
+
+## Kanji deck autoplay text — 2026-12-09
+
+Deployed `a96d0ed`. Applied `0016_genki_1_kanji_intro_audio.sql` to production
+D1. Only the database changed, so neither Worker was deployed. The backup is
+`output/deploy/before-0016-kanji-intro.sql`.
+
+The five Genki I Kanji deck intros said that audio does not play by itself.
+Since `4b11bba` every Japanese prompt plays by itself, so the intros now say how
+to turn automatic pronunciation off in Settings. No card changed. Production
+still has 72 decks and 2,281 cards.
+
+The migration comes from the new `npm run content-migration` script. Each
+statement changes only the collections that hold the root deck, so a learner's
+copy of Genki I gets the same text. A rehearsal on the backup with a copied
+Genki collection updated both collections and left a collection without Genki
+unchanged. All seven end-to-end tests passed.
