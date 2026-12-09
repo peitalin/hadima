@@ -24,6 +24,7 @@ const en = {
 
   answerFormat: "Answer format",
   chooseAnswer: "Choose an answer",
+  rate: "Rate",
   choiceUnavailable:
     "This card needs another distinct answer in this collection. Type your answer for now.",
   sessionProgress: "Session progress",
@@ -387,6 +388,7 @@ const fr: Record<CopyKey, string> = {
 
   answerFormat: "Format de réponse",
   chooseAnswer: "Choisissez une réponse",
+  rate: "Noter",
   choiceUnavailable:
     "Cette carte nécessite une autre réponse distincte dans cette collection. Saisissez votre réponse pour le moment.",
   sessionProgress: "Progression de la session",

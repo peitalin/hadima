@@ -163,7 +163,8 @@ async function acceptance(
   const lost: { lost: boolean; ids: string[] } = { lost: false, ids: [] };
   await page.route("**/api/reviews", loseFirstReview.bind(null, lost));
   await page.locator('[data-action="rating"][data-value="good"]').click();
-  await expect(page.locator(".listening")).toBeVisible();
+  // A listening card shows its Japanese text beside its audio.
+  await expect(page.locator(".prompt")).toContainText("みずを ください。");
   await expect.poll(sentReviews.bind(null, lost)).toBe(2);
   expect(lost.ids[0]).toBe(lost.ids[1]);
   const afterRetry = await get(request, "/export", backupSchema);
@@ -172,7 +173,6 @@ async function acceptance(
   expect(afterRetry.collection.attempts[0]?.evaluation.kind).toBe(
     "unavailable",
   );
-  await expect(page.locator(".prompt-area")).not.toContainText("みず");
   await page.getByRole("button", { name: "Japanese · Play audio" }).click();
   await page.getByRole("button", { name: "Show answer" }).click();
   await expect(page.locator(".prompt")).toContainText("みずを ください。");

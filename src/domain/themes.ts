@@ -36,7 +36,6 @@ const baseColors = z.strictObject({
   onEasySolid: color,
 });
 const accentColors = z.strictObject({
-  focus: color,
   primary: color,
   onPrimary: color,
   selected: color,
@@ -176,7 +175,6 @@ export const themes: Theme[] = z.array(themeSchema).parse([
     appearance: "light",
     colors: {
       ...light,
-      focus: "#171717",
       primary: "#1c1c1c",
       onPrimary: "#ffffff",
       selected: "#e4e4e7",
@@ -191,7 +189,6 @@ export const themes: Theme[] = z.array(themeSchema).parse([
     appearance: "dark",
     colors: {
       ...dark,
-      focus: "#f4f4f5",
       primary: "#ededef",
       onPrimary: "#111113",
       selected: "#2a2a2f",
@@ -206,7 +203,6 @@ export const themes: Theme[] = z.array(themeSchema).parse([
     appearance: "light",
     colors: {
       ...hollows,
-      focus: "#45604a",
       primary: "#45604a",
       onPrimary: "#fff9ee",
       selected: "#e4e8d5",

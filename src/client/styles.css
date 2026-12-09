@@ -38,7 +38,8 @@
   --faint: #8e8e95;
   --line: #e4e4e7;
   --controlLine: #8a8a91;
-  --focus: #171717;
+  /* The focus ring takes the theme's accent. */
+  --focus: var(--accent);
   --primary: #1c1c1c;
   --onPrimary: #ffffff;
   --selected: #e4e4e7;
@@ -1931,28 +1932,30 @@ rt {
   box-shadow: inset 0 0 0 1px
     color-mix(in srgb, var(--onSelected) 16%, transparent);
 }
+/* The play button is the strongest control of the prompt: a solid pill in
+   the theme's primary colour, at the start of the audio pill. */
 .play-prompt {
   gap: 10px;
-  min-height: 48px;
-  padding: 0 14px 0 16px;
+  min-height: 54px;
+  padding: 0 18px 0 20px;
   border-radius: 999px;
-  color: inherit;
-  font-size: 0.9375rem;
+  color: var(--onPrimary);
+  background: var(--primary);
+  font-size: 1rem;
   font-weight: 600;
 }
 .play-prompt kbd {
   min-width: 22px;
   padding: 1px 6px;
-  border: 0;
+  border: 1px solid color-mix(in srgb, var(--onPrimary) 45%, transparent);
   border-radius: 6px;
-  background: color-mix(in srgb, var(--onSelected) 10%, transparent);
+  background: transparent;
   box-shadow: none;
   font-size: 0.75rem;
   color: inherit;
 }
 .play-prompt[aria-pressed="true"] {
-  color: var(--onPrimary);
-  background: var(--primary);
+  background: color-mix(in srgb, var(--primary) 80%, var(--onPrimary));
 }
 .speed-control {
   display: inline-flex;
@@ -1982,22 +1985,14 @@ rt {
   text-align: center;
 }
 .prompt-audio .speed-control {
-  position: relative;
   min-height: 48px;
   padding-inline: 6px 8px;
   background: transparent;
 }
-/* A thin line splits the speed from the play button. */
-.prompt-audio .speed-control::before {
-  content: "";
-  position: absolute;
-  inset-block: 14px;
-  inset-inline-start: 0;
-  width: 1px;
-  background: color-mix(in srgb, var(--onSelected) 22%, transparent);
-}
 @media (hover: hover) {
-  .play-prompt:hover:not([aria-pressed="true"]),
+  .play-prompt:hover:not([aria-pressed="true"]) {
+    background: color-mix(in srgb, var(--primary) 88%, var(--onPrimary));
+  }
   .speed-control button:hover:not(:disabled) {
     background: color-mix(in srgb, var(--onSelected) 8%, var(--selected));
   }
@@ -2056,32 +2051,6 @@ rt {
 .reading {
   font-size: 1rem;
   color: var(--muted);
-}
-.listening {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  padding-block: 8px;
-}
-.listening-audio {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.listen-main {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  color: var(--onPrimary);
-  background: var(--primary);
-  box-shadow: var(--cta-shadow);
-}
-.sound-wave {
-  font-size: 1.25rem;
-  line-height: 1;
-  letter-spacing: 5px;
-  color: var(--accent);
 }
 .answer-area {
   display: flex;
@@ -4310,7 +4279,7 @@ blockquote.submitted {
   }
   .play-prompt {
     justify-content: center;
-    width: 48px;
+    width: 54px;
     padding: 0;
   }
   .play-prompt > span,

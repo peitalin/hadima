@@ -78,6 +78,15 @@ async function reviewChoices(
     .click();
   await expect(page.locator("#answer")).toHaveCount(0);
   await expect(page.locator(".answer-choice")).toHaveCount(4);
+  // In Choice mode, Space plays the prompt, as Enter does.
+  const play = page.locator(".play-prompt");
+  await expect(play).toHaveAttribute("aria-pressed", "false", {
+    timeout: 15_000,
+  });
+  await page.evaluate(blurFocus);
+  await page.keyboard.press("Space");
+  await expect(play).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".answer-choice")).toHaveCount(4);
   await expect(
     page.getByRole("button", { name: "English translation", exact: true }),
   ).toHaveCount(0);
@@ -95,7 +104,9 @@ async function reviewChoices(
   await wrong.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#feedback-heading")).toContainText("Incorrect");
-  await page.locator("[data-action=rating][data-value=again]").click();
+  // Enter chooses the suggested rating: Again after a wrong answer.
+  await page.evaluate(blurFocus);
+  await page.keyboard.press("Enter");
   await expect(page.locator(".answer-choice")).toHaveCount(4);
   const secondPrompt = await page.locator(".prompt").innerText();
   const secondCard = before.cards.find(matchesPrompt.bind(null, secondPrompt));
@@ -114,7 +125,11 @@ async function reviewChoices(
     .filter({ hasText: secondCard.back.split("\n")[0] ?? "" })
     .click();
   await expect(page.locator("#feedback-heading")).toContainText("Correct");
-  await page.locator("[data-action=rating][data-value=good]").click();
+  // Space replays the prompt. Enter then chooses Good after a correct answer.
+  await page.evaluate(blurFocus);
+  await page.keyboard.press("Space");
+  await expect(play).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Enter");
   await expect(page.locator(".answer-choice")).toHaveCount(4);
   // Ratings save in the background, so wait until both reach the server.
   // A large collection from an earlier test makes each save slower.
@@ -161,4 +176,8 @@ function isChoiceReview(review: import("../src/domain/model").Review): boolean {
 }
 function reviewRating(review: import("../src/domain/model").Review): string {
   return review.input.rating;
+}
+function blurFocus(): void {
+  if (document.activeElement instanceof HTMLElement)
+    document.activeElement.blur();
 }

@@ -167,41 +167,17 @@ function ReviewCard(props: { state: store.AppState }) {
                 <span className="card-category">{cardCategory(card)}</span>
                 <CardTools state={state} card={card} />
               </div>
-              {card.kind === "listening" && !feedback ? (
-                <div className="listening">
-                  <div className="listening-audio">
-                    {card.promptAudio ? (
-                      <AudioButton
-                        recording={card.promptAudio}
-                        state={state}
-                        large
-                      />
-                    ) : (
-                      <PronunciationButton
-                        state={state}
-                        cardId={card.id}
-                        large
-                      />
-                    )}
-                    <SpeedControl state={state} />
-                  </div>
-                  <span className="sound-wave" aria-hidden="true">
-                    ▂ ▅ ▃ ▇ ▄ ▆ ▃ ▅ ▂
-                  </span>
+              <div className="prompt-row">
+                <div
+                  id="card-prompt"
+                  className="prompt"
+                  data-length={textLength(card.front)}
+                  lang={card.promptLanguage}
+                >
+                  <CardMarkdown card={card} text={card.front} />
                 </div>
-              ) : (
-                <div className="prompt-row">
-                  <div
-                    id="card-prompt"
-                    className="prompt"
-                    data-length={textLength(card.front)}
-                    lang={card.promptLanguage}
-                  >
-                    <CardMarkdown card={card} text={card.front} />
-                  </div>
-                  <PromptAudio state={state} card={card} />
-                </div>
-              )}
+                <PromptAudio state={state} card={card} />
+              </div>
               {!hasFurigana &&
                 (question.reading || feedback) &&
                 readingFrom(card) && (
@@ -268,9 +244,7 @@ function AnswerArea(props: {
             maxLength={4000}
             value={question.answer}
             required
-            aria-describedby={
-              card.kind === "listening" ? undefined : "card-prompt"
-            }
+            aria-describedby="card-prompt"
             lang={card.answerLanguage}
             disabled={checking}
           />
@@ -384,35 +358,29 @@ function choiceButton(
 
 function KeyHints(props: { state: store.AppState }) {
   const state = props.state;
-  if (state.study.kind !== "question") return null;
+  const study = state.study;
+  if (study.kind === "question" && state.answerMode === "typed")
+    return (
+      <p className="key-hints" aria-hidden="true">
+        <kbd>Enter</kbd>{" "}
+        {t(store.snapshot().evaluator === "available" ? "check" : "selfCheck")}
+      </p>
+    );
+  if (study.kind !== "question" && study.kind !== "feedback") return null;
+  const feedback = study.kind === "feedback";
   return (
     <p className="key-hints" aria-hidden="true">
-      {state.answerMode === "reveal" && (
+      {(feedback || state.answerMode === "choice") && (
         <>
-          <kbd>Space</kbd> {t("reveal")}
-        </>
-      )}
-      {state.answerMode === "typed" && (
-        <>
-          <kbd>Enter</kbd>{" "}
-          {t(
-            store.snapshot().evaluator === "available" ? "check" : "selfCheck",
-          )}
-        </>
-      )}
-      {state.answerMode === "choice" && (
-        <>
-          <kbd>1</kbd>–<kbd>4</kbd> {t("chooseAnswer")}
-        </>
-      )}
-      {state.answerMode !== "typed" && (
-        <>
+          <kbd>1</kbd>–<kbd>4</kbd> {t(feedback ? "rate" : "chooseAnswer")}
           <span className="key-hint-gap" />
-          <kbd>↵</kbd> {t("playAudio")}
-          <span className="key-hint-gap" />
-          <kbd>&lt;</kbd> <kbd>&gt;</kbd> {t("speed")}
         </>
       )}
+      <kbd>Space</kbd> {t("playAudio")}
+      <span className="key-hint-gap" />
+      <kbd>↵</kbd> {feedback ? t(enterRating(study.feedback)) : t("reveal")}
+      <span className="key-hint-gap" />
+      <kbd>&lt;</kbd> <kbd>&gt;</kbd> {t("speed")}
     </p>
   );
 }
@@ -424,7 +392,6 @@ function CardTools(props: { state: store.AppState; card: Card }) {
   const question = store.currentQuestion(state.study);
   const favorite = store.snapshot().settings.favoriteCardIds.includes(card.id);
   const canShowReading =
-    card.kind !== "listening" &&
     cardAnnotation(card).kind !== "ruby" &&
     readingFrom(card) &&
     state.study.kind !== "feedback";
@@ -610,16 +577,12 @@ function promptAudioButton(state: store.AppState, recording: Recording) {
     />
   );
 }
-function PronunciationButton(props: {
-  state: store.AppState;
-  cardId: string;
-  large?: boolean;
-}) {
+function PronunciationButton(props: { state: store.AppState; cardId: string }) {
   const active =
     props.state.audio.kind !== "idle" &&
     props.state.audio.id ===
       `japanese-${props.cardId}-${props.state.japaneseVoice}`;
-  const size = props.large ? 27 : 20;
+  const size = 22;
   let icon = <Volume2 size={size} />;
   if (active) icon = <Pause size={size} />;
   if (active && props.state.audio.kind === "loading")
@@ -628,24 +591,19 @@ function PronunciationButton(props: {
   return (
     <Button
       action="speak-prompt"
-      className={props.large ? "listen-main" : "play-prompt"}
+      className="play-prompt"
       label={label}
       pressed={active}
     >
       {icon}
-      {!props.large && (
-        <>
-          <span>{label}</span>
-          <kbd aria-hidden="true">↵</kbd>
-        </>
-      )}
+      <span>{label}</span>
+      <kbd aria-hidden="true">Space</kbd>
     </Button>
   );
 }
 function AudioButton(props: {
   recording: Recording;
   state: store.AppState;
-  large?: boolean;
   variant?: "prompt";
 }) {
   const active =
@@ -654,15 +612,13 @@ function AudioButton(props: {
   const loading = props.state.audio.kind === "loading" && active;
   const name = languageName(store.locale(), props.recording.language);
   const prompt = props.variant === "prompt";
-  const size = props.large ? 27 : prompt ? 20 : 17;
+  const size = prompt ? 22 : 17;
   const action = active ? t("pauseAudio") : t("playAudio");
   return (
     <Button
       action="audio"
       value={props.recording.mediaId}
-      className={
-        props.large ? "listen-main" : prompt ? "play-prompt" : "audio-button"
-      }
+      className={prompt ? "play-prompt" : "audio-button"}
       label={`${name} · ${action}`}
       pressed={active}
     >
@@ -676,10 +632,10 @@ function AudioButton(props: {
       {prompt ? (
         <>
           <span>{action}</span>
-          <kbd aria-hidden="true">↵</kbd>
+          <kbd aria-hidden="true">Space</kbd>
         </>
       ) : (
-        !props.large && <span>{name}</span>
+        <span>{name}</span>
       )}
     </Button>
   );
@@ -898,7 +854,8 @@ function interval(schedule: Schedule): string {
   );
 }
 
-// Space shows the answer. Number keys choose an answer or a rating.
+// The session keys work anywhere on the page, but not in a field, on a
+// focused button or in a dialog.
 function listenForSessionKeys() {
   document.addEventListener("keydown", sessionKey);
   return removeSessionKeys;
@@ -938,29 +895,47 @@ function sessionKey(event: KeyboardEvent): void {
     )
   )
     return;
-  let button: HTMLButtonElement | null = null;
-  if (
-    event.key === "Enter" &&
-    (state.study.kind === "question" || state.study.kind === "feedback")
-  )
-    button = document.querySelector(".play-prompt, .listen-main");
-  if (state.study.kind === "question") {
-    if (event.key === " " && state.answerMode === "reveal")
-      button = document.querySelector('[data-action="reveal"]');
-    if (state.answerMode === "choice" && /^[1-9]$/.test(event.key))
-      button =
-        document.querySelectorAll<HTMLButtonElement>(".answer-choice")[
-          Number(event.key) - 1
-        ] ?? null;
-  }
-  if (state.study.kind === "feedback" && /^[1-4]$/.test(event.key)) {
-    const rating = ratings[Number(event.key) - 1];
-    if (rating)
-      button = document.querySelector(
-        `[data-action="rating"][data-value="${rating}"]`,
-      );
-  }
+  const button = sessionKeyButton(event.key, state);
   if (!button || button.disabled) return;
   event.preventDefault();
   button.click();
+}
+// Space plays the prompt. Enter presses the main button of the card: Show
+// answer or Check on a question, and the suggested rating, or Good, on an
+// answer. Number keys choose an answer or a rating.
+function sessionKeyButton(
+  key: string,
+  state: store.AppState,
+): HTMLButtonElement | null {
+  const study = state.study;
+  if (study.kind !== "question" && study.kind !== "feedback") return null;
+  if (key === " ") return document.querySelector(".play-prompt");
+  if (study.kind === "question") {
+    if (key === "Enter")
+      return document.querySelector(
+        state.answerMode === "typed"
+          ? '[data-action="check"]'
+          : '[data-action="reveal"]',
+      );
+    if (state.answerMode === "choice" && /^[1-9]$/.test(key))
+      return (
+        document.querySelectorAll<HTMLButtonElement>(".answer-choice")[
+          Number(key) - 1
+        ] ?? null
+      );
+    return null;
+  }
+  const rating =
+    key === "Enter"
+      ? enterRating(study.feedback)
+      : /^[1-4]$/.test(key)
+        ? ratings[Number(key) - 1]
+        : undefined;
+  if (!rating) return null;
+  return document.querySelector(
+    `[data-action="rating"][data-value="${rating}"]`,
+  );
+}
+function enterRating(feedback: store.Feedback): RecallRating {
+  return suggestedRating(feedback) ?? "good";
 }
