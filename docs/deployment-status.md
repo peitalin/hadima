@@ -451,3 +451,19 @@ value. Only the frontend Worker changed. The frontend Worker is version
 `edee8e80`. The production build contains no local API address.
 
 All six end-to-end tests passed.
+
+## Speeds 0.7× to 1.1×, automatic play for every Japanese prompt — 2026-12-09
+
+Deployed `85ceb77` (frontend version `c0236113`) and `4b11bba` (frontend
+version `f69ec0c4`). Only the frontend Worker changed.
+
+The playback speeds are 0.7×, 0.8×, 0.9×, 1× and 1.1×. A saved speed outside
+the list becomes the nearest one. Every Japanese prompt now plays by itself,
+also the 224 prompts with kanji and no Reading line, such as kanji cards and
+food hygiene test questions. Each of them has a cached recording.
+
+The 188 different Japanese answers have no cached recording. They use the
+device's Japanese voice.
+
+The production build contains no local API address. All six end-to-end tests
+passed before each deploy.
