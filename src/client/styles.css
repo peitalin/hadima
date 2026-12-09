@@ -2593,6 +2593,11 @@ blockquote.submitted {
   font-size: 0.75rem;
   white-space: nowrap;
 }
+/* Only phones shorten a long lesson list. */
+.subdeck-more {
+  display: none;
+  align-self: flex-start;
+}
 .library-toolbar {
   display: flex;
   gap: 10px;
@@ -2654,6 +2659,11 @@ blockquote.submitted {
   gap: 14px;
   min-height: 54px;
   padding: 4px 8px 4px 16px;
+}
+/* An archived card has no study button, so its row has no last column. */
+.library-card:not(:has(.row-study)) {
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  padding-inline-end: 16px;
 }
 .library-card + .library-card {
   border-top: 1px solid var(--line);
@@ -2751,6 +2761,14 @@ blockquote.submitted {
   border-radius: 50%;
 }
 @media (max-width: 560px) {
+  .subdeck-list.short > li:nth-child(n + 7) {
+    display: none;
+  }
+  .subdeck-more {
+    display: inline-flex;
+    min-height: 40px;
+    margin: -6px 0 -4px -8px;
+  }
   .library-text {
     flex-direction: column;
     align-items: stretch;
@@ -4396,7 +4414,7 @@ blockquote.submitted {
   .lesson-foot .secondary {
     min-height: 40px;
   }
-  .library-card {
+  .library-card:has(.row-study) {
     grid-template-columns: 10px minmax(0, 1fr) auto 40px;
     gap: 10px;
   }

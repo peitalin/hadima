@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import {
   BookOpen,
   ChevronLeft,
@@ -27,10 +27,13 @@ import { CardMarkdown, cardLabel, referenceFrom } from "./card-markdown";
 import type { CopyKey } from "./copy";
 import { childDecks, deckCounts, matchesDeck, shortDeckTitle } from "./decks";
 import { handleChange } from "./events";
-import { t } from "./i18n";
+import { format, t } from "./i18n";
 import * as store from "./store";
 import { Welcome } from "./today";
 import { Button, IconButton } from "./ui/button";
+
+// On a phone a deck shows this many lessons before "Show all".
+const shortLessons = 6;
 
 // The library, every deck, and the trash share one page: the deck's lessons,
 // its cards, and a detail pane for the selected card. The trash lists the
@@ -65,6 +68,8 @@ function DeckPage(props: {
     [snapshot],
   );
   const children = trash ? [] : childDecks(snapshot.decks, deck?.id ?? null);
+  const [allLessons, setAllLessons] = useState(false);
+  const longList = deck !== null && children.length > shortLessons;
   const parent =
     deck?.parent.kind === "child"
       ? snapshot.decks.find(matchesDeck.bind(null, deck.parent.deckId))
@@ -106,9 +111,24 @@ function DeckPage(props: {
           )}
         </div>
         {children.length > 0 && (
-          <ul className="subdeck-list" aria-label={t("libraryTitle")}>
+          <ul
+            className={`subdeck-list${longList && !allLessons ? " short" : ""}`}
+            aria-label={t("libraryTitle")}
+          >
             {children.map(subdeck.bind(null, counts, deck !== null))}
           </ul>
+        )}
+        {longList && (
+          <button
+            type="button"
+            className="text-button subdeck-more"
+            aria-expanded={allLessons}
+            onClick={setAllLessons.bind(null, !allLessons)}
+          >
+            {allLessons
+              ? t("showFewerLessons")
+              : format("showAllLessons", { count: `${children.length}` })}
+          </button>
         )}
         <div className="library-toolbar">
           <label className="search">
