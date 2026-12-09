@@ -1,5 +1,4 @@
 import {
-  hidesReading,
   japaneseAudioPath,
   japaneseReading,
   japaneseVoiceSchema,
@@ -1900,8 +1899,7 @@ function pronounceNewCard(): void {
     !state.pronounceNewCards ||
     !state.studying ||
     state.page !== "study" ||
-    state.study.kind !== "question" ||
-    hidesReading(state.study.question.item.card)
+    state.study.kind !== "question"
   )
     return;
   void speak("speak-prompt", true).catch(report);

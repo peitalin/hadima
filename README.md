@@ -166,7 +166,7 @@ The SDK adapter supplies its required `elapsed_days` field. This deprecated fiel
 Japanese and English recordings play on request. The speed control beside the play button has a slower and a faster button. The steps are 0.7×, 0.8×, 0.9×, 1×, and 1.1×. The `<` and `>` keys step the speed too.
 A listening card shows its text beside its audio, so you hear and read it.
 A Japanese listening card can leave out the prompt recording. It then plays the cached Chirp recording of its Reading or Audio line.
-A Japanese prompt with kanji and no Reading line tests reading, so its audio does not play by itself. Press Play to hear it.
+Every Japanese prompt plays by itself when it shows, also a kanji card.
 A Japanese answer plays by itself once when it shows. It uses the card's Japanese recording, or the device's Japanese voice. The button beside the answer plays or stops it.
 The **Pronounce cards and Japanese answers automatically** setting controls both automatic plays.
 The interface supports English and French. Each card declares its own prompt and answer languages.
