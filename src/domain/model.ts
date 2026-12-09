@@ -152,38 +152,32 @@ export const correctionSchema = z.discriminatedUnion("kind", [
   z.strictObject({ kind: z.literal("corrected"), outcome: outcomeSchema }),
 ]);
 export type AssessmentCorrection = z.infer<typeof correctionSchema>;
-export const evaluatorEvidenceSchema = z.strictObject({
-  model: z.string().min(1),
-  confidence: z.number().min(0).max(1),
-  probabilities: z.strictObject({
-    correct: z.number().min(0).max(1),
-    minor_issue: z.number().min(0).max(1),
-    partially_correct: z.number().min(0).max(1),
-    incorrect: z.number().min(0).max(1),
-    needs_review: z.number().min(0).max(1),
-  }),
-});
-export const evaluationSchema = z.discriminatedUnion("kind", [
-  z.strictObject({ kind: z.literal("pending"), startedAt: epochSchema }),
-  z.strictObject({
-    kind: z.literal("classified"),
-    outcome: outcomeSchema,
-    evidence: evaluatorEvidenceSchema,
-  }),
-  z.strictObject({
-    kind: z.literal("needs-review"),
-    evidence: evaluatorEvidenceSchema,
-  }),
-  z.strictObject({
-    kind: z.literal("unavailable"),
-    reason: z.enum([
-      "not-configured",
-      "timeout",
-      "provider-failure",
-      "invalid-response",
-    ]),
-  }),
+// The answer key checks a multiple-choice answer. Learners rate a typed
+// answer themselves, so it stays unchecked.
+const currentEvaluationSchema = z.discriminatedUnion("kind", [
+  z.strictObject({ kind: z.literal("classified"), outcome: outcomeSchema }),
+  z.strictObject({ kind: z.literal("unchecked") }),
 ]);
+// Attempts saved before the AI evaluator was removed hold its evidence, and
+// a typed answer could be pending, need review, or have no evaluator. Read
+// them in the current form.
+function normalizeStoredEvaluation(value: unknown): unknown {
+  if (typeof value !== "object" || value === null || !("kind" in value))
+    return value;
+  if (value.kind === "classified" && "outcome" in value)
+    return { kind: "classified", outcome: value.outcome };
+  if (
+    value.kind === "pending" ||
+    value.kind === "needs-review" ||
+    value.kind === "unavailable"
+  )
+    return { kind: "unchecked" };
+  return value;
+}
+export const evaluationSchema = z.preprocess(
+  normalizeStoredEvaluation,
+  currentEvaluationSchema,
+);
 export type Evaluation = z.infer<typeof evaluationSchema>;
 export const attemptSchema = z.strictObject({
   id: operationIdSchema,
@@ -309,7 +303,6 @@ export type Collection = z.infer<typeof collectionSchema>;
 export const snapshotSchema = collectionSchema
   .omit({ reviews: true, attempts: true })
   .extend({
-    evaluator: z.enum(["available", "unavailable"]),
     // Only a learner on the list may import decks or restore a backup.
     canImport: z.boolean().default(true),
   });
@@ -463,19 +456,4 @@ export const apiErrorSchema = z.strictObject({
 
 export function newOperationId(): OperationId {
   return operationIdSchema.parse(crypto.randomUUID());
-}
-export function recommendedRating(evaluation: Evaluation): RecallRating | null {
-  switch (evaluation.kind) {
-    case "classified":
-      return evaluation.outcome === "correct" ||
-        evaluation.outcome === "minor_issue"
-        ? "good"
-        : "again";
-    case "pending":
-    case "needs-review":
-    case "unavailable":
-      return null;
-    default:
-      return assertNever(evaluation);
-  }
 }

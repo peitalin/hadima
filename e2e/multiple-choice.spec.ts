@@ -11,6 +11,8 @@ import {
   snapshotSchema,
   importPreviewSchema,
   backupSchema,
+  reviewSchema,
+  settingsSchema,
 } from "../src/domain/model";
 
 const api = "http://127.0.0.1:8787/api";
@@ -65,17 +67,7 @@ async function reviewChoices(
     ).ok(),
   ).toBeTruthy();
   await page.goto("/");
-  await page.locator(".study-options-trigger").click();
-  await page.locator("#collection").click();
-  await page.locator('[role="option"][data-value="choice-review"]').click();
-  await page.locator(".apply-study-options").click();
-  await page.locator(".study-options-trigger").click();
-  await page.locator('input[name="study-mode"][value="all"]').check();
-  await page.locator(".apply-study-options").click();
-  await page.locator('[data-action="start-study"]').click();
-  await page
-    .locator('[data-action="answer-mode"][data-value="choice"]')
-    .click();
+  await startChoiceReview(page);
   await expect(page.locator("#answer")).toHaveCount(0);
   await expect(page.locator(".answer-choice")).toHaveCount(4);
   // In Choice mode, Space plays the prompt, as Enter does.
@@ -152,6 +144,130 @@ async function reviewChoices(
   await page.locator('[data-action="answer-mode"][data-value="typed"]').click();
   await expect(page.locator("#answer")).toBeVisible();
 }
+test(
+  "Multiple choice in Village of Hollows: retry pose, reduced motion, phone ratings, learner correction",
+  correctWrongChoice,
+);
+async function correctWrongChoice(
+  { page, request }: { page: Page; request: APIRequestContext },
+  info: TestInfo,
+): Promise<void> {
+  const original = settingsSchema.parse(
+    await (await request.get(`${api}/settings`)).json(),
+  );
+  expect(
+    (
+      await request.put(`${api}/settings`, {
+        data: { ...original, themeId: "hollows" },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  const reviewsBefore = await choiceReviewCount(request);
+  await page.goto("/");
+  await startChoiceReview(page);
+  await expect(page.locator(".hollow-companion")).toHaveClass(/mood-neutral/);
+  const snapshot = snapshotSchema.parse(
+    await (await request.get(`${api}/sync`)).json(),
+  );
+  const prompt = await page.locator(".prompt").innerText();
+  const card = snapshot.cards.find(matchesPrompt.bind(null, prompt));
+  if (!card) throw new Error("Fixture card missing");
+  await page
+    .locator(".answer-choice")
+    .filter({ hasNotText: card.back.split("\n")[0] ?? "" })
+    .first()
+    .click();
+  await expect(page.locator("#feedback-heading")).toContainText("Incorrect");
+  await expect(page.locator(".pose-retry")).toHaveCSS("opacity", "1");
+  await expect(page.locator(".pose-retry")).not.toHaveCSS("transform", "none");
+  const retryMotion = await page
+    .locator(".hollow-companion")
+    .evaluate(sampleMaaMotion);
+  expect(retryMotion.start).not.toBe(retryMotion.middle);
+  await page.locator(".hollow-companion").evaluate(finishMaaMotion);
+  // The companion peeks above the card edge.
+  const companion = await page.locator(".hollow-companion").boundingBox();
+  const review = await page.locator(".review-card").boundingBox();
+  if (!companion || !review) throw new Error("Missing peeking companion");
+  expect(companion.y).toBeLessThan(review.y);
+  expect(companion.y + companion.height).toBeLessThanOrEqual(review.y + 3);
+  await page.screenshot({
+    path: info.outputPath("hollows-retry.png"),
+    fullPage: true,
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".hollow-companion")).toHaveCSS(
+    "animation-name",
+    "none",
+  );
+  await expect(page.locator(".pose-retry")).toHaveCSS("transform", "none");
+  // On a phone the session hides the app bar, so every rating is in view
+  // without a scroll.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".sidebar")).toBeHidden();
+  for (const rating of ["again", "hard", "good", "easy"]) {
+    const box = await page
+      .locator(`[data-action=rating][data-value=${rating}]`)
+      .boundingBox();
+    if (!box) throw new Error(`Missing ${rating} rating`);
+    expect(box.y + box.height).toBeLessThanOrEqual(844);
+  }
+  await page.screenshot({ path: info.outputPath("hollows-phone-retry.png") });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // Good after a wrong choice disputes the answer key.
+  await page.locator("[data-action=rating][data-value=good]").click();
+  await expect(page.locator(".answer-choice")).toHaveCount(4);
+  await expect
+    .poll(choiceReviewCount.bind(null, request), { timeout: 30_000 })
+    .toBe(reviewsBefore + 1);
+  const saved = backupSchema
+    .parse(await (await request.get(`${api}/export`)).json())
+    .collection.reviews.filter(isChoiceReview)
+    .at(-1);
+  if (!saved || saved.input.kind !== "evaluated")
+    throw new Error("Expected evaluated review");
+  expect(saved.input.assessment).toBe("incorrect");
+  expect(saved.input.correction).toEqual({
+    kind: "corrected",
+    outcome: "correct",
+  });
+  expect(saved.input.rating).toBe("good");
+  // The same review again returns the saved review. A changed review with
+  // the same id is refused.
+  const duplicate = await request.post(`${api}/reviews`, {
+    data: saved.input,
+  });
+  expect(duplicate.ok()).toBeTruthy();
+  expect(reviewSchema.parse(await duplicate.json())).toEqual(saved);
+  const reused = await request.post(`${api}/reviews`, {
+    data: { ...saved.input, correction: { kind: "none" } },
+  });
+  expect(reused.status()).toBe(409);
+  const latest = settingsSchema.parse(
+    await (await request.get(`${api}/settings`)).json(),
+  );
+  expect(
+    (
+      await request.put(`${api}/settings`, {
+        data: { ...latest, themeId: original.themeId },
+      })
+    ).ok(),
+  ).toBeTruthy();
+}
+async function startChoiceReview(page: Page): Promise<void> {
+  await page.locator(".study-options-trigger").click();
+  await page.locator("#collection").click();
+  await page.locator('[role="option"][data-value="choice-review"]').click();
+  await page.locator(".apply-study-options").click();
+  await page.locator(".study-options-trigger").click();
+  await page.locator('input[name="study-mode"][value="all"]').check();
+  await page.locator(".apply-study-options").click();
+  await page.locator('[data-action="start-study"]').click();
+  await page
+    .locator('[data-action="answer-mode"][data-value="choice"]')
+    .click();
+}
 async function choiceReviewCount(request: APIRequestContext): Promise<number> {
   const backup = backupSchema.parse(
     await (await request.get(`${api}/export`)).json(),
@@ -180,4 +296,19 @@ function reviewRating(review: import("../src/domain/model").Review): string {
 function blurFocus(): void {
   if (document.activeElement instanceof HTMLElement)
     document.activeElement.blur();
+}
+function sampleMaaMotion(element: HTMLElement): {
+  start: string;
+  middle: string;
+} {
+  const animation = element.getAnimations()[0];
+  if (!animation) throw new Error("Maa reaction animation is missing");
+  animation.pause();
+  animation.currentTime = 0;
+  const start = getComputedStyle(element).transform;
+  animation.currentTime = 150;
+  return { start, middle: getComputedStyle(element).transform };
+}
+function finishMaaMotion(element: HTMLElement): void {
+  for (const animation of element.getAnimations()) animation.finish();
 }

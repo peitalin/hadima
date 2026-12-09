@@ -10,8 +10,6 @@ export interface Env {
   ALLOWED_ORIGINS: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
-  JEV_MODEL: string;
-  TYPESAFE_API_KEY?: string;
 }
 const learnerIdSchema = z.email().brand<"LearnerId">();
 export type Learner =

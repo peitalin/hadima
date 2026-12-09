@@ -49,7 +49,7 @@ The companion now appears through an 88×56px crop above the card edge, showing 
 
 ## Verification
 
-The evaluator end-to-end scenario checks the retry pose, corrected success pose, and reduced-motion behavior. It produces `hollows-retry.png` and `hollows-success.png`. The interface scenario includes the theme in its automated contrast and accessibility checks.
+The multiple-choice end-to-end scenario checks the retry pose after a wrong choice, the peek above the card, reduced-motion behavior, and phone ratings. It produces `hollows-retry.png` and `hollows-phone-retry.png`. The interface scenario includes the theme in its automated contrast and accessibility checks.
 
 Physical-device motion feel and screen-reader speech are not verified. Decorative sprites are hidden from assistive technology.
 

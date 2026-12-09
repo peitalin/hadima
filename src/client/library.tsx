@@ -481,18 +481,6 @@ function attemptRow(attempt: AnswerAttempt) {
           text={referenceFrom(attempt.content)}
         />
       </div>
-      {(evaluation.kind === "classified" ||
-        evaluation.kind === "needs-review") && (
-        <small>
-          {evaluation.evidence.model} · {attempt.rubricVersion}
-        </small>
-      )}
-      {evaluation.kind === "unavailable" && (
-        <p className="small">{t("unavailable")}</p>
-      )}
-      {evaluation.kind === "needs-review" && (
-        <p className="small">{t("needsReview")}</p>
-      )}
     </details>
   );
 }

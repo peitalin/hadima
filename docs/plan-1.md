@@ -39,6 +39,8 @@ The E2E scenarios cover review retries, concurrent writes, edited cards, restore
 Live Jev accuracy and deployed Cloudflare Access remain unverified until account configuration is supplied.
 The deterministic Jev fixture verifies application behavior. It does not establish grading accuracy or superiority over Bunpro.
 
+Update, 2026-12-10: the Jev answer evaluator was removed. Learners rate typed answers themselves, and multiple choice checks the answer key. Stored attempts with Jev-era evaluations load as unchecked, or as classified without the evidence.
+
 Deliver these features:
 
 1. Generate decks containing several cards from Markdown files authored in Obsidian or another text editor.

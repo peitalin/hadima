@@ -70,7 +70,6 @@ export function StudyOptions(props: {
       <Popover.Trigger
         className="study-options-trigger"
         aria-label={`${t("studyOptions")}: ${selectedDeckTitle(state)}`}
-        disabled={state.study.kind === "checking"}
       >
         {!props.bar && <SlidersHorizontal size={15} aria-hidden="true" />}
         <strong>{selectedDeckTitle(state)}</strong>
@@ -159,12 +158,11 @@ function StudyOptionsForm(props: {
     state.collection.value.decks,
     deck,
   );
-  const busy = state.study.kind === "checking";
   const snapshot = store.snapshot();
   const collection = deckCollection(snapshot.decks, snapshot.cards, deck);
   return (
     <form onSubmit={submitStudyOptions.bind(null, props.actions)}>
-      <fieldset className="study-options-fields" disabled={busy}>
+      <fieldset className="study-options-fields">
         <fieldset className="practice-options">
           <legend>{t("practice")}</legend>
           <div className="practice-grid">

@@ -26,7 +26,6 @@ import {
   assertNever,
   ratings,
   type Card,
-  type Outcome,
   type RecallRating,
   type Recording,
   type Schedule,
@@ -79,7 +78,6 @@ export function StudySession(props: { state: store.AppState }) {
 
 function StudyBar(props: { state: store.AppState }) {
   const state = props.state;
-  const busy = state.study.kind === "checking";
   const bar = useRef<HTMLDivElement | null>(null);
   return (
     <div className="study-bar" ref={bar}>
@@ -93,9 +91,9 @@ function StudyBar(props: { state: store.AppState }) {
           role="group"
           aria-label={t("answerFormat")}
         >
-          {formatButton(state, busy, "reveal", "formatCards")}
-          {formatButton(state, busy, "typed", "formatWriting")}
-          {formatButton(state, busy, "choice", "formatChoice")}
+          {formatButton(state, "reveal", "formatCards")}
+          {formatButton(state, "typed", "formatWriting")}
+          {formatButton(state, "choice", "formatChoice")}
         </div>
         <span className="session-count">
           <strong>{state.completed}</strong>/{state.sessionTotal}
@@ -112,7 +110,6 @@ function StudyBar(props: { state: store.AppState }) {
 }
 function formatButton(
   state: store.AppState,
-  busy: boolean,
   mode: store.AppState["answerMode"],
   label: CopyKey,
 ) {
@@ -121,7 +118,6 @@ function formatButton(
       action="answer-mode"
       value={mode}
       pressed={state.answerMode === mode}
-      disabled={busy}
     >
       {t(label)}
     </Button>
@@ -146,7 +142,6 @@ function ReviewCard(props: { state: store.AppState }) {
     <article
       ref={panel}
       className={`review-card ${state.answerMode}-mode${stale ? " is-stale" : ""}`}
-      aria-busy={state.study.kind === "checking"}
     >
       {store.snapshot().settings.themeId === "hollows" && (
         <HollowCompanion study={state.study} answerMode={state.answerMode} />
@@ -184,8 +179,7 @@ function ReviewCard(props: { state: store.AppState }) {
                   <p className="reading">{readingFrom(card)}</p>
                 )}
             </div>
-            {(state.study.kind === "question" ||
-              state.study.kind === "checking") && (
+            {state.study.kind === "question" && (
               <AnswerArea state={state} card={card} stale={stale} />
             )}
             {state.study.kind === "feedback" && (
@@ -209,7 +203,6 @@ function AnswerArea(props: {
   const card = props.card;
   const question = store.currentQuestion(state.study);
   if (!question) return null;
-  const checking = state.study.kind === "checking";
   const choices = answerChoices(
     card,
     store.snapshot().cards,
@@ -222,10 +215,9 @@ function AnswerArea(props: {
     <div className="answer-area">
       {state.answerMode === "reveal" ? null : choosing &&
         choices.kind === "available" ? (
-        <fieldset className="answer-choices" disabled={props.stale || checking}>
+        <fieldset className="answer-choices" disabled={props.stale}>
           <legend>{t("chooseAnswer")}</legend>
-          {choices.answers.map(choiceButton.bind(null, card, checking))}
-          {checking && <p role="status">{t("checking")}</p>}
+          {choices.answers.map(choiceButton.bind(null, card))}
         </fieldset>
       ) : (
         <>
@@ -246,7 +238,6 @@ function AnswerArea(props: {
             required
             aria-describedby="card-prompt"
             lang={card.answerLanguage}
-            disabled={checking}
           />
         </>
       )}
@@ -254,31 +245,13 @@ function AnswerArea(props: {
         <Button
           action="reveal"
           className={state.answerMode === "reveal" ? "primary" : "secondary"}
-          disabled={checking}
         >
           {t("reveal")}
         </Button>
         {!choosing && state.answerMode !== "reveal" && (
-          <Button
-            action="check"
-            className="primary"
-            disabled={props.stale || checking}
-          >
-            {checking ? (
-              <>
-                <LoaderCircle size={16} className="spin" />
-                {t("checking")}
-              </>
-            ) : (
-              <>
-                {t(
-                  store.snapshot().evaluator === "available"
-                    ? "check"
-                    : "selfCheck",
-                )}
-                <kbd aria-hidden="true">↵</kbd>
-              </>
-            )}
+          <Button action="check" className="primary" disabled={props.stale}>
+            {t("selfCheck")}
+            <kbd aria-hidden="true">↵</kbd>
           </Button>
         )}
       </div>
@@ -333,12 +306,7 @@ function observeReviewLayout(content: HTMLDivElement | null) {
   observer.observe(content);
   return observer.disconnect.bind(observer);
 }
-function choiceButton(
-  card: Card,
-  checking: boolean,
-  answer: string,
-  index: number,
-) {
+function choiceButton(card: Card, answer: string, index: number) {
   return (
     <button
       type="button"
@@ -346,7 +314,6 @@ function choiceButton(
       className="answer-choice"
       data-action="choose-answer"
       data-value={answer}
-      disabled={checking}
     >
       <span className="choice-number" aria-hidden="true">
         {index + 1}
@@ -362,8 +329,7 @@ function KeyHints(props: { state: store.AppState }) {
   if (study.kind === "question" && state.answerMode === "typed")
     return (
       <p className="key-hints" aria-hidden="true">
-        <kbd>Enter</kbd>{" "}
-        {t(store.snapshot().evaluator === "available" ? "check" : "selfCheck")}
+        <kbd>Enter</kbd> {t("selfCheck")}
       </p>
     );
   if (study.kind !== "question" && study.kind !== "feedback") return null;
@@ -413,7 +379,7 @@ function CardTools(props: { state: store.AppState; card: Card }) {
         label={t(favorite ? "unfavorite" : "favorite")}
         title={t(favorite ? "unfavorite" : "favorite")}
         pressed={favorite}
-        disabled={state.operation !== "idle" || state.study.kind === "checking"}
+        disabled={state.operation !== "idle"}
       >
         <Star size={18} fill={favorite ? "currentColor" : "none"} />
       </IconButton>
@@ -665,58 +631,15 @@ function AnswerSpeechButton(props: { state: store.AppState; card: Card }) {
   );
 }
 
-function feedbackText(feedback: store.Feedback): {
-  title: CopyKey;
-  body: CopyKey | null;
-  positive: boolean;
-} {
-  if (feedback.source === "revealed")
-    return { title: "selfRate", body: "revealedHelp", positive: false };
-  const evaluation = feedback.attempt?.evaluation;
-  if (!evaluation)
-    return { title: "selfRate", body: "unavailable", positive: false };
-  switch (evaluation.kind) {
-    case "classified":
-      return classifiedFeedback(evaluation.outcome);
-    case "unavailable":
-      return { title: "selfRate", body: "unavailable", positive: false };
-    case "needs-review":
-      return { title: "selfRate", body: "needsReview", positive: false };
-    case "pending":
-      return { title: "selfRate", body: "pendingHelp", positive: false };
-    default:
-      return assertNever(evaluation);
-  }
-}
-function classifiedFeedback(outcome: Outcome): {
-  title: CopyKey;
-  body: CopyKey | null;
-  positive: boolean;
-} {
-  switch (outcome) {
-    case "correct":
-      return { title: outcome, body: "correctHelp", positive: true };
-    case "minor_issue":
-      return { title: outcome, body: "minorHelp", positive: true };
-    case "partially_correct":
-      return { title: outcome, body: "partialHelp", positive: false };
-    case "incorrect":
-      return { title: outcome, body: null, positive: false };
-    default:
-      return assertNever(outcome);
-  }
-}
 function FeedbackView(props: {
   feedback: store.Feedback;
   state: store.AppState;
 }) {
   const feedback = props.feedback;
   const card = feedback.item.card;
-  const text = feedbackText(feedback);
-  const classified = feedback.attempt?.evaluation.kind === "classified";
-  const showStatus =
-    classified ||
-    (feedback.source === "typed" && store.snapshot().evaluator === "available");
+  const outcome = store.effectiveOutcome(feedback);
+  const classified = outcome !== null;
+  const positive = outcome === "correct" || outcome === "minor_issue";
   const differentAnswer =
     feedback.answer.trim().normalize("NFC") !==
     referenceFrom(card).trim().normalize("NFC");
@@ -728,24 +651,19 @@ function FeedbackView(props: {
       <hr className="card-divider" />
       <div className="answer-summary">
         <div
-          className={`result-heading${classified ? " classified" : ""}${text.positive ? " positive" : ""}`}
+          className={`result-heading${classified ? " classified" : ""}${positive ? " positive" : ""}`}
         >
           {classified && (
             <span
-              className={`result-icon ${text.positive ? "positive" : ""}`}
+              className={`result-icon ${positive ? "positive" : ""}`}
               aria-hidden="true"
             >
-              {text.positive ? <Check size={16} /> : <CircleHelp size={16} />}
+              {positive ? <Check size={16} /> : <CircleHelp size={16} />}
             </span>
           )}
-          <div>
-            <h2 id="feedback-heading" tabIndex={-1}>
-              {classified ? t(text.title) : t("reference")}
-            </h2>
-            {showStatus && text.title !== "correct" && text.body && (
-              <p>{t(text.body)}</p>
-            )}
-          </div>
+          <h2 id="feedback-heading" tabIndex={-1}>
+            {classified ? t(outcome) : t("reference")}
+          </h2>
         </div>
         <div className="reference">
           {classified && <span className="small">{t("reference")}</span>}
@@ -769,11 +687,6 @@ function FeedbackView(props: {
           </div>
         )}
       </div>
-      {feedback.attempt?.evaluation.kind === "pending" && (
-        <Button action="retry-check" className="text-button">
-          {t("retry")}
-        </Button>
-      )}
     </div>
   );
 }

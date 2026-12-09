@@ -1,6 +1,6 @@
 import { cardCategory, deckScope } from "../domain/categories";
 import type { StudyFilters } from "../domain/model";
-import { answerChoices, choiceEvaluation } from "../domain/answer-choices";
+import { answerAttempt, answerChoices } from "../domain/answer-choices";
 import { addDays, dateKey } from "../domain/dates";
 import {
   assertNever,
@@ -33,7 +33,6 @@ import {
 import type { Env, Learner } from "./auth";
 import { findChartAccent, findTheme } from "../domain/themes";
 import { commit, readCollection, type Mutation, type Owner } from "./database";
-import { evaluate, evaluatorAvailable } from "./evaluator";
 import { decodeBase64, encodeBase64, hash, prepareImport } from "./importer";
 
 export class Fault extends Error {
@@ -66,11 +65,6 @@ function save(
 function requireImport(context: Context): void {
   if (!context.owner.canImport) throw new Fault(403, "import-not-allowed");
 }
-// The answer evaluator calls a paid model, so only a learner on the list
-// uses it.
-function evaluatorFor(context: Context): boolean {
-  return context.owner.canImport && evaluatorAvailable(context.env);
-}
 
 export function toSnapshot(collection: Collection, context: Context): Snapshot {
   return {
@@ -82,7 +76,6 @@ export function toSnapshot(collection: Collection, context: Context): Snapshot {
     progress: collection.progress,
     media: collection.media,
     schedulerConfig: collection.schedulerConfig,
-    evaluator: evaluatorFor(context) ? "available" : "unavailable",
     canImport: context.owner.canImport,
   };
 }
@@ -438,16 +431,14 @@ export async function createAttempt(
   context: Context,
   input: AttemptInput,
 ): Promise<AnswerAttempt> {
-  let pending: AnswerAttempt | null = null;
-  let card: Card | null = null;
   for (let retry = 0; retry < 3; retry++) {
     const current = await load(context);
     const existing = current.attempts.find(matchesAttempt.bind(null, input.id));
     if (existing) {
       if (!sameAttempt(existing, input)) throw new Fault(409, "id-reused");
-      return recoverAttempt(context, current, existing);
+      return existing;
     }
-    card = cardById(input.cardId, current);
+    const card = cardById(input.cardId, current);
     assertVersion(
       card,
       progressById(card.id, current),
@@ -467,97 +458,11 @@ export async function createAttempt(
       )
         throw new Fault(400, "invalid-choice");
     }
-    pending = {
-      id: input.id,
-      cardId: card.id,
-      content: card,
-      contentRevision: card.contentRevision,
-      progressVersion: input.expectedVersion,
-      submittedText: input.answer,
-      createdAt: Date.now(),
-      rubricVersion: input.answerMode === "choice" ? "choice-v1" : "meaning-v1",
-      evaluation: { kind: "pending", startedAt: Date.now() },
-    };
-    if (
-      await save(context, current, {
-        kind: "attempt",
-        attempt: pending,
-      })
-    )
-      break;
-    pending = null;
+    const attempt = answerAttempt(card, input);
+    if (await save(context, current, { kind: "attempt", attempt }))
+      return attempt;
   }
-  if (!pending || !card) throw new Fault(409, "stale-card");
-  const evaluation =
-    input.answerMode === "choice"
-      ? choiceEvaluation(card, pending.submittedText)
-      : evaluatorFor(context)
-        ? await evaluate(context.env, card, pending.submittedText)
-        : { kind: "unavailable" as const, reason: "not-configured" as const };
-  const completed: AnswerAttempt = {
-    id: pending.id,
-    cardId: pending.cardId,
-    content: pending.content,
-    contentRevision: pending.contentRevision,
-    progressVersion: pending.progressVersion,
-    submittedText: pending.submittedText,
-    createdAt: pending.createdAt,
-    rubricVersion: pending.rubricVersion,
-    evaluation,
-  };
-  for (let retry = 0; retry < 3; retry++) {
-    const current = await load(context);
-    const stored = current.attempts.find(matchesAttempt.bind(null, pending.id));
-    if (
-      !stored ||
-      !sameAttempt(stored, input) ||
-      stored.createdAt !== pending.createdAt
-    )
-      throw new Fault(409, "stale-attempt");
-    if (stored.evaluation.kind !== "pending") return stored;
-    if (
-      await save(context, current, {
-        kind: "attempt",
-        attempt: completed,
-      })
-    )
-      return completed;
-  }
-  return pending;
-}
-
-export async function recoverAttempt(
-  context: Context,
-  collection: Collection,
-  attempt: AnswerAttempt,
-): Promise<AnswerAttempt> {
-  if (
-    attempt.evaluation.kind !== "pending" ||
-    Date.now() - attempt.evaluation.startedAt < 30000
-  )
-    return attempt;
-  const completed: AnswerAttempt = {
-    id: attempt.id,
-    cardId: attempt.cardId,
-    content: attempt.content,
-    contentRevision: attempt.contentRevision,
-    progressVersion: attempt.progressVersion,
-    submittedText: attempt.submittedText,
-    createdAt: attempt.createdAt,
-    rubricVersion: attempt.rubricVersion,
-    evaluation: { kind: "unavailable", reason: "timeout" },
-  };
-  if (
-    await save(context, collection, {
-      kind: "attempt",
-      attempt: completed,
-    })
-  )
-    return completed;
-  const latest = await load(context);
-  const stored = latest.attempts.find(matchesAttempt.bind(null, attempt.id));
-  if (!stored) throw new Fault(404, "attempt-not-found");
-  return stored;
+  throw new Fault(409, "stale-card");
 }
 
 export async function updateSettings(

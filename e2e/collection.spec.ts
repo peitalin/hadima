@@ -173,9 +173,7 @@ async function acceptance(
   const afterRetry = await get(request, "/export", backupSchema);
   expect(afterRetry.collection.reviews).toHaveLength(1);
   expect(afterRetry.collection.attempts).toHaveLength(1);
-  expect(afterRetry.collection.attempts[0]?.evaluation.kind).toBe(
-    "unavailable",
-  );
+  expect(afterRetry.collection.attempts[0]?.evaluation.kind).toBe("unchecked");
   await page.getByRole("button", { name: "Japanese · Play audio" }).click();
   await page.getByRole("button", { name: "Show answer" }).click();
   await expect(page.locator(".prompt")).toContainText("みずを ください。");
@@ -322,6 +320,10 @@ async function acceptance(
   );
   expect(backup.collection.reviews).toHaveLength(3);
   expect(backup.mediaFiles).toHaveLength(7);
+  expect(backup.collection.attempts.length).toBeGreaterThan(0);
+  // A backup made before the AI evaluator was removed still restores.
+  const legacyPath = info.outputPath("legacy-backup.json");
+  await writeFile(legacyPath, legacyBackup(await readFile(backupPath, "utf8")));
   const beforeRestore = await get(request, "/study", studyResponseSchema);
   const productionItem = beforeRestore.items.find(productionCard);
   if (!productionItem) throw new Error("Expected production card");
@@ -332,7 +334,7 @@ async function acceptance(
   });
   expect(settingsResponse.ok()).toBeTruthy();
   await page.evaluate(dispatchFocus);
-  await page.locator("input[name=backup-file]").setInputFiles(backupPath);
+  await page.locator("input[name=backup-file]").setInputFiles(legacyPath);
   await expect(page.locator(".restore-preview")).toBeVisible();
   await page
     .getByRole("button", {
@@ -351,6 +353,7 @@ async function acceptance(
   expect(rejectedDelayed.status()).toBe(409);
   const restored = await get(request, "/export", backupSchema);
   expect(restored.collection.reviews).toHaveLength(3);
+  expect(restored.collection.attempts).toEqual(backup.collection.attempts);
   expect(restored.collection.settings.timezone).toBe(
     backup.collection.settings.timezone,
   );
@@ -478,4 +481,29 @@ function isUnchanged(change: { kind: string }): boolean {
 }
 function responseStatus(response: { status(): number }): number {
   return response.status();
+}
+// Attempts saved before the AI evaluator was removed hold its evidence, and
+// a typed answer without an evaluator was "unavailable".
+function legacyBackup(text: string) {
+  const backup = JSON.parse(text);
+  for (const attempt of backup.collection.attempts)
+    attempt.evaluation =
+      attempt.evaluation.kind === "classified"
+        ? {
+            kind: "classified",
+            outcome: attempt.evaluation.outcome,
+            evidence: {
+              model: "answer-key-v1",
+              confidence: 1,
+              probabilities: {
+                correct: 1,
+                minor_issue: 0,
+                partially_correct: 0,
+                incorrect: 0,
+                needs_review: 0,
+              },
+            },
+          }
+        : { kind: "unavailable", reason: "not-configured" };
+  return JSON.stringify(backup);
 }

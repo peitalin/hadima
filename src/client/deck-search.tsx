@@ -197,8 +197,6 @@ function searchKeys(event: KeyboardEvent<HTMLDialogElement>): void {
   }
 }
 async function selectResult(result: SearchResult): Promise<void> {
-  const state = store.getState();
-  if (state.study.kind === "checking") return;
   closeDeckSearch();
   try {
     // A result is something to practice, so it opens a session.
@@ -218,7 +216,7 @@ async function selectResult(result: SearchResult): Promise<void> {
     store.report(error);
   }
 }
-function resultRow(disabled: boolean, result: SearchResult) {
+function resultRow(result: SearchResult) {
   const label = result.kind === "category" ? "category" : "deck";
   return (
     <li key={JSON.stringify([result.kind, result.deck.id, result.title])}>
@@ -226,7 +224,6 @@ function resultRow(disabled: boolean, result: SearchResult) {
         type="button"
         className="deck-search-result"
         onClick={selectResult.bind(null, result)}
-        disabled={disabled}
       >
         <span>
           <strong>{result.title}</strong>
@@ -255,7 +252,6 @@ export function DeckSearch(props: { state: store.AppState }) {
   const results = entries
     .filter(matchesQuery.bind(null, query))
     .sort(rankResults.bind(null, query));
-  const busy = state.study.kind === "checking";
   return (
     <dialog
       id="deck-search"
@@ -287,19 +283,12 @@ export function DeckSearch(props: { state: store.AppState }) {
           placeholder={copy(store.locale(), "deckSearchExample")}
         />
       </label>
-      {busy && (
-        <p className="small" role="status">
-          {copy(store.locale(), "deckSearchBusy")}
-        </p>
-      )}
       {results.length === 0 ? (
         <p className="deck-search-empty" role="status">
           {copy(store.locale(), "deckSearchEmpty")}
         </p>
       ) : (
-        <ul className="deck-search-results">
-          {results.map(resultRow.bind(null, busy))}
-        </ul>
+        <ul className="deck-search-results">{results.map(resultRow)}</ul>
       )}
     </dialog>
   );

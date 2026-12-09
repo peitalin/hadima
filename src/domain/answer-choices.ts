@@ -1,5 +1,5 @@
 import { deckCollection, deckScope } from "./categories";
-import type { Card, Deck, Evaluation } from "./model";
+import type { AnswerAttempt, AttemptInput, Card, Deck } from "./model";
 import { answerContent } from "./card-content";
 
 export type AnswerChoices =
@@ -81,21 +81,22 @@ export function answerChoices(
 // A chosen answer is correct when it is the card's reference answer. The
 // server and the browser grade it the same way, so the browser can show the
 // result at once.
-export function choiceEvaluation(card: Card, answer: string): Evaluation {
-  const correct = answer === answerContent(card).reference.trim();
+// The answer key checks a choice. Learners rate a typed answer themselves.
+// The browser and the server make the same attempt from the same input.
+export function answerAttempt(card: Card, input: AttemptInput): AnswerAttempt {
+  const correct = input.answer === answerContent(card).reference.trim();
   return {
-    kind: "classified",
-    outcome: correct ? "correct" : "incorrect",
-    evidence: {
-      model: "answer-key-v1",
-      confidence: 1,
-      probabilities: {
-        correct: correct ? 1 : 0,
-        incorrect: correct ? 0 : 1,
-        minor_issue: 0,
-        partially_correct: 0,
-        needs_review: 0,
-      },
-    },
+    id: input.id,
+    cardId: card.id,
+    content: card,
+    contentRevision: card.contentRevision,
+    progressVersion: input.expectedVersion,
+    submittedText: input.answer,
+    createdAt: Date.now(),
+    rubricVersion: input.answerMode === "choice" ? "choice-v1" : "meaning-v1",
+    evaluation:
+      input.answerMode === "choice"
+        ? { kind: "classified", outcome: correct ? "correct" : "incorrect" }
+        : { kind: "unchecked" },
   };
 }

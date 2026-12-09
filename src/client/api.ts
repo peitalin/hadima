@@ -115,9 +115,6 @@ export function getProgress(deck: DeckId | null) {
 export function checkAnswer(input: AttemptInput) {
   return request("/answer-attempts", attemptSchema, "POST", input);
 }
-export function getAttempt(id: string) {
-  return request(`/answer-attempts/${id}`, attemptSchema);
-}
 export function saveReview(input: ReviewInput) {
   return request("/reviews", reviewSchema, "POST", input);
 }

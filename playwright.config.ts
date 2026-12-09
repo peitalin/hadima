@@ -18,13 +18,6 @@ export default defineConfig({
   },
   webServer: [
     {
-      // The fixture runs the bundled API, so build it from the current source.
-      command: "npm run build:api && node e2e/evaluator-server.ts",
-      wait: { stdout: /Evaluator fixture ready/ },
-      reuseExistingServer: false,
-      timeout: 60000,
-    },
-    {
       command:
         "npx wrangler d1 migrations apply hadimar --local --config wrangler.api.jsonc --env local --persist-to .wrangler/e2e && npx wrangler dev --config wrangler.api.jsonc --env local --port 8787 --persist-to .wrangler/e2e",
       url: "http://127.0.0.1:8787/api/health",

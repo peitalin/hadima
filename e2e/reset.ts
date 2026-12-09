@@ -7,9 +7,6 @@ async function resetTestStorage(): Promise<void> {
     recursive: true,
     force: true,
   });
-  await rm(path.resolve("output/playwright/provider-requests.jsonl"), {
-    force: true,
-  });
 }
 
 await resetTestStorage();

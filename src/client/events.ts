@@ -72,6 +72,6 @@ export function handleKeyDown(event: KeyboardEvent<HTMLElement>): void {
     !event.nativeEvent.isComposing
   ) {
     event.preventDefault();
-    void store.check().catch(store.report);
+    store.check();
   }
 }

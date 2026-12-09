@@ -5,7 +5,7 @@ import {
   japaneseVoiceSchema,
   promptText,
 } from "../domain/japanese-audio";
-import { answerChoices, choiceEvaluation } from "../domain/answer-choices";
+import { answerAttempt, answerChoices } from "../domain/answer-choices";
 import { answerContent } from "../domain/card-content";
 import { categories, deckCollection } from "../domain/categories";
 import { z } from "zod";
@@ -32,7 +32,6 @@ import {
   type Card,
   type CardId,
   type DeckId,
-  type Evaluation,
   type Deck,
   type ImportInput,
   type ImportPreview,
@@ -114,7 +113,6 @@ export type StudyState =
   | { kind: "empty" }
   | { kind: "failed" }
   | { kind: "question"; question: Question }
-  | { kind: "checking"; question: Question; input: AttemptInput }
   | { kind: "feedback"; feedback: Feedback };
 type ImportState =
   | { kind: "choose" }
@@ -691,7 +689,6 @@ export function startSync(): void {
 export function currentQuestion(study: StudyState): Question | null {
   switch (study.kind) {
     case "question":
-    case "checking":
       return study.question;
     case "feedback":
       return study.feedback;
@@ -776,7 +773,7 @@ export function reveal(): void {
   if (state.study.kind === "question")
     showFeedback(state.study.question, null, "revealed");
 }
-export async function check(): Promise<void> {
+export function check(): void {
   if (state.study.kind !== "question" || isStale(state.study.question)) return;
   const question = state.study.question;
   if (!question.answer.trim()) {
@@ -788,10 +785,7 @@ export async function check(): Promise<void> {
     }
     return;
   }
-  const previous = attemptInputSchema.safeParse(
-    readStorage("hadimar-attempt-v1"),
-  );
-  let input: AttemptInput = {
+  const input: AttemptInput = {
     answerMode:
       state.answerMode === "choice" &&
       answerChoices(
@@ -808,88 +802,10 @@ export async function check(): Promise<void> {
     expectedVersion: question.item.progress.version,
     answer: question.answer.trim(),
   };
-  if (
-    previous.success &&
-    previous.data.cardId === input.cardId &&
-    previous.data.contentRevision === input.contentRevision &&
-    previous.data.expectedVersion === input.expectedVersion &&
-    previous.data.answer === input.answer &&
-    previous.data.answerMode === input.answerMode
-  )
-    input = previous.data;
-  // Choices, and typed answers without an evaluator, have a known result.
-  // Show it at once and save the attempt in the background.
-  const evaluation = localEvaluation(question.item.card, input);
-  if (evaluation) {
-    enqueue({ kind: "attempt", input });
-    showFeedback(question, localAttempt(question, input, evaluation), "typed");
-    return;
-  }
-  writeStorage("hadimar-attempt-v1", input);
-  update({ study: { kind: "checking", question, input } });
-  try {
-    const attempt = await api.checkAnswer(input);
-    const current = getState().study;
-    if (current.kind === "checking" && current.input.id === input.id)
-      showFeedback(question, attempt, "typed");
-  } catch (error) {
-    const current = getState().study;
-    if (current.kind === "checking" && current.input.id === input.id)
-      update({ study: { kind: "question", question } });
-    report(error);
-    await refresh();
-  }
-}
-// The server grades these answers the same way, so the browser can too.
-// Only the AI evaluator needs the server.
-function localEvaluation(card: Card, input: AttemptInput): Evaluation | null {
-  if (input.answerMode === "choice")
-    return choiceEvaluation(card, input.answer);
-  if (snapshot().evaluator === "unavailable")
-    return { kind: "unavailable", reason: "not-configured" };
-  return null;
-}
-function localAttempt(
-  question: Question,
-  input: AttemptInput,
-  evaluation: Evaluation,
-): AnswerAttempt {
-  const card = question.item.card;
-  return {
-    id: input.id,
-    cardId: card.id,
-    content: card,
-    contentRevision: card.contentRevision,
-    progressVersion: input.expectedVersion,
-    submittedText: input.answer,
-    createdAt: Date.now(),
-    rubricVersion: input.answerMode === "choice" ? "choice-v1" : "meaning-v1",
-    evaluation,
-  };
-}
-export async function retryCheck(): Promise<void> {
-  if (
-    state.study.kind !== "feedback" ||
-    state.study.feedback.attempt?.evaluation.kind !== "pending"
-  )
-    return;
-  const previous = state.study.feedback;
-  if (!previous.attempt) return;
-  const attempt = await api.getAttempt(previous.attempt.id);
-  update({
-    study: {
-      kind: "feedback",
-      feedback: {
-        item: previous.item,
-        answer: previous.answer,
-        reading: previous.reading,
-        source: previous.source,
-        reviewId: previous.reviewId,
-        attempt,
-        rating: null,
-      },
-    },
-  });
+  // The server makes the same attempt, so show the result at once and save
+  // the attempt in the background.
+  enqueue({ kind: "attempt", input });
+  showFeedback(question, answerAttempt(question.item.card, input), "typed");
 }
 export function chooseRating(value: string): boolean {
   const rating = ratingSchema.parse(value);
@@ -934,9 +850,8 @@ function buildReview(feedback: Feedback, rating: RecallRating): ReviewInput {
     contentRevision: card.contentRevision,
   });
 }
-// A rating above Again after a wrong or partial answer says that the learner
-// disputes the classification. History keeps the correction and the
-// classifier's outcome apart.
+// A rating above Again after a wrong answer says that the learner disputes
+// the answer key. History keeps the correction and the key's outcome apart.
 function correctionFor(
   outcome: Outcome,
   rating: RecallRating,
@@ -969,7 +884,6 @@ export async function continueStudy(): Promise<void> {
   enqueue({ kind: "review", input: buildReview(feedback, rating) });
   applyReviewLocally(feedback.item.previews[rating]);
   clearStorage("hadimar-draft-v1");
-  clearStorage("hadimar-attempt-v1");
   stopAudio();
   const completed = state.completed + 1;
   const next = state.queue[completed];
@@ -995,7 +909,6 @@ async function skipCard(): Promise<void> {
       : state.study.feedback.item.card;
   skippedCards.add(card.id);
   clearStorage("hadimar-draft-v1");
-  clearStorage("hadimar-attempt-v1");
   stopAudio();
   const queue = state.queue.filter(notSkipped);
   const next = queue[state.completed];
@@ -1256,7 +1169,6 @@ export async function applyStudyOptions(form: FormData): Promise<void> {
     studyMode: form.get("study-mode"),
     shuffle: form.get("shuffle") === "on",
   });
-  if (state.study.kind === "checking") return;
   update({
     selectedDeck: options.selectedDeck,
     category: options.category,
@@ -1275,7 +1187,6 @@ export async function selectStudyScope(
   deckId: DeckId | null,
   category: string | null,
 ): Promise<void> {
-  if (state.study.kind === "checking") return;
   update({
     selectedDeck: deckId,
     category,
@@ -1697,7 +1608,7 @@ export async function action(name: string, value: string): Promise<void> {
     case "choose-answer":
       return chooseAnswer(value);
     case "check":
-      await check();
+      check();
       return;
     case "study-card":
       await openCard(value);
@@ -1744,9 +1655,6 @@ export async function action(name: string, value: string): Promise<void> {
       return;
     case "reload-card":
       await reloadCard();
-      return;
-    case "retry-check":
-      await retryCheck();
       return;
     case "example":
       if (importAllowed()) await exampleDeck();
@@ -1843,13 +1751,12 @@ function restoreRoute(): void {
 }
 
 export function selectAnswerMode(value: string): void {
-  if (state.study.kind === "checking") return;
   const answerMode = answerFormatSchema.parse(value);
   update({ answerMode });
   persistStudyPreferences();
   if (state.study.kind === "question") changeAnswer("");
 }
-export async function chooseAnswer(answer: string): Promise<void> {
+export function chooseAnswer(answer: string): void {
   if (state.study.kind !== "question" || state.answerMode !== "choice") return;
   const options = answerChoices(
     state.study.question.item.card,
@@ -1859,7 +1766,7 @@ export async function chooseAnswer(answer: string): Promise<void> {
   );
   if (options.kind !== "available" || !options.answers.includes(answer)) return;
   changeAnswer(answer);
-  await check();
+  check();
 }
 
 async function toggleFavorite(): Promise<void> {
@@ -2033,7 +1940,6 @@ async function resetProgress(): Promise<void> {
       { expectedRevision: snapshot().revision },
     );
     clearStorage("hadimar-draft-v1");
-    clearStorage("hadimar-attempt-v1");
     await refresh();
     await loadStudy();
   } finally {

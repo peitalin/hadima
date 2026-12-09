@@ -2196,11 +2196,6 @@ rt {
 .result-heading.classified.positive h2 {
   color: var(--onGood);
 }
-.result-heading p {
-  margin-top: 2px;
-  font-size: 0.875rem;
-  color: var(--muted);
-}
 .result-icon {
   display: grid;
   place-items: center;

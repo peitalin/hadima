@@ -6,7 +6,6 @@ import {
   importApplySchema,
   importInputSchema,
   mediaIdSchema,
-  operationIdSchema,
   restoreInputSchema,
   reviewInputSchema,
   settingsSchema,
@@ -24,7 +23,6 @@ import {
   exportBackup,
   Fault,
   importPreview,
-  recoverAttempt,
   reviewActivity,
   restoreBackup,
   strugglingByDeck,
@@ -271,16 +269,6 @@ async function route(context: Context, request: Request): Promise<Response> {
         }),
       ),
     );
-  }
-  if (path.startsWith("/api/answer-attempts/")) {
-    const id = operationIdSchema.safeParse(
-      path.slice("/api/answer-attempts/".length),
-    );
-    if (!id.success) throw new Fault(404, "attempt-not-found");
-    for (const attempt of collection.attempts)
-      if (attempt.id === id.data)
-        return response(await recoverAttempt(context, collection, attempt));
-    throw new Fault(404, "attempt-not-found");
   }
   const history = /^\/api\/cards\/([^/]+)\/history$/.exec(path);
   if (history) {

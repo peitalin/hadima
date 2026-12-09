@@ -172,12 +172,13 @@ A Japanese answer plays by itself once when it shows. It uses the card's Japanes
 The **Pronounce cards and Japanese answers automatically** setting controls both automatic plays.
 The interface supports English and French. Each card declares its own prompt and answer languages.
 
-Enter checks your answer. Shift + Enter inserts a new line.
+Enter shows the reference beside your typed answer, and you rate your recall. Shift + Enter inserts a new line.
+The app does not check typed answers. Multiple choice checks the choice against the answer key.
 Outside a text field, Space plays the prompt. Enter shows the answer, and after the answer it chooses the suggested rating, or Good.
-Feedback presents the reference answer and four recall ratings. A rating above Again after a wrong answer records your correction of the assessment.
+Feedback presents the reference answer and four recall ratings. A rating above Again after a wrong choice records your correction of the answer key.
 Selecting a recall rating saves the review and advances to the next card.
 A failed save keeps the answer visible and offers **Retry saving review**.
-Answer classification never advances the schedule on its own.
+A checked choice never advances the schedule on its own.
 
 Clients refresh a consistent snapshot on focus and every 15 seconds while visible.
 ETags avoid downloading unchanged snapshots.
@@ -186,40 +187,6 @@ D1 applies each change with a guarded transaction.
 An identical retry returns its saved result. A stale review returns HTTP 409.
 The browser keeps typed drafts and pending review requests for retry.
 This release requires a connection to save reviews. It does not provide an offline review queue.
-
-## Enable Jev answer classification
-
-The app calls TypeSafe AI's Jev Choice API from the API Worker.
-Your key stays on the server.
-The classifier returns `correct`, `minor_issue`, `partially_correct`, `incorrect`, or `needs_review`.
-Stored evidence includes the returned model, confidence, probabilities, rubric version, and submitted text.
-The UI shows the assessment. The learner selects a recall rating to save the review.
-You can correct a disputed assessment. History preserves your correction and the original classifier result separately.
-
-Set `JEV_MODEL` to an exact model supported by your TypeSafe account.
-For local use, create an ignored `.dev.vars.local` file:
-
-```dotenv
-JEV_MODEL=your-supported-model-id
-TYPESAFE_API_KEY=your-key
-```
-
-Restart the API after changing these values.
-For production, set the model in `wrangler.api.jsonc` and store the key as a Worker secret:
-
-```sh
-npx wrangler secret put TYPESAFE_API_KEY --config wrangler.api.jsonc --env ""
-```
-
-The integration uses `POST https://api.typesafe.ai/v1/systemone` with a Choice question.
-Requests time out after 15 seconds.
-Invalid responses, uncertain results, and provider failures lead to explicit self-rating.
-An interrupted pending attempt becomes unavailable after 30 seconds when a client retrieves or retries it.
-The app does not infer correctness from an unavailable response.
-
-Live Jev accuracy remains unverified until account credentials and a model are supplied.
-Evaluate Japanese paraphrases, omissions, spelling differences, wrong meanings, and ambiguous exercises before relying on its suggestions.
-No confidence threshold is treated as an accuracy guarantee.
 
 ## Define themes
 
@@ -291,7 +258,7 @@ The `learners` table in D1 maps each email to its collection.
 A new collection copies the starter decks of a starter collection, with new progress.
 The `*` row sets the starter for an email that has no row: the Japanese N5 deck of collection 1.
 A row with `can_import = 1` may import decks and restore backups. Other learners see a notice to email the owner.
-These two actions write media to R2 and many rows to D1, and the answer evaluator calls a paid model, so only listed learners use them.
+These two actions write media to R2 and many rows to D1, so only listed learners use them.
 
 To add a learner who may import, run a D1 statement such as:
 
@@ -395,7 +362,7 @@ npm run deploy:api
 ```
 
 The frontend Worker serves static assets and the SPA fallback. It has no database binding.
-The API Worker owns authentication, scheduling, evaluation, media, and persistence.
+The API Worker owns authentication, scheduling, media, and persistence.
 Deployment and live Access verification require your Cloudflare account configuration.
 
 ## Verify changes
@@ -412,8 +379,8 @@ It resets only `.wrangler/e2e` and `.wrangler/e2e-production`.
 It leaves `.wrangler/state` intact.
 
 The browser scenario imports a deck, plays both audio languages, speaks a Japanese answer, retries a lost review response, checks two-device conflicts, edits and archives cards, changes French and theme preferences, and exports and restores a portable backup.
-Further scenarios exercise a 703-card Markdown deck and a controlled Jev service with all four outcomes, uncertainty, invalid responses, and a real request timeout.
-The Jev fixture runs the bundled API Worker through Miniflare. The mock and controlled clock exist only at the E2E boundary.
+Further scenarios exercise a 703-card Markdown deck and multiple choice with the Village of Hollows companion and a learner correction.
+The restore uses a backup in the evaluation format from before the AI evaluator was removed.
 It also checks origin rejection, production authentication configuration, new-card limits, and delayed writes after restore.
 Evidence lives in `output/playwright/results`: screenshots, a trace, portable backups, and `verification.json`.
 Open the HTML report with `npx playwright show-report output/playwright/report`.
@@ -452,8 +419,8 @@ Add one JSON line to the answer's metadata to author an example:
 `phrases` preserves Japanese order. `englishOrder` lists each phrase ID once
 in English order. Use 1–6 unique IDs. `reading` is required; use an empty string
 for kana-only phrases. Match meaningful groups, including particles, rather
-than forcing one-to-one word matches. Examples remain separate from the answer
-used for evaluation. Cards without this metadata show an explicit empty state.
+than forcing one-to-one word matches. Examples remain separate from the reference
+answer. Cards without this metadata show an explicit empty state.
 The baking ingredients deck includes examples for flour, sugar, and eggs.
 Reimport the edited Markdown file to sync new examples while retaining card IDs.
 
@@ -461,7 +428,7 @@ Reimport the edited Markdown file to sync new examples while retaining card IDs.
 
 Select **Multiple choice** in the card's **Answer format** menu. Choose an answer
 with a click, or focus a choice with Tab and press Enter. The server checks the
-choice against the saved answer without calling Jev. Correct and incorrect
+choice against the saved answer. Correct and incorrect
 results use the existing recall ratings, review history, and FSRS schedule.
 
 Choices use up to four distinct answers from active cards in the same deck,
