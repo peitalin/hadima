@@ -393,3 +393,21 @@ unchanged. The production build contains no local API address.
 All six end-to-end tests passed. The typecheck passed. The authenticated
 browser check on https://hadima.app/ is still to do, because it needs the
 Cloudflare Access sign-in.
+
+## Phone study card and prompt sizes — 2026-12-09
+
+Deployed `a21007f` on top of `3621ed4`. Only the frontend Worker changed.
+This release replaces frontend version `47573b03` above and keeps its answer
+audio.
+
+On screens up to 860px, a study session hides the app bar, so the ratings
+stay in view without a scroll on a 390 × 844 screen. The back button in the
+study bar shows the app bar again. The play button keeps its icon only.
+The prompt size follows its length in four steps, and phones use smaller
+sizes. The Notes and "Correct this assessment" expanders are gone. A rating
+above Again after a wrong or partial answer now records the correction.
+
+The frontend Worker is version `964eeb50`. The API Worker and production D1
+are unchanged. The production build contains no local API address.
+
+All six end-to-end tests passed on the combined code. The typecheck passed.
