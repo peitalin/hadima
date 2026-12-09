@@ -429,3 +429,17 @@ The frontend Worker is version `e93e5722`. The API Worker and production D1
 are unchanged. The production build contains no local API address.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Audio under the prompt, Japanese phrase breaks, Skip in the toolbar — 2026-12-09
+
+Deployed `8addfdc`. Only the frontend Worker changed.
+
+The prompt audio sits under the prompt on every card. Japanese prompts and
+answers break lines between phrases (Chrome and Edge; Safari keeps its own
+breaks). Skip moved from under the ratings to the card toolbar, beside the
+star.
+
+The frontend Worker is version `da842dff`. The API Worker and production D1
+are unchanged. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed.
