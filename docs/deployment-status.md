@@ -486,8 +486,9 @@ table maps each email to its collection:
 - `*` (every other email): its first sign-in copies the Japanese N5 deck. It
   may not import or restore, and it sees a notice to email the owner.
 
-The API accepts any email that Cloudflare Access signs. The Access policy
-still decides who can sign in.
+The API accepts any email that Cloudflare Access signs. The owner changed the
+Access application to the reusable policy "Hadimar Everyone" (Allow,
+Everyone), so any person can sign in.
 
 A dry run on a copy of production gave Sarah 72 decks and 2,200 active cards,
 and a new learner 23 decks and 972 cards, all new. All seven end-to-end tests
