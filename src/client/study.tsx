@@ -417,6 +417,13 @@ function CardTools(props: { state: store.AppState; card: Card }) {
       >
         <Star size={18} fill={favorite ? "currentColor" : "none"} />
       </IconButton>
+      {/* Skip sits above the answer, so Tab from the answer reaches the
+          ratings first. It stays available on a stale card. */}
+      {state.study.kind === "feedback" && (
+        <Button action="skip" className="skip-button" title={t("skipHelp")}>
+          {t("skip")} <ArrowRight size={16} aria-hidden="true" />
+        </Button>
+      )}
     </div>
   );
 }
@@ -786,8 +793,6 @@ function suggestedRating(feedback: store.Feedback): RecallRating | null {
       return assertNever(outcome);
   }
 }
-// Skip follows the ratings, so Tab reaches the ratings first. It stays
-// available on a stale card.
 function RatingFooter(props: { feedback: store.Feedback; stale: boolean }) {
   const feedback = props.feedback;
   return (
@@ -800,9 +805,6 @@ function RatingFooter(props: { feedback: store.Feedback; stale: boolean }) {
           )}
         </div>
       </fieldset>
-      <Button action="skip" className="text-button skip" title={t("skipHelp")}>
-        {t("skip")} <ArrowRight size={16} aria-hidden="true" />
-      </Button>
     </div>
   );
 }

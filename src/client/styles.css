@@ -319,7 +319,8 @@ rt {
   button:hover:not(:disabled) {
     background-color: var(--hover);
   }
-  .icon-button:hover:not(:disabled) {
+  .icon-button:hover:not(:disabled),
+  .skip-button:hover:not(:disabled) {
     color: var(--text);
   }
   .primary:hover:not(:disabled) {
@@ -1911,15 +1912,16 @@ rt {
 }
 /* The prompt and its audio share a row. The play button is large and tinted,
    and it sits at the middle of the prompt's height. */
+/* The audio always sits under the prompt, so it keeps one place from card
+   to card and never takes width from the text. */
 .prompt-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
 }
 .prompt-row .prompt {
-  flex: 1 1 auto;
+  align-self: stretch;
   min-width: 0;
 }
 /* The play button and the speed form one tinted pill. */
@@ -2018,6 +2020,11 @@ rt {
 }
 .prompt[lang="ja"] {
   letter-spacing: 0.02em;
+}
+/* Japanese lines break between phrases, not inside a word. */
+.prompt[lang="ja"],
+.reference-row [lang="ja"] {
+  word-break: auto-phrase;
 }
 .prompt[data-length="medium"] {
   font-size: clamp(1.625rem, 3.4vw, 2.125rem);
@@ -2254,7 +2261,7 @@ blockquote.submitted {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 12px 12px 6px;
+  padding: 12px;
   border-top: 1px solid var(--line);
   border-end-start-radius: var(--radius-card);
   border-end-end-radius: var(--radius-card);
@@ -2266,10 +2273,15 @@ blockquote.submitted {
   padding: 0;
   border: 0;
 }
-.rating-footer .skip {
-  align-self: flex-end;
+/* Skip sits in the card toolbar, beside the star, as a quiet pill. */
+.skip-button {
   gap: 6px;
+  min-height: 36px;
+  padding: 0 10px 0 14px;
+  border-radius: 999px;
   color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
 }
 .ratings {
   display: grid;
@@ -4272,10 +4284,9 @@ blockquote.submitted {
   .reference-row[data-length="paragraph"] {
     font-size: 1rem;
   }
-  /* The play button keeps its icon only, so the audio fits beside a short
-     prompt. Its accessible name stays. */
+  /* The play button keeps its icon only. Its accessible name stays. */
   .prompt-row {
-    gap: 8px 12px;
+    gap: 10px;
   }
   .play-prompt {
     justify-content: center;
@@ -4293,7 +4304,7 @@ blockquote.submitted {
     min-width: 34px;
   }
   .rating-footer {
-    padding: 8px 8px 4px;
+    padding: 8px;
   }
   .deck-head {
     padding: 18px 16px 12px;
@@ -4443,7 +4454,7 @@ blockquote.submitted {
   .study-options-trigger,
   .text-link,
   .deck-back,
-  .rating-footer .skip,
+  .skip-button,
   .review-deck,
   .lesson-foot .secondary {
     min-height: 40px;
