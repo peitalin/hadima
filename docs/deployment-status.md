@@ -493,3 +493,19 @@ Everyone), so any person can sign in.
 A dry run on a copy of production gave Sarah 72 decks and 2,200 active cards,
 and a new learner 23 decks and 972 cards, all new. All seven end-to-end tests
 passed. The authenticated browser check is still to do.
+
+## Chirp recordings for Japanese answers — 2026-12-09
+
+Deployed `7b455ff`. Only the frontend Worker changed: version `bb0a0734`,
+with 150 new recordings (75 answers in the Aoede and Charon voices). The
+other answers reuse prompt recordings of the same words.
+
+A Japanese answer without its own recording now plays its cached Chirp
+recording, and the device voice is only the fallback. Each of the 176
+different Japanese answers of collection 1 has a kana reading, from the answer,
+its `Answer:` note, or its kana-only prompt. The card list for the generator
+came from a read-only D1 query of collection 1.
+
+All seven end-to-end tests passed, with a new step that plays the cached
+recording of a kanji answer. The production build contains no local API
+address.
