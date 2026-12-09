@@ -526,3 +526,8 @@ statement changes only the collections that hold the root deck, so a learner's
 copy of Genki I gets the same text. A rehearsal on the backup with a copied
 Genki collection updated both collections and left a collection without Genki
 unchanged. All seven end-to-end tests passed.
+
+After the push of `afd1507`, both Workers were deployed again from `main`, with
+no app code change: frontend version `a116bd76`, API version `21549dd2`. All
+migrations to `0016` are applied. The production build contains no local API
+address.
