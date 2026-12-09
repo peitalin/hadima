@@ -366,3 +366,15 @@ The frontend Worker is version `5d6b00b3`. The API Worker and production D1 are
 unchanged. The production build contains no local API address.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Lesson list and Trash rows on phones — 2026-12-09
+
+Deployed `8d486c6`. On a phone, a deck with more than six lessons shows six
+chips and a Show all button. A card row without a study button has no empty
+last column, so a Trash row gives that space to the prompt. Only the frontend
+Worker changed.
+
+The frontend Worker is version `2022711b`. The API Worker and production D1 are
+unchanged. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed.
