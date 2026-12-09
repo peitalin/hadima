@@ -40,6 +40,7 @@
   --controlLine: #8a8a91;
   /* The focus ring takes the theme's accent. */
   --focus: var(--accent);
+  --focus-width: 3px;
   --primary: #1c1c1c;
   --onPrimary: #ffffff;
   --selected: #e4e4e7;
@@ -104,7 +105,7 @@ fieldset:disabled button {
   outline: none;
 }
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
 }
 /* Script moves focus to the page, a heading, or a pane. They need no ring. */
@@ -1702,7 +1703,7 @@ rt {
   font-weight: 600;
 }
 .practice-option input:focus-visible + span {
-  outline: 2px solid var(--focus);
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
 }
 .shuffle-option {
@@ -2084,7 +2085,7 @@ rt {
   font-size: 1.0625rem;
 }
 .answer-area textarea:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: 1px;
 }
 .answer-area .actions {
@@ -2722,7 +2723,7 @@ blockquote.submitted {
   border-radius: inherit;
 }
 .row-open:focus-visible {
-  outline-offset: -2px;
+  outline-offset: calc(0px - var(--focus-width));
 }
 .row-study {
   position: relative;
@@ -3918,7 +3919,7 @@ blockquote.submitted {
   overflow-wrap: anywhere;
 }
 .deck-search-result:focus-visible {
-  outline-offset: -2px;
+  outline-offset: calc(0px - var(--focus-width));
   background: var(--pill);
 }
 .search-result-kind {
@@ -3968,7 +3969,7 @@ blockquote.submitted {
   cursor: pointer;
 }
 .file-button:focus-within {
-  outline: 2px solid var(--focus);
+  outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
 }
 .file-button:has(input:disabled) {
