@@ -411,3 +411,21 @@ The frontend Worker is version `964eeb50`. The API Worker and production D1
 are unchanged. The production build contains no local API address.
 
 All six end-to-end tests passed on the combined code. The typecheck passed.
+
+## Listening text, Space and Enter keys, play button — 2026-12-09
+
+Deployed `5aa4ee7`. Only the frontend Worker changed.
+
+A listening card now shows its Japanese text beside its audio. The
+sound-wave bars are gone. Space plays the prompt in every state. Enter
+presses Show answer (Check in Writing mode) on a question, and the
+suggested rating, or Good, on an answer. The play button is larger and takes
+the theme's primary colour. The focus ring takes the theme's accent colour.
+
+The rose accent has a contrast of 2.3:1 against a white surface, below the
+3:1 that WCAG asks for a focus ring.
+
+The frontend Worker is version `e93e5722`. The API Worker and production D1
+are unchanged. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed.
