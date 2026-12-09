@@ -467,3 +467,28 @@ device's Japanese voice.
 
 The production build contains no local API address. All six end-to-end tests
 passed before each deploy.
+
+## One collection for each learner — 2026-12-09
+
+Deployed `ee57f03`. The frontend Worker is version `6e800bf4`. Applied
+`0015_learner_collections.sql` to production D1, then deployed the API Worker
+as version `40196889`. The backup is
+`output/deploy/before-0015-learner-collections.sql`.
+
+Every collection table now has a `collection_id`. The owner's collection keeps
+id 1. After the migration it still has 72 decks, 2,281 cards, 251 studied
+cards, 571 reviews and 529 attempts, the same as the backup. The `learners`
+table maps each email to its collection:
+
+- `n6378056@gmail.com`: collection 1, may import.
+- `sarahflecher85@gmail.com`: may import. Her first sign-in copies every deck
+  of collection 1 with new progress.
+- `*` (every other email): its first sign-in copies the Japanese N5 deck. It
+  may not import or restore, and it sees a notice to email the owner.
+
+The API accepts any email that Cloudflare Access signs. The Access policy
+still decides who can sign in.
+
+A dry run on a copy of production gave Sarah 72 decks and 2,200 active cards,
+and a new learner 23 decks and 972 cards, all new. All seven end-to-end tests
+passed. The authenticated browser check is still to do.
