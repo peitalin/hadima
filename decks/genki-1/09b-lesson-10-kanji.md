@@ -15,7 +15,8 @@ The kanji of the Lesson 10 reading section, with the words that the textbook mar
 - **Read the word** cards show a word with no furigana. Give its reading in kana.
 - **Write in kanji** cards give a reading. Write the word, or choose it, in kanji.
 
-Audio does not play by itself on Kanji and Read the word cards, because it would say the answer. Press Play after you answer to hear the reading.
+Each card plays its audio by itself, so Kanji and Read the word cards say the reading at once.
+To test your reading, turn off “Pronounce cards and Japanese answers automatically” in Settings. Then press Play after you answer.
 
 ## Kanji
 

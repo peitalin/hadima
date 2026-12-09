@@ -16,10 +16,11 @@
     "build:web": "vite build",
     "build:api": "wrangler deploy --config wrangler.api.jsonc --env \"\" --dry-run --outdir dist-api",
     "build": "npm run typecheck && npm run build:web && npm run build:api",
-    "format": "prettier --write src e2e migrations *.json *.jsonc *.ts *.html README.md",
+    "format": "prettier --write src e2e scripts migrations *.json *.jsonc *.ts *.html README.md",
     "test:e2e": "node e2e/reset.ts && VITE_API_URL=http://127.0.0.1:8787 npm run build && playwright test",
     "deploy:api": "wrangler deploy --config wrangler.api.jsonc --env \"\"",
-    "deploy:frontend": "npm run build:web && wrangler deploy --config wrangler.frontend.jsonc"
+    "deploy:frontend": "npm run build:web && wrangler deploy --config wrangler.frontend.jsonc",
+    "content-migration": "esbuild scripts/content-migration.ts --bundle --platform=node --format=esm --packages=external --log-level=warning --outfile=node_modules/.cache/hadimar/content-migration.mjs && node node_modules/.cache/hadimar/content-migration.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -43,6 +44,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "concurrently": "^9.2.1",
+    "esbuild": "0.28.2",
     "miniflare": "5.20261006.1-alpha",
     "prettier": "3.6.2",
     "typescript": "^5.9.3",

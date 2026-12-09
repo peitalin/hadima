@@ -303,6 +303,18 @@ VALUES ('name@example.com', 1, 1, NULL);
 `starter_decks` is a JSON array of root deck IDs, or `NULL` for every deck of the starter collection.
 A content migration that adds rows must set their `collection_id`.
 
+To change the content of a deck folder in production, write a content migration from a copy of the production database:
+
+```bash
+npx wrangler d1 export hadimar --remote --config wrangler.api.jsonc --env "" --output output/deploy/backup.sql
+sqlite3 output/deploy/backup.sqlite < output/deploy/backup.sql
+npm run content-migration -- --database output/deploy/backup.sqlite --decks decks/genki-1 --root genki-1 --out migrations/0016_name.sql --comment "What changed"
+```
+
+The script imports the folder into collection 1 of the copy and writes the same changes as SQL.
+Each statement changes only the collections that hold the root deck, so the copies of learners get the same content.
+A new card gets new progress. Reviews and the progress of other cards do not change.
+
 | Endpoint                        | Purpose                                                  |
 | ------------------------------- | -------------------------------------------------------- |
 | `GET /api/sync`                 | Consistent snapshot, `ETag`, conditional 304             |
