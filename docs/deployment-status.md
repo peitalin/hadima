@@ -378,3 +378,18 @@ The frontend Worker is version `2022711b`. The API Worker and production D1 are
 unchanged. The production build contains no local API address.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Japanese answer audio — 2026-12-09
+
+Deployed `3621ed4`. A card with a Japanese answer has a play button beside the
+answer. The answer plays once when it shows. It uses the card's Japanese
+recording, or the device's Japanese voice. The setting that pronounces cards
+automatically controls it too. The play buttons now show device speech, and a
+second press stops it. Only the frontend Worker changed.
+
+The frontend Worker is version `47573b03`. The API Worker and production D1 are
+unchanged. The production build contains no local API address.
+
+All six end-to-end tests passed. The typecheck passed. The authenticated
+browser check on https://hadima.app/ is still to do, because it needs the
+Cloudflare Access sign-in.
