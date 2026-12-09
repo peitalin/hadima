@@ -194,43 +194,25 @@ async function evaluatorAcceptance(
     path: info.outputPath("hollows-retry.png"),
     fullPage: true,
   });
-  await expect(
-    page.locator("[data-action=rating][data-value=good]"),
-  ).toBeDisabled();
-  await page.getByText("Correct this assessment", { exact: true }).click();
-  await page.locator("#assessment").click();
-  await page.locator('[role="option"][data-value="correct"]').click();
-  await expect(page.locator(".pose-success")).toHaveCSS("opacity", "1");
-  await expect(page.locator(".pose-success")).not.toHaveCSS(
-    "transform",
-    "none",
-  );
-  await expect(
-    page.getByRole("heading", { name: "Correct", exact: true }),
-  ).toBeVisible();
-  const successMotion = await page
-    .locator(".hollow-companion")
-    .evaluate(sampleMaaMotion);
-  expect(successMotion.start).not.toBe(successMotion.middle);
-  await page.screenshot({
-    path: info.outputPath("maa-celebrate-motion.png"),
-    fullPage: true,
-  });
-  await page.locator(".hollow-companion").evaluate(finishMaaMotion);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator(".hollow-companion")).toHaveCSS(
     "animation-name",
     "none",
   );
-  await expect(page.locator(".pose-success")).toHaveCSS("transform", "none");
-  await expect(page.locator(".pose-success")).toHaveCSS(
-    "transition-duration",
-    "0s",
-  );
-  await page.screenshot({
-    path: info.outputPath("hollows-success.png"),
-    fullPage: true,
-  });
+  await expect(page.locator(".pose-retry")).toHaveCSS("transform", "none");
+  // On a phone the session hides the app bar, so every rating is in view
+  // without a scroll.
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".sidebar")).toBeHidden();
+  for (const rating of ["again", "hard", "good", "easy"]) {
+    const box = await page
+      .locator(`[data-action=rating][data-value=${rating}]`)
+      .boundingBox();
+    if (!box) throw new Error(`Missing ${rating} rating`);
+    expect(box.y + box.height).toBeLessThanOrEqual(844);
+  }
+  await page.screenshot({ path: info.outputPath("hollows-phone-retry.png") });
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await expect(
     page.locator("[data-action=rating][data-value=good]"),

@@ -13,9 +13,6 @@ export function readingFrom(card: Card): string {
 export function referenceFrom(card: Card): string {
   return answerContent(card).reference;
 }
-export function notesFrom(card: Card): string {
-  return answerContent(card).notes;
-}
 export function cardLabel(card: Card): CopyKey {
   switch (card.kind) {
     case "recognition":

@@ -31,12 +31,7 @@ import {
   type Recording,
   type Schedule,
 } from "../domain/model";
-import {
-  CardMarkdown,
-  notesFrom,
-  readingFrom,
-  referenceFrom,
-} from "./card-markdown";
+import { CardMarkdown, readingFrom, referenceFrom } from "./card-markdown";
 import { languageName, type CopyKey } from "./copy";
 import { handleChange } from "./events";
 import { cardAnnotation } from "./furigana";
@@ -44,11 +39,27 @@ import { t } from "./i18n";
 import * as store from "./store";
 import { StudyOptions } from "./study-options";
 import { Button, IconButton } from "./ui/button";
-import { Select } from "./ui/select";
 
-// A long sentence or a test question with options uses a reading size.
-function longPrompt(card: Card): boolean {
-  return card.front.length > 30 || card.front.includes("\n");
+// The text size follows the length of the text, so a long sentence fits.
+// Length is in ems: a Japanese or other wide character takes about 1em, and
+// a Latin character about half of that. A text with several lines, such as a
+// test question with options, uses a reading size.
+type TextLength = "short" | "medium" | "long" | "paragraph";
+function textLength(text: string): TextLength {
+  const plain = text.trim().replace(/[*_`#>]/g, "");
+  if (plain.includes("\n")) return "paragraph";
+  let ems = 0;
+  for (const character of plain)
+    ems +=
+      /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\u3000-\u303f\uff01-\uff60]/u.test(
+        character,
+      )
+        ? 1
+        : 0.55;
+  if (ems <= 7) return "short";
+  if (ems <= 14) return "medium";
+  if (ems <= 30) return "long";
+  return "paragraph";
 }
 export function StudySession(props: { state: store.AppState }) {
   const state = props.state;
@@ -182,7 +193,8 @@ function ReviewCard(props: { state: store.AppState }) {
                 <div className="prompt-row">
                   <div
                     id="card-prompt"
-                    className={longPrompt(card) ? "prompt long" : "prompt"}
+                    className="prompt"
+                    data-length={textLength(card.front)}
                     lang={card.promptLanguage}
                   >
                     <CardMarkdown card={card} text={card.front} />
@@ -702,11 +714,7 @@ function feedbackText(feedback: store.Feedback): {
     return { title: "selfRate", body: "unavailable", positive: false };
   switch (evaluation.kind) {
     case "classified":
-      return classifiedFeedback(
-        feedback.correction.kind === "corrected"
-          ? feedback.correction.outcome
-          : evaluation.outcome,
-      );
+      return classifiedFeedback(evaluation.outcome);
     case "unavailable":
       return { title: "selfRate", body: "unavailable", positive: false };
     case "needs-review":
@@ -749,7 +757,6 @@ function FeedbackView(props: {
   const differentAnswer =
     feedback.answer.trim().normalize("NFC") !==
     referenceFrom(card).trim().normalize("NFC");
-  const notes = notesFrom(card);
   const answerRecordings = card.recordings.filter(
     answerRecording.bind(null, card),
   );
@@ -779,7 +786,10 @@ function FeedbackView(props: {
         </div>
         <div className="reference">
           {classified && <span className="small">{t("reference")}</span>}
-          <div className="reference-row">
+          <div
+            className="reference-row"
+            data-length={textLength(referenceFrom(card))}
+          >
             <div lang={card.answerLanguage}>
               <CardMarkdown card={card} text={referenceFrom(card)} />
             </div>
@@ -795,31 +805,7 @@ function FeedbackView(props: {
             <p lang={card.answerLanguage}>{feedback.answer}</p>
           </div>
         )}
-        {notes && (
-          <details className="card-notes">
-            <summary>{t("notes")}</summary>
-            <CardMarkdown card={card} text={notes} />
-          </details>
-        )}
       </div>
-      {feedback.attempt?.evaluation.kind === "classified" && (
-        <details className="assessment-correction">
-          <summary>{t("correctAssessment")}</summary>
-          <label htmlFor="assessment">{t("assessment")}</label>
-          <Select
-            id="assessment"
-            value={store.effectiveOutcome(feedback) ?? "correct"}
-            onValueChange={store.correctAssessment}
-            options={[
-              { value: "correct", label: t("correctLabel") },
-              { value: "minor_issue", label: t("minorLabel") },
-              { value: "partially_correct", label: t("partialLabel") },
-              { value: "incorrect", label: t("incorrectLabel") },
-            ]}
-          />
-          <p className="small">{t("ratingMismatch")}</p>
-        </details>
-      )}
       {feedback.attempt?.evaluation.kind === "pending" && (
         <Button action="retry-check" className="text-button">
           {t("retry")}
@@ -876,17 +862,12 @@ function ratingButton(
   rating: RecallRating,
   index: number,
 ) {
-  const outcome = store.effectiveOutcome(feedback);
   return (
     <Button
       key={rating}
       action="rating"
       value={rating}
       className={`rating ${rating}${suggested === rating ? " suggested" : ""}`}
-      disabled={
-        (outcome === "incorrect" || outcome === "partially_correct") &&
-        rating !== "again"
-      }
       title={t(ratingHints[rating])}
     >
       <kbd aria-hidden="true">{index + 1}</kbd>

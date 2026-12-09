@@ -18,7 +18,7 @@ import {
   localeSchema,
   mediaSchema,
   newOperationId,
-  outcomeSchema,
+  type Outcome,
   ratingSchema,
   studyModeSchema,
   studyItemSchema,
@@ -108,7 +108,6 @@ export type Feedback = Question & {
   rating: RecallRating | null;
   reviewId: ReturnType<typeof newOperationId>;
   source: "typed" | "revealed";
-  correction: AssessmentCorrection;
 };
 export type StudyState =
   | { kind: "loading" }
@@ -759,7 +758,6 @@ function showFeedback(
         rating: null,
         reviewId: newOperationId(),
         source,
-        correction: { kind: "none" },
       },
     },
   });
@@ -878,7 +876,6 @@ export async function retryCheck(): Promise<void> {
         answer: previous.answer,
         reading: previous.reading,
         source: previous.source,
-        correction: previous.correction,
         reviewId: previous.reviewId,
         attempt,
         rating: null,
@@ -890,12 +887,6 @@ export function chooseRating(value: string): boolean {
   const rating = ratingSchema.parse(value);
   if (state.study.kind !== "feedback") return false;
   const old = state.study.feedback;
-  const outcome = effectiveOutcome(old);
-  if (
-    (outcome === "incorrect" || outcome === "partially_correct") &&
-    rating !== "again"
-  )
-    return false;
   update({
     study: {
       kind: "feedback",
@@ -906,26 +897,11 @@ export function chooseRating(value: string): boolean {
         attempt: old.attempt,
         reviewId: old.reviewId,
         source: old.source,
-        correction: old.correction,
         rating,
       },
     },
   });
   return true;
-}
-// The learner can correct a disputed classification before rating. History
-// keeps the correction and the classifier's outcome apart.
-export function correctAssessment(value: string): void {
-  if (state.study.kind !== "feedback") return;
-  const old = state.study.feedback;
-  const evaluation = old.attempt?.evaluation;
-  if (evaluation?.kind !== "classified") return;
-  const outcome = outcomeSchema.parse(value);
-  const correction: AssessmentCorrection =
-    outcome === evaluation.outcome
-      ? { kind: "none" }
-      : { kind: "corrected", outcome };
-  update({ study: { kind: "feedback", feedback: { ...old, correction } } });
 }
 function buildReview(feedback: Feedback, rating: RecallRating): ReviewInput {
   const card = feedback.item.card;
@@ -939,7 +915,7 @@ function buildReview(feedback: Feedback, rating: RecallRating): ReviewInput {
       contentRevision: card.contentRevision,
       attemptId: feedback.attempt.id,
       assessment: feedback.attempt.evaluation.outcome,
-      correction: feedback.correction,
+      correction: correctionFor(feedback.attempt.evaluation.outcome, rating),
     });
   return reviewInputSchema.parse({
     kind: "self-rated",
@@ -950,9 +926,22 @@ function buildReview(feedback: Feedback, rating: RecallRating): ReviewInput {
     contentRevision: card.contentRevision,
   });
 }
+// A rating above Again after a wrong or partial answer says that the learner
+// disputes the classification. History keeps the correction and the
+// classifier's outcome apart.
+function correctionFor(
+  outcome: Outcome,
+  rating: RecallRating,
+): AssessmentCorrection {
+  if (outcome !== "incorrect" && outcome !== "partially_correct")
+    return { kind: "none" };
+  if (rating === "again") return { kind: "none" };
+  return {
+    kind: "corrected",
+    outcome: rating === "hard" ? "minor_issue" : "correct",
+  };
+}
 export function effectiveOutcome(feedback: Feedback) {
-  if (feedback.correction.kind === "corrected")
-    return feedback.correction.outcome;
   return feedback.attempt?.evaluation.kind === "classified"
     ? feedback.attempt.evaluation.outcome
     : null;

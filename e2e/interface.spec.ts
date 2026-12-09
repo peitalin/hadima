@@ -225,10 +225,6 @@ async function reviewInterface(
     "Could you speak a little more slowly?",
   );
   await expect(page.locator(".reference-row")).not.toContainText("Source:");
-  await page.getByText("Notes", { exact: true }).click();
-  await expect(page.locator(".feedback details[open]")).toContainText(
-    "A polite request",
-  );
   await page.locator("[data-action=rating][data-value=hard]").click();
   // This deck has no more cards, so the session continues with another deck
   // when one has cards. Return to this deck before changing the mode.

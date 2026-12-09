@@ -200,7 +200,10 @@ async function menus(
     fullPage: true,
   });
   expect(await page.evaluate(horizontalOverflow)).toBe(false);
-  await page.locator('[data-action="library"]').click();
+  // A phone session hides the app bar. Back shows it again.
+  await expect(page.locator(".sidebar")).toBeHidden();
+  await page.locator('[data-action="end-study"]').click();
+  await page.locator('.sidebar-nav [data-action="library"]').click();
   await page.locator('input[name="search"]').fill("だれ");
   await page.locator('[data-action="study-card"]').first().click();
   await expect(page.locator("#card-prompt")).toContainText("だれ");
@@ -212,6 +215,7 @@ async function menus(
       })
     ).status(),
   ).toBe(409);
+  await page.locator('[data-action="end-study"]').click();
   await page.locator('[data-action="settings"]').click();
   await page.locator(".reset-progress summary").click();
   page.once("dialog", cancelReset);

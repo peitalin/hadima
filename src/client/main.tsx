@@ -33,7 +33,7 @@ function App() {
   const session = inSession(state);
   return (
     <div
-      className={`app${state.sidebar.collapsed ? " sidebar-collapsed" : ""}`}
+      className={`app${state.sidebar.collapsed ? " sidebar-collapsed" : ""}${session ? " in-session" : ""}`}
       style={{ "--sidebar-width": `${state.sidebar.width}px` } as CSSProperties}
       onClick={handleClick}
       onAuxClick={handleAuxClick}
