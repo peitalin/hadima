@@ -167,6 +167,8 @@ Japanese and English recordings play on request. The speed control beside the pl
 Listening cards hide the transcript until you reveal the answer.
 A Japanese listening card can leave out the prompt recording. It then plays the cached Chirp recording of its Reading or Audio line.
 A Japanese prompt with kanji and no Reading line tests reading, so its audio does not play by itself. Press Play to hear it.
+A Japanese answer plays by itself once when it shows. It uses the card's Japanese recording, or the device's Japanese voice. The button beside the answer plays or stops it.
+The **Pronounce cards and Japanese answers automatically** setting controls both automatic plays.
 The interface supports English and French. Each card declares its own prompt and answer languages.
 
 Enter checks your answer. Shift + Enter inserts a new line.
@@ -375,7 +377,7 @@ The runner starts both Workers and a separate unconfigured production Worker on 
 It resets only `.wrangler/e2e` and `.wrangler/e2e-production`.
 It leaves `.wrangler/state` intact.
 
-The browser scenario imports a deck, plays both audio languages, retries a lost review response, checks two-device conflicts, edits and archives cards, changes French and theme preferences, and exports and restores a portable backup.
+The browser scenario imports a deck, plays both audio languages, speaks a Japanese answer, retries a lost review response, checks two-device conflicts, edits and archives cards, changes French and theme preferences, and exports and restores a portable backup.
 Further scenarios exercise a 703-card Markdown deck and a controlled Jev service with all four outcomes, uncertainty, invalid responses, and a real request timeout.
 The Jev fixture runs the bundled API Worker through Miniflare. The mock and controlled clock exist only at the E2E boundary.
 It also checks origin rejection, production authentication configuration, new-card limits, and delayed writes after restore.

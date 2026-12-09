@@ -673,6 +673,23 @@ function AudioButton(props: {
   );
 }
 
+// A Japanese answer without a recording uses the device's Japanese voice.
+function AnswerSpeechButton(props: { state: store.AppState; card: Card }) {
+  const audio = props.state.audio;
+  const active =
+    audio.kind !== "idle" && audio.id === store.answerSpeechId(props.card);
+  return (
+    <Button
+      action="speak-answer"
+      className="audio-button"
+      label={t(active ? "pauseAnswer" : "playAnswer")}
+      pressed={active}
+    >
+      {active ? <Pause size={17} /> : <Volume2 size={17} />}
+    </Button>
+  );
+}
+
 function feedbackText(feedback: store.Feedback): {
   title: CopyKey;
   body: CopyKey | null;
@@ -733,6 +750,9 @@ function FeedbackView(props: {
     feedback.answer.trim().normalize("NFC") !==
     referenceFrom(card).trim().normalize("NFC");
   const notes = notesFrom(card);
+  const answerRecordings = card.recordings.filter(
+    answerRecording.bind(null, card),
+  );
   return (
     <div className="feedback">
       <hr className="card-divider" />
@@ -763,9 +783,10 @@ function FeedbackView(props: {
             <div lang={card.answerLanguage}>
               <CardMarkdown card={card} text={referenceFrom(card)} />
             </div>
-            {card.recordings
-              .filter(answerRecording.bind(null, card))
-              .map(audioButton.bind(null, props.state))}
+            {answerRecordings.map(audioButton.bind(null, props.state))}
+            {answerRecordings.length === 0 && card.answerLanguage === "ja" && (
+              <AnswerSpeechButton state={props.state} card={card} />
+            )}
           </div>
         </div>
         {feedback.answer && differentAnswer && (

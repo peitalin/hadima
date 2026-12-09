@@ -3,7 +3,7 @@ import type { Language, Locale } from "../domain/model";
 const en = {
   testAudio: "Test pronunciation",
   japaneseVoice: "Japanese voice",
-  pronounceNewCards: "Pronounce new cards automatically",
+  pronounceNewCards: "Pronounce cards and Japanese answers automatically",
   resetProgress: "Reset study progress",
   resetWarning:
     "Reset all review history and schedules? Your decks, cards, and favorites will stay. Export a backup first if you may need your history.",
@@ -56,6 +56,8 @@ const en = {
   enterAnswer: "Enter an answer, or choose Show answer.",
   playAudio: "Play audio",
   pauseAudio: "Pause audio",
+  playAnswer: "Play the answer",
+  pauseAnswer: "Pause the answer",
   study: "Study",
   library: "Decks",
   settings: "Settings",
@@ -366,7 +368,8 @@ export type CopyKey = keyof typeof en;
 const fr: Record<CopyKey, string> = {
   testAudio: "Tester la prononciation",
   japaneseVoice: "Voix japonaise",
-  pronounceNewCards: "Prononcer automatiquement les nouvelles cartes",
+  pronounceNewCards:
+    "Prononcer automatiquement les cartes et les réponses en japonais",
   resetProgress: "Réinitialiser la progression",
   resetWarning:
     "Effacer l’historique et réinitialiser les révisions ? Vos decks, cartes et favoris resteront. Exportez d’abord une sauvegarde pour conserver votre historique.",
@@ -420,6 +423,8 @@ const fr: Record<CopyKey, string> = {
   enterAnswer: "Saisissez une réponse ou choisissez Voir la réponse.",
   playAudio: "Écouter",
   pauseAudio: "Mettre en pause",
+  playAnswer: "Écouter la réponse",
+  pauseAnswer: "Mettre la réponse en pause",
   study: "Étudier",
   library: "Decks",
   settings: "Réglages",

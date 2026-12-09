@@ -6,6 +6,7 @@ import {
   promptText,
 } from "../domain/japanese-audio";
 import { answerChoices, choiceEvaluation } from "../domain/answer-choices";
+import { answerContent } from "../domain/card-content";
 import { categories, deckCollection } from "../domain/categories";
 import { z } from "zod";
 import {
@@ -224,6 +225,8 @@ let state: AppState = {
 const listeners = new Set<() => void>();
 let audioElement: HTMLAudioElement | null = null;
 let audioUrl: string | null = null;
+// Chrome can drop the end event of an utterance that nothing references.
+let speech: SpeechSynthesisUtterance | null = null;
 let audioGeneration = 0;
 let refreshing = false;
 let studyGeneration = 0;
@@ -761,6 +764,7 @@ function showFeedback(
     },
   });
   requestAnimationFrame(focusFeedback);
+  pronounceAnswer();
 }
 export function reveal(): void {
   if (state.study.kind === "question")
@@ -1539,6 +1543,7 @@ export async function restoreCollection(): Promise<void> {
 
 export function stopAudio(): void {
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  speech = null;
   audioGeneration++;
   if (audioElement) {
     audioElement.pause();
@@ -1554,8 +1559,14 @@ export function stopAudio(): void {
 function audioEnded(): void {
   stopAudio();
 }
-export async function playAudio(id: string): Promise<void> {
-  await playRecording(id, `${api.apiUrl}/api/media/${id}`);
+export async function playAudio(id: string, automatic = false): Promise<void> {
+  await playRecording(id, `${api.apiUrl}/api/media/${id}`, automatic);
+}
+// A second press on a button that plays stops its audio.
+function stopsAudio(id: string): boolean {
+  if (state.audio.kind === "idle" || state.audio.id !== id) return false;
+  stopAudio();
+  return true;
 }
 
 async function playRecording(
@@ -1563,10 +1574,7 @@ async function playRecording(
   url: string | Promise<string>,
   automatic = false,
 ): Promise<void> {
-  if (state.audio.kind !== "idle" && state.audio.id === id) {
-    stopAudio();
-    return;
-  }
+  if (stopsAudio(id)) return;
   stopAudio();
   const generation = audioGeneration;
   update({ audio: { kind: "loading", id } });
@@ -1700,6 +1708,9 @@ export async function action(name: string, value: string): Promise<void> {
     case "speak-prompt":
     case "test-audio":
       await speak(name);
+      return;
+    case "speak-answer":
+      await speakAnswer();
       return;
     case "reset-progress":
       await resetProgress();
@@ -1906,6 +1917,13 @@ function pronounceNewCard(): void {
     return;
   void speak("speak-prompt", true).catch(report);
 }
+// A Japanese answer plays once when the feedback appears. It replaces the
+// prompt audio. The same setting controls the prompt and the answer.
+function pronounceAnswer(): void {
+  if (!state.pronounceNewCards || !state.studying || state.page !== "study")
+    return;
+  void speakAnswer(true).catch(report);
+}
 
 async function speak(
   action: "test-audio" | "speak-prompt",
@@ -1913,33 +1931,24 @@ async function speak(
 ): Promise<void> {
   let text = "こんにちは";
   let language = "ja";
-  let id = "japanese-test";
+  // The play button shows this ID for a cached recording and for the device
+  // voice.
+  let id = `japanese-test-${state.japaneseVoice}`;
   if (action !== "test-audio") {
     const question = currentQuestion(state.study);
     if (!question) return;
     const card = question.item.card;
-    for (const recording of card.recordings) {
-      if (recording.language === card.promptLanguage) {
-        await playRecording(
-          recording.mediaId,
-          `${api.apiUrl}/api/media/${recording.mediaId}`,
-          automatic,
-        );
-        return;
-      }
-    }
+    if (await playCardRecording(card, card.promptLanguage, automatic)) return;
     language = card.promptLanguage;
     text = card.front;
-    id = `japanese-${card.id}`;
+    id = `japanese-${card.id}-${state.japaneseVoice}`;
     if (language === "ja") {
       try {
         text = japaneseReading(card);
       } catch {
         // A Japanese prompt without a reading, such as a long test question
         // with kanji, uses the device voice.
-        if (!("speechSynthesis" in window))
-          throw new api.ApiFailure("audio-failed", [], 0);
-        speakText(promptText(card.front), "ja-JP");
+        speakText(id, promptText(card.front), "ja-JP");
         return;
       }
     }
@@ -1947,27 +1956,60 @@ async function speak(
   if (language === "ja") {
     try {
       await playRecording(
-        `${id}-${state.japaneseVoice}`,
+        id,
         japaneseAudioPath(text, state.japaneseVoice),
         automatic,
       );
-    } catch (error) {
+    } catch {
       // A card without a cached recording uses the device voice instead.
-      if (!("speechSynthesis" in window)) throw error;
-      speakText(text, "ja-JP");
+      speakText(id, text, "ja-JP");
     }
     return;
   }
+  speakText(id, text, language === "fr" ? "fr-FR" : "en-US");
+}
+// The answer button shows this ID while the device voice speaks the answer.
+export function answerSpeechId(card: Card): string {
+  return `answer-${card.id}`;
+}
+// A Japanese answer plays its recording, or the device's Japanese voice.
+async function speakAnswer(automatic = false): Promise<void> {
+  if (state.study.kind !== "feedback") return;
+  const card = state.study.feedback.item.card;
+  if (card.answerLanguage !== "ja") return;
+  if (await playCardRecording(card, card.answerLanguage, automatic)) return;
+  speakText(answerSpeechId(card), answerContent(card).reference, "ja-JP");
+}
+// A card plays its own recording in a language when it has one.
+async function playCardRecording(
+  card: Card,
+  language: Card["promptLanguage"],
+  automatic: boolean,
+): Promise<boolean> {
+  for (const recording of card.recordings) {
+    if (recording.language !== language) continue;
+    await playAudio(recording.mediaId, automatic);
+    return true;
+  }
+  return false;
+}
+// The audio state shows the speech until it ends, so its button shows it.
+function speakText(id: string, text: string, lang: string): void {
+  if (stopsAudio(id)) return;
   if (!("speechSynthesis" in window))
     throw new api.ApiFailure("audio-failed", [], 0);
-  speakText(text, language === "fr" ? "fr-FR" : "en-US");
-}
-function speakText(text: string, lang: string): void {
   stopAudio();
-  const utterance = new SpeechSynthesisUtterance(text.replace(/[*_#]/g, ""));
-  utterance.lang = lang;
-  utterance.rate = state.speed;
-  window.speechSynthesis.speak(utterance);
+  const generation = audioGeneration;
+  speech = new SpeechSynthesisUtterance(text.replace(/[*_#]/g, ""));
+  speech.lang = lang;
+  speech.rate = state.speed;
+  speech.addEventListener("end", speechEnded.bind(null, generation));
+  speech.addEventListener("error", speechEnded.bind(null, generation));
+  update({ audio: { kind: "playing", id } });
+  window.speechSynthesis.speak(speech);
+}
+function speechEnded(generation: number): void {
+  if (generation === audioGeneration) stopAudio();
 }
 async function resetProgress(): Promise<void> {
   if (

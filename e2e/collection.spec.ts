@@ -56,6 +56,9 @@ function pageWidth(): boolean {
 function noScript(): boolean {
   return document.querySelector(".prompt script") === null;
 }
+function speaking(): boolean {
+  return window.speechSynthesis.speaking;
+}
 function themeId(): string | undefined {
   return document.documentElement.dataset.theme;
 }
@@ -366,6 +369,29 @@ async function acceptance(
   await page.getByRole("button", { name: "Détails", exact: true }).click();
   await expect(page.locator(".history-list li")).toHaveCount(1);
   expect(await page.evaluate(noScript)).toBeTruthy();
+  // The Japanese answer has no recording. The device's Japanese voice speaks
+  // it once when the answer shows, and its button shows the speech.
+  await page.goto("/decks/everyday-japanese");
+  await page
+    .locator('[data-action="study-card"][data-value="everyday-production"]')
+    .click();
+  await expect(page.locator(".prompt")).toContainText("Water, please.");
+  await page.locator('[data-action="reveal"]').click();
+  const answerAudio = page.locator('[data-action="speak-answer"]');
+  await expect(answerAudio).toHaveAccessibleName("Mettre la réponse en pause");
+  await expect(answerAudio).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(page.evaluate.bind(page, speaking)).toBe(true);
+  await page.screenshot({
+    path: info.outputPath("japanese-answer-audio.png"),
+    fullPage: true,
+  });
+  // The button resets when the speech ends. It plays and stops the answer.
+  await expect(answerAudio).toHaveAttribute("aria-pressed", "false");
+  await expect(answerAudio).toHaveAccessibleName("Écouter la réponse");
+  await answerAudio.click();
+  await expect(answerAudio).toHaveAttribute("aria-pressed", "true");
+  await answerAudio.click();
+  await expect(answerAudio).toHaveAttribute("aria-pressed", "false");
   const artifact = {
     scenario: info.title,
     importedCards: initial.cards.length,
