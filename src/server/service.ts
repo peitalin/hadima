@@ -32,7 +32,7 @@ import {
 } from "../domain/scheduler";
 import type { Env, Learner } from "./auth";
 import { findChartAccent, findTheme } from "../domain/themes";
-import { commit, readCollection } from "./database";
+import { commit, readCollection, type Mutation, type Owner } from "./database";
 import { evaluate, evaluatorAvailable } from "./evaluator";
 import { decodeBase64, encodeBase64, hash, prepareImport } from "./importer";
 
@@ -48,9 +48,31 @@ export class Fault extends Error {
 export interface Context {
   env: Env;
   learner: Learner;
+  owner: Owner;
+}
+// Each request reads and writes only the collection of its learner.
+function load(context: Context): Promise<Collection> {
+  return readCollection(context.env.DB, context.owner.collectionId);
+}
+function save(
+  context: Context,
+  current: Collection,
+  mutation: Mutation,
+): Promise<boolean> {
+  return commit(context.env.DB, context.owner.collectionId, current, mutation);
+}
+// Imports and restores write media to R2 and many rows to D1, so only a
+// learner on the list may run them.
+function requireImport(context: Context): void {
+  if (!context.owner.canImport) throw new Fault(403, "import-not-allowed");
+}
+// The answer evaluator calls a paid model, so only a learner on the list
+// uses it.
+function evaluatorFor(context: Context): boolean {
+  return context.owner.canImport && evaluatorAvailable(context.env);
 }
 
-export function toSnapshot(collection: Collection, env: Env): Snapshot {
+export function toSnapshot(collection: Collection, context: Context): Snapshot {
   return {
     revision: collection.revision,
     contentRevision: collection.contentRevision,
@@ -60,7 +82,8 @@ export function toSnapshot(collection: Collection, env: Env): Snapshot {
     progress: collection.progress,
     media: collection.media,
     schedulerConfig: collection.schedulerConfig,
-    evaluator: evaluatorAvailable(env) ? "available" : "unavailable",
+    evaluator: evaluatorFor(context) ? "available" : "unavailable",
+    canImport: context.owner.canImport,
   };
 }
 function cardById(id: CardId, collection: Collection): Card {
@@ -272,7 +295,8 @@ export function study(
 }
 
 export async function importPreview(context: Context, input: ImportInput) {
-  const collection = await readCollection(context.env.DB);
+  requireImport(context);
+  const collection = await load(context);
   const prepared = await prepareImport(input, collection);
   if (!prepared.ok) throw new Fault(400, "invalid-import", prepared.error);
   return prepared.value.preview;
@@ -282,7 +306,8 @@ export async function applyImport(
   input: ImportInput,
   expectedContentRevision: number,
 ): Promise<Snapshot> {
-  const current = await readCollection(context.env.DB);
+  requireImport(context);
+  const current = await load(context);
   if (current.contentRevision !== expectedContentRevision)
     throw new Fault(409, "stale-import");
   const prepared = await prepareImport(input, current);
@@ -305,7 +330,7 @@ export async function applyImport(
   const media = [];
   for (const file of prepared.value.media) media.push(file.metadata);
   if (
-    !(await commit(context.env.DB, current, {
+    !(await save(context, current, {
       kind: "import",
       decks: preview.decks,
       cards,
@@ -314,7 +339,7 @@ export async function applyImport(
     }))
   )
     throw new Fault(409, "stale-import");
-  return toSnapshot(await readCollection(context.env.DB), context.env);
+  return toSnapshot(await load(context), context);
 }
 
 function sameReview(a: ReviewInput, b: ReviewInput): boolean {
@@ -349,7 +374,7 @@ export async function submitReview(
   input: ReviewInput,
 ): Promise<Review> {
   for (let retry = 0; retry < 3; retry++) {
-    const collection = await readCollection(context.env.DB);
+    const collection = await load(context);
     for (const review of collection.reviews)
       if (review.input.id === input.id) {
         if (!sameReview(review.input, input)) throw new Fault(409, "id-reused");
@@ -391,7 +416,7 @@ export async function submitReview(
       after,
       schedulerConfigId: schedulerConfig.id,
     };
-    if (await commit(context.env.DB, collection, { kind: "review", review }))
+    if (await save(context, collection, { kind: "review", review }))
       return review;
   }
   throw new Fault(409, "stale-card");
@@ -416,7 +441,7 @@ export async function createAttempt(
   let pending: AnswerAttempt | null = null;
   let card: Card | null = null;
   for (let retry = 0; retry < 3; retry++) {
-    const current = await readCollection(context.env.DB);
+    const current = await load(context);
     const existing = current.attempts.find(matchesAttempt.bind(null, input.id));
     if (existing) {
       if (!sameAttempt(existing, input)) throw new Fault(409, "id-reused");
@@ -454,7 +479,7 @@ export async function createAttempt(
       evaluation: { kind: "pending", startedAt: Date.now() },
     };
     if (
-      await commit(context.env.DB, current, {
+      await save(context, current, {
         kind: "attempt",
         attempt: pending,
       })
@@ -466,7 +491,9 @@ export async function createAttempt(
   const evaluation =
     input.answerMode === "choice"
       ? choiceEvaluation(card, pending.submittedText)
-      : await evaluate(context.env, card, pending.submittedText);
+      : evaluatorFor(context)
+        ? await evaluate(context.env, card, pending.submittedText)
+        : { kind: "unavailable" as const, reason: "not-configured" as const };
   const completed: AnswerAttempt = {
     id: pending.id,
     cardId: pending.cardId,
@@ -479,7 +506,7 @@ export async function createAttempt(
     evaluation,
   };
   for (let retry = 0; retry < 3; retry++) {
-    const current = await readCollection(context.env.DB);
+    const current = await load(context);
     const stored = current.attempts.find(matchesAttempt.bind(null, pending.id));
     if (
       !stored ||
@@ -489,7 +516,7 @@ export async function createAttempt(
       throw new Fault(409, "stale-attempt");
     if (stored.evaluation.kind !== "pending") return stored;
     if (
-      await commit(context.env.DB, current, {
+      await save(context, current, {
         kind: "attempt",
         attempt: completed,
       })
@@ -521,13 +548,13 @@ export async function recoverAttempt(
     evaluation: { kind: "unavailable", reason: "timeout" },
   };
   if (
-    await commit(context.env.DB, collection, {
+    await save(context, collection, {
       kind: "attempt",
       attempt: completed,
     })
   )
     return completed;
-  const latest = await readCollection(context.env.DB);
+  const latest = await load(context);
   const stored = latest.attempts.find(matchesAttempt.bind(null, attempt.id));
   if (!stored) throw new Fault(404, "attempt-not-found");
   return stored;
@@ -537,7 +564,7 @@ export async function updateSettings(
   context: Context,
   settings: Settings,
 ): Promise<Settings> {
-  const current = await readCollection(context.env.DB);
+  const current = await load(context);
   // A new theme or chart accent must be in the catalog. An unknown ID that is
   // already stored can stay, so retired IDs do not block other changes.
   if (
@@ -559,7 +586,7 @@ export async function updateSettings(
     favoriteCardIds: settings.favoriteCardIds,
   };
   if (
-    !(await commit(context.env.DB, current, {
+    !(await save(context, current, {
       kind: "settings",
       settings: next,
     }))
@@ -569,7 +596,7 @@ export async function updateSettings(
 }
 
 export async function exportBackup(context: Context): Promise<Backup> {
-  const collection = await readCollection(context.env.DB);
+  const collection = await load(context);
   const mediaFiles: Backup["mediaFiles"] = [];
   for (const media of collection.media) {
     const object = await context.env.MEDIA.get(media.id);
@@ -715,6 +742,7 @@ export async function restoreBackup(
   backup: Backup,
   expectedRevision: number,
 ): Promise<Snapshot> {
+  requireImport(context);
   const collection = backup.collection;
   verifyBackup(collection);
   if (
@@ -766,7 +794,7 @@ export async function restoreBackup(
       throw new Fault(400, "invalid-backup");
   if (files.size !== collection.media.length)
     throw new Fault(400, "invalid-backup");
-  const current = await readCollection(context.env.DB);
+  const current = await load(context);
   if (current.revision !== expectedRevision)
     throw new Fault(409, "stale-restore");
   const recovery = await exportBackup(context);
@@ -783,13 +811,13 @@ export async function restoreBackup(
     });
   }
   if (
-    !(await commit(context.env.DB, current, {
+    !(await save(context, current, {
       kind: "restore",
       collection: restoredCollection(collection, current),
     }))
   )
     throw new Fault(409, "stale-restore");
-  return toSnapshot(await readCollection(context.env.DB), context.env);
+  return toSnapshot(await load(context), context);
 }
 
 export function studyCard(collection: Collection, id: CardId): StudyItem {
@@ -801,7 +829,7 @@ export async function resetProgress(
   context: Context,
   expectedRevision: number,
 ): Promise<void> {
-  const current = await readCollection(context.env.DB);
+  const current = await load(context);
   if (current.revision !== expectedRevision)
     throw new Fault(409, "stale-restore");
   const progress: Progress[] = [];
@@ -825,6 +853,6 @@ export async function resetProgress(
     media: current.media,
     schedulerConfig: current.schedulerConfig,
   };
-  if (!(await commit(context.env.DB, current, { kind: "restore", collection })))
+  if (!(await save(context, current, { kind: "restore", collection })))
     throw new Fault(409, "stale-restore");
 }

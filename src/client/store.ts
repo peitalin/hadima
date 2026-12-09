@@ -380,6 +380,14 @@ export function locale(): Locale {
     ? state.collection.value.settings.locale
     : displayLocale;
 }
+// Only a learner on the list may add decks or restore a backup. Another
+// learner sees how to ask for it.
+function importAllowed(): boolean {
+  if (state.collection.kind !== "ready" || state.collection.value.canImport)
+    return true;
+  toast(copy(displayLocale, "importNotAllowed"), { duration: 10000 });
+  return false;
+}
 export function snapshot(): Snapshot {
   if (state.collection.kind !== "ready")
     throw new Error("Collection is not ready");
@@ -1662,7 +1670,7 @@ export async function action(name: string, value: string): Promise<void> {
       stepSpeed(1);
       return;
     case "import":
-      update({ importOpen: true });
+      if (importAllowed()) update({ importOpen: true });
       return;
     case "close-import":
       if (state.import.kind === "reading" || state.import.kind === "applying")
@@ -1740,7 +1748,7 @@ export async function action(name: string, value: string): Promise<void> {
       await retryCheck();
       return;
     case "example":
-      await exampleDeck();
+      if (importAllowed()) await exampleDeck();
       return;
     case "apply-import":
       await applyPreparedImport();
@@ -1767,7 +1775,7 @@ export async function action(name: string, value: string): Promise<void> {
       await exportCollection();
       return;
     case "restore":
-      await restoreCollection();
+      if (importAllowed()) await restoreCollection();
       return;
     case "cancel-restore":
       cancelRestore();

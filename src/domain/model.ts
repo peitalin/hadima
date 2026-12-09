@@ -308,7 +308,11 @@ export const collectionSchema = z.strictObject({
 export type Collection = z.infer<typeof collectionSchema>;
 export const snapshotSchema = collectionSchema
   .omit({ reviews: true, attempts: true })
-  .extend({ evaluator: z.enum(["available", "unavailable"]) });
+  .extend({
+    evaluator: z.enum(["available", "unavailable"]),
+    // Only a learner on the list may import decks or restore a backup.
+    canImport: z.boolean().default(true),
+  });
 export type Snapshot = z.infer<typeof snapshotSchema>;
 export const studyModeSchema = z.enum([
   "scheduled",

@@ -1,6 +1,6 @@
 # Hadimar
 
-A personal language study app with Markdown decks, FSRS scheduling, and one synced collection.
+A language study app with Markdown decks, FSRS scheduling, and one synced collection for each learner.
 The frontend and API run in separate Cloudflare Workers.
 D1 stores notes, preferences, answer attempts, and review history.
 Private R2 objects store audio, images, and recovery backups.
@@ -18,6 +18,7 @@ Open <http://127.0.0.1:5173>.
 The API runs at <http://127.0.0.1:8787/api>.
 Local migrations run automatically.
 Local authentication accepts loopback requests only.
+On the local server, the `hadimar_dev_learner` cookie signs in as another email, so you can try several learners.
 Production requires Cloudflare Access configuration.
 
 Choose **Try Everyday Japanese** to preview and import three authored cards with Japanese and English recordings.
@@ -280,8 +281,27 @@ Keep regular portable exports. You can also use D1 Time Travel for database reco
 ## API for other apps
 
 `src/domain/model.ts` defines the request and response schemas.
-All endpoints require the same learner authentication, including media.
-The collection belongs to one configured learner. Devices and apps share that collection.
+All endpoints require learner authentication, including media.
+Each learner has their own collection. The devices and apps of one learner share that collection.
+
+## Learners
+
+Any person who signs in through Cloudflare Access gets a collection at the first sign-in.
+The `learners` table in D1 maps each email to its collection.
+A new collection copies the starter decks of a starter collection, with new progress.
+The `*` row sets the starter for an email that has no row: the Japanese N5 deck of collection 1.
+A row with `can_import = 1` may import decks and restore backups. Other learners see a notice to email the owner.
+These two actions write media to R2 and many rows to D1, and the answer evaluator calls a paid model, so only listed learners use them.
+
+To add a learner who may import, run a D1 statement such as:
+
+```sql
+INSERT INTO learners (email, can_import, starter_collection_id, starter_decks)
+VALUES ('name@example.com', 1, 1, NULL);
+```
+
+`starter_decks` is a JSON array of root deck IDs, or `NULL` for every deck of the starter collection.
+A content migration that adds rows must set their `collection_id`.
 
 | Endpoint                        | Purpose                                                  |
 | ------------------------------- | -------------------------------------------------------- |
@@ -335,7 +355,8 @@ npx wrangler r2 bucket create hadimar-media
 Replace the production D1 placeholder ID in `wrangler.api.jsonc`.
 Keep the local environment separate.
 Configure a Cloudflare Access application for your API hostname.
-Set its audience, team domain, allowed learner email, and exact frontend origin in the production variables.
+Set its audience, team domain, and exact frontend origin in the production variables.
+The Access policy decides who can sign in. The API accepts any email that Access signs.
 An empty or invalid configuration fails closed with HTTP 503.
 
 The protected API hostname also serves the app through a service binding to the frontend Worker.
@@ -344,7 +365,7 @@ Set `ALLOWED_ORIGINS` to the protected API origin.
 Open https://hadimar-api.n6378056.workers.dev and sign in.
 The frontend hostname redirects to this address.
 For another native or command-line client, obtain a short-lived Access user JWT and send `Authorization: Bearer <JWT>`.
-The API validates the signature, issuer, audience, expiration, and learner email.
+The API validates the signature, issuer, audience, and expiration, and it takes the learner from the email.
 Cloudflare service-token client credentials are not accepted as a learner identity.
 
 Set the frontend's API URL in an ignored `.env.production` file:

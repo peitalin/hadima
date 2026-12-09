@@ -10,13 +10,12 @@ export interface Env {
   ALLOWED_ORIGINS: string;
   ACCESS_TEAM_DOMAIN: string;
   ACCESS_AUD: string;
-  LEARNER_EMAIL: string;
   JEV_MODEL: string;
   TYPESAFE_API_KEY?: string;
 }
 const learnerIdSchema = z.email().brand<"LearnerId">();
 export type Learner =
-  | { kind: "local"; id: "local-learner" }
+  | { kind: "local"; id: string }
   | { kind: "access"; id: z.infer<typeof learnerIdSchema> };
 const jwks = new Map<string, ReturnType<typeof createRemoteJWKSet>>();
 
@@ -28,12 +27,11 @@ export async function authenticate(
     env.APP_ENV === "local" &&
     ["127.0.0.1", "localhost", "[::1]"].includes(new URL(request.url).hostname)
   )
-    return { ok: true, value: { kind: "local", id: "local-learner" } };
+    return { ok: true, value: { kind: "local", id: localLearner(request) } };
   if (
     env.APP_ENV !== "production" ||
     !env.ACCESS_TEAM_DOMAIN ||
-    !env.ACCESS_AUD ||
-    !env.LEARNER_EMAIL
+    !env.ACCESS_AUD
   )
     return { ok: false, error: "server-not-configured" };
   const domain = z
@@ -59,12 +57,9 @@ export async function authenticate(
       algorithms: ["RS256"],
       requiredClaims: ["exp", "iat", "sub"],
     });
+    // Any person who signs in to Access gets their own collection.
     const identity = learnerIdSchema.safeParse(result.payload.email);
-    if (
-      !identity.success ||
-      identity.data.toLowerCase() !== env.LEARNER_EMAIL.toLowerCase()
-    )
-      return { ok: false, error: "unauthorized" };
+    if (!identity.success) return { ok: false, error: "unauthorized" };
     return { ok: true, value: { kind: "access", id: identity.data } };
   } catch {
     return { ok: false, error: "unauthorized" };
@@ -75,13 +70,25 @@ function bearerToken(request: Request): string | null {
   return header?.startsWith("Bearer ") ? header.slice(7) : null;
 }
 function accessCookie(request: Request): string | null {
+  return cookie(request, "CF_Authorization");
+}
+function cookie(request: Request, name: string): string | null {
   const cookies = request.headers.get("Cookie")?.split(";") ?? [];
-  for (const cookie of cookies) {
-    const trimmed = cookie.trim();
-    if (trimmed.startsWith("CF_Authorization="))
-      return trimmed.slice("CF_Authorization=".length);
+  for (const entry of cookies) {
+    const trimmed = entry.trim();
+    if (trimmed.startsWith(`${name}=`)) return trimmed.slice(name.length + 1);
   }
   return null;
+}
+// On the local dev server, the hadimar_dev_learner cookie signs in as another
+// learner, so a person or a test can try several accounts. Production never
+// reads it.
+function localLearner(request: Request): string {
+  const value = cookie(request, "hadimar_dev_learner");
+  const email = value
+    ? learnerIdSchema.safeParse(decodeURIComponent(value))
+    : null;
+  return email?.success ? email.data : "local-learner";
 }
 export function allowedOrigins(env: Env): string[] {
   return env.ALLOWED_ORIGINS.split(",").map(trim).filter(nonempty);

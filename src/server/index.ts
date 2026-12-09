@@ -16,7 +16,7 @@ import {
 } from "../domain/model";
 import { themes } from "../domain/themes";
 import { authenticate, allowedOrigins, type Env } from "./auth";
-import { readCollection } from "./database";
+import { ownerFor, readCollection } from "./database";
 import { progressReport } from "./progress";
 import {
   applyImport,
@@ -116,8 +116,10 @@ async function mediaResponse(
 ): Promise<Response> {
   const parsed = mediaIdSchema.safeParse(id);
   if (!parsed.success) throw new Fault(404, "media-not-found");
-  const row = await context.env.DB.prepare("SELECT id FROM media WHERE id=?")
-    .bind(parsed.data)
+  const row = await context.env.DB.prepare(
+    "SELECT id FROM media WHERE collection_id=? AND id=?",
+  )
+    .bind(context.owner.collectionId, parsed.data)
     .first();
   if (!row) throw new Fault(404, "media-not-found");
   const range = request.headers.get("Range");
@@ -215,7 +217,10 @@ async function route(context: Context, request: Request): Promise<Response> {
     );
   }
   if (request.method !== "GET") throw new Fault(404, "route-not-found");
-  const collection = await readCollection(context.env.DB);
+  const collection = await readCollection(
+    context.env.DB,
+    context.owner.collectionId,
+  );
   if (path === "/api/sync") {
     const etag = `"collection-${collection.revision}"`;
     if (request.headers.get("If-None-Match") === etag)
@@ -223,7 +228,7 @@ async function route(context: Context, request: Request): Promise<Response> {
         status: 304,
         headers: { ETag: etag, "Cache-Control": "private, no-cache" },
       });
-    const result = response(toSnapshot(collection, context.env));
+    const result = response(toSnapshot(collection, context));
     result.headers.set("ETag", etag);
     return result;
   }
@@ -341,7 +346,14 @@ async function handle(request: Request, env: Env): Promise<Response> {
       return env.FRONTEND.fetch(request);
     }
     return withCors(
-      await route({ env, learner: auth.value }, request),
+      await route(
+        {
+          env,
+          learner: auth.value,
+          owner: await ownerFor(env.DB, auth.value.id),
+        },
+        request,
+      ),
       request,
       env,
     );

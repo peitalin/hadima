@@ -120,7 +120,6 @@ const miniflare = new Miniflare({
           ALLOWED_ORIGINS: { type: "text", value: "http://127.0.0.1:8788" },
           ACCESS_TEAM_DOMAIN: { type: "text", value: "" },
           ACCESS_AUD: { type: "text", value: "" },
-          LEARNER_EMAIL: { type: "text", value: "" },
           JEV_MODEL: { type: "text", value: "fixture-jev-v1" },
           TYPESAFE_API_KEY: { type: "text", value: "fixture-key" },
           DB: { type: "d1", id: "fixture-db" },
@@ -131,13 +130,19 @@ const miniflare = new Miniflare({
     },
   ],
 });
+// The schema migrations. The content migrations add nothing to an empty
+// database. D1 exec runs one statement per line, so each file becomes one line
+// without its comments.
 const db = await miniflare.getD1Database("DB");
-await db.exec(
-  (await readFile("migrations/0001_collection.sql", "utf8")).replaceAll(
-    "\n",
-    " ",
-  ),
-);
+for (const file of [
+  "migrations/0001_collection.sql",
+  "migrations/0015_learner_collections.sql",
+])
+  await db.exec(
+    (await readFile(file, "utf8"))
+      .replace(/--[^\n]*/g, "")
+      .replaceAll("\n", " "),
+  );
 await miniflare.ready;
 console.log("Evaluator fixture ready");
 async function close(): Promise<void> {

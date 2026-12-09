@@ -190,6 +190,8 @@ const en = {
   restoreConfirm: "Replace collection with this backup",
   restoreWarning:
     "This replaces your current collection. A recovery copy is saved on the server first.",
+  importNotAllowed:
+    "To add your own decks, email n6378056@gmail.com to join the list.",
   restoreDone: "Collection restored.",
   progressTitle: "Progress",
   totalReviews: "Completed reviews",
@@ -555,6 +557,8 @@ const fr: Record<CopyKey, string> = {
   restoreConfirm: "Remplacer la collection par cette sauvegarde",
   restoreWarning:
     "Cette action remplace votre collection. Une copie de récupération sera d’abord enregistrée sur le serveur.",
+  importNotAllowed:
+    "Pour ajouter vos propres paquets, écrivez à n6378056@gmail.com pour rejoindre la liste.",
   restoreDone: "Collection restaurée.",
   progressTitle: "Progression",
   totalReviews: "Révisions terminées",
@@ -744,6 +748,7 @@ const errors: Record<string, [string, string]> = {
     "Ces réglages n’ont pas pu être enregistrés. Réessayez.",
   ],
   "rating-mismatch": [en.ratingMismatch, fr.ratingMismatch],
+  "import-not-allowed": [en.importNotAllowed, fr.importNotAllowed],
   "server-not-configured": [
     "The server needs its Cloudflare Access configuration.",
     "Le serveur nécessite la configuration Cloudflare Access.",
