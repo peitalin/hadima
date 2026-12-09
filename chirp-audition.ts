@@ -5,8 +5,9 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { z } from "zod";
 import { setTimeout as delay } from "node:timers/promises";
-import { snapshotSchema } from "./src/domain/model.ts";
+import { cardSchema } from "./src/domain/model.ts";
 import {
+  japaneseAnswerReading,
   japaneseReading,
   japaneseAudioRequest,
   type JapaneseVoice,
@@ -142,15 +143,23 @@ async function generateCollection(
   project: string,
   source: string,
 ): Promise<void> {
-  const collection = snapshotSchema.parse(
-    JSON.parse(await readFile(source, "utf8")),
-  );
+  // A saved /api/sync response, or any JSON object with the cards.
+  const collection = z
+    .object({ cards: z.array(cardSchema) })
+    .parse(JSON.parse(await readFile(source, "utf8")));
   const texts = new Set<string>(["こんにちは"]);
   // A prompt with kanji and no Reading uses the device voice in the app.
   // List these prompts, so that a missing Reading is easy to see.
   const withoutReading: string[] = [];
   for (const card of collection.cards) {
-    if (card.status !== "active" || card.promptLanguage !== "ja") continue;
+    if (card.status !== "active") continue;
+    // A Japanese answer without its own recording plays a Chirp recording.
+    if (
+      card.answerLanguage === "ja" &&
+      !card.recordings.some((recording) => recording.language === "ja")
+    )
+      texts.add(japaneseAnswerReading(card));
+    if (card.promptLanguage !== "ja") continue;
     try {
       texts.add(japaneseReading(card));
     } catch {

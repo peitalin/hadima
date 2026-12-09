@@ -1,4 +1,5 @@
 import {
+  japaneseAnswerReading,
   japaneseAudioPath,
   japaneseReading,
   japaneseVoiceSchema,
@@ -1963,17 +1964,28 @@ async function speak(
   }
   speakText(id, text, language === "fr" ? "fr-FR" : "en-US");
 }
-// The answer button shows this ID while the device voice speaks the answer.
+// The answer button shows this ID while the answer plays.
 export function answerSpeechId(card: Card): string {
   return `answer-${card.id}`;
 }
-// A Japanese answer plays its recording, or the device's Japanese voice.
+// A Japanese answer plays its own recording, then its cached Chirp
+// recording, then the device's Japanese voice.
 async function speakAnswer(automatic = false): Promise<void> {
   if (state.study.kind !== "feedback") return;
   const card = state.study.feedback.item.card;
   if (card.answerLanguage !== "ja") return;
   if (await playCardRecording(card, card.answerLanguage, automatic)) return;
-  speakText(answerSpeechId(card), answerContent(card).reference, "ja-JP");
+  const id = answerSpeechId(card);
+  const reading = japaneseAnswerReading(card);
+  try {
+    await playRecording(
+      id,
+      japaneseAudioPath(reading, state.japaneseVoice),
+      automatic,
+    );
+  } catch {
+    speakText(id, answerContent(card).reference, "ja-JP");
+  }
 }
 // A card plays its own recording in a language when it has one.
 async function playCardRecording(

@@ -395,6 +395,52 @@ async function acceptance(
   await expect(answerAudio).toHaveAttribute("aria-pressed", "true");
   await answerAudio.click();
   await expect(answerAudio).toHaveAttribute("aria-pressed", "false");
+  // A Japanese answer with kanji plays the cached Chirp recording of its
+  // kana, which here comes from the kana-only prompt.
+  const kanjiInput = {
+    files: [
+      {
+        path: "answer-audio.md",
+        content:
+          '---\ndeck_id: answer-audio\ntitle: Answer audio\nprompt_language: ja\nanswer_language: ja\n---\n\n<!-- card id="answer-audio-kaishain" kind="production" -->\nWrite in kanji: かいしゃいん\n?\n会社員\n**Category:** Write in kanji\n',
+      },
+    ],
+    media: [],
+  };
+  const kanjiPreview = importPreviewSchema.parse(
+    await (
+      await request.post(`${api}/import/preview`, { data: kanjiInput })
+    ).json(),
+  );
+  expect(
+    (
+      await request.post(`${api}/import/apply`, {
+        data: {
+          input: kanjiInput,
+          expectedContentRevision: kanjiPreview.contentRevision,
+        },
+      })
+    ).ok(),
+  ).toBeTruthy();
+  await page.goto("/decks/answer-audio");
+  await page
+    .locator('[data-action="study-card"][data-value="answer-audio-kaishain"]')
+    .click();
+  await page
+    .locator('[data-action="answer-mode"][data-value="reveal"]')
+    .click();
+  const chirpAnswer = page.waitForResponse(
+    (response) =>
+      response.url().includes("/audio/japanese/") && response.status() === 200,
+  );
+  await page.locator('[data-action="reveal"]').click();
+  expect(
+    (await chirpAnswer).headers()["content-type"]?.startsWith("audio/"),
+  ).toBe(true);
+  await expect(page.locator('[data-action="speak-answer"]')).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   const artifact = {
     scenario: info.title,
     importedCards: initial.cards.length,

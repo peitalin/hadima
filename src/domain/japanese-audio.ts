@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { Card } from "./model.ts";
+import { answerContent } from "./card-content.ts";
 
 export const japaneseVoiceSchema = z.enum(["Aoede", "Charon"]);
 export type JapaneseVoice = z.infer<typeof japaneseVoiceSchema>;
@@ -66,7 +67,33 @@ export function japaneseReading(card: Pick<Card, "front" | "back">): string {
     text = "え";
   if (!metadata && card.front === "を" && card.back.startsWith("direct object"))
     text = "お";
-  text = promptText(text)
+  text = speechText(promptText(text));
+  if (!text || /[\p{Script=Han}a-zA-Z]/u.test(text)) {
+    throw new Error(`Add an explicit Japanese Reading for: ${card.front}`);
+  }
+  return text;
+}
+
+// The spoken text of a Japanese answer. A Reading or Audio line belongs to
+// the prompt, so an answer with kanji takes its kana from the Notes line
+// "Answer: <kana> · <romaji>", or from a kana-only prompt such as
+// "Write in kanji: かいしゃいん". Without either, Chirp reads the kanji.
+export function japaneseAnswerReading(card: Card): string {
+  const reference = answerContent(card).reference.split("\n")[0] ?? "";
+  if (!/\p{Script=Han}/u.test(reference)) return speechText(reference);
+  const noted = /^\*\*Notes:\*\*\s*Answer:\s*([^·\n]+)/m
+    .exec(card.back)?.[1]
+    ?.trim();
+  if (noted) return speechText(noted);
+  const prompt = promptText(card.front.trim());
+  if (/^[\p{Script=Hiragana}\p{Script=Katakana}ー・、。\s]+$/u.test(prompt))
+    return speechText(prompt);
+  return speechText(reference);
+}
+
+// Exercise notation and numbers become text that speech synthesis reads well.
+function speechText(text: string): string {
+  return text
     .replace(/HACCP/g, "ハサップ")
     .replace(/O157/g, "オーいちごーなな")
     .replace(/(\d)\s*[〜~～]\s*(\d)/g, "$1から$2")
@@ -89,10 +116,6 @@ export function japaneseReading(card: Pick<Card, "front" | "back">): string {
     .replace(/\s*[/／]\s*/g, "。")
     .replace(/\s+/g, "")
     .trim();
-  if (!text || /[\p{Script=Han}a-zA-Z]/u.test(text)) {
-    throw new Error(`Add an explicit Japanese Reading for: ${card.front}`);
-  }
-  return text;
 }
 
 export function japaneseAudioRequest(

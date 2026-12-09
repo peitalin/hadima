@@ -460,9 +460,10 @@ Authors should keep deck answers unambiguous; semantic synonyms are not inferred
 
 ### Japanese pronunciation
 
-Japanese prompts use cached Google Chirp 3 HD MP3 recordings. Settings offers Aoede
+Japanese prompts and Japanese answers use cached Google Chirp 3 HD MP3 recordings. Settings offers Aoede
 (default) and Charon. The selected voice stays in this browser after reload.
 Uploaded prompt recordings take precedence. Other languages use browser speech.
+An answer with kanji is read from its kana: the `**Notes:** Answer: <kana> · <romaji>` line, or a kana-only prompt such as `Write in kanji: かいしゃいん`.
 A Japanese prompt without a cached recording, or with kanji and no `**Reading:**`, also uses browser speech.
 
 To generate audio after changing the syllabus, save the authenticated `/api/sync`
@@ -472,8 +473,9 @@ response to a local file, then run:
 node chirp-audition.ts --project seams-501403 --collection /path/to/snapshot.json
 ```
 
-The command validates the collection, selects explicit Japanese readings, removes
+The command validates the collection, selects explicit Japanese readings of the prompts and the answers, removes
 exercise notation, and generates both voices under `public/audio/japanese/`.
+Any JSON file with a `cards` array works too, such as the card payloads of a D1 query.
 Unknown kanji require a `**Reading:**` entry or a reviewed reading in
 `src/domain/japanese-audio.ts`. Review readings before generation.
 The command lists prompts with kanji and no reading as `deviceVoice`. They get no recording.
