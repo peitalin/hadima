@@ -60,17 +60,17 @@ const studyOptionsSchema = z.object({
   shuffle: z.boolean(),
 });
 // The speeds from slowest to fastest. A step moves to the neighbour.
-export const playbackSpeeds = [0.6, 0.8, 1, 1.25, 1.5] as const;
-export const playbackSpeedSchema = z.union([
-  z.literal(0.6),
-  z.literal(0.8),
-  z.literal(1),
-  z.literal(1.25),
-  z.literal(1.5),
-]);
+export const playbackSpeeds = [0.7, 0.8, 0.9, 1, 1.1] as const;
+export const playbackSpeedSchema = z.literal(playbackSpeeds);
 type PlaybackSpeed = z.infer<typeof playbackSpeedSchema>;
+// An older saved speed, such as 0.6, 0.75, 1.25 or 1.5, becomes the
+// nearest speed in the list.
 function normalizeSavedSpeed(value: unknown): unknown {
-  return value === 0.75 ? 0.8 : value;
+  if (typeof value !== "number") return value;
+  let nearest: number = playbackSpeeds[0];
+  for (const speed of playbackSpeeds)
+    if (Math.abs(speed - value) < Math.abs(nearest - value)) nearest = speed;
+  return nearest;
 }
 const studyPreferencesSchema = studyOptionsSchema.extend({
   answerMode: answerFormatSchema,

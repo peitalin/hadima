@@ -163,8 +163,8 @@ The app pins `ts-fsrs@5.4.2`, its default parameters, learning steps, and a 90% 
 Review records preserve the card content, previous state, resulting state, rating, and scheduler configuration ID.
 The SDK adapter supplies its required `elapsed_days` field. This deprecated field does not enter the domain or database.
 
-Japanese and English recordings play on request. The speed control beside the play button has a slower and a faster button. The steps are 0.6×, 0.8×, 1×, 1.25×, and 1.5×. The `<` and `>` keys step the speed too.
-Listening cards hide the transcript until you reveal the answer.
+Japanese and English recordings play on request. The speed control beside the play button has a slower and a faster button. The steps are 0.7×, 0.8×, 0.9×, 1×, and 1.1×. The `<` and `>` keys step the speed too.
+A listening card shows its text beside its audio, so you hear and read it.
 A Japanese listening card can leave out the prompt recording. It then plays the cached Chirp recording of its Reading or Audio line.
 A Japanese prompt with kanji and no Reading line tests reading, so its audio does not play by itself. Press Play to hear it.
 A Japanese answer plays by itself once when it shows. It uses the card's Japanese recording, or the device's Japanese voice. The button beside the answer plays or stops it.
@@ -172,7 +172,8 @@ The **Pronounce cards and Japanese answers automatically** setting controls both
 The interface supports English and French. Each card declares its own prompt and answer languages.
 
 Enter checks your answer. Shift + Enter inserts a new line.
-Feedback presents the reference answer, optional notes, and four recall ratings.
+Outside a text field, Space plays the prompt. Enter shows the answer, and after the answer it chooses the suggested rating, or Good.
+Feedback presents the reference answer and four recall ratings. A rating above Again after a wrong answer records your correction of the assessment.
 Selecting a recall rating saves the review and advances to the next card.
 A failed save keeps the answer visible and offers **Retry saving review**.
 Answer classification never advances the schedule on its own.

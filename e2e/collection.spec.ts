@@ -134,12 +134,15 @@ async function acceptance(
   await expect(
     page.getByRole("button", { name: /· Pause audio/ }),
   ).toBeVisible();
+  // The speed steps by 0.1, from 0.7× to 1.1×.
   await page.getByRole("button", { name: "Slower" }).click();
-  await expect(page.locator(".speed-value")).toHaveText("0.8×");
+  await expect(page.locator(".speed-value")).toHaveText("0.9×");
   await page.keyboard.press(">");
-  await expect(page.locator(".speed-value")).toHaveText("1×");
+  await page.keyboard.press(">");
+  await expect(page.locator(".speed-value")).toHaveText("1.1×");
   await page.keyboard.press("<");
-  await expect(page.locator(".speed-value")).toHaveText("0.8×");
+  await page.keyboard.press("<");
+  await expect(page.locator(".speed-value")).toHaveText("0.9×");
   await page.getByRole("button", { name: "Show reading" }).click();
   await expect(page.locator(".reading")).toHaveText("eki wa doko desu ka.");
   await page.locator('[data-action="answer-mode"][data-value="typed"]').click();
