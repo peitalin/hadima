@@ -443,3 +443,11 @@ The frontend Worker is version `da842dff`. The API Worker and production D1
 are unchanged. The production build contains no local API address.
 
 All six end-to-end tests passed. The typecheck passed.
+
+## Thicker focus ring — 2026-12-09
+
+Deployed `6359fbd`. The focus ring is 3px wide, from one `--focus-width`
+value. Only the frontend Worker changed. The frontend Worker is version
+`edee8e80`. The production build contains no local API address.
+
+All six end-to-end tests passed.
