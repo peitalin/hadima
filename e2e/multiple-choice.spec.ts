@@ -221,9 +221,11 @@ async function correctWrongChoice(
   await expect
     .poll(choiceReviewCount.bind(null, request), { timeout: 30_000 })
     .toBe(reviewsBefore + 1);
+  // The export orders reviews by ID. Sort them by time to get the newest.
   const saved = backupSchema
     .parse(await (await request.get(`${api}/export`)).json())
     .collection.reviews.filter(isChoiceReview)
+    .sort(byReviewTime)
     .at(-1);
   if (!saved || saved.input.kind !== "evaluated")
     throw new Error("Expected evaluated review");
@@ -289,6 +291,12 @@ function attemptOutcome(
 }
 function isChoiceReview(review: import("../src/domain/model").Review): boolean {
   return review.content.deckId === "choice-review";
+}
+function byReviewTime(
+  first: import("../src/domain/model").Review,
+  second: import("../src/domain/model").Review,
+): number {
+  return first.reviewedAt - second.reviewedAt;
 }
 function reviewRating(review: import("../src/domain/model").Review): string {
   return review.input.rating;
