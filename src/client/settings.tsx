@@ -107,32 +107,9 @@ function Settings(props: { state: store.AppState }) {
         </div>
         <p className="small">{t("answerLanguageHelp")}</p>
         <h2>{t("japaneseVoice")}</h2>
-        <div className="actions">
-          <div
-            className="segmented"
-            role="group"
-            aria-label={t("japaneseVoice")}
-          >
-            <Button
-              action="japanese-voice"
-              value="Aoede"
-              pressed={props.state.japaneseVoice === "Aoede"}
-            >
-              Aoede
-            </Button>
-            <Button
-              action="japanese-voice"
-              value="Charon"
-              pressed={props.state.japaneseVoice === "Charon"}
-            >
-              Charon
-            </Button>
-          </div>
-          <Button action="test-audio" className="secondary">
-            <Volume2 size={17} />
-            {t("testAudio")}
-          </Button>
-        </div>
+        <VoiceChoice state={props.state} kind="card" />
+        <VoiceChoice state={props.state} kind="answer" />
+        <p className="small">{t("voiceHelp")}</p>
         <label className="shuffle-option">
           <span>{t("pronounceNewCards")}</span>
           <input
@@ -205,6 +182,41 @@ const themeNames: Record<string, CopyKey> = {
   dark: "themeDark",
   hollows: "themeHollows",
 };
+// One row chooses the female or the male voice for card prompts or for
+// answers, and plays a test greeting in it.
+function VoiceChoice(props: {
+  state: store.AppState;
+  kind: "card" | "answer";
+}) {
+  const card = props.kind === "card";
+  const voice = card ? props.state.japaneseVoice : props.state.answerVoice;
+  const action = card ? "japanese-voice" : "answer-voice";
+  const labelId = `${props.kind}-voice-label`;
+  return (
+    <div className="actions voice-choice">
+      <span className="voice-label" id={labelId}>
+        {t(card ? "cardVoice" : "answerVoice")}
+      </span>
+      <div className="segmented" role="group" aria-labelledby={labelId}>
+        <Button action={action} value="Aoede" pressed={voice === "Aoede"}>
+          {t("femaleVoice")}
+        </Button>
+        <Button action={action} value="Charon" pressed={voice === "Charon"}>
+          {t("maleVoice")}
+        </Button>
+      </div>
+      <Button
+        action="test-audio"
+        value={props.kind}
+        className="secondary"
+        label={t(card ? "testCardVoice" : "testAnswerVoice")}
+      >
+        <Volume2 size={17} aria-hidden="true" />
+        {t("testVoice")}
+      </Button>
+    </div>
+  );
+}
 function themeName(theme: Theme): string {
   const key = themeNames[theme.id];
   return key ? t(key) : theme.name;

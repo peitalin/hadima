@@ -1,8 +1,16 @@
 import type { Language, Locale } from "../domain/model";
 
 const en = {
-  testAudio: "Test pronunciation",
-  japaneseVoice: "Japanese voice",
+  testVoice: "Test",
+  testCardVoice: "Test the card voice",
+  testAnswerVoice: "Test the answer voice",
+  japaneseVoice: "Japanese voices",
+  cardVoice: "Card voice",
+  answerVoice: "Answer voice",
+  femaleVoice: "Female",
+  maleVoice: "Male",
+  voiceHelp:
+    "The female voice is Google's Aoede, and the male voice is Charon. Each choice stays in this browser.",
   pronounceNewCards: "Pronounce cards and Japanese answers automatically",
   resetProgress: "Reset study progress",
   resetWarning:
@@ -352,8 +360,16 @@ const en = {
 };
 export type CopyKey = keyof typeof en;
 const fr: Record<CopyKey, string> = {
-  testAudio: "Tester la prononciation",
-  japaneseVoice: "Voix japonaise",
+  testVoice: "Tester",
+  testCardVoice: "Tester la voix des cartes",
+  testAnswerVoice: "Tester la voix des réponses",
+  japaneseVoice: "Voix japonaises",
+  cardVoice: "Voix des cartes",
+  answerVoice: "Voix des réponses",
+  femaleVoice: "Féminine",
+  maleVoice: "Masculine",
+  voiceHelp:
+    "La voix féminine est Aoede de Google, et la voix masculine est Charon. Chaque choix reste dans ce navigateur.",
   pronounceNewCards:
     "Prononcer automatiquement les cartes et les réponses en japonais",
   resetProgress: "Réinitialiser la progression",

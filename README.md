@@ -168,7 +168,7 @@ Japanese and English recordings play on request. The speed control beside the pl
 A listening card shows its text beside its audio, so you hear and read it.
 A Japanese listening card can leave out the prompt recording. It then plays the cached Chirp recording of its Reading or Audio line.
 Every Japanese prompt plays by itself when it shows, also a kanji card.
-A Japanese answer plays by itself once when it shows. It uses the card's Japanese recording, or the device's Japanese voice. The button beside the answer plays or stops it.
+A Japanese answer plays by itself once when it shows. It uses the card's Japanese recording, then its cached Chirp recording, then the device's Japanese voice. The button beside the answer plays or stops it.
 The **Pronounce cards and Japanese answers automatically** setting controls both automatic plays.
 The interface supports English and French. Each card declares its own prompt and answer languages.
 
@@ -439,8 +439,9 @@ Authors should keep deck answers unambiguous; semantic synonyms are not inferred
 
 ### Japanese pronunciation
 
-Japanese prompts and Japanese answers use cached Google Chirp 3 HD MP3 recordings. Settings offers Aoede
-(default) and Charon. The selected voice stays in this browser after reload.
+Japanese prompts and Japanese answers use cached Google Chirp 3 HD MP3 recordings. Settings has a card voice and an answer voice.
+Each is Female (Aoede, the default) or Male (Charon), and each has a Test button. Every recording exists in both voices.
+The choices stay in this browser after reload. A browser saved before the answer voice existed uses its card voice for answers.
 Uploaded prompt recordings take precedence. Other languages use browser speech.
 An answer with kanji is read from its kana: the `**Notes:** Answer: <kana> · <romaji>` line, or a kana-only prompt such as `Write in kanji: かいしゃいん`.
 A Japanese prompt without a cached recording, or with kanji and no `**Reading:**`, also uses browser speech.

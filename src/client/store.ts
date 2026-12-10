@@ -4,6 +4,7 @@ import {
   japaneseReading,
   japaneseVoiceSchema,
   promptText,
+  type JapaneseVoice,
 } from "../domain/japanese-audio";
 import { answerAttempt, answerChoices } from "../domain/answer-choices";
 import { answerContent } from "../domain/card-content";
@@ -71,12 +72,25 @@ function normalizeSavedSpeed(value: unknown): unknown {
     if (Math.abs(speed - value) < Math.abs(nearest - value)) nearest = speed;
   return nearest;
 }
-const studyPreferencesSchema = studyOptionsSchema.extend({
-  answerMode: answerFormatSchema,
-  japaneseVoice: japaneseVoiceSchema.default("Aoede"),
-  pronounceNewCards: z.boolean().default(true),
-  speed: z.preprocess(normalizeSavedSpeed, playbackSpeedSchema),
-});
+// Preferences saved before the answer voice existed use the card voice for
+// answers too.
+function withAnswerVoice(value: unknown): unknown {
+  if (typeof value !== "object" || value === null || "answerVoice" in value)
+    return value;
+  const voice = "japaneseVoice" in value ? value.japaneseVoice : undefined;
+  return { ...value, answerVoice: voice };
+}
+const studyPreferencesSchema = z.preprocess(
+  withAnswerVoice,
+  studyOptionsSchema.extend({
+    answerMode: answerFormatSchema,
+    // The voice of Japanese prompts, and of answers.
+    japaneseVoice: japaneseVoiceSchema.default("Aoede"),
+    answerVoice: japaneseVoiceSchema.default("Aoede"),
+    pronounceNewCards: z.boolean().default(true),
+    speed: z.preprocess(normalizeSavedSpeed, playbackSpeedSchema),
+  }),
+);
 type StudyPreferences = z.infer<typeof studyPreferencesSchema>;
 // The trash lists the archived cards of every deck.
 const pageSchema = z.enum(["study", "library", "stats", "trash"]);
@@ -217,6 +231,7 @@ let state: AppState = {
   sidebar: { width: sidebarWidths.initial, collapsed: false },
   speed: 1,
   japaneseVoice: "Aoede",
+  answerVoice: "Aoede",
   pronounceNewCards: true,
 };
 const listeners = new Set<() => void>();
@@ -464,6 +479,7 @@ function persistStudyPreferences(): void {
     answerMode: state.answerMode,
     speed: state.speed,
     japaneseVoice: state.japaneseVoice,
+    answerVoice: state.answerVoice,
     pronounceNewCards: state.pronounceNewCards,
   };
   writeStorage("hadimar-study-preferences-v1", preferences);
@@ -497,6 +513,7 @@ function restoreStudyPreferences(collection: Snapshot): void {
     answerMode: preferences.answerMode,
     speed: preferences.speed,
     japaneseVoice: preferences.japaneseVoice,
+    answerVoice: preferences.answerVoice,
     pronounceNewCards: preferences.pronounceNewCards,
   });
   persistStudyPreferences();
@@ -1533,6 +1550,11 @@ export async function action(name: string, value: string): Promise<void> {
       update({ japaneseVoice: japaneseVoiceSchema.parse(value) });
       persistStudyPreferences();
       return;
+    case "answer-voice":
+      stopAudio();
+      update({ answerVoice: japaneseVoiceSchema.parse(value) });
+      persistStudyPreferences();
+      return;
     case "study":
       await openStudyMode("scheduled");
       return;
@@ -1614,8 +1636,12 @@ export async function action(name: string, value: string): Promise<void> {
       await openCard(value);
       return;
     case "speak-prompt":
+      await speakPrompt();
+      return;
     case "test-audio":
-      await speak(name);
+      await testVoice(
+        value === "answer" ? state.answerVoice : state.japaneseVoice,
+      );
       return;
     case "speak-answer":
       await speakAnswer();
@@ -1818,7 +1844,7 @@ function pronounceNewCard(): void {
     state.study.kind !== "question"
   )
     return;
-  void speak("speak-prompt", true).catch(report);
+  void speakPrompt(true).catch(report);
 }
 // A Japanese answer plays once when the feedback appears. It replaces the
 // prompt audio. The same setting controls the prompt and the answer.
@@ -1828,48 +1854,47 @@ function pronounceAnswer(): void {
   void speakAnswer(true).catch(report);
 }
 
-async function speak(
-  action: "test-audio" | "speak-prompt",
-  automatic = false,
-): Promise<void> {
-  let text = "こんにちは";
-  let language = "ja";
+// Settings plays a greeting in the chosen voice.
+async function testVoice(voice: JapaneseVoice): Promise<void> {
+  await speakJapanese(`japanese-test-${voice}`, "こんにちは", voice);
+}
+async function speakPrompt(automatic = false): Promise<void> {
+  const question = currentQuestion(state.study);
+  if (!question) return;
+  const card = question.item.card;
+  if (await playCardRecording(card, card.promptLanguage, automatic)) return;
   // The play button shows this ID for a cached recording and for the device
   // voice.
-  let id = `japanese-test-${state.japaneseVoice}`;
-  if (action !== "test-audio") {
-    const question = currentQuestion(state.study);
-    if (!question) return;
-    const card = question.item.card;
-    if (await playCardRecording(card, card.promptLanguage, automatic)) return;
-    language = card.promptLanguage;
-    text = card.front;
-    id = `japanese-${card.id}-${state.japaneseVoice}`;
-    if (language === "ja") {
-      try {
-        text = japaneseReading(card);
-      } catch {
-        // A Japanese prompt without a reading, such as a long test question
-        // with kanji, uses the device voice.
-        speakText(id, promptText(card.front), "ja-JP");
-        return;
-      }
-    }
-  }
-  if (language === "ja") {
-    try {
-      await playRecording(
-        id,
-        japaneseAudioPath(text, state.japaneseVoice),
-        automatic,
-      );
-    } catch {
-      // A card without a cached recording uses the device voice instead.
-      speakText(id, text, "ja-JP");
-    }
+  const id = `japanese-${card.id}-${state.japaneseVoice}`;
+  if (card.promptLanguage !== "ja") {
+    speakText(id, card.front, card.promptLanguage === "fr" ? "fr-FR" : "en-US");
     return;
   }
-  speakText(id, text, language === "fr" ? "fr-FR" : "en-US");
+  let reading: string;
+  try {
+    reading = japaneseReading(card);
+  } catch {
+    // A Japanese prompt without a reading, such as a long test question
+    // with kanji, uses the device voice.
+    speakText(id, promptText(card.front), "ja-JP");
+    return;
+  }
+  await speakJapanese(id, reading, state.japaneseVoice, automatic);
+}
+// Japanese text plays its cached Chirp recording. Without one, the device's
+// Japanese voice reads the fallback text.
+async function speakJapanese(
+  id: string,
+  reading: string,
+  voice: JapaneseVoice,
+  automatic = false,
+  fallback = reading,
+): Promise<void> {
+  try {
+    await playRecording(id, japaneseAudioPath(reading, voice), automatic);
+  } catch {
+    speakText(id, fallback, "ja-JP");
+  }
 }
 // The answer button shows this ID while the answer plays.
 export function answerSpeechId(card: Card): string {
@@ -1882,17 +1907,13 @@ async function speakAnswer(automatic = false): Promise<void> {
   const card = state.study.feedback.item.card;
   if (card.answerLanguage !== "ja") return;
   if (await playCardRecording(card, card.answerLanguage, automatic)) return;
-  const id = answerSpeechId(card);
-  const reading = japaneseAnswerReading(card);
-  try {
-    await playRecording(
-      id,
-      japaneseAudioPath(reading, state.japaneseVoice),
-      automatic,
-    );
-  } catch {
-    speakText(id, answerContent(card).reference, "ja-JP");
-  }
+  await speakJapanese(
+    answerSpeechId(card),
+    japaneseAnswerReading(card),
+    state.answerVoice,
+    automatic,
+    answerContent(card).reference,
+  );
 }
 // A card plays its own recording in a language when it has one.
 async function playCardRecording(

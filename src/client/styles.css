@@ -3767,6 +3767,14 @@ blockquote.submitted {
 .settings-panel .actions {
   margin-bottom: 4px;
 }
+.settings-panel .voice-choice {
+  margin-bottom: 10px;
+}
+.voice-label {
+  min-width: 7.5rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
 .backup-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
