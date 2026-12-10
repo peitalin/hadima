@@ -531,3 +531,22 @@ After the push of `afd1507`, both Workers were deployed again from `main`, with
 no app code change: frontend version `a116bd76`, API version `21549dd2`. All
 migrations to `0016` are applied. The production build contains no local API
 address.
+
+## Jev answer checking removed — 2026-12-10
+
+Deployed `8256d2d`. The frontend Worker is version `3200f4ef`. The API Worker is
+version `42f1ec67`. Production D1 did not change: no migration was needed. The
+backup is `output/deploy/before-jev-removal.sql`.
+
+`b7ea08d` removes the Jev answer evaluator, its `JEV_MODEL` variable, its
+`TYPESAFE_API_KEY` binding, the pending answer state, and
+`GET /api/answer-attempts/:id`. Multiple choice is checked by the answer key. A
+typed answer is self-rated. Stored attempts with old evaluation kinds still
+load: all 590 attempts, 631 reviews, 2,281 cards and 2,281 progress records of
+the backup parse with the new schemas.
+
+`8256d2d` fixes a random E2E failure: the test took the last choice review in
+the export, which orders reviews by random ID. It now takes the newest review by
+time. All seven end-to-end tests passed. The signed-in production site loads
+the new frontend, syncs 72 decks and 2,281 cards, and returns 404 for the
+removed endpoint. The production build contains no local API address.
