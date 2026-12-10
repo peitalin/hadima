@@ -550,3 +550,18 @@ the export, which orders reviews by random ID. It now takes the newest review by
 time. All seven end-to-end tests passed. The signed-in production site loads
 the new frontend, syncs 72 decks and 2,281 cards, and returns 404 for the
 removed endpoint. The production build contains no local API address.
+
+## Separate answer voice — 2026-12-10
+
+Deployed `d20a95b`. Only the frontend Worker changed: version `9faaba12`. The API
+Worker and production D1 are unchanged.
+
+Settings has a card voice and an answer voice. Each is Female (Chirp Aoede) or
+Male (Chirp Charon), with its own Test button. Every cached recording exists in
+both voices, so no new audio was needed. A browser that saved its preferences
+before this change uses its card voice for answers too.
+
+On the local server, a female card voice and a male answer voice played the
+Aoede file for the prompt and the Charon file for the answer. All seven
+end-to-end tests passed. The signed-in production site loads the new frontend
+and shows both voice rows. The production build contains no local API address.
