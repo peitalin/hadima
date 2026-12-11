@@ -47,6 +47,7 @@ I have wanted to study abroad in Japan.
 **Romaji:** nihon ni ryuugaku shitai to omotte imasu.
 **Category:** 〜たい
 **Notes:** たいと思っています shows a wish that you have had for some time.
+**Audio:** 日本に留学したいと思っています。
 
 <!-- card id="genki1-l11-listen-yama-itte" kind="listening" audio_language="ja" -->
 メアリーさんは山に登りたいと言っていました。

@@ -384,6 +384,7 @@ Write in kanji: こんど
 今度
 **Category:** Write in kanji
 **Notes:** Near future.
+**Audio:** 今度
 
 <!-- card id="genki1-l12-kwrite-aka" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: あか

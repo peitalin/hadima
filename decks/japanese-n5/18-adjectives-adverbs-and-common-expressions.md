@@ -505,6 +505,7 @@ disliked / dislike
 skilful
 **Romaji:** jouzu
 **Source:** Chapter 18 · な adjectives · line 1473.
+**Audio:** 上手
 
 <!-- card id="n5-c18-cc8a205856550ea1" kind="recognition" prompt_language="ja" answer_language="en" -->
 へた

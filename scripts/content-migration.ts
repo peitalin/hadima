@@ -7,7 +7,7 @@
 // npm run content-migration -- --database <copy.sqlite> --decks decks/genki-1 \
 //   --root genki-1 --out migrations/0016_name.sql --comment "First line" ...
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, relative } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { parseArgs } from "node:util";
 import {
@@ -63,11 +63,18 @@ const collection = collectionSchema.parse({
   schedulerConfig,
 });
 
+// Each deck keeps the source path of its first import, such as
+// japanese-baking/00-japanese-baking.md, so the files take the folder of the
+// stored root deck. A new root deck uses the path from the project folder.
+const storedRoot = collection.decks.find((deck) => deck.id === root);
+const prefix = storedRoot
+  ? dirname(storedRoot.sourcePath)
+  : relative(process.cwd(), folder);
 const files = readdirSync(folder)
   .filter((name) => name.endsWith(".md"))
   .sort()
   .map((name) => ({
-    path: relative(process.cwd(), join(folder, name)),
+    path: join(prefix, name),
     content: readFileSync(join(folder, name), "utf8"),
   }));
 const result = await prepareImport({ files, media: [] }, collection);

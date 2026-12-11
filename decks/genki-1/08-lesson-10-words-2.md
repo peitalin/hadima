@@ -198,6 +198,7 @@ For ... months
 **Reading:** 〜かげつ
 **Romaji:** ~kagetsu
 **Category:** Expressions
+**Audio:** か月
 
 <!-- card id="genki1-l10-nen" kind="recognition" -->
 〜年

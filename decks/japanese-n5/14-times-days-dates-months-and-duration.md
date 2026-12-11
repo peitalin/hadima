@@ -733,6 +733,7 @@ week
 month (duration)
 **Notes:** Example: 3かげつ · sankagetsu.
 **Source:** Chapter 14 · Duration · line 839.
+**Audio:** か月
 
 <!-- card id="n5-c14-5c7759d05c2a4da6" kind="recognition" prompt_language="ja" answer_language="en" -->
 〜ねん

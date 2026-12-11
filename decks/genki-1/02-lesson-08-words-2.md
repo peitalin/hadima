@@ -22,6 +22,7 @@ Skillful / good at
 **Romaji:** jouzu
 **Category:** Adjectives
 **Notes:** な-adjective. Mark the skill with が: 料理が上手です.
+**Audio:** 上手
 
 <!-- card id="genki1-l08-heta" kind="recognition" -->
 下手
@@ -86,6 +87,7 @@ To take a bath
 **Romaji:** ofuro ni hairu
 **Category:** Verbs
 **Notes:** U-verb. Short negative: 入らない.
+**Audio:** お風呂に入る
 
 <!-- card id="genki1-l08-omou" kind="recognition" -->
 思う
@@ -95,6 +97,7 @@ To think
 **Romaji:** omou
 **Category:** Verbs
 **Notes:** U-verb. Short negative: 思わない.
+**Audio:** 思う
 
 <!-- card id="genki1-l08-kiru" kind="recognition" -->
 切る

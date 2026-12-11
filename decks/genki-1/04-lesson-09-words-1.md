@@ -21,6 +21,7 @@ Word / vocabulary
 **Reading:** たんご
 **Romaji:** tango
 **Category:** Study and music
+**Audio:** 単語
 
 <!-- card id="genki1-l09-sakubun" kind="recognition" -->
 作文
@@ -153,6 +154,7 @@ Near future
 **Reading:** こんど
 **Romaji:** kondo
 **Category:** Everyday nouns
+**Audio:** 今度
 
 <!-- card id="genki1-l09-sengetsu" kind="recognition" -->
 先月

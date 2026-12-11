@@ -21,6 +21,7 @@ The three principles of food poisoning prevention
 **Romaji:** sangensoku
 **Category:** Three principles
 **Notes:** つけない, ふやさない, やっつける.
+**Audio:** 三原則
 
 <!-- card id="food-l1-tsukenai" kind="recognition" -->
 つけない
@@ -154,6 +155,7 @@ Enterohemorrhagic E. coli (such as O157)
 **Romaji:** choukan shukketsusei daichoukin
 **Category:** Causes of food poisoning
 **Notes:** Source: beef and raw meat. A few bacteria cause serious illness. Heat to 75℃ for 1 minute.
+**Audio:** 腸管出血性大腸菌
 
 <!-- card id="food-l1-sarumonera" kind="recognition" -->
 サルモネラ
@@ -214,6 +216,7 @@ Spore
 **Romaji:** gahou
 **Category:** Words in the questions
 **Notes:** Some spores survive boiling.
+**Audio:** 芽胞
 
 <!-- card id="food-l1-dokuso" kind="recognition" -->
 毒素
@@ -240,6 +243,7 @@ Parasite
 **Romaji:** kiseichuu
 **Category:** Words in the questions
 **Notes:** アニサキス is a parasite.
+**Audio:** 寄生虫
 
 <!-- card id="food-l1-yobou" kind="recognition" -->
 予防

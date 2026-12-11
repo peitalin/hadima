@@ -31,6 +31,7 @@ Please melt the butter.
 Please sift the cake flour.
 **Romaji:** Hakurikiko o furutte kudasai.
 **Source:** Baking lesson notes · Instructor commands · line 106.
+**Audio:** 薄力粉をふるってください。
 
 <!-- card id="baking-instructions-9d013620943a4b54" kind="recognition" prompt_language="ja" answer_language="en" -->
 180度で15分焼いてください。

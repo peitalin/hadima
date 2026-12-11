@@ -179,3 +179,4 @@ slope
 writer
 **Romaji:** sakka
 **Source:** Chapter 1 · Small っ: a tiny pause · line 97.
+**Audio:** 作家

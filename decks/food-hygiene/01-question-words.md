@@ -85,6 +85,7 @@ Choose the one that does NOT apply
 **Romaji:** gaitou shinai mono
 **Category:** Words that ask for an answer
 **Notes:** Negative. 該当する means “to belong to a group” or “to apply”.
+**Audio:** 該当しないもの
 
 <!-- card id="food-ask-fukumarenai-mono" kind="recognition" -->
 含まれないもの
@@ -208,6 +209,7 @@ More than ~ (the number is NOT included)
 **Romaji:** ~ o koeru
 **Category:** Number words
 **Notes:** 10℃を超える: 10℃ is not included.
+**Audio:** を超える
 
 <!-- card id="food-ask-inai" kind="recognition" -->
 以内

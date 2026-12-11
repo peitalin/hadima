@@ -92,6 +92,7 @@ Choose the correct one
 **Reading:** てあらいについて、ただしいものはどれか。
 **Romaji:** tearai ni tsuite, tadashii mono wa dore ka.
 **Category:** Lesson 2 questions
+**Audio:** 手洗いについて、正しいものはどれか。
 
 <!-- card id="food-stem-l2-q02" kind="recognition" -->
 次亜塩素酸ナトリウムについて、誤っているものはどれか。
@@ -197,6 +198,7 @@ Choose the one that does NOT apply
 **Romaji:** shokuhin eisei kanrisha o okanakereba naranai shisetsu ni gaitou shinai mono wa dore ka.
 **Category:** Lesson 3 questions
 **Notes:** なければならない is not the asked-for word. 該当しない is.
+**Audio:** 食品衛生管理者を置かなければならない施設に該当しないものはどれか。
 
 <!-- card id="food-stem-l3-q05" kind="recognition" -->
 食品衛生法の目的として、正しいものはどれか。
@@ -563,6 +565,7 @@ Choose the one that does NOT apply
 **Reading:** きげんひょうじをしょうりゃくできるしょくひんにがいとうしないものはどれか。
 **Romaji:** kigen hyouji o shouryaku dekiru shokuhin ni gaitou shinai mono wa dore ka.
 **Category:** Lesson 4 questions
+**Audio:** 期限表示を省略できる食品に該当しないものはどれか。
 
 <!-- card id="food-stem-final-l4c" kind="recognition" -->
 食品表示法について、誤っているものはどれか。
@@ -587,6 +590,7 @@ Choose the one that does NOT apply
 **Reading:** とくていげんざいりょうにじゅんずるもの（ひょうじをすいしょう）にがいとうしないものはどれか。
 **Romaji:** tokutei genzairyou ni junzuru mono(hyouji o suishou) ni gaitou shinai mono wa dore ka.
 **Category:** Lesson 4 questions
+**Audio:** 特定原材料に準ずるもの（表示を推奨）に該当しないものはどれか。
 
 <!-- card id="food-stem-final-l4f" kind="recognition" -->
 栄養成分表示の義務5項目について、表示の順番として正しいものはどれか。
@@ -603,6 +607,7 @@ Choose the WRONG one
 **Reading:** げんざいりょうめいのひょうじについて、あやまっているものはどれか。
 **Romaji:** genzairyou mei no hyouji ni tsuite, ayamatte iru mono wa dore ka.
 **Category:** Lesson 4 questions
+**Audio:** 原材料名の表示について、誤っているものはどれか。
 
 <!-- card id="food-stem-final-l4h" kind="recognition" -->
 アレルギー表示として、適切でないものはどれか。

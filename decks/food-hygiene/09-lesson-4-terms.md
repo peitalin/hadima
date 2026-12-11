@@ -38,6 +38,7 @@ Ingredients
 **Romaji:** genzairyou mei
 **Category:** The label
 **Notes:** From the largest weight to the smallest. Additives come after the slash ／.
+**Audio:** 原材料名
 
 <!-- card id="food-l4-naiyouryou" kind="recognition" -->
 内容量
@@ -72,6 +73,7 @@ Nutrition label
 **Romaji:** eiyou seibun hyouji
 **Category:** The label
 **Notes:** 5 items in a fixed order: 熱量, たんぱく質, 脂質, 炭水化物, 食塩相当量.
+**Audio:** 栄養成分表示
 
 <!-- card id="food-l4-netsuryou" kind="recognition" -->
 熱量
@@ -213,6 +215,7 @@ Specified allergens: 9 foods that MUST be shown
 **Romaji:** tokutei genzairyou ni junzuru mono
 **Category:** Allergens
 **Notes:** Examples: 大豆, いくら, アーモンド. ピスタチオ joined the list on 1 April 2026.
+**Audio:** 特定原材料に準ずるもの
 
 <!-- card id="food-l4-gimu" kind="recognition" -->
 義務
@@ -282,6 +285,7 @@ Soybean
 **Romaji:** daizu
 **Category:** Allergens
 **Notes:** Only recommended (特定原材料に準ずるもの). Not a 特定原材料.
+**Audio:** 大豆
 
 <!-- card id="food-l4-kobetsu-hyouji" kind="recognition" -->
 個別表示
@@ -318,6 +322,7 @@ Processing aid
 **Romaji:** kakou jozai
 **Category:** Allergens
 **Notes:** It can leave out the additive name, but not a 特定原材料.
+**Audio:** 加工助剤
 
 <!-- card id="food-l4-kyariioobaa" kind="recognition" -->
 キャリーオーバー
@@ -352,6 +357,7 @@ Eating out (restaurant dishes)
 **Romaji:** gaishoku
 **Category:** Allergens
 **Notes:** No allergen label duty. But give correct information when a customer asks.
+**Audio:** 外食
 
 <!-- card id="food-l4-youki-housou-ni-irerareta-kakou-shokuhin" kind="recognition" -->
 容器包装に入れられた加工食品
@@ -361,6 +367,7 @@ Packaged processed food
 **Romaji:** youki housou ni irerareta kakou shokuhin
 **Category:** Allergens
 **Notes:** It must show allergens.
+**Audio:** 容器包装に入れられた加工食品
 
 <!-- card id="food-l4-anafirakishiishokku" kind="recognition" -->
 アナフィラキシーショック

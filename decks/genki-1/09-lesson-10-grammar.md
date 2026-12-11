@@ -169,6 +169,7 @@ My older brother became a doctor.
 **Romaji:** ani wa isha ni narimashita.
 **Category:** Adjective or noun + なる
 **Notes:** Noun + に + なる.
+**Audio:** 兄は医者になりました。
 
 <!-- card id="genki1-l10-d-nemuku-naru" kind="production" prompt_language="ja" answer_language="ja" -->
 Add なりました: 眠いです。

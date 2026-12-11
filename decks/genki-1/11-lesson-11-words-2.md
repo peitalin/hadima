@@ -216,6 +216,7 @@ Writer
 **Reading:** さっか
 **Romaji:** sakka
 **Category:** Occupations
+**Audio:** 作家
 
 <!-- card id="genki1-l11-jaanarisuto" kind="recognition" -->
 ジャーナリスト
@@ -247,6 +248,7 @@ Schoolteacher
 **Reading:** きょうし
 **Romaji:** kyoushi
 **Category:** Occupations
+**Audio:** 教師
 
 <!-- card id="genki1-l11-kenkyuusha" kind="recognition" -->
 研究者

@@ -236,6 +236,7 @@ I get up at 7.
 I am going to Japan.
 **Romaji:** nihon e ikimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 201.
+**Audio:** 日本へ、行きます。
 
 <!-- card id="n5-c03-ac2fd04377eba7b1" kind="recognition" prompt_language="ja" answer_language="en" -->
 カフェ で はなします。

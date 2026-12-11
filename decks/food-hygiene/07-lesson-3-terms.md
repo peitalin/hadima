@@ -21,6 +21,7 @@ Food hygiene supervisor (you, in the shop)
 **Romaji:** shokuhin eisei sekininsha
 **Category:** Four names
 **Notes:** The operator appoints one for each business site, with a permit or a notification.
+**Audio:** 食品衛生責任者
 
 <!-- card id="food-l3-shokuhin-eisei-kanrisha" kind="recognition" -->
 食品衛生管理者
@@ -85,6 +86,7 @@ The prefecture or city (the governor and others)
 **Romaji:** todoufuken chiji tou
 **Category:** People and offices
 **Notes:** Gives permits and receives recall reports.
+**Audio:** 都道府県知事等
 
 <!-- card id="food-l3-kousei-roudou-daijin" kind="recognition" -->
 厚生労働大臣
@@ -113,6 +115,7 @@ Training course
 **Romaji:** koushuukai
 **Category:** Your duties
 **Notes:** The 食品衛生責任者 takes the courses regularly.
+**Audio:** 講習会
 
 <!-- card id="food-l3-iken-o-noberu" kind="recognition" -->
 意見を述べる
@@ -200,6 +203,7 @@ Rotting
 **Romaji:** fuhai
 **Category:** The law
 **Notes:** Nobody can sell rotten food.
+**Audio:** 腐敗
 
 <!-- card id="food-l3-yuudoku" kind="recognition" -->
 有毒
@@ -306,6 +310,7 @@ Voluntary recall
 **Romaji:** jishu kaishuu
 **Category:** Permits and reports
 **Notes:** The operator reports it to the prefecture or city without delay.
+**Audio:** 自主回収
 
 <!-- card id="food-l3-chitai-naku" kind="recognition" -->
 遅滞なく

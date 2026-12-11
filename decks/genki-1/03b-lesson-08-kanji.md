@@ -370,6 +370,7 @@ Write in kanji: おもう
 思う
 **Category:** Write in kanji
 **Notes:** To think.
+**Audio:** 思う
 
 <!-- card id="genki1-l08-kwrite-tsugi" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: つぎ

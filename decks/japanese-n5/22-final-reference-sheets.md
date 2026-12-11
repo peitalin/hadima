@@ -262,6 +262,7 @@ Where are the toilets?
 I want to go to ~.
 **Romaji:** ~ e ikitai desu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1868.
+**Audio:** へ、行きたいです。
 
 <!-- card id="n5-c22-bc9aba61a9a202fc" kind="recognition" prompt_language="ja" answer_language="en" -->
 ここ で だいじょうぶ です。

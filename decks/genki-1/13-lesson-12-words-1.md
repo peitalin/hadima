@@ -169,6 +169,7 @@ Match / game
 **Reading:** しあい
 **Romaji:** shiai
 **Category:** People and life
+**Audio:** 試合
 
 <!-- card id="genki1-l12-seiji" kind="recognition" -->
 政治

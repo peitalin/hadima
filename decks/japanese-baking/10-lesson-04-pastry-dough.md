@@ -100,6 +100,7 @@ To roll out / stretch
 **Romaji:** nobasu
 **Category:** Dough actions
 **Notes:** In this lesson, use a rolling pin to make dough flatter and larger. て-form: 伸ばして（のばして）.
+**Audio:** 伸ばす
 
 <!-- card id="baking-lesson4-fold" kind="recognition" -->
 折りたたむ
@@ -165,6 +166,7 @@ Triangle
 **Romaji:** sankakukei
 **Category:** Shapes and folds
 **Notes:** Croissant shaping instructions often describe cutting triangles from a sheet of dough.
+**Audio:** 三角形
 
 <!-- card id="baking-lesson4-thirds" kind="recognition" -->
 三つ折り
@@ -306,6 +308,7 @@ Please roll from the triangle's base toward its tip.
 **Romaji:** sankakukei no teihen kara sentan ni mukatte maite kudasai.
 **Category:** Croissant practice
 **Notes:** 底辺（ていへん）means base. 先端（せんたん）means tip. 巻く（まく）means to roll up. から marks the starting point here.
+**Audio:** 三角形の底辺から先端に向かって巻いてください。
 
 <!-- card id="baking-lesson4-seam-down" kind="recognition" -->
 巻き終わりを下にして、天板に並べてください。

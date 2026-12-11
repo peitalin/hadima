@@ -81,6 +81,7 @@ I want some water.
 I want to go to Japan.
 **Romaji:** nihon e ikitai desu.
 **Source:** Chapter 10 · Wanting to do something: 〜たい · line 535.
+**Audio:** 日本へ行きたいです。
 
 <!-- card id="n5-c10-1f8f0231ed67db61" kind="recognition" prompt_language="ja" answer_language="en" -->
 きょう は はたらきたく ない です。

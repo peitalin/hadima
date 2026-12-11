@@ -120,6 +120,7 @@ Short past: 学生じゃないです
 **Romaji:** gakusei janai desu
 **Category:** Past short forms
 **Notes:** Answer: がくせいじゃなかった · gakusei janakatta
+**Audio:** 学生じゃないです
 
 ## Casual speech in the past
 
@@ -201,6 +202,7 @@ The person who is playing the guitar over there is Tanaka.
 **Romaji:** asoko de gitaa o hiite iru hito wa tanakasan desu.
 **Category:** Describing a noun
 **Notes:** The words before 人 describe the person.
+**Audio:** あそこでギターを弾いている人は田中さんです。
 
 <!-- card id="genki1-l09-g-megane-hito" kind="recognition" -->
 めがねをかけている人は私の兄です。

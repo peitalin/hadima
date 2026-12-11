@@ -38,6 +38,7 @@ Running water
 **Reading:** りゅうすい
 **Romaji:** ryuusui
 **Category:** Hand washing
+**Audio:** 流水
 
 <!-- card id="food-l2-susugi" kind="recognition" -->
 すすぎ
@@ -110,6 +111,7 @@ Killing bacteria
 **Romaji:** sakkin
 **Category:** Disinfection
 **Notes:** The word does not say how many bacteria.
+**Audio:** 殺菌
 
 <!-- card id="food-l2-mekkin" kind="recognition" -->
 滅菌
@@ -162,6 +164,7 @@ Boiling water
 **Romaji:** nettou
 **Category:** Disinfection
 **Notes:** Tools: 80℃ for 5 minutes or more. Cloths: boil at 100℃ for 5 minutes or more.
+**Audio:** 熱湯
 
 <!-- card id="food-l2-gyakusei-sekken" kind="recognition" -->
 逆性石けん
@@ -311,6 +314,7 @@ Full HACCP hygiene management (large businesses)
 **Romaji:** HACCP ni motozuku eisei kanri
 **Category:** HACCP
 **Notes:** They use the 7 principles in full.
+**Audio:** HACCPに基づく衛生管理
 
 <!-- card id="food-l2-haccp-no-kangaekata-o-toriireta-eisei-kanri" kind="recognition" -->
 HACCPの考え方を取り入れた衛生管理

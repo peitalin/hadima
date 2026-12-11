@@ -104,6 +104,7 @@ To roll out / stretch
 **Romaji:** nobasu
 **Reading:** のばす
 **Source:** Baking lesson notes · Baking actions · line 45.
+**Audio:** 伸ばす
 
 <!-- card id="baking-actions-b6e9ed672f6b21d0" kind="recognition" prompt_language="ja" answer_language="en" -->
 絞る

@@ -77,6 +77,7 @@ The person who is playing the guitar over there is Tanaka.
 **Romaji:** asoko de gitaa o hiite iru hito wa tanakasan desu.
 **Category:** Describing a noun
 **Notes:** The words before 人 describe the person.
+**Audio:** あそこでギターを弾いている人は田中さんです。
 
 <!-- card id="genki1-l09-listen-megane-hito" kind="listening" audio_language="ja" -->
 めがねをかけている人は私の兄です。
