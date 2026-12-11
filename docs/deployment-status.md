@@ -589,3 +589,32 @@ end-to-end tests passed. The production build contains no local API address.
 Not fixed: ううん is always transcribed as うん, Charon loses お菓子 in
 お祭りでお菓子やおもちゃを買いました, and Aoede's さっくり is heard as ざっくり.
 These need a listening check.
+
+## Food hygiene Lessons 3 and 5 — 2026-12-11
+
+Deployed `98959f6`. Applied `0018_food_hygiene_lessons_3_and_5.sql` and
+`0019_card_positions.sql` to production D1, then deployed the frontend Worker
+as version `ac894425` with 440 new recordings. The API Worker did not change.
+The backup is `output/deploy/before-0018-food-lessons.sql`.
+
+The course pages now have 7 lessons. The new Lesson 3 (natural toxins,
+chemicals, foreign matter) and Lesson 5 (public health) have terms and practice
+tests. The final practice test, now Lesson 7, has 54 questions. The old Lessons
+3 and 4 became Lessons 4 and 6 with the same deck and card IDs, so their
+progress stays. The Food hygiene decks have 553 cards.
+
+Gemini Transcribe checked the new recordings. 三次予防 was heard as 未然予防
+and 米 as 飴, so those two test cards speak kana. 21 terms and stems speak
+kanji, because their kana recordings were heard as other words.
+
+The content migration script now writes a card whose file or line changed, as
+an import does. Migration 0019 stores the file and line of 595 Genki, Baking
+and N5 cards that earlier migrations left behind.
+
+Both migrations matched ones written again from the fresh backup, apart from
+times. On the backup with a full learner copy and an N5-only copy, they added
+221 cards with progress, kept the old progress and 809 reviews, and left all
+four deck sets equal to a fresh import. Production has 2,502 cards with 2,502
+progress rows. The signed-in production site syncs the 16 Food hygiene decks
+in lesson order and serves the new recordings in both voices. All seven
+end-to-end tests passed. The production build contains no local API address.
