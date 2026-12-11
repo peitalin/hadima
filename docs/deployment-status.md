@@ -565,3 +565,27 @@ On the local server, a female card voice and a male answer voice played the
 Aoede file for the prompt and the Charon file for the answer. All seven
 end-to-end tests passed. The signed-in production site loads the new frontend
 and shows both voice rows. The production build contains no local API address.
+
+## Chirp recording fixes — 2026-12-11
+
+Deployed `dbe3aa7`. Applied `0017_chirp_recording_fixes.sql` to production D1,
+then deployed the frontend Worker as version `db994819` with 94 new recordings.
+The API Worker did not change. The backup is
+`output/deploy/before-0017-recording-fixes.sql`.
+
+Gemini Transcribe 1 (`gemini-transcribe-1` on Vertex AI, project
+`seams-501403`, location `us`) transcribed all 3,604 recordings. The check
+compared each transcript with the pronunciation of the card's kanji text. Kana
+alone hid wrong word breaks: あにはいしゃになりました was read as 兄歯医者. 56
+cards now have an Audio line with the kanji text, or a comma after へ. Each new
+text was transcribed back as the intended words in both voices before use.
+
+The migration matched one written again from the fresh backup, apart from the
+due times of progress rows that already exist. On the backup it added the 56
+Audio lines and kept 2,281 cards and 752 reviews. The signed-in production site
+syncs 280 cards with Audio lines and serves the new recordings. All seven
+end-to-end tests passed. The production build contains no local API address.
+
+Not fixed: ううん is always transcribed as うん, Charon loses お菓子 in
+お祭りでお菓子やおもちゃを買いました, and Aoede's さっくり is heard as ざっくり.
+These need a listening check.
