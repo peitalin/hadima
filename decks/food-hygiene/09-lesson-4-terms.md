@@ -1,377 +1,363 @@
 ---
-deck_id: food-hygiene-l4-terms
-title: "Food hygiene · Lesson 4: Food labels, dates, and allergens"
+deck_id: food-hygiene-l3-terms
+title: "Food hygiene · Lesson 4: The law, your duties, and reports"
 parent_deck_id: food-hygiene
 prompt_language: ja
 answer_language: en
 tags: [japanese, food-hygiene]
 ---
 
-# Lesson 4: Food labels, dates, and allergens
+# Lesson 4: The law, your duties, and reports
 
 The key terms of Lesson 4, with readings. Read each word aloud, then recall its meaning.
 
-## The label
+## Four names
 
-<!-- card id="food-l4-shokuhin-hyouji-hou" kind="recognition" -->
-食品表示法
+<!-- card id="food-l3-shokuhin-eisei-sekininsha" kind="recognition" -->
+食品衛生責任者
 ?
-Food Labeling Act
-**Reading:** しょくひんひょうじほう
-**Romaji:** shokuhin hyouji hou
-**Category:** The label
-**Notes:** It started on 1 April 2015. It joined the label rules of the 食品衛生法, the JAS law and the 健康増進法.
+Food hygiene supervisor (you, in the shop)
+**Reading:** しょくひんえいせいせきにんしゃ
+**Romaji:** shokuhin eisei sekininsha
+**Category:** Four names
+**Notes:** The operator appoints one for each business site, with a permit or a notification.
+**Audio:** 食品衛生責任者
 
-<!-- card id="food-l4-meishou" kind="recognition" -->
-名称
+<!-- card id="food-l3-shokuhin-eisei-kanrisha" kind="recognition" -->
+食品衛生管理者
 ?
-Name (of the food)
-**Reading:** めいしょう
-**Romaji:** meishou
-**Category:** The label
+Food hygiene manager
+**Reading:** しょくひんえいせいかんりしゃ
+**Romaji:** shokuhin eisei kanrisha
+**Category:** Four names
+**Notes:** Only for factories of special foods, such as ham, sausage, milk powder and margarine.
 
-<!-- card id="food-l4-genzairyou-mei" kind="recognition" -->
-原材料名
+<!-- card id="food-l3-shokuhin-eisei-kanshiin" kind="recognition" -->
+食品衛生監視員
 ?
-Ingredients
-**Reading:** げんざいりょうめい
-**Romaji:** genzairyou mei
-**Category:** The label
-**Notes:** From the largest weight to the smallest. Additives come after the slash ／.
-**Audio:** 原材料名
+Food sanitation inspector
+**Reading:** しょくひんえいせいかんしいん
+**Romaji:** shokuhin eisei kanshiin
+**Category:** Four names
+**Notes:** A government official, for example at a 保健所.
 
-<!-- card id="food-l4-naiyouryou" kind="recognition" -->
-内容量
+<!-- card id="food-l3-shokuhin-eisei-suishin-in" kind="recognition" -->
+食品衛生推進員
 ?
-Net amount
-**Reading:** ないようりょう
-**Romaji:** naiyouryou
-**Category:** The label
+Food hygiene promoter
+**Reading:** しょくひんえいせいすいしんいん
+**Romaji:** shokuhin eisei suishin'in
+**Category:** Four names
+**Notes:** An adviser. The prefecture or city appoints this person.
 
-<!-- card id="food-l4-hozon-houhou" kind="recognition" -->
-保存方法
+## People and offices
+
+<!-- card id="food-l3-eigyousha" kind="recognition" -->
+営業者
 ?
-Storage method
-**Reading:** ほぞんほうほう
-**Romaji:** hozon houhou
-**Category:** The label
-**Notes:** The date is correct only if you store the food this way.
+Business operator
+**Reading:** えいぎょうしゃ
+**Romaji:** eigyousha
+**Category:** People and offices
+**Notes:** Appoints the 食品衛生責任者, and must respect that person's opinions.
 
-<!-- card id="food-l4-seizousha" kind="recognition" -->
-製造者
+<!-- card id="food-l3-hokenjo" kind="recognition" -->
+保健所
 ?
-Manufacturer
-**Reading:** せいぞうしゃ
-**Romaji:** seizousha
-**Category:** The label
+Public health centre
+**Reading:** ほけんじょ
+**Romaji:** hokenjo
+**Category:** People and offices
 
-<!-- card id="food-l4-eiyou-seibun-hyouji" kind="recognition" -->
-栄養成分表示
+<!-- card id="food-l3-hokenjochou" kind="recognition" -->
+保健所長
 ?
-Nutrition label
-**Reading:** えいようせいぶんひょうじ
-**Romaji:** eiyou seibun hyouji
-**Category:** The label
-**Notes:** 5 items in a fixed order: 熱量, たんぱく質, 脂質, 炭水化物, 食塩相当量.
-**Audio:** 栄養成分表示
+Head of the public health centre
+**Reading:** ほけんじょちょう
+**Romaji:** hokenjochou
+**Category:** People and offices
+**Notes:** A doctor reports food poisoning to the nearest 保健所長 within 24 hours.
 
-<!-- card id="food-l4-netsuryou" kind="recognition" -->
-熱量
+<!-- card id="food-l3-todoufuken-chiji-tou" kind="recognition" -->
+都道府県知事等
 ?
-Energy (calories)
-**Reading:** ねつりょう
-**Romaji:** netsuryou
-**Category:** The label
+The prefecture or city (the governor and others)
+**Reading:** とどうふけんちじとう
+**Romaji:** todoufuken chiji tou
+**Category:** People and offices
+**Notes:** Gives permits and receives recall reports.
+**Audio:** 都道府県知事等
 
-<!-- card id="food-l4-tanpakushitsu" kind="recognition" -->
-たんぱく質
+<!-- card id="food-l3-kousei-roudou-daijin" kind="recognition" -->
+厚生労働大臣
 ?
-Protein
-**Reading:** たんぱくしつ
-**Romaji:** tanpakushitsu
-**Category:** The label
+Minister of Health, Labour and Welfare
+**Reading:** こうせいろうどうだいじん
+**Romaji:** kousei roudou daijin
+**Category:** People and offices
+**Notes:** The prefecture or city reports serious cases to the Minister. The doctor does not.
 
-<!-- card id="food-l4-shishitsu" kind="recognition" -->
-脂質
+<!-- card id="food-l3-ishi" kind="recognition" -->
+医師
 ?
-Fat
-**Reading:** ししつ
-**Romaji:** shishitsu
-**Category:** The label
+Doctor
+**Reading:** いし
+**Romaji:** ishi
+**Category:** People and offices
 
-<!-- card id="food-l4-tansuikabutsu" kind="recognition" -->
-炭水化物
+## Your duties
+
+<!-- card id="food-l3-koushuukai" kind="recognition" -->
+講習会
 ?
-Carbohydrate
-**Reading:** たんすいかぶつ
-**Romaji:** tansuikabutsu
-**Category:** The label
-**Notes:** The label shows 炭水化物, not 糖質.
+Training course
+**Reading:** こうしゅうかい
+**Romaji:** koushuukai
+**Category:** Your duties
+**Notes:** The 食品衛生責任者 takes the courses regularly.
+**Audio:** 講習会
 
-<!-- card id="food-l4-shokuen-soutouryou" kind="recognition" -->
-食塩相当量
+<!-- card id="food-l3-iken-o-noberu" kind="recognition" -->
+意見を述べる
 ?
-Salt equivalent
-**Reading:** しょくえんそうとうりょう
-**Romaji:** shokuen soutouryou
-**Category:** The label
+To give an opinion
+**Reading:** いけんをのべる
+**Romaji:** iken o noberu
+**Category:** Your duties
+**Notes:** The 食品衛生責任者 gives the operator the necessary opinions.
 
-<!-- card id="food-l4-gensanchi" kind="recognition" -->
-原産地
+<!-- card id="food-l3-sonchou-suru" kind="recognition" -->
+尊重する
 ?
-Place of origin
-**Reading:** げんさんち
-**Romaji:** gensanchi
-**Category:** The label
-**Notes:** The origin of the main ingredient follows its name, for example （国産）.
+To respect
+**Reading:** そんちょうする
+**Romaji:** sonchou suru
+**Category:** Your duties
+**Notes:** The operator must respect the opinions of the 食品衛生責任者.
 
-<!-- card id="food-l4-gojuuon-jun" kind="recognition" -->
-五十音順
+<!-- card id="food-l3-sekimu" kind="recognition" -->
+責務
 ?
-Japanese alphabetical order (あいうえお order)
-**Reading:** ごじゅうおんじゅん
-**Romaji:** gojuuon jun
-**Category:** The label
-**Notes:** Ingredients are NOT in this order. They go from the largest weight to the smallest.
+Duty
+**Reading:** せきむ
+**Romaji:** sekimu
+**Category:** Your duties
 
-## Two dates
+## The law
 
-<!-- card id="food-l4-shouhi-kigen" kind="recognition" -->
-消費期限
+<!-- card id="food-l3-shokuhin-eisei-hou" kind="recognition" -->
+食品衛生法
 ?
-Use-by date (safety)
-**Reading:** しょうひきげん
-**Romaji:** shouhi kigen
-**Category:** Two dates
-**Notes:** After it, do not eat the food. Always the year, month and day. Examples: 弁当, サンドイッチ, 生めん.
+Food Sanitation Act
+**Reading:** しょくひんえいせいほう
+**Romaji:** shokuhin eisei hou
+**Category:** The law
 
-<!-- card id="food-l4-shoumi-kigen" kind="recognition" -->
-賞味期限
+<!-- card id="food-l3-inshoku-ni-kiin-suru-eiseijou-no-kigai" kind="recognition" -->
+飲食に起因する衛生上の危害
 ?
-Best-before date (quality)
-**Reading:** しょうみきげん
-**Romaji:** shoumi kigen
-**Category:** Two dates
-**Notes:** After it, the food is not always bad. If the date is more than 3 months after manufacture, the year and month are enough.
+Hygiene harm that comes from eating and drinking
+**Reading:** いんしょくにきいんするえいせいじょうのきがい
+**Romaji:** inshoku ni kiin suru eiseijou no kigai
+**Category:** The law
+**Notes:** Key words of the purpose of the 食品衛生法: prevent this harm.
 
-<!-- card id="food-l4-seizou-nengappi" kind="recognition" -->
-製造年月日
+<!-- card id="food-l3-kokumin-no-kenkou-no-hogo" kind="recognition" -->
+国民の健康の保護
 ?
-Date of manufacture
-**Reading:** せいぞうねんがっぴ
-**Romaji:** seizou nengappi
-**Category:** Two dates
-**Notes:** Not required. Japan changed to the two dates in 1995 (平成7年).
+Protection of the health of the people
+**Reading:** こくみんのけんこうのほご
+**Romaji:** kokumin no kenkou no hogo
+**Category:** The law
+**Notes:** Key words of the purpose of the 食品衛生法.
 
-<!-- card id="food-l4-nengappi" kind="recognition" -->
-年月日
+<!-- card id="food-l3-tenkabutsu" kind="recognition" -->
+添加物
 ?
-Year, month and day
-**Reading:** ねんがっぴ
-**Romaji:** nengappi
-**Category:** Two dates
+Food additive
+**Reading:** てんかぶつ
+**Romaji:** tenkabutsu
+**Category:** The law
 
-<!-- card id="food-l4-kaifuu-mae" kind="recognition" -->
-開封前
+<!-- card id="food-l3-kigu" kind="recognition" -->
+器具
 ?
-Before opening
-**Reading:** かいふうまえ
-**Romaji:** kaifuu mae
-**Category:** Two dates
-**Notes:** The dates are for an unopened package, stored by the stated method.
+Tools and equipment that touch food
+**Reading:** きぐ
+**Romaji:** kigu
+**Category:** The law
 
-<!-- card id="food-l4-anzensei" kind="recognition" -->
-安全性
+<!-- card id="food-l3-youki-housou" kind="recognition" -->
+容器包装
 ?
-Safety
-**Reading:** あんぜんせい
-**Romaji:** anzensei
-**Category:** Two dates
+Containers and packaging
+**Reading:** ようきほうそう
+**Romaji:** youki housou
+**Category:** The law
 
-<!-- card id="food-l4-hinshitsu" kind="recognition" -->
-品質
+<!-- card id="food-l3-fuhai" kind="recognition" -->
+腐敗
 ?
-Quality
-**Reading:** ひんしつ
-**Romaji:** hinshitsu
-**Category:** Two dates
+Rotting
+**Reading:** ふはい
+**Romaji:** fuhai
+**Category:** The law
+**Notes:** Nobody can sell rotten food.
+**Audio:** 腐敗
 
-## Allergens
-
-<!-- card id="food-l4-tokutei-genzairyou" kind="recognition" -->
-特定原材料
+<!-- card id="food-l3-yuudoku" kind="recognition" -->
+有毒
 ?
-Specified allergens: 9 foods that MUST be shown
-**Reading:** とくていげんざいりょう
-**Romaji:** tokutei genzairyou
-**Category:** Allergens
-**Notes:** えび, かに, くるみ, 小麦, そば, 卵, 乳, 落花生, カシューナッツ.
+Toxic
+**Reading:** ゆうどく
+**Romaji:** yuudoku
+**Category:** The law
 
-<!-- card id="food-l4-tokutei-genzairyou-ni-junzuru-mono" kind="recognition" -->
-特定原材料に準ずるもの
+<!-- card id="food-l3-byougen-biseibutsu" kind="recognition" -->
+病原微生物
 ?
-20 foods that SHOULD be shown (recommended)
-**Reading:** とくていげんざいりょうにじゅんずるもの
-**Romaji:** tokutei genzairyou ni junzuru mono
-**Category:** Allergens
-**Notes:** Examples: 大豆, いくら, アーモンド. ピスタチオ joined the list on 1 April 2026.
-**Audio:** 特定原材料に準ずるもの
+Germs that cause illness
+**Reading:** びょうげんびせいぶつ
+**Romaji:** byougen biseibutsu
+**Category:** The law
 
-<!-- card id="food-l4-gimu" kind="recognition" -->
-義務
+<!-- card id="food-l3-ibutsu" kind="recognition" -->
+異物
 ?
-Duty (must)
-**Reading:** ぎむ
-**Romaji:** gimu
-**Category:** Allergens
+Foreign matter
+**Reading:** いぶつ
+**Romaji:** ibutsu
+**Category:** The law
 
-<!-- card id="food-l4-suishou" kind="recognition" -->
-推奨
+<!-- card id="food-l3-kaisei" kind="recognition" -->
+改正
 ?
-Recommended
-**Reading:** すいしょう
-**Romaji:** suishou
-**Category:** Allergens
+Amendment (of a law)
+**Reading:** かいせい
+**Romaji:** kaisei
+**Category:** The law
+**Notes:** The 2018 amendment started fully on 1 June 2021.
 
-<!-- card id="food-l4-komugi" kind="recognition" -->
-小麦
-?
-Wheat
-**Reading:** こむぎ
-**Romaji:** komugi
-**Category:** Allergens
-**Notes:** A 特定原材料.
+## Permits and reports
 
-<!-- card id="food-l4-rakkasei" kind="recognition" -->
-落花生
+<!-- card id="food-l3-eigyou-kyoka" kind="recognition" -->
+営業許可
 ?
-Peanut
-**Reading:** らっかせい
-**Romaji:** rakkasei
-**Category:** Allergens
-**Notes:** A 特定原材料.
+Business permit
+**Reading:** えいぎょうきょか
+**Romaji:** eigyou kyoka
+**Category:** Permits and reports
+**Notes:** 32 types of high-risk business, such as 飲食店営業. A permit lasts 5 years or more.
 
-<!-- card id="food-l4-nyuu" kind="recognition" -->
-乳
+<!-- card id="food-l3-eigyou-todokede" kind="recognition" -->
+営業届出
 ?
-Milk
-**Reading:** にゅう
-**Romaji:** nyuu
-**Category:** Allergens
-**Notes:** A 特定原材料.
+Business notification
+**Reading:** えいぎょうとどけで
+**Romaji:** eigyou todokede
+**Category:** Permits and reports
+**Notes:** For lower-risk businesses, such as 野菜果物販売業.
 
-<!-- card id="food-l4-tamago" kind="recognition" -->
-卵
+<!-- card id="food-l3-shisetsu-kijun" kind="recognition" -->
+施設基準
 ?
-Egg
-**Reading:** たまご
-**Romaji:** tamago
-**Category:** Allergens
-**Notes:** A 特定原材料. 玉子 or たまご is also allowed.
+Facility standards
+**Reading:** しせつきじゅん
+**Romaji:** shisetsu kijun
+**Category:** Permits and reports
+**Notes:** A site with a permit must meet them.
 
-<!-- card id="food-l4-kashuunattsu" kind="recognition" -->
-カシューナッツ
+<!-- card id="food-l3-inshokuten-eigyou" kind="recognition" -->
+飲食店営業
 ?
-Cashew nut
-**Romaji:** kashuunattsu
-**Category:** Allergens
-**Notes:** The 9th 特定原材料, since 1 April 2026. Older materials say 8 foods.
+Restaurant business
+**Reading:** いんしょくてんえいぎょう
+**Romaji:** inshokuten eigyou
+**Category:** Permits and reports
+**Notes:** It needs a permit.
 
-<!-- card id="food-l4-daizu" kind="recognition" -->
-大豆
+<!-- card id="food-l3-todokederu" kind="recognition" -->
+届け出る
 ?
-Soybean
-**Reading:** だいず
-**Romaji:** daizu
-**Category:** Allergens
-**Notes:** Only recommended (特定原材料に準ずるもの). Not a 特定原材料.
-**Audio:** 大豆
+To report / to notify
+**Reading:** とどけでる
+**Romaji:** todokederu
+**Category:** Permits and reports
 
-<!-- card id="food-l4-kobetsu-hyouji" kind="recognition" -->
-個別表示
+<!-- card id="food-l3-24jikan-inai" kind="recognition" -->
+24時間以内
 ?
-Showing each allergen after its ingredient
-**Reading:** こべつひょうじ
-**Romaji:** kobetsu hyouji
-**Category:** Allergens
-**Notes:** The principle.
+Within 24 hours
+**Reading:** 24じかんいない
+**Romaji:** 24jikan inai
+**Category:** Permits and reports
+**Notes:** The time limit for a doctor to report food poisoning.
 
-<!-- card id="food-l4-ikkatsu-hyouji" kind="recognition" -->
-一括表示
+<!-- card id="food-l3-hozonshoku" kind="recognition" -->
+保存食
 ?
-Showing all allergens together at the end
-**Reading:** いっかつひょうじ
-**Romaji:** ikkatsu hyouji
-**Category:** Allergens
-**Notes:** Allowed as an exception.
+Stored samples
+**Reading:** ほぞんしょく
+**Romaji:** hozonshoku
+**Category:** Permits and reports
+**Notes:** In a large kitchen: about 50 g of each raw material and each dish, at −20℃ or less, for 2 weeks or more.
 
-<!-- card id="food-l4-daitai-hyouki" kind="recognition" -->
-代替表記
+<!-- card id="food-l3-jishu-kaishuu" kind="recognition" -->
+自主回収
 ?
-Another word with the same meaning
-**Reading:** だいたいひょうき
-**Romaji:** daitai hyouki
-**Category:** Allergens
-**Notes:** For example 玉子 for 卵.
+Voluntary recall
+**Reading:** じしゅかいしゅう
+**Romaji:** jishu kaishuu
+**Category:** Permits and reports
+**Notes:** The operator reports it to the prefecture or city without delay.
+**Audio:** 自主回収
 
-<!-- card id="food-l4-kakou-jozai" kind="recognition" -->
-加工助剤
+<!-- card id="food-l3-chitai-naku" kind="recognition" -->
+遅滞なく
 ?
-Processing aid
-**Reading:** かこうじょざい
-**Romaji:** kakou jozai
-**Category:** Allergens
-**Notes:** It can leave out the additive name, but not a 特定原材料.
-**Audio:** 加工助剤
+Without delay
+**Reading:** ちたいなく
+**Romaji:** chitai naku
+**Category:** Permits and reports
 
-<!-- card id="food-l4-kyariioobaa" kind="recognition" -->
-キャリーオーバー
+<!-- card id="food-l3-kouhyou" kind="recognition" -->
+公表
 ?
-Carry-over (an additive from an ingredient)
-**Romaji:** kyariioobaa
-**Category:** Allergens
-**Notes:** It can leave out the additive name, but not a 特定原材料.
+Publication (to the public)
+**Reading:** こうひょう
+**Romaji:** kouhyou
+**Category:** Permits and reports
 
-<!-- card id="food-l4-kontamineeshon" kind="recognition" -->
-コンタミネーション
+<!-- card id="food-l3-bassoku" kind="recognition" -->
+罰則
 ?
-Cross-contact on a production line
-**Romaji:** kontamineeshon
-**Category:** Allergens
-**Notes:** If the risk stays, a warning is recommended.
+Penalty
+**Reading:** ばっそく
+**Romaji:** bassoku
+**Category:** Permits and reports
+**Notes:** No recall report, or a false report, can bring a fine of up to 500,000 yen.
 
-<!-- card id="food-l4-kanousei-hyouji" kind="recognition" -->
-可能性表示
+<!-- card id="food-l3-eigyou-teishi" kind="recognition" -->
+営業停止
 ?
-A “may contain” label
-**Reading:** かのうせいひょうじ
-**Romaji:** kanousei hyouji
-**Category:** Allergens
-**Notes:** Not allowed.
+Business suspension
+**Reading:** えいぎょうていし
+**Romaji:** eigyou teishi
+**Category:** Permits and reports
 
-<!-- card id="food-l4-gaishoku" kind="recognition" -->
-外食
+<!-- card id="food-l3-kyoka-no-torikeshi" kind="recognition" -->
+許可の取消
 ?
-Eating out (restaurant dishes)
-**Reading:** がいしょく
-**Romaji:** gaishoku
-**Category:** Allergens
-**Notes:** No allergen label duty. But give correct information when a customer asks.
-**Audio:** 外食
+Cancellation of the permit
+**Reading:** きょかのとりけし
+**Romaji:** kyoka no torikeshi
+**Category:** Permits and reports
 
-<!-- card id="food-l4-youki-housou-ni-irerareta-kakou-shokuhin" kind="recognition" -->
-容器包装に入れられた加工食品
+<!-- card id="food-l3-kaishuu-no-kurasu" kind="recognition" -->
+回収のクラス
 ?
-Packaged processed food
-**Reading:** ようきほうそうにいれられたかこうしょくひん
-**Romaji:** youki housou ni irerareta kakou shokuhin
-**Category:** Allergens
-**Notes:** It must show allergens.
-**Audio:** 容器包装に入れられた加工食品
-
-<!-- card id="food-l4-anafirakishiishokku" kind="recognition" -->
-アナフィラキシーショック
-?
-Anaphylactic shock
-**Romaji:** anafirakishiishokku
-**Category:** Allergens
+Recall classes
+**Reading:** かいしゅうのクラス
+**Romaji:** kaishuu no kurasu
+**Category:** Permits and reports
+**Notes:** Class I: the food can probably cause serious harm or death. Class II: serious harm, but the chance is low. Class III: almost certainly no harm.

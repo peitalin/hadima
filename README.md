@@ -279,6 +279,7 @@ npm run content-migration -- --database output/deploy/backup.sqlite --decks deck
 ```
 
 The script imports the folder into collection 1 of the copy and writes the same changes as SQL.
+Like an import, it also stores the new file and line of a card that moved, for example after a file rename or new cards above it.
 Each statement changes only the collections that hold the root deck, so the copies of learners get the same content.
 A new card gets new progress. Reviews and the progress of other cards do not change.
 
@@ -290,7 +291,6 @@ A new card gets new progress. Reviews and the progress of other cards do not cha
 | `GET /api/cards?q=TEXT&deck=ID` | Active card search                                       |
 | `GET /api/cards/ID/history`     | Reviews and answer attempts                              |
 | `POST /api/answer-attempts`     | Store and classify an answer                             |
-| `GET /api/answer-attempts/UUID` | Retrieve an attempt or recover a timed-out attempt       |
 | `POST /api/reviews`             | Confirm a recall rating with version checks              |
 | `POST /api/import/preview`      | Validate files and inspect changes                       |
 | `POST /api/import/apply`        | Apply files at an expected content revision              |

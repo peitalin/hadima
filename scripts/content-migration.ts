@@ -117,9 +117,8 @@ for (const deck of decks) {
 
 const cards = new Map(preview.cards.map((card) => [card.id, card]));
 for (const change of preview.changes) {
-  counts[change.kind] = (counts[change.kind] ?? 0) + 1;
-  if (change.kind === "unchanged") continue;
   if (change.kind === "archive") {
+    counts.archive = (counts.archive ?? 0) + 1;
     lines.push(
       `UPDATE cards SET payload = json_set(payload, '$.status', 'archived') WHERE id = ${id(change.cardId)} AND ${scope(root)};`,
       "",
@@ -128,7 +127,16 @@ for (const change of preview.changes) {
   }
   const card = cards.get(change.cardId);
   if (!card) throw new Error(`The preview has no card ${change.cardId}`);
-  lines.push(...cardStatements(change, card), "");
+  // An import stores every submitted card. An unchanged card still gets its
+  // new file and line when a deck file is renamed or cards are added above.
+  const previous = collection.cards.find((c) => c.id === card.id);
+  const kind =
+    change.kind === "unchanged" &&
+    JSON.stringify(previous) !== JSON.stringify(card)
+      ? "new place"
+      : change.kind;
+  counts[kind] = (counts[kind] ?? 0) + 1;
+  if (kind !== "unchanged") lines.push(...cardStatements(change, card), "");
 }
 // An active card is added where a copy lacks it, with new progress. Copies
 // hold only active cards, so a reactivated card can be missing there.

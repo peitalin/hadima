@@ -1,363 +1,636 @@
 ---
-deck_id: food-hygiene-l3-terms
-title: "Food hygiene · Lesson 3: The law, your duties, and reports"
+deck_id: food-hygiene-toxins-terms
+title: "Food hygiene · Lesson 3: Natural toxins, chemicals, and foreign matter"
 parent_deck_id: food-hygiene
 prompt_language: ja
 answer_language: en
 tags: [japanese, food-hygiene]
 ---
 
-# Lesson 3: The law, your duties, and reports
+# Lesson 3: Natural toxins, chemicals, and foreign matter
 
 The key terms of Lesson 3, with readings. Read each word aloud, then recall its meaning.
 
-## Four names
+## Kinds of food poisoning
 
-<!-- card id="food-l3-shokuhin-eisei-sekininsha" kind="recognition" -->
-食品衛生責任者
+<!-- card id="food-toxins-byouin-busshitsu" kind="recognition" -->
+病因物質
 ?
-Food hygiene supervisor (you, in the shop)
-**Reading:** しょくひんえいせいせきにんしゃ
-**Romaji:** shokuhin eisei sekininsha
-**Category:** Four names
-**Notes:** The operator appoints one for each business site, with a permit or a notification.
-**Audio:** 食品衛生責任者
+The cause of food poisoning
+**Reading:** びょういんぶっしつ
+**Romaji:** byouin busshitsu
+**Category:** Kinds of food poisoning
+**Notes:** The national statistics put each case into a kind by its cause.
 
-<!-- card id="food-l3-shokuhin-eisei-kanrisha" kind="recognition" -->
-食品衛生管理者
+<!-- card id="food-toxins-saikinsei-shokuchuudoku" kind="recognition" -->
+細菌性食中毒
 ?
-Food hygiene manager
-**Reading:** しょくひんえいせいかんりしゃ
-**Romaji:** shokuhin eisei kanrisha
-**Category:** Four names
-**Notes:** Only for factories of special foods, such as ham, sausage, milk powder and margarine.
+Bacterial food poisoning
+**Reading:** さいきんせいしょくちゅうどく
+**Romaji:** saikinsei shokuchuudoku
+**Category:** Kinds of food poisoning
 
-<!-- card id="food-l3-shokuhin-eisei-kanshiin" kind="recognition" -->
-食品衛生監視員
+<!-- card id="food-toxins-kansengata" kind="recognition" -->
+感染型
 ?
-Food sanitation inspector
-**Reading:** しょくひんえいせいかんしいん
-**Romaji:** shokuhin eisei kanshiin
-**Category:** Four names
-**Notes:** A government official, for example at a 保健所.
+Infection type
+**Reading:** かんせんがた
+**Romaji:** kansengata
+**Category:** Kinds of food poisoning
+**Notes:** The bacteria grow in the body: サルモネラ, カンピロバクター, 腸炎ビブリオ.
 
-<!-- card id="food-l3-shokuhin-eisei-suishin-in" kind="recognition" -->
-食品衛生推進員
+<!-- card id="food-toxins-dokusogata" kind="recognition" -->
+毒素型
 ?
-Food hygiene promoter
-**Reading:** しょくひんえいせいすいしんいん
-**Romaji:** shokuhin eisei suishin'in
-**Category:** Four names
-**Notes:** An adviser. The prefecture or city appoints this person.
+Toxin type
+**Reading:** どくそがた
+**Romaji:** dokusogata
+**Category:** Kinds of food poisoning
+**Notes:** The bacteria make a toxin in the food before you eat it: 黄色ブドウ球菌, ボツリヌス菌, セレウス菌 (嘔吐型).
 
-## People and offices
-
-<!-- card id="food-l3-eigyousha" kind="recognition" -->
-営業者
+<!-- card id="food-toxins-seitainai-dokusogata" kind="recognition" -->
+生体内毒素型
 ?
-Business operator
-**Reading:** えいぎょうしゃ
-**Romaji:** eigyousha
-**Category:** People and offices
-**Notes:** Appoints the 食品衛生責任者, and must respect that person's opinions.
+Toxin-in-the-gut type
+**Reading:** せいたいないどくそがた
+**Romaji:** seitainai dokusogata
+**Category:** Kinds of food poisoning
+**Notes:** The bacteria make a toxin in the gut: ウエルシュ菌, 腸管出血性大腸菌. Some textbooks put these in 感染型.
 
-<!-- card id="food-l3-hokenjo" kind="recognition" -->
-保健所
+<!-- card id="food-toxins-shizendoku" kind="recognition" -->
+自然毒
 ?
-Public health centre
-**Reading:** ほけんじょ
-**Romaji:** hokenjo
-**Category:** People and offices
+Natural toxin
+**Reading:** しぜんどく
+**Romaji:** shizendoku
+**Category:** Kinds of food poisoning
+**Notes:** Poison that is in some fish, shellfish, mushrooms and plants. Cooking does not help.
 
-<!-- card id="food-l3-hokenjochou" kind="recognition" -->
-保健所長
+<!-- card id="food-toxins-doubutsusei-shizendoku" kind="recognition" -->
+動物性自然毒
 ?
-Head of the public health centre
-**Reading:** ほけんじょちょう
-**Romaji:** hokenjochou
-**Category:** People and offices
-**Notes:** A doctor reports food poisoning to the nearest 保健所長 within 24 hours.
+Natural toxin from an animal
+**Reading:** どうぶつせいしぜんどく
+**Romaji:** doubutsusei shizendoku
+**Category:** Kinds of food poisoning
+**Notes:** フグ and 貝毒.
+**Audio:** 動物性自然毒
 
-<!-- card id="food-l3-todoufuken-chiji-tou" kind="recognition" -->
-都道府県知事等
+<!-- card id="food-toxins-shokubutsusei-shizendoku" kind="recognition" -->
+植物性自然毒
 ?
-The prefecture or city (the governor and others)
-**Reading:** とどうふけんちじとう
-**Romaji:** todoufuken chiji tou
-**Category:** People and offices
-**Notes:** Gives permits and receives recall reports.
-**Audio:** 都道府県知事等
+Natural toxin from a plant or a mushroom
+**Reading:** しょくぶつせいしぜんどく
+**Romaji:** shokubutsusei shizendoku
+**Category:** Kinds of food poisoning
+**Notes:** 毒きのこ, じゃがいも and スイセン.
 
-<!-- card id="food-l3-kousei-roudou-daijin" kind="recognition" -->
-厚生労働大臣
+<!-- card id="food-toxins-kagakusei-shokuchuudoku" kind="recognition" -->
+化学性食中毒
 ?
-Minister of Health, Labour and Welfare
-**Reading:** こうせいろうどうだいじん
-**Romaji:** kousei roudou daijin
-**Category:** People and offices
-**Notes:** The prefecture or city reports serious cases to the Minister. The doctor does not.
+Chemical food poisoning
+**Reading:** かがくせいしょくちゅうどく
+**Romaji:** kagakusei shokuchuudoku
+**Category:** Kinds of food poisoning
+**Notes:** Most cases in Japan come from histamine.
 
-<!-- card id="food-l3-ishi" kind="recognition" -->
-医師
+<!-- card id="food-toxins-jikensuu" kind="recognition" -->
+事件数
 ?
-Doctor
-**Reading:** いし
-**Romaji:** ishi
-**Category:** People and offices
+Number of cases
+**Reading:** じけんすう
+**Romaji:** jikensuu
+**Category:** Kinds of food poisoning
+**Notes:** In 2025, ノロウイルス had the most cases (462). アニサキス was second.
+**Audio:** 事件数
 
-## Your duties
-
-<!-- card id="food-l3-koushuukai" kind="recognition" -->
-講習会
+<!-- card id="food-toxins-kanjasuu" kind="recognition" -->
+患者数
 ?
-Training course
-**Reading:** こうしゅうかい
-**Romaji:** koushuukai
-**Category:** Your duties
-**Notes:** The 食品衛生責任者 takes the courses regularly.
-**Audio:** 講習会
+Number of patients
+**Reading:** かんじゃすう
+**Romaji:** kanjasuu
+**Category:** Kinds of food poisoning
+**Notes:** In 2025, ノロウイルス had the most patients (18,566 of 24,727).
 
-<!-- card id="food-l3-iken-o-noberu" kind="recognition" -->
-意見を述べる
+## Spores and toxins
+
+<!-- card id="food-toxins-botsurinusukin" kind="recognition" -->
+ボツリヌス菌
 ?
-To give an opinion
-**Reading:** いけんをのべる
-**Romaji:** iken o noberu
-**Category:** Your duties
-**Notes:** The 食品衛生責任者 gives the operator the necessary opinions.
+Clostridium botulinum
+**Reading:** ボツリヌスきん
+**Romaji:** botsurinusukin
+**Category:** Spores and toxins
+**Notes:** It grows where there is no air: cans, vacuum packs, いずし. Its toxin attacks the nerves.
 
-<!-- card id="food-l3-sonchou-suru" kind="recognition" -->
-尊重する
+<!-- card id="food-toxins-kenkisei" kind="recognition" -->
+嫌気性
 ?
-To respect
-**Reading:** そんちょうする
-**Romaji:** sonchou suru
-**Category:** Your duties
-**Notes:** The operator must respect the opinions of the 食品衛生責任者.
+Grows where there is no air (anaerobic)
+**Reading:** けんきせい
+**Romaji:** kenkisei
+**Category:** Spores and toxins
 
-<!-- card id="food-l3-sekimu" kind="recognition" -->
-責務
+<!-- card id="food-toxins-shinkuu-housou" kind="recognition" -->
+真空包装
 ?
-Duty
-**Reading:** せきむ
-**Romaji:** sekimu
-**Category:** Your duties
+Vacuum packing
+**Reading:** しんくうほうそう
+**Romaji:** shinkuu housou
+**Category:** Spores and toxins
+**Notes:** ボツリヌス菌 can grow in vacuum-packed food.
 
-## The law
-
-<!-- card id="food-l3-shokuhin-eisei-hou" kind="recognition" -->
-食品衛生法
+<!-- card id="food-toxins-nyuuji-botsurinusushou" kind="recognition" -->
+乳児ボツリヌス症
 ?
-Food Sanitation Act
-**Reading:** しょくひんえいせいほう
-**Romaji:** shokuhin eisei hou
-**Category:** The law
+Infant botulism
+**Reading:** にゅうじボツリヌスしょう
+**Romaji:** nyuuji botsurinusushou
+**Category:** Spores and toxins
+**Notes:** Do not give honey (はちみつ) to a baby under 1 year, also not in cooked food.
 
-<!-- card id="food-l3-inshoku-ni-kiin-suru-eiseijou-no-kigai" kind="recognition" -->
-飲食に起因する衛生上の危害
+<!-- card id="food-toxins-sereusukin" kind="recognition" -->
+セレウス菌
 ?
-Hygiene harm that comes from eating and drinking
-**Reading:** いんしょくにきいんするえいせいじょうのきがい
-**Romaji:** inshoku ni kiin suru eiseijou no kigai
-**Category:** The law
-**Notes:** Key words of the purpose of the 食品衛生法: prevent this harm.
+Bacillus cereus
+**Reading:** セレウスきん
+**Romaji:** sereusukin
+**Category:** Spores and toxins
+**Notes:** Its spores survive cooking. The vomiting type comes from rice and noodles: fried rice, pilaf, 焼きそば.
 
-<!-- card id="food-l3-kokumin-no-kenkou-no-hogo" kind="recognition" -->
-国民の健康の保護
+<!-- card id="food-toxins-outogata" kind="recognition" -->
+嘔吐型
 ?
-Protection of the health of the people
-**Reading:** こくみんのけんこうのほご
-**Romaji:** kokumin no kenkou no hogo
-**Category:** The law
-**Notes:** Key words of the purpose of the 食品衛生法.
+Vomiting type
+**Reading:** おうとがた
+**Romaji:** outogata
+**Category:** Spores and toxins
+**Notes:** The vomiting toxin of セレウス菌 is not destroyed by heat. Vomiting starts 30 minutes to 6 hours after eating.
+**Audio:** 嘔吐型
 
-<!-- card id="food-l3-tenkabutsu" kind="recognition" -->
-添加物
+## Natural toxins
+
+<!-- card id="food-toxins-fugu" kind="recognition" -->
+フグ
+?
+Fugu (pufferfish)
+**Romaji:** fugu
+**Category:** Natural toxins
+**Notes:** The liver and the ovaries are the most toxic. Heat does not destroy the poison.
+
+<!-- card id="food-toxins-tetorodotokishin" kind="recognition" -->
+テトロドトキシン
+?
+Tetrodotoxin, the poison of fugu
+**Romaji:** tetorodotokishin
+**Category:** Natural toxins
+**Notes:** The lips and hands go numb, and breathing can stop.
+
+<!-- card id="food-toxins-fugu-toriatsukai-sekininsha" kind="recognition" -->
+ふぐ取扱責任者
+?
+Fugu handler (the Tokyo licence)
+**Reading:** ふぐとりあつかいせきにんしゃ
+**Romaji:** fugu toriatsukai sekininsha
+**Category:** Natural toxins
+**Notes:** Only a person that the prefecture approves prepares fugu. In Tokyo, this is the ふぐ取扱責任者.
+
+<!-- card id="food-toxins-kaidoku" kind="recognition" -->
+貝毒
+?
+Shellfish poison
+**Reading:** かいどく
+**Romaji:** kaidoku
+**Category:** Natural toxins
+**Notes:** Scallops and oysters take poison from plankton. Heat does not destroy it.
+
+<!-- card id="food-toxins-mahisei-kaidoku" kind="recognition" -->
+麻痺性貝毒
+?
+Paralytic shellfish poison
+**Reading:** まひせいかいどく
+**Romaji:** mahisei kaidoku
+**Category:** Natural toxins
+**Notes:** It makes the lips and the face numb.
+
+<!-- card id="food-toxins-gerisei-kaidoku" kind="recognition" -->
+下痢性貝毒
+?
+Diarrhetic shellfish poison
+**Reading:** げりせいかいどく
+**Romaji:** gerisei kaidoku
+**Category:** Natural toxins
+**Notes:** It causes diarrhoea and vomiting.
+
+<!-- card id="food-toxins-doku-kinoko" kind="recognition" -->
+毒きのこ
+?
+Poison mushroom
+**Reading:** どくきのこ
+**Romaji:** doku kinoko
+**Category:** Natural toxins
+**Notes:** Heat does not make it safe. Do not eat a wild mushroom that you cannot name.
+
+<!-- card id="food-toxins-tsukiyotake" kind="recognition" -->
+ツキヨタケ
+?
+A poison mushroom (moonlight mushroom)
+**Romaji:** tsukiyotake
+**Category:** Natural toxins
+**Notes:** It causes the most mushroom cases. クサウラベニタケ is second.
+
+<!-- card id="food-toxins-jagaimo-no-me" kind="recognition" -->
+じゃがいもの芽
+?
+Potato sprouts
+**Reading:** じゃがいものめ
+**Romaji:** jagaimo no me
+**Category:** Natural toxins
+**Notes:** The sprouts, the green skin and small unripe potatoes have ソラニン and チャコニン. Cooking does not remove them.
+
+<!-- card id="food-toxins-soranin" kind="recognition" -->
+ソラニン
+?
+Solanine, a poison in potatoes
+**Romaji:** soranin
+**Category:** Natural toxins
+**Notes:** Cases often come from potatoes grown at schools.
+
+<!-- card id="food-toxins-suisen" kind="recognition" -->
+スイセン
+?
+Daffodil
+**Romaji:** suisen
+**Category:** Natural toxins
+**Notes:** People eat it by mistake for ニラ. It causes the most cases of all toxic plants.
+
+<!-- card id="food-toxins-nira" kind="recognition" -->
+ニラ
+?
+Chinese chives
+**Romaji:** nira
+**Category:** Natural toxins
+**Notes:** A daffodil (スイセン) looks like ニラ.
+
+<!-- card id="food-toxins-inusafuran" kind="recognition" -->
+イヌサフラン
+?
+Autumn crocus
+**Romaji:** inusafuran
+**Category:** Natural toxins
+**Notes:** It causes the most plant deaths: 13 of 17 in 2016 to 2025. People mistake it for ギョウジャニンニク and ギボウシ.
+
+<!-- card id="food-toxins-chousen-asagao" kind="recognition" -->
+チョウセンアサガオ
+?
+Thorn apple (Datura)
+**Romaji:** chousen'asagao
+**Category:** Natural toxins
+**Notes:** Its root looks like burdock root (ゴボウ).
+
+<!-- card id="food-toxins-machigaete-taberu" kind="recognition" -->
+間違えて食べる
+?
+To eat by mistake
+**Reading:** まちがえてたべる
+**Romaji:** machigaete taberu
+**Category:** Natural toxins
+
+## Chemicals and mould
+
+<!-- card id="food-toxins-hisutamin" kind="recognition" -->
+ヒスタミン
+?
+Histamine
+**Romaji:** hisutamin
+**Category:** Chemicals and mould
+**Notes:** Bacteria make it in red fish that is warm. Heat does not destroy it.
+
+<!-- card id="food-toxins-hisuchijin" kind="recognition" -->
+ヒスチジン
+?
+Histidine
+**Romaji:** hisuchijin
+**Category:** Chemicals and mould
+**Notes:** Red fish have a lot of it. Bacteria change it into histamine.
+
+<!-- card id="food-toxins-akamizakana" kind="recognition" -->
+赤身魚
+?
+Red fish
+**Reading:** あかみざかな
+**Romaji:** akamizakana
+**Category:** Chemicals and mould
+**Notes:** マグロ, カジキ, カツオ, サバ, イワシ, ブリ. Keep them cold from the catch to cooking.
+
+<!-- card id="food-toxins-arerugiiyou-shokuchuudoku" kind="recognition" -->
+アレルギー様食中毒
+?
+Allergy-like food poisoning
+**Reading:** アレルギーようしょくちゅうどく
+**Romaji:** arerugiiyou shokuchuudoku
+**Category:** Chemicals and mould
+**Notes:** Histamine: a sting on the lips, a red face, itching and spots, soon after eating.
+
+<!-- card id="food-toxins-senzai" kind="recognition" -->
+洗剤
+?
+Cleaner, detergent
+**Reading:** せんざい
+**Romaji:** senzai
+**Category:** Chemicals and mould
+**Notes:** Keep cleaners away from food, in bottles with a clear label.
+
+<!-- card id="food-toxins-nouyaku" kind="recognition" -->
+農薬
+?
+Pesticide
+**Reading:** のうやく
+**Romaji:** nouyaku
+**Category:** Chemicals and mould
+
+<!-- card id="food-toxins-kabi-doku" kind="recognition" -->
+かび毒
+?
+Mould poison
+**Reading:** かびどく
+**Romaji:** kabi doku
+**Category:** Chemicals and mould
+**Audio:** かび毒
+
+<!-- card id="food-toxins-afuratokishin" kind="recognition" -->
+アフラトキシン
+?
+Aflatoxin
+**Romaji:** afuratokishin
+**Category:** Chemicals and mould
+**Notes:** A mould poison in nuts, grains and spices. It can cause cancer, and heat does not destroy it.
+
+## Raw meat and parasites
+
+<!-- card id="food-toxins-seishoku" kind="recognition" -->
+生食
+?
+Eating raw
+**Reading:** せいしょく
+**Romaji:** seishoku
+**Category:** Raw meat and parasites
+
+<!-- card id="food-toxins-ushi-no-kanzou" kind="recognition" -->
+牛の肝臓
+?
+Beef liver
+**Reading:** うしのかんぞう
+**Romaji:** ushi no kanzou
+**Category:** Raw meat and parasites
+**Notes:** It cannot be sold or served for eating raw, since 1 July 2012.
+**Audio:** 牛の肝臓
+
+<!-- card id="food-toxins-buta-no-naizou" kind="recognition" -->
+豚の内臓
+?
+Pork organs
+**Reading:** ぶたのないぞう
+**Romaji:** buta no naizou
+**Category:** Raw meat and parasites
+**Notes:** Raw pork and pork organs cannot be served, since 12 June 2015. Heat the centre to 63℃ for 30 minutes, or an equal heat.
+
+<!-- card id="food-toxins-egata-kan-en-uirusu" kind="recognition" -->
+E型肝炎ウイルス
+?
+Hepatitis E virus
+**Reading:** Eがたかんえんウイルス
+**Romaji:** Egata kan'en uirusu
+**Category:** Raw meat and parasites
+**Notes:** It comes from raw or undercooked pork, wild boar and deer. Heat the meat fully.
+**Audio:** イーがた肝炎ウイルス
+
+<!-- card id="food-toxins-kudoa" kind="recognition" -->
+クドア
+?
+Kudoa, a parasite in raw flatfish (ヒラメ)
+**Romaji:** kudoa
+**Category:** Raw meat and parasites
+**Notes:** Vomiting and diarrhoea start a few hours after eating and end quickly. Freeze at −20℃ for 4 hours or more, or heat the centre to 75℃ for 5 minutes or more.
+
+<!-- card id="food-toxins-sarukoshisutisu" kind="recognition" -->
+サルコシスティス
+?
+Sarcocystis, a parasite in raw horse meat
+**Romaji:** sarukoshisutisu
+**Category:** Raw meat and parasites
+**Notes:** Freezing kills it.
+
+<!-- card id="food-toxins-baniku" kind="recognition" -->
+馬肉
+?
+Horse meat
+**Reading:** ばにく
+**Romaji:** baniku
+**Category:** Raw meat and parasites
+
+## Foreign matter
+
+<!-- card id="food-toxins-ibutsu-konnyuu" kind="recognition" -->
+異物混入
+?
+Foreign matter in food
+**Reading:** いぶつこんにゅう
+**Romaji:** ibutsu konnyuu
+**Category:** Foreign matter
+**Notes:** The law does not allow food with foreign matter to be sold. In Tokyo, insects are about 1 in 3 complaints.
+
+<!-- card id="food-toxins-doubutsusei" kind="recognition" -->
+動物性
+?
+From animals
+**Reading:** どうぶつせい
+**Romaji:** doubutsusei
+**Category:** Foreign matter
+**Notes:** Foreign matter: hair, insects, rat droppings.
+
+<!-- card id="food-toxins-shokubutsusei" kind="recognition" -->
+植物性
+?
+From plants
+**Reading:** しょくぶつせい
+**Romaji:** shokubutsusei
+**Category:** Foreign matter
+**Notes:** Foreign matter: wood, paper, string.
+
+<!-- card id="food-toxins-koubutsusei" kind="recognition" -->
+鉱物性
+?
+From minerals
+**Reading:** こうぶつせい
+**Romaji:** koubutsusei
+**Category:** Foreign matter
+**Notes:** Foreign matter: metal, glass, stone, plastic.
+
+<!-- card id="food-toxins-kami-no-ke" kind="recognition" -->
+髪の毛
+?
+Hair
+**Reading:** かみのけ
+**Romaji:** kami no ke
+**Category:** Foreign matter
+**Notes:** Wear a cap that covers all your hair.
+
+<!-- card id="food-toxins-nenchaku-rooraa" kind="recognition" -->
+粘着ローラー
+?
+Sticky roller
+**Reading:** ねんちゃくローラー
+**Romaji:** nenchaku rooraa
+**Category:** Foreign matter
+**Notes:** Use it on your work clothes before work.
+
+<!-- card id="food-toxins-hason" kind="recognition" -->
+破損
+?
+Damage, a broken part
+**Reading:** はそん
+**Romaji:** hason
+**Category:** Foreign matter
+**Notes:** Check tools for broken and missing parts.
+
+## Food additives
+
+<!-- card id="food-toxins-shokuhin-tenkabutsu" kind="recognition" -->
+食品添加物
 ?
 Food additive
-**Reading:** てんかぶつ
-**Romaji:** tenkabutsu
-**Category:** The law
+**Reading:** しょくひんてんかぶつ
+**Romaji:** shokuhin tenkabutsu
+**Category:** Food additives
+**Notes:** A substance used to make, process or preserve food. Only the additives that the government allows can be used.
 
-<!-- card id="food-l3-kigu" kind="recognition" -->
-器具
+<!-- card id="food-toxins-shitei-tenkabutsu" kind="recognition" -->
+指定添加物
 ?
-Tools and equipment that touch food
-**Reading:** きぐ
-**Romaji:** kigu
-**Category:** The law
+Designated additive
+**Reading:** していてんかぶつ
+**Romaji:** shitei tenkabutsu
+**Category:** Food additives
+**Notes:** The government checked it for safety and allowed it. Both chemical and natural ones, about 480.
+**Audio:** 指定添加物
 
-<!-- card id="food-l3-youki-housou" kind="recognition" -->
-容器包装
+<!-- card id="food-toxins-kison-tenkabutsu" kind="recognition" -->
+既存添加物
 ?
-Containers and packaging
-**Reading:** ようきほうそう
-**Romaji:** youki housou
-**Category:** The law
+Existing additive
+**Reading:** きそんてんかぶつ
+**Romaji:** kison tenkabutsu
+**Category:** Food additives
+**Notes:** A natural additive that was used for a long time before 1995.
 
-<!-- card id="food-l3-fuhai" kind="recognition" -->
-腐敗
+<!-- card id="food-toxins-tennen-kouryou" kind="recognition" -->
+天然香料
 ?
-Rotting
-**Reading:** ふはい
-**Romaji:** fuhai
-**Category:** The law
-**Notes:** Nobody can sell rotten food.
-**Audio:** 腐敗
+Natural flavouring
+**Reading:** てんねんこうりょう
+**Romaji:** tennen kouryou
+**Category:** Food additives
+**Notes:** Taken from plants and animals.
 
-<!-- card id="food-l3-yuudoku" kind="recognition" -->
-有毒
+<!-- card id="food-toxins-ippan-inshokubutsu-tenkabutsu" kind="recognition" -->
+一般飲食物添加物
 ?
-Toxic
-**Reading:** ゆうどく
-**Romaji:** yuudoku
-**Category:** The law
+A normal food used as an additive
+**Reading:** いっぱんいんしょくぶつてんかぶつ
+**Romaji:** ippan inshokubutsu tenkabutsu
+**Category:** Food additives
+**Notes:** For example, fruit juice used for colour.
 
-<!-- card id="food-l3-byougen-biseibutsu" kind="recognition" -->
-病原微生物
+<!-- card id="food-toxins-ichinichi-sesshu-kyoyouryou" kind="recognition" -->
+一日摂取許容量
 ?
-Germs that cause illness
-**Reading:** びょうげんびせいぶつ
-**Romaji:** byougen biseibutsu
-**Category:** The law
+Acceptable daily intake (ADI)
+**Reading:** いちにちせっしゅきょようりょう
+**Romaji:** ichinichi sesshu kyoyouryou
+**Category:** Food additives
+**Notes:** The amount that a person can eat every day for life with no harm to health. It is given in mg for each kg of body weight.
 
-<!-- card id="food-l3-ibutsu" kind="recognition" -->
-異物
+<!-- card id="food-toxins-shiyou-kijun" kind="recognition" -->
+使用基準
 ?
-Foreign matter
-**Reading:** いぶつ
-**Romaji:** ibutsu
-**Category:** The law
+Rules of use
+**Reading:** しようきじゅん
+**Romaji:** shiyou kijun
+**Category:** Food additives
+**Notes:** The food and the amount for which an additive is allowed.
 
-<!-- card id="food-l3-kaisei" kind="recognition" -->
-改正
+## Words in the questions
+
+<!-- card id="food-toxins-bunrui" kind="recognition" -->
+分類
 ?
-Amendment (of a law)
-**Reading:** かいせい
-**Romaji:** kaisei
-**Category:** The law
-**Notes:** The 2018 amendment started fully on 1 June 2021.
+Classification, kind
+**Reading:** ぶんるい
+**Romaji:** bunrui
+**Category:** Words in the questions
+**Notes:** 分類される means "is put in the kind".
 
-## Permits and reports
-
-<!-- card id="food-l3-eigyou-kyoka" kind="recognition" -->
-営業許可
+<!-- card id="food-toxins-zoushoku-suru" kind="recognition" -->
+増殖する
 ?
-Business permit
-**Reading:** えいぎょうきょか
-**Romaji:** eigyou kyoka
-**Category:** Permits and reports
-**Notes:** 32 types of high-risk business, such as 飲食店営業. A permit lasts 5 years or more.
+To grow (bacteria)
+**Reading:** ぞうしょくする
+**Romaji:** zoushoku suru
+**Category:** Words in the questions
 
-<!-- card id="food-l3-eigyou-todokede" kind="recognition" -->
-営業届出
+<!-- card id="food-toxins-bunkai-sareru" kind="recognition" -->
+分解される
 ?
-Business notification
-**Reading:** えいぎょうとどけで
-**Romaji:** eigyou todokede
-**Category:** Permits and reports
-**Notes:** For lower-risk businesses, such as 野菜果物販売業.
+To be destroyed (broken down)
+**Reading:** ぶんかいされる
+**Romaji:** bunkai sareru
+**Category:** Words in the questions
+**Notes:** Heat does not destroy histamine.
 
-<!-- card id="food-l3-shisetsu-kijun" kind="recognition" -->
-施設基準
+<!-- card id="food-toxins-dokusei" kind="recognition" -->
+毒性
 ?
-Facility standards
-**Reading:** しせつきじゅん
-**Romaji:** shisetsu kijun
-**Category:** Permits and reports
-**Notes:** A site with a permit must meet them.
+Toxicity
+**Reading:** どくせい
+**Romaji:** dokusei
+**Category:** Words in the questions
+**Notes:** 加熱しても毒性がなくならない: it stays toxic after heating.
+**Audio:** 毒性
 
-<!-- card id="food-l3-inshokuten-eigyou" kind="recognition" -->
-飲食店営業
+<!-- card id="food-toxins-chikuseki-suru" kind="recognition" -->
+蓄積する
 ?
-Restaurant business
-**Reading:** いんしょくてんえいぎょう
-**Romaji:** inshokuten eigyou
-**Category:** Permits and reports
-**Notes:** It needs a permit.
+To build up
+**Reading:** ちくせきする
+**Romaji:** chikuseki suru
+**Category:** Words in the questions
+**Notes:** Histamine builds up in fish.
 
-<!-- card id="food-l3-todokederu" kind="recognition" -->
-届け出る
+<!-- card id="food-toxins-jouon" kind="recognition" -->
+常温
 ?
-To report / to notify
-**Reading:** とどけでる
-**Romaji:** todokederu
-**Category:** Permits and reports
+Room temperature
+**Reading:** じょうおん
+**Romaji:** jouon
+**Category:** Words in the questions
+**Audio:** 常温
 
-<!-- card id="food-l3-24jikan-inai" kind="recognition" -->
-24時間以内
+<!-- card id="food-toxins-kaitou" kind="recognition" -->
+解凍
 ?
-Within 24 hours
-**Reading:** 24じかんいない
-**Romaji:** 24jikan inai
-**Category:** Permits and reports
-**Notes:** The time limit for a doctor to report food poisoning.
+Thawing
+**Reading:** かいとう
+**Romaji:** kaitou
+**Category:** Words in the questions
+**Notes:** Do not thaw red fish at room temperature.
 
-<!-- card id="food-l3-hozonshoku" kind="recognition" -->
-保存食
+<!-- card id="food-toxins-su-de-shimeru" kind="recognition" -->
+酢でしめる
 ?
-Stored samples
-**Reading:** ほぞんしょく
-**Romaji:** hozonshoku
-**Category:** Permits and reports
-**Notes:** In a large kitchen: about 50 g of each raw material and each dish, at −20℃ or less, for 2 weeks or more.
-
-<!-- card id="food-l3-jishu-kaishuu" kind="recognition" -->
-自主回収
-?
-Voluntary recall
-**Reading:** じしゅかいしゅう
-**Romaji:** jishu kaishuu
-**Category:** Permits and reports
-**Notes:** The operator reports it to the prefecture or city without delay.
-**Audio:** 自主回収
-
-<!-- card id="food-l3-chitai-naku" kind="recognition" -->
-遅滞なく
-?
-Without delay
-**Reading:** ちたいなく
-**Romaji:** chitai naku
-**Category:** Permits and reports
-
-<!-- card id="food-l3-kouhyou" kind="recognition" -->
-公表
-?
-Publication (to the public)
-**Reading:** こうひょう
-**Romaji:** kouhyou
-**Category:** Permits and reports
-
-<!-- card id="food-l3-bassoku" kind="recognition" -->
-罰則
-?
-Penalty
-**Reading:** ばっそく
-**Romaji:** bassoku
-**Category:** Permits and reports
-**Notes:** No recall report, or a false report, can bring a fine of up to 500,000 yen.
-
-<!-- card id="food-l3-eigyou-teishi" kind="recognition" -->
-営業停止
-?
-Business suspension
-**Reading:** えいぎょうていし
-**Romaji:** eigyou teishi
-**Category:** Permits and reports
-
-<!-- card id="food-l3-kyoka-no-torikeshi" kind="recognition" -->
-許可の取消
-?
-Cancellation of the permit
-**Reading:** きょかのとりけし
-**Romaji:** kyoka no torikeshi
-**Category:** Permits and reports
-
-<!-- card id="food-l3-kaishuu-no-kurasu" kind="recognition" -->
-回収のクラス
-?
-Recall classes
-**Reading:** かいしゅうのクラス
-**Romaji:** kaishuu no kurasu
-**Category:** Permits and reports
-**Notes:** Class I: the food can probably cause serious harm or death. Class II: serious harm, but the chance is low. Class III: almost certainly no harm.
+To marinate in vinegar
+**Reading:** すでしめる
+**Romaji:** su de shimeru
+**Category:** Words in the questions
+**Notes:** It does not remove histamine.
