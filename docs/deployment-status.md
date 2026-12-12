@@ -637,3 +637,17 @@ the 112 measured files. The 3 でしょうか questions stay flat in every take.
 All seven end-to-end tests passed. The production build contains no local API
 address. The live site serves the new bundle and the new recordings of this
 card in both voices, the same bytes as the repo.
+
+## Deploys with an API token — 2026-12-12
+
+Deployed `cb05107` with the Cloudflare API token "hadima" in the ignored `.env`
+file (`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`), not with
+`wrangler login`. The frontend Worker is version `174e797c` and the API Worker
+is version `d74e3273`, with the hadima.app custom domain. Neither changed in
+code: the API Worker is the same as `8256d2d`, and the frontend is the same as
+`a1f1e3f7`. Production D1 had no migration to apply.
+
+The token needs Workers Scripts: Edit and D1: Edit. Without Workers access,
+Wrangler fails with "No access to the specified service", because the `.env`
+token replaces the login. The signed-in site syncs 2,502 cards and 76 decks
+and plays the new question recordings.
