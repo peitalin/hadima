@@ -651,3 +651,24 @@ The token needs Workers Scripts: Edit and D1: Edit. Without Workers access,
 Wrangler fails with "No access to the specified service", because the `.env`
 token replaces the login. The signed-in site syncs 2,502 cards and 76 decks
 and plays the new question recordings.
+
+## Lesson 12 audio retakes — 2026-12-12
+
+Deployed `56c8ad7`. Applied migration `0020` to production D1 and deployed the
+frontend Worker as version `237b196d` with 4 new recordings. The API Worker did
+not change.
+
+Chirp read the kana にさんにちやすんだ as にさん + にちやすんだ, with a pitch
+reset at にち. It also gave きっぷをかわなきゃいけません a high き and a flat
+いけません. The grammar and listening cards of both sentences now have Audio
+lines with kanji for the verb: `きっぷを買わなきゃいけません。` and
+`にさんにち休んだほうがいいですよ。`. The new texts give new file names, so
+browsers that cached the old files get the new recordings. Of 8 or more takes
+for each voice, the kept takes are the closest to the pitch of a Neural2
+reference. Gemini Transcribe heard the correct words in all 4 files.
+
+The signed-in site syncs 2,502 cards with the new Audio lines and serves the
+4 new recordings with the same bytes as the repo. The production build contains
+no local API address. End-to-end tests could not fully pass on this Mac:
+headless playback stalls at the audio output, and with a fake output the same
+2 tests fail on the clean `HEAD` and with the change.
