@@ -618,3 +618,22 @@ four deck sets equal to a fresh import. Production has 2,502 cards with 2,502
 progress rows. The signed-in production site syncs the 16 Food hygiene decks
 in lesson order and serves the new recordings in both voices. All seven
 end-to-end tests passed. The production build contains no local API address.
+
+## Rising tone for Japanese questions — 2026-12-12
+
+Deployed `da88a13`. Deployed the frontend Worker as version `a1f1e3f7` with
+114 new recordings. The database and the API Worker did not change.
+
+Chirp read a question that ends in か。 with the falling tone of a statement,
+for example 外国に行ったことがありますか。. A reading that ends in a polite
+question (すか。, たか。, うか。, んか。) is now synthesized with ？, so the
+final か rises. The card text does not change. そうですか。 ("I see"), kanji
+reading lists such as か。いえ。, Audio lines and the Food hygiene exam
+questions keep their text.
+
+57 Genki and N5 texts have new recordings in both voices. Gemini Transcribe
+heard the same words as before in all 114 files. The final か rises in 109 of
+the 112 measured files. The 3 でしょうか questions stay flat in every take.
+All seven end-to-end tests passed. The production build contains no local API
+address. The live site serves the new bundle and the new recordings of this
+card in both voices, the same bytes as the repo.
