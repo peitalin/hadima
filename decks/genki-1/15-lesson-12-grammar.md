@@ -222,6 +222,7 @@ I must buy a ticket. (casual)
 **Romaji:** kippu o kawanakya ikemasen.
 **Category:** 〜なければいけません
 **Notes:** 買わない → 買わなきゃ.
+**Audio:** きっぷを買わなきゃいけません。
 
 <!-- card id="genki1-l12-g-rokuji-nakereba" kind="recognition" -->
 きのうは六時に起きなければいけませんでした。
@@ -278,3 +279,4 @@ You had better rest for two to three days.
 **Reading:** にさんにちやすんだほうがいいですよ。
 **Romaji:** nisannichi yasunda hou ga ii desu yo.
 **Category:** 〜でしょうか and get well
+**Audio:** にさんにち休んだほうがいいですよ。
