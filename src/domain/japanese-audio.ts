@@ -92,6 +92,11 @@ export function japaneseAnswerReading(card: Card): string {
 }
 
 // Exercise notation and numbers become text that speech synthesis reads well.
+// Chirp reads a question that ends in か。 with the falling tone of a
+// statement, so a polite question (ですか, ましたか, でしょうか, ませんか,
+// んですか) ends in ？ and rises. A kanji reading list such as か。いえ。 does
+// not change, and そうですか。 ("I see") keeps its falling tone. An Audio line
+// is used as written, so a question there ends in ？.
 function speechText(text: string): string {
   return text
     .replace(/HACCP/g, "ハサップ")
@@ -115,6 +120,8 @@ function speechText(text: string): string {
     .replace(/[~〜～*#]/g, "")
     .replace(/\s*[/／]\s*/g, "。")
     .replace(/\s+/g, "")
+    .replace(/(?<=[すたうん])か。/g, "か？")
+    .replace(/^そうですか？$/, "そうですか。")
     .trim();
 }
 

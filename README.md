@@ -461,6 +461,9 @@ Unknown kanji require a `**Reading:**` entry or a reviewed reading in
 The command lists prompts with kanji and no reading as `deviceVoice`. They get no recording.
 For a long prompt such as a test question, add `**Audio:**` with the exact text to synthesize.
 The Audio text can contain kanji. Learners do not see it, and the prompt shows no furigana.
+Chirp reads a question that ends in `か。` with the falling tone of a statement. A reading that ends in a polite
+question, such as `ですか。` or `ましたか。`, is synthesized with `？`, so it rises. `そうですか。` ("I see") keeps
+its falling tone. An Audio line is used as written, so end a question there with `？`.
 Existing files are reused by a hash of the complete synthesis request. Playback
 uses static assets and does not call Google. Keep these assets with the deployment.
 Google credentials stay on the machine running the command (`gcloud auth login`).
