@@ -471,11 +471,14 @@ The Audio text can contain kanji. Learners do not see it, and the prompt shows n
 Chirp reads a question that ends in `か。` with the falling tone of a statement. A reading that ends in a polite
 question, such as `ですか。` or `ましたか。`, is synthesized with `？`, so it rises. `そうですか。` ("I see") keeps
 its falling tone. An Audio line is used as written, so end a question there with `？`.
-A kana-only sentence can also have the wrong word boundaries or pitch accent: Chirp read
-`にさんにちやすんだ` as にさん + にちやすんだ. An Audio line with kanji for the verb, such as
-`にさんにち休んだほうがいいですよ。`, fixes most cases. Keep kana for a number with a counter:
-Chirp reads `二三日` as にさんか or にじゅうさんにち. Chirp gives a different take for each request,
-so you can also make several takes and keep the best one.
+A kana-only sentence can also have the wrong word boundaries, pitch accent, or particle sound:
+Chirp read `にさんにちやすんだ` as にさん + にちやすんだ, and the particle は in `きのうはろくじに`
+as ha, so it said きのう + はろくじに. An Audio line with kanji for the word after the fault, such as
+`にさんにち休んだほうがいいですよ。` or `きのうは六時に起きなければいけませんでした。`, fixes most cases.
+Keep kana for a number that Chirp misreads: it reads `二三日` as にさんか or にじゅうさんにち.
+Chirp gives a different take for each request, so you can also make several takes and keep the best one.
+To check a doubtful sound, cut the recording just before it and transcribe the rest with a speech
+recognizer. Without the context, the recognizer writes what it hears, not the expected word.
 Existing files are reused by a hash of the complete synthesis request. Playback
 uses static assets and does not call Google. Keep these assets with the deployment.
 Browsers cache these files for a year as `immutable`. To fix a recording, change the

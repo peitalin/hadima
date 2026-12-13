@@ -142,6 +142,7 @@ I had to get up at six o'clock yesterday.
 **Romaji:** kinou wa rokuji ni okinakereba ikemasen deshita.
 **Category:** 〜なければいけません
 **Notes:** いけませんでした makes “had to”.
+**Audio:** きのうは六時に起きなければいけませんでした。
 
 <!-- card id="genki1-l12-listen-ame-deshouka" kind="listening" audio_language="ja" -->
 あしたは雨が降るでしょうか。
