@@ -693,3 +693,22 @@ change, 17 and 143 cards failed. All seven end-to-end tests passed with a fake
 audio output, and the phone rating test now uses 375 × 548. The production
 build contains no local API address. The live site serves the new bundle, and
 at 375 × 548 a revealed card shows its answer and the four ratings in one row.
+
+## Lesson 12 particle は retake — 2026-12-13
+
+Deployed `a21ac72`. Applied migration `0021` to production D1 and deployed the
+frontend Worker as version `e090b0cd` with 2 new recordings. The API Worker did
+not change.
+
+Chirp read the kana reading きのうはろくじにおきなければいけませんでした with the
+particle は as ha, so both voices said きのう + はろくじに. Whisper wrote the old
+files as 昨日 + 春 or 晴 + 六時. The grammar and listening cards now have the
+Audio line `きのうは六時に起きなければいけませんでした。`. With kanji after は,
+both voices say wa. Cut just before the particle, the old files transcribe as
+ハロ9時 and ハロクジに, and the new takes as は6時に. Of 3 takes for each voice,
+the kept takes are the closest to the pitch of a Neural2 reference.
+
+The signed-in site syncs 2,502 cards with the new Audio line on both cards and
+serves the 2 new recordings with the same bytes as the repo. The production
+build contains no local API address. The change is content only, so the
+end-to-end tests did not run.
