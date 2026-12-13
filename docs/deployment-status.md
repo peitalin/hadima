@@ -712,3 +712,24 @@ The signed-in site syncs 2,502 cards with the new Audio line on both cards and
 serves the 2 new recordings with the same bytes as the repo. The production
 build contains no local API address. The change is content only, so the
 end-to-end tests did not run.
+
+## Silent short-text recordings — 2026-12-14
+
+Deployed `276ad43`. Applied migration `0022` to production D1 and deployed the
+frontend Worker as version `2260f3f8` with 22 new recordings. The API Worker did
+not change.
+
+Chirp sometimes returns about 0.3 s of near silence for a very short text. A
+scan of all 4,260 recordings found 14 silent files that cards use, such as the
+Aoede file of いん。 for 員 and 院, the vowel cards い, う, え and お, and いる.
+19 cards in Genki I, N5 and Baking now have Audio lines with new texts, so
+browsers that cached the silent files get the new recordings. Each kept take
+has sound in both voices. For the vowel cards, the kept takes have the first
+two formants of the vowel. The two ううん cards share ううん、, with a take in two
+parts. The particle cards は, を and へ now give their sounds in Audio lines, and
+the special rules for them left the code. The generator now asks again for a
+take under 0.4 s and lists saved files that are silent.
+
+The signed-in site syncs 2,502 cards with the 19 Audio lines and serves all 38
+of their recordings with sound. The production build contains no local API
+address. Typecheck and all 7 end-to-end tests passed, with a fake audio output.
