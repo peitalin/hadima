@@ -733,3 +733,30 @@ take under 0.4 s and lists saved files that are silent.
 The signed-in site syncs 2,502 cards with the 19 Audio lines and serves all 38
 of their recordings with sound. The production build contains no local API
 address. Typecheck and all 7 end-to-end tests passed, with a fake audio output.
+
+## Genki I Lessons 5 to 7 — 2026-12-14
+
+Deployed `38ffeee`. Applied migration `0023` to production D1 and deployed the
+frontend Worker as version `598ba5b0` with 422 new recordings. The API Worker did
+not change.
+
+Lessons 5, 6 and 7 add 15 decks and 439 cards: two word decks, grammar,
+listening and kanji for each lesson, from the vocabulary, grammar points and
+kanji of the 3rd edition. The example sentences are new. The Genki deck files
+now have lesson-number names, such as `08-1-words-1.md`, so the 40 decks sort
+from Lesson 5 to Lesson 12. Their cards kept their IDs, progress and reviews.
+The content migration tool lifts the import request limits, because the Genki
+folder has 1,177 cards.
+
+A Whisper scan of the 418 new recordings flagged 65, mostly kanji reading lists
+that the recognizer wrote as kanji. Eight takes, such as め and たって, were
+replaced with fresh takes that the recognizer heard correctly. The release also
+carries two fixes from a scan of recordings with は: the 歯 cards, where Chirp
+said the particle wa, get ハ。, and the Baking financier sentence gets 薄力粉 in
+kanji, because Chirp read とはくりきこ as とわ + くりきこ.
+
+The signed-in site syncs 2,941 cards in 40 Genki decks, with the new Audio
+lines. Sixteen sampled new recordings load with the same size as the repo. The
+Today page keeps the earlier progress, such as 27 of 29 learned in Lesson 9
+Grammar. The production build contains no local API address. Typecheck and all
+7 end-to-end tests passed, with a fake audio output.
