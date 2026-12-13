@@ -177,6 +177,8 @@ The app does not check typed answers. Multiple choice checks the choice against 
 Outside a text field, Space plays the prompt. Enter shows the answer, and after the answer it chooses the suggested rating, or Good.
 Feedback presents the reference answer and four recall ratings. A rating above Again after a wrong choice records your correction of the answer key.
 Selecting a recall rating saves the review and advances to the next card.
+You never scroll to answer or rate. If a card is taller than the screen, the answer controls and the ratings stick to its bottom edge, and the card scrolls under them. After the answer shows, the page scrolls the least distance that shows it above the ratings.
+Short choices, such as the option numbers of a practice test, share one row.
 A failed save keeps the answer visible and offers **Retry saving review**.
 A checked choice never advances the schedule on its own.
 

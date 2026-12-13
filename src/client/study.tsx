@@ -3,6 +3,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
   type Dispatch,
   type RefObject,
   type SetStateAction,
@@ -215,7 +216,11 @@ function AnswerArea(props: {
     <div className="answer-area">
       {state.answerMode === "reveal" ? null : choosing &&
         choices.kind === "available" ? (
-        <fieldset className="answer-choices" disabled={props.stale}>
+        <fieldset
+          className={`answer-choices${choices.answers.every(isShortChoice) ? " short" : ""}`}
+          style={{ "--choice-count": choices.answers.length } as CSSProperties}
+          disabled={props.stale}
+        >
           <legend>{t("chooseAnswer")}</legend>
           {choices.answers.map(choiceButton.bind(null, card))}
         </fieldset>
@@ -306,7 +311,14 @@ function observeReviewLayout(content: HTMLDivElement | null) {
   observer.observe(content);
   return observer.disconnect.bind(observer);
 }
+// Short answers, such as the option numbers of a practice test, share one
+// row, so the question keeps the room.
+function isShortChoice(answer: string): boolean {
+  return [...answer].length <= 4;
+}
 function choiceButton(card: Card, answer: string, index: number) {
+  // The key number is the answer itself, so it is not shown twice.
+  const keyIsAnswer = answer === String(index + 1);
   return (
     <button
       type="button"
@@ -315,9 +327,11 @@ function choiceButton(card: Card, answer: string, index: number) {
       data-action="choose-answer"
       data-value={answer}
     >
-      <span className="choice-number" aria-hidden="true">
-        {index + 1}
-      </span>
+      {!keyIsAnswer && (
+        <span className="choice-number" aria-hidden="true">
+          {index + 1}
+        </span>
+      )}
       <span lang={card.answerLanguage}>{answer}</span>
     </button>
   );

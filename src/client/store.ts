@@ -544,6 +544,50 @@ function focusFeedback(): void {
   document
     .querySelector<HTMLElement>("#feedback-heading")
     ?.focus({ preventScroll: true });
+  afterCardResize(scrollToAnswer);
+}
+// The card frame eases to the height of its new content. The page can scroll
+// to that content only when the frame has its full height.
+function afterCardResize(run: () => void): void {
+  const frame = document.querySelector<HTMLElement>(".review-resize");
+  if (!frame || getComputedStyle(frame).transitionDuration === "0s") {
+    requestAnimationFrame(run);
+    return;
+  }
+  const done = new AbortController();
+  const finish = finishCardResize.bind(null, frame, done, run);
+  frame.addEventListener("transitionend", finish, { signal: done.signal });
+  // A frame that keeps its height sends no transitionend.
+  window.setTimeout(finish, 400);
+}
+function finishCardResize(
+  frame: HTMLElement,
+  done: AbortController,
+  run: () => void,
+  event?: Event,
+): void {
+  if (done.signal.aborted || (event && event.target !== frame)) return;
+  done.abort();
+  run();
+}
+// The ratings stick to the bottom edge, so on a short screen the answer can
+// start below them. Scroll the least distance that shows the answer above the
+// ratings, and keep its top in view.
+function scrollToAnswer(): void {
+  const answer = document.querySelector(".feedback");
+  const ratings = document.querySelector(".rating-footer");
+  if (!answer || !ratings) return;
+  const box = answer.getBoundingClientRect();
+  const visibleBottom =
+    window.innerHeight - ratings.getBoundingClientRect().height;
+  const distance = Math.min(box.bottom - visibleBottom, box.top - 16);
+  if (distance <= 0) return;
+  window.scrollBy({
+    top: distance,
+    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth",
+  });
 }
 function applyQueue(queue: StudyResponse): void {
   const first = queue.items[0];

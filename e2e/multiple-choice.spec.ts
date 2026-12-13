@@ -201,16 +201,17 @@ async function correctWrongChoice(
     "none",
   );
   await expect(page.locator(".pose-retry")).toHaveCSS("transform", "none");
-  // On a phone the session hides the app bar, so every rating is in view
-  // without a scroll.
-  await page.setViewportSize({ width: 390, height: 844 });
+  // On a phone the session hides the app bar, and the ratings stick to the
+  // bottom edge. So every rating is in view without a scroll, also in the
+  // small window of a phone browser.
+  await page.setViewportSize({ width: 375, height: 548 });
   await expect(page.locator(".sidebar")).toBeHidden();
   for (const rating of ["again", "hard", "good", "easy"]) {
     const box = await page
       .locator(`[data-action=rating][data-value=${rating}]`)
       .boundingBox();
     if (!box) throw new Error(`Missing ${rating} rating`);
-    expect(box.y + box.height).toBeLessThanOrEqual(844);
+    expect(box.y + box.height).toBeLessThanOrEqual(548);
   }
   await page.screenshot({ path: info.outputPath("hollows-phone-retry.png") });
   await page.setViewportSize({ width: 1280, height: 720 });
