@@ -79,6 +79,7 @@ The vowel sound “i”.
 **Romaji:** i
 **Notes:** as in French “lit”
 **Source:** Chapter 1 · The 5 vowels · line 74.
+**Audio:** イ。
 
 <!-- card id="n5-c01-3dc9d33967aeed95" kind="recognition" prompt_language="ja" answer_language="en" -->
 う
@@ -87,6 +88,7 @@ The vowel sound “u”.
 **Romaji:** u
 **Notes:** between French “ou” and a very light “u”, with little lip rounding
 **Source:** Chapter 1 · The 5 vowels · line 75.
+**Audio:** ウ。
 
 <!-- card id="n5-c01-c1e31b4986458d88" kind="recognition" prompt_language="ja" answer_language="en" -->
 え
@@ -95,6 +97,7 @@ The vowel sound “e”.
 **Romaji:** e
 **Notes:** as in French “été” / “eh”
 **Source:** Chapter 1 · The 5 vowels · line 76.
+**Audio:** え。
 
 <!-- card id="n5-c01-786ba5980d64a60c" kind="recognition" prompt_language="ja" answer_language="en" -->
 お
@@ -103,6 +106,7 @@ The vowel sound “o”.
 **Romaji:** o
 **Notes:** as in French “moto”
 **Source:** Chapter 1 · The 5 vowels · line 77.
+**Audio:** オ。
 
 <!-- card id="n5-c01-24f294858f938e86" kind="recognition" prompt_language="ja" answer_language="en" -->
 おばさん

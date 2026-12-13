@@ -84,7 +84,7 @@ Ill / sick · びょう
 ?
 Institution · いん
 **Category:** Kanji
-**Audio:** いん。
+**Audio:** いん
 **Notes:** On reading: いん.
 **Notes:** Words: 病院 (びょういん) hospital.
 

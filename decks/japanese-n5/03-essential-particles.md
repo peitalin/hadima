@@ -103,6 +103,7 @@ Use は to introduce a known topic: “as for X…”. Use が to identify exact
 topic / contrast
 **Romaji:** wa
 **Source:** Chapter 3 · Essential particles · line 171.
+**Audio:** わ
 
 <!-- card id="n5-c03-6885f95f073b0b23" kind="recognition" prompt_language="ja" answer_language="en" -->
 が
@@ -117,6 +118,7 @@ focused subject / new information
 direct object
 **Romaji:** o
 **Source:** Chapter 3 · Essential particles · line 173.
+**Audio:** オ。
 
 <!-- card id="n5-c03-b55a89ee36aeefd2" kind="recognition" prompt_language="ja" answer_language="en" -->
 に
@@ -131,6 +133,7 @@ destination, exact time, beneficiary, existence
 direction
 **Romaji:** e
 **Source:** Chapter 3 · Essential particles · line 175.
+**Audio:** え。
 
 <!-- card id="n5-c03-be09023ce88e1db5" kind="recognition" prompt_language="ja" answer_language="en" -->
 で
@@ -194,6 +197,7 @@ question / or
 agreement / shared understanding
 **Romaji:** ne
 **Source:** Chapter 3 · Essential particles · line 184.
+**Audio:** ね。
 
 <!-- card id="n5-c03-33762e22da906132" kind="recognition" prompt_language="ja" answer_language="en" -->
 よ

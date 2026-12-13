@@ -98,6 +98,7 @@ Count quickly without thinking
 1
 **Romaji:** ichi
 **Source:** Chapter 13 · 0 to 10 · line 642.
+**Audio:** いち。
 
 <!-- card id="n5-c13-07a2136cc429e173" kind="recognition" prompt_language="ja" answer_language="en" -->
 に

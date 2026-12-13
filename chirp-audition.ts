@@ -26,6 +26,11 @@ const samples = [
 const voices: JapaneseVoice[] = ["Aoede", "Charon"];
 const output = resolve("output/chirp-audition");
 const responseSchema = z.object({ audioContent: z.base64().min(1) });
+// Chirp sometimes returns about 0.3 s of near silence for a very short text,
+// such as one kana. Its MP3s have 32 kbit/s, so 0.4 s is 1,600 bytes. The
+// shortest real recording, one vowel, lasts 0.5 s.
+const minimumAudioBytes = 1_600;
+const synthesisAttempts = 4;
 const errorSchema = z.object({ error: z.object({ message: z.string() }) });
 
 function accessToken(): string {
@@ -39,12 +44,13 @@ function accessToken(): string {
   }
 }
 
-async function cachedAudio(file: string): Promise<boolean> {
+// The size of a saved recording, or 0 when there is none.
+async function audioBytes(file: string): Promise<number> {
   try {
-    return (await readFile(file)).length > 0;
+    return (await readFile(file)).length;
   } catch (error) {
     if (error instanceof Error && "code" in error && error.code === "ENOENT")
-      return false;
+      return 0;
     throw error;
   }
 }
@@ -72,7 +78,7 @@ async function audition(): Promise<void> {
       const digest = createHash("sha256").update(body).digest("hex");
       const filename = `${digest}.mp3`;
       const file = resolve(output, filename);
-      if (!(await cachedAudio(file))) {
+      if ((await audioBytes(file)) === 0) {
         await synthesize(project, token, body, file);
         generated++;
       }
@@ -111,32 +117,40 @@ async function synthesize(
   body: string,
   file: string,
 ): Promise<void> {
-  const response = await fetch(
-    "https://texttospeech.googleapis.com/v1/text:synthesize",
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "x-goog-user-project": project,
-        "Content-Type": "application/json",
+  for (let attempt = 1; attempt <= synthesisAttempts; attempt++) {
+    const response = await fetch(
+      "https://texttospeech.googleapis.com/v1/text:synthesize",
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "x-goog-user-project": project,
+          "Content-Type": "application/json",
+        },
+        body,
+        signal: AbortSignal.timeout(30_000),
       },
-      body,
-      signal: AbortSignal.timeout(30_000),
-    },
-  );
-  const raw: unknown = await response.json();
-  if (!response.ok) {
-    const error = errorSchema.safeParse(raw);
-    throw new Error(
-      error.success
-        ? error.data.error.message
-        : `Google TTS returned ${response.status}`,
     );
+    const raw: unknown = await response.json();
+    if (!response.ok) {
+      const error = errorSchema.safeParse(raw);
+      throw new Error(
+        error.success
+          ? error.data.error.message
+          : `Google TTS returned ${response.status}`,
+      );
+    }
+    const audio = Buffer.from(responseSchema.parse(raw).audioContent, "base64");
+    // A silent take is not saved: browsers keep a file for a year, so a fix
+    // after the deployment needs a new text. Each request gives a new take.
+    if (audio.length >= minimumAudioBytes) {
+      await writeFile(file, audio, { flag: "wx" });
+      return;
+    }
   }
-  const audio = responseSchema.parse(raw);
-  await writeFile(file, Buffer.from(audio.audioContent, "base64"), {
-    flag: "wx",
-  });
+  throw new Error(
+    `Chirp returned silence ${synthesisAttempts} times for ${body}`,
+  );
 }
 
 async function generateCollection(
@@ -173,6 +187,7 @@ async function generateCollection(
   const token = accessToken();
   let generated = 0;
   let cached = 0;
+  const silent: { text: string; voice: JapaneseVoice }[] = [];
   let characters = 0;
   for (const reading of texts) characters += [...reading].length;
   console.log(
@@ -187,12 +202,14 @@ async function generateCollection(
       const body = japaneseAudioRequest(reading, voice);
       const filename = `${createHash("sha256").update(body).digest("hex")}.mp3`;
       const file = resolve(destination, filename);
-      if (await cachedAudio(file)) {
+      const bytes = await audioBytes(file);
+      if (bytes > 0) {
         cached++;
+        if (bytes < minimumAudioBytes) silent.push({ text: reading, voice });
         continue;
       }
       const sample = resolve(output, filename);
-      if (await cachedAudio(sample)) {
+      if ((await audioBytes(sample)) >= minimumAudioBytes) {
         await writeFile(file, await readFile(sample), { flag: "wx" });
         cached++;
         continue;
@@ -211,6 +228,12 @@ async function generateCollection(
   }
   await Promise.all(pending);
   console.log(JSON.stringify({ generated, cached, destination }));
+  if (silent.length > 0) {
+    // A saved file keeps its name. Give each card an Audio line with a new
+    // text, such as one more 。, to get a new file.
+    console.log(JSON.stringify({ silent }));
+    process.exitCode = 1;
+  }
 }
 
 await audition();

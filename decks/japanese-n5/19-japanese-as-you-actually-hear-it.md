@@ -136,6 +136,7 @@ Yeah (casual).
 No (casual).
 **Romaji:** uun.
 **Source:** Chapter 19 · The most common responses · line 1533.
+**Audio:** ううん、
 
 <!-- card id="n5-c19-0eca843079550d51" kind="recognition" prompt_language="ja" answer_language="en" -->
 なるほど。

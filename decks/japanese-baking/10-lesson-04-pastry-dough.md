@@ -89,6 +89,7 @@ Filling
 **Romaji:** gu
 **Category:** Dough vocabulary
 **Notes:** Here, 具 means the filling inside a meat pie. You may also hear フィリング.
+**Audio:** ぐ。
 
 ## Dough actions
 

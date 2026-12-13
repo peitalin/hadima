@@ -25,7 +25,7 @@ To test your reading, turn off “Pronounce cards and Japanese answers automatic
 ?
 Member · いん
 **Category:** Kanji
-**Audio:** いん。
+**Audio:** いん
 **Notes:** On reading: いん.
 **Notes:** Words: 会社員 (かいしゃいん) office worker.
 

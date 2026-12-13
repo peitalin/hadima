@@ -55,19 +55,7 @@ export function japaneseReadingText(
 export function japaneseReading(card: Pick<Card, "front" | "back">): string {
   const audio = card.back.match(/\*\*Audio:\*\*\s*([^\n]+)/)?.[1]?.trim();
   if (audio) return audio;
-  const metadata = card.back.match(/\*\*Reading:\*\*\s*([^\n]+)/)?.[1];
-  let text = japaneseReadingText(card) ?? card.front;
-  if (
-    !metadata &&
-    card.front === "は" &&
-    card.back.startsWith("topic / contrast")
-  )
-    text = "わ";
-  if (!metadata && card.front === "へ" && card.back.startsWith("direction"))
-    text = "え";
-  if (!metadata && card.front === "を" && card.back.startsWith("direct object"))
-    text = "お";
-  text = speechText(promptText(text));
+  const text = speechText(promptText(japaneseReadingText(card) ?? card.front));
   if (!text || /[\p{Script=Han}a-zA-Z]/u.test(text)) {
     throw new Error(`Add an explicit Japanese Reading for: ${card.front}`);
   }

@@ -209,6 +209,7 @@ What are you eating?
 Huh? / Sorry?
 **Romaji:** e?
 **Source:** Chapter 4 · Useful responses · line 296.
+**Audio:** 「え」？
 
 <!-- card id="n5-c04-ccc17d1830170035" kind="recognition" prompt_language="ja" answer_language="en" -->
 もう いちど おねがいします。

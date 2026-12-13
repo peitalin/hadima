@@ -265,6 +265,7 @@ cups / glasses
 **Romaji:** hai
 **Notes:** Examples: いっぱい, さんばい, ろっぱい, はっぱい.
 **Source:** Chapter 15 · Other very useful counters · line 895.
+**Audio:** はい。
 
 <!-- card id="n5-c15-b722e5c76041662b" kind="recognition" prompt_language="ja" answer_language="en" -->
 〜ひき

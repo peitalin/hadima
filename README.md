@@ -479,6 +479,11 @@ Keep kana for a number that Chirp misreads: it reads `二三日` as にさんか
 Chirp gives a different take for each request, so you can also make several takes and keep the best one.
 To check a doubtful sound, cut the recording just before it and transcribe the rest with a speech
 recognizer. Without the context, the recognizer writes what it hears, not the expected word.
+For a very short text, such as one kana, Chirp sometimes returns about 0.3 s of near silence.
+The command does not save a take shorter than 0.4 s and asks again, up to 4 times. It also lists
+saved files that are too short as `silent` and exits with an error. To fix one, give the card an
+Audio line with a new text, such as `いる。` for `いる` or `ウ。` for `う`.
+A particle card gives the sound of the particle in an Audio line: `わ` for は, `オ。` for を, `え。` for へ.
 Existing files are reused by a hash of the complete synthesis request. Playback
 uses static assets and does not call Google. Keep these assets with the deployment.
 Browsers cache these files for a year as `immutable`. To fix a recording, change the

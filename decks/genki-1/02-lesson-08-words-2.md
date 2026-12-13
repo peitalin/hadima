@@ -69,6 +69,7 @@ To need
 **Romaji:** iru
 **Category:** Verbs
 **Notes:** U-verb. Takes が. Short negative: いらない. The ru-verb いる means “to be” or “to stay”.
+**Audio:** いる。
 
 <!-- card id="genki1-l08-osoku-naru" kind="recognition" -->
 遅くなる
@@ -206,6 +207,7 @@ Uh-uh / no
 **Romaji:** uun
 **Category:** Expressions
 **Notes:** Casual いいえ.
+**Audio:** ううん、
 
 <!-- card id="genki1-l08-itsumo" kind="recognition" -->
 いつも

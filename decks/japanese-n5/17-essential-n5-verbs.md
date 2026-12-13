@@ -129,6 +129,7 @@ there is (person/animal)
 **Romaji:** iru
 **Notes:** Polite form: います. Full readings: iru / imasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1310.
+**Audio:** いる。
 
 <!-- card id="n5-c17-3995b807b40340f8" kind="recognition" prompt_language="ja" answer_language="en" -->
 いく
@@ -697,6 +698,7 @@ need
 **Romaji:** iru
 **Notes:** Polite form: いります. Full readings: iru / irimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1381.
+**Audio:** いる。
 
 <!-- card id="n5-c17-df931a5127b6e65f" kind="recognition" prompt_language="ja" answer_language="en" -->
 かかる
