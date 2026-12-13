@@ -672,3 +672,24 @@ The signed-in site syncs 2,502 cards with the new Audio lines and serves the
 no local API address. End-to-end tests could not fully pass on this Mac:
 headless playback stalls at the audio output, and with a fake output the same
 2 tests fail on the clean `HEAD` and with the change.
+
+## Phone study layout — 2026-12-13
+
+Deployed `1394b1f`. Deployed the frontend Worker as version `2eed6de5`. The
+database and the API Worker did not change.
+
+On a phone browser, long cards pushed the ratings below the screen. On a
+375 × 548 screen, such as an iPhone SE browser, this was true for every card,
+and Choice mode also pushed its last choice below the screen. The answer
+controls and the ratings now stick to the bottom edge, and the card scrolls
+under them. After the answer shows, the page scrolls the least distance that
+shows it above the ratings. On phones, the four ratings share one row, except
+below 360px. Short choices, such as practice test numbers, share one row.
+
+A sweep of the 2 longest cards of each deck (143 cards), in the three answer
+modes at 390 × 664 and 375 × 548, found no card that needs a scroll to answer
+or rate, and the answer showed above the ratings on every card. Before the
+change, 17 and 143 cards failed. All seven end-to-end tests passed with a fake
+audio output, and the phone rating test now uses 375 × 548. The production
+build contains no local API address. The live site serves the new bundle, and
+at 375 × 548 a revealed card shows its answer and the four ratings in one row.
