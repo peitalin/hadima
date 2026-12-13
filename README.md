@@ -282,6 +282,7 @@ npm run content-migration -- --database output/deploy/backup.sqlite --decks deck
 
 The script imports the folder into collection 1 of the copy and writes the same changes as SQL.
 Like an import, it also stores the new file and line of a card that moved, for example after a file rename or new cards above it.
+It does not apply the request limits of an import, such as 1,000 cards, because it sends no request. The Genki I folder has more than 1,000 cards.
 Each statement changes only the collections that hold the root deck, so the copies of learners get the same content.
 A new card gets new progress. Reviews and the progress of other cards do not change.
 
@@ -484,6 +485,10 @@ The command does not save a take shorter than 0.4 s and asks again, up to 4 time
 saved files that are too short as `silent` and exits with an error. To fix one, give the card an
 Audio line with a new text, such as `いる。` for `いる` or `ウ。` for `う`.
 A particle card gives the sound of the particle in an Audio line: `わ` for は, `オ。` for を, `え。` for へ.
+The other way round, Chirp reads a lone `は` as the particle wa and `歯。` as し, so the 歯 cards use `ハ。`.
+It also read `アーモンドプードルとはくりきこ` with とは as a particle. The Audio line writes 薄力粉 in kanji.
+A speech recognizer also makes its own mistakes, mostly on one or two morae: it wrote はたち as 20歳 and はやい as はいはい.
+Before you replace a recording, compare it with new takes that the recognizer hears correctly.
 Existing files are reused by a hash of the complete synthesis request. Playback
 uses static assets and does not call Google. Keep these assets with the deployment.
 Browsers cache these files for a year as `immutable`. To fix a recording, change the

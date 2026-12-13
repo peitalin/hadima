@@ -1,0 +1,324 @@
+---
+deck_id: genki-1-l07-grammar
+title: "Genki I · Lesson 7 · Grammar"
+parent_deck_id: genki-1
+prompt_language: ja
+answer_language: en
+tags: [japanese, genki, lesson-07]
+---
+
+# Lesson 7: Family Picture · Grammar
+
+## Grammar points
+
+**〜ている: an action in progress.** Use the て-form + いる with a verb of action, such as 食べる, 読む, or 勉強する. It describes an action now: 本を読んでいます.
+〜ている can also describe a job or a habit: 毎日テニスをしています.
+いる changes like a ru-verb: 〜ています, 〜ていません, 〜ていました, 〜ていませんでした.
+
+**〜ている: the result of a change.** Some verbs describe a change, such as 結婚する, 住む, 知る, 太る, やせる, 着る, 行く, 来る, and 帰る.
+With these verbs, 〜ている describes the state after the change. 結婚しています means “is married”, not “is getting married”.
+行っています means “has gone there and is there now”.
+“I know” is 知っています. “I don't know” is 知りません, not 知っていません.
+
+**`person は + body part が + adjective`** describes how a person looks: 父は目が小さいです. 背が高い, 背が低い, and 頭がいい use the same pattern.
+
+**て-forms of adjectives and nouns.** For an い-adjective, replace い with くて (安い → 安くて). いい becomes よくて.
+For a な-adjective or a noun, add で (親切で, 学生で). The て-form joins two descriptions. The last part gives the tense of the sentence.
+
+**`verb stem + に行く／来る／帰る`** gives the purpose of a movement. The stem is the ます-form without ます (買います → 買い). Mark the place with に or へ.
+
+**Counting people.** Add 人 (にん) to a number: 三人 (さんにん), 五人 (ごにん). 一人 (ひとり), 二人 (ふたり), and 四人 (よにん) are irregular.
+Ask with 何人 (なんにん). Use person + が + number + います: 学生が三人います.
+
+## 〜ている: action in progress
+
+<!-- card id="genki1-l07-g-terebi-mite" kind="recognition" -->
+今、弟はテレビを見ています。
+?
+My younger brother is watching TV now.
+**Reading:** いま、おとうとはテレビをみています。
+**Romaji:** ima, otouto wa terebi o mite imasu.
+**Category:** 〜ている: action in progress
+**Notes:** て-form + います describes an action now.
+
+<!-- card id="genki1-l07-g-ginkou-hataraite" kind="recognition" -->
+母は銀行で働いています。
+?
+My mother works at a bank.
+**Reading:** はははぎんこうではたらいています。
+**Romaji:** haha wa ginkou de hataraite imasu.
+**Category:** 〜ている: action in progress
+**Notes:** 〜ている also describes a job or a habit.
+**Audio:** 母は銀行で働いています。
+
+<!-- card id="genki1-l07-g-shokudou-tabete" kind="recognition" -->
+メアリーさんは食堂で何を食べていますか。
+?
+What is Mary eating in the cafeteria?
+**Reading:** メアリーさんはしょくどうでなにをたべていますか。
+**Romaji:** meariisan wa shokudou de nani o tabete imasu ka.
+**Category:** 〜ている: action in progress
+
+<!-- card id="genki1-l07-d-yonde" kind="production" prompt_language="ja" answer_language="ja" -->
+Make the ている form: 本を読みます。
+?
+本を読んでいます。
+**Reading:** ほんをよみます。
+**Romaji:** hon o yomimasu.
+**Category:** 〜ている: action in progress
+**Notes:** Answer: ほんをよんでいます。 · hon o yonde imasu.
+**Notes:** て-form + います.
+
+<!-- card id="genki1-l07-d-benkyou-shite-imasen" kind="production" prompt_language="ja" answer_language="ja" -->
+Negative: 弟は勉強しています。
+?
+弟は勉強していません。
+**Reading:** おとうとはべんきょうしています。
+**Romaji:** otouto wa benkyou shite imasu.
+**Category:** 〜ている: action in progress
+**Notes:** Answer: おとうとはべんきょうしていません。 · otouto wa benkyou shite imasen.
+**Notes:** The negative is 〜ていません.
+
+<!-- card id="genki1-l07-d-yonde-imashita" kind="production" prompt_language="ja" answer_language="ja" -->
+Past: 父は新聞を読んでいます。
+?
+父は新聞を読んでいました。
+**Reading:** ちちはしんぶんをよんでいます。
+**Romaji:** chichi wa shinbun o yonde imasu.
+**Category:** 〜ている: action in progress
+**Notes:** Answer: ちちはしんぶんをよんでいました。 · chichi wa shinbun o yonde imashita.
+**Notes:** The past is 〜ていました.
+
+## 〜ている: result of a change
+
+<!-- card id="genki1-l07-g-kekkon" kind="recognition" -->
+お兄さんは結婚していますか。
+?
+Is your older brother married?
+**Reading:** おにいさんはけっこんしていますか。
+**Romaji:** oniisan wa kekkon shite imasu ka.
+**Category:** 〜ている: result of a change
+**Notes:** 結婚しています means “is married”, not “is getting married”.
+
+<!-- card id="genki1-l07-g-oosaka-sunde" kind="recognition" -->
+おばあさんは一人で大阪に住んでいます。
+?
+My grandmother lives alone in Osaka.
+**Reading:** おばあさんはひとりでおおさかにすんでいます。
+**Romaji:** obaasan wa hitori de oosaka ni sunde imasu.
+**Category:** 〜ている: result of a change
+**Notes:** 住む takes に: 大阪に住んでいます.
+
+<!-- card id="genki1-l07-g-namae-shirimasen" kind="recognition" -->
+その人の名前は知りません。
+?
+I don't know that person's name.
+**Reading:** そのひとのなまえはしりません。
+**Romaji:** sono hito no namae wa shirimasen.
+**Category:** 〜ている: result of a change
+**Notes:** The negative of 知っています is 知りません.
+
+<!-- card id="genki1-l07-g-igirisu-kaette" kind="recognition" -->
+ロバートさんは今イギリスに帰っています。
+?
+Robert has gone back to Britain and is there now.
+**Reading:** ロバートさんはいまイギリスにかえっています。
+**Romaji:** robaatosan wa ima igirisu ni kaette imasu.
+**Category:** 〜ている: result of a change
+**Notes:** With 行く, 来る, and 帰る, 〜ている means that the person went and is there now.
+
+<!-- card id="genki1-l07-g-futotte-yasete" kind="recognition" -->
+私の猫は太っていますが、犬はやせています。
+?
+My cat is overweight, but my dog is thin.
+**Reading:** わたしのねこはふとっていますが、いぬはやせています。
+**Romaji:** watashi no neko wa futotte imasu ga, inu wa yasete imasu.
+**Category:** 〜ている: result of a change
+**Notes:** 〜が joins two sentences with “but”.
+**Audio:** 私の猫は太っていますが、犬はやせています。
+
+<!-- card id="genki1-l07-g-jiinzu-haite" kind="recognition" -->
+たけしさんはジーンズをはいて、ぼうしをかぶっています。
+?
+Takeshi is wearing jeans and a hat.
+**Romaji:** takeshisan wa jiinzu o haite, boushi o kabutte imasu.
+**Category:** 〜ている: result of a change
+**Notes:** Use はく for items below the waist and かぶる for a hat.
+
+<!-- card id="genki1-l07-d-kekkon-shite" kind="production" prompt_language="ja" answer_language="ja" -->
+Describe the state now: 姉は結婚しました。
+?
+姉は結婚しています。
+**Reading:** あねはけっこんしました。
+**Romaji:** ane wa kekkon shimashita.
+**Category:** 〜ている: result of a change
+**Notes:** Answer: あねはけっこんしています。 · ane wa kekkon shite imasu.
+**Notes:** 〜ている describes the state after a change.
+
+<!-- card id="genki1-l07-d-shirimasen" kind="production" prompt_language="ja" answer_language="ja" -->
+Answer with いいえ: たけしさんのお姉さんを知っていますか。
+?
+いいえ、知りません。
+**Reading:** たけしさんのおねえさんをしっていますか。
+**Romaji:** takeshisan no oneesan o shitte imasu ka.
+**Category:** 〜ている: result of a change
+**Notes:** Answer: いいえ、しりません。 · iie, shirimasen.
+**Notes:** Do not say 知っていません.
+
+## Describing people
+
+<!-- card id="genki1-l07-g-me-ookii" kind="recognition" -->
+妹は目が大きいです。
+?
+My younger sister has big eyes.
+**Reading:** いもうとはめがおおきいです。
+**Romaji:** imouto wa me ga ookii desu.
+**Category:** Describing people
+**Notes:** Person は + body part が + adjective.
+**Audio:** 妹は目が大きいです。
+
+<!-- card id="genki1-l07-g-kami-mijikai" kind="recognition" -->
+ゆいさんは髪が短いです。
+?
+Yui has short hair.
+**Reading:** ゆいさんはかみがみじかいです。
+**Romaji:** yuisan wa kami ga mijikai desu.
+**Category:** Describing people
+**Audio:** ゆいさんは髪が短いです。
+
+<!-- card id="genki1-l07-d-kuchi-chiisai" kind="production" prompt_language="ja" answer_language="ja" -->
+Describe the person with は and が: 京子さんの口は小さいです。
+?
+京子さんは口が小さいです。
+**Reading:** きょうこさんのくちはちいさいです。
+**Romaji:** kyoukosan no kuchi wa chiisai desu.
+**Category:** Describing people
+**Notes:** Answer: きょうこさんはくちがちいさいです。 · kyoukosan wa kuchi ga chiisai desu.
+**Notes:** Person は + body part が + adjective.
+
+## Adjective and noun て-forms
+
+<!-- card id="genki1-l07-g-kuruma-chiisakute" kind="recognition" -->
+この車は小さくて、便利です。
+?
+This car is small and convenient.
+**Reading:** このくるまはちいさくて、べんりです。
+**Romaji:** kono kuruma wa chiisakute, benri desu.
+**Category:** Adjective and noun て-forms
+**Notes:** An い-adjective: replace い with くて.
+
+<!-- card id="genki1-l07-g-tesuto-nagakute" kind="recognition" -->
+きのうのテストは長くて、難しかったです。
+?
+Yesterday's test was long and difficult.
+**Reading:** きのうのテストはながくて、むずかしかったです。
+**Romaji:** kinou no tesuto wa nagakute, muzukashikatta desu.
+**Category:** Adjective and noun て-forms
+**Notes:** The last adjective gives the tense of the sentence.
+
+<!-- card id="genki1-l07-g-daigakusei-de" kind="recognition" -->
+弟は大学生で、東京に住んでいます。
+?
+My younger brother is a college student and lives in Tokyo.
+**Reading:** おとうとはだいがくせいで、とうきょうにすんでいます。
+**Romaji:** otouto wa daigakusei de, toukyou ni sunde imasu.
+**Category:** Adjective and noun て-forms
+**Notes:** Noun + です becomes noun + で.
+
+<!-- card id="genki1-l07-d-atama-yokute" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with the て-form: 兄は頭がいいです。やさしいです。
+?
+兄は頭がよくて、やさしいです。
+**Reading:** あにはあたまがいいです。やさしいです。
+**Romaji:** ani wa atama ga ii desu. yasashii desu.
+**Category:** Adjective and noun て-forms
+**Notes:** Answer: あにはあたまがよくて、やさしいです。 · ani wa atama ga yokute, yasashii desu.
+**Notes:** いい becomes よくて.
+
+<!-- card id="genki1-l07-d-shinsetsu-de" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with the て-form: 山下先生は親切です。おもしろいです。
+?
+山下先生は親切で、おもしろいです。
+**Reading:** やましたせんせいはしんせつです。おもしろいです。
+**Romaji:** yamashita sensei wa shinsetsu desu. omoshiroi desu.
+**Category:** Adjective and noun て-forms
+**Notes:** Answer: やましたせんせいはしんせつで、おもしろいです。 · yamashita sensei wa shinsetsu de, omoshiroi desu.
+**Notes:** A な-adjective takes で.
+
+<!-- card id="genki1-l07-d-kankokujin-de" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with the て-form: ソラさんは韓国人です。三年生です。
+?
+ソラさんは韓国人で、三年生です。
+**Reading:** ソラさんはかんこくじんです。さんねんせいです。
+**Romaji:** sorasan wa kankokujin desu. sannensei desu.
+**Category:** Adjective and noun て-forms
+**Notes:** Answer: ソラさんはかんこくじんで、さんねんせいです。 · sorasan wa kankokujin de, sannensei desu.
+**Notes:** Noun + です becomes noun + で.
+
+## Verb stem + に行く
+
+<!-- card id="genki1-l07-g-shashin-tori" kind="recognition" -->
+週末、京都に写真を撮りに行きました。
+?
+I went to Kyoto on the weekend to take pictures.
+**Reading:** しゅうまつ、きょうとにしゃしんをとりにいきました。
+**Romaji:** shuumatsu, kyouto ni shashin o tori ni ikimashita.
+**Category:** Verb stem + に行く
+**Notes:** 撮ります → 撮り + に行きます.
+
+<!-- card id="genki1-l07-g-hon-kaeshi" kind="recognition" -->
+姉は図書館に本を返しに行きました。
+?
+My older sister went to the library to return a book.
+**Reading:** あねはとしょかんにほんをかえしにいきました。
+**Romaji:** ane wa toshokan ni hon o kaeshi ni ikimashita.
+**Category:** Verb stem + に行く
+
+<!-- card id="genki1-l07-g-hirugohan-tabe" kind="recognition" -->
+父はうちに昼ご飯を食べに帰りました。
+?
+My father went home to eat lunch.
+**Reading:** ちちはうちにひるごはんをたべにかえりました。
+**Romaji:** chichi wa uchi ni hirugohan o tabe ni kaerimashita.
+**Category:** Verb stem + に行く
+**Notes:** The stem also goes with 来る and 帰る.
+
+<!-- card id="genki1-l07-d-benkyou-shi-ni" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with に行きます: 友だちのうちに行きます。勉強します。
+?
+友だちのうちに勉強しに行きます。
+**Reading:** ともだちのうちにいきます。べんきょうします。
+**Romaji:** tomodachi no uchi ni ikimasu. benkyou shimasu.
+**Category:** Verb stem + に行く
+**Notes:** Answer: ともだちのうちにべんきょうしにいきます。 · tomodachi no uchi ni benkyou shi ni ikimasu.
+**Notes:** します → し + に行きます.
+
+## Counting people
+
+<!-- card id="genki1-l07-g-ryuugakusei-yonin" kind="recognition" -->
+このサークルには留学生が四人います。
+?
+There are four international students in this club.
+**Reading:** このサークルにはりゅうがくせいがよにんいます。
+**Romaji:** kono saakuru ni wa ryuugakusei ga yonin imasu.
+**Category:** Counting people
+**Notes:** Person + が + number + います. The place often takes には.
+
+<!-- card id="genki1-l07-g-ane-futari" kind="recognition" -->
+姉が二人と、弟が一人います。
+?
+I have two older sisters and one younger brother.
+**Reading:** あねがふたりと、おとうとがひとりいます。
+**Romaji:** ane ga futari to, otouto ga hitori imasu.
+**Category:** Counting people
+**Notes:** 一人 and 二人 are irregular.
+
+<!-- card id="genki1-l07-d-yonin" kind="production" prompt_language="ja" answer_language="ja" -->
+Answer with 4: 兄弟は何人いますか。
+?
+四人います。
+**Reading:** きょうだいはなんにんいますか。
+**Romaji:** kyoudai wa nannin imasu ka.
+**Category:** Counting people
+**Notes:** Answer: よにんいます。 · yonin imasu.
+**Notes:** Four people is よにん, not よんにん.

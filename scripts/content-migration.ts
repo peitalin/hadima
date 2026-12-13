@@ -77,7 +77,10 @@ const files = readdirSync(folder)
     path: join(prefix, name),
     content: readFileSync(join(folder, name), "utf8"),
   }));
-const result = await prepareImport({ files, media: [] }, collection);
+const result = await prepareImport({ files, media: [] }, collection, {
+  cards: Infinity,
+  bytes: Infinity,
+});
 if (!result.ok) throw new Error(result.error.join("\n"));
 const { preview } = result.value;
 if (!preview.decks.some((deck) => deck.id === root))

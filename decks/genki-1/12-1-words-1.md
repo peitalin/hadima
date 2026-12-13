@@ -42,6 +42,7 @@ Tooth
 **Reading:** は
 **Romaji:** ha
 **Category:** Body and health
+**Audio:** ハ。
 
 <!-- card id="genki1-l12-infuruenza" kind="recognition" -->
 インフルエンザ

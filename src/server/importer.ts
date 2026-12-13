@@ -350,15 +350,21 @@ function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Invalid import";
 }
 
+// One API request imports at most 1,000 cards and 1 MB of Markdown. A content
+// migration runs on a developer machine and writes SQL, so it lifts the limits.
+export type ImportLimits = { cards: number; bytes: number };
+const requestLimits: ImportLimits = { cards: 1000, bytes: 1_000_000 };
+
 export async function prepareImport(
   input: ImportInput,
   collection: Collection,
+  limits: ImportLimits = requestLimits,
 ): Promise<Result<PreparedImport, string[]>> {
   try {
     let sourceSize = 0;
     for (const file of input.files)
       sourceSize += new TextEncoder().encode(file.content).length;
-    if (sourceSize > 1_000_000)
+    if (sourceSize > limits.bytes)
       throw new Error("Import at most 1 MB of Markdown at a time");
     const uploaded = new Map<string, PreparedMedia>();
     for (const file of input.media) {
@@ -387,7 +393,7 @@ export async function prepareImport(
       decks.push(parsed.deck);
       cards.push(...parsed.cards);
     }
-    if (cards.length > 1000)
+    if (cards.length > limits.cards)
       throw new Error("Import at most 1000 cards at a time");
     const submittedDecks = new Set<string>();
     for (const deck of decks) submittedDecks.add(deck.id);

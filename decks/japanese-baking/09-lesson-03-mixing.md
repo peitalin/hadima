@@ -320,6 +320,7 @@ Next, add the almond flour and cake flour, then fold gently with a spatula.
 **Romaji:** tsugi ni, āmondo pūdoru to hakurikiko o kuwaete, gomubera de sakkuri mazete kudasai.
 **Category:** Mixing classroom practice
 **Notes:** 次に means next. と joins the two ingredients. 加えて is the て-form of 加える（to add）.
+**Audio:** 次に、アーモンドプードルと薄力粉を加えて、ゴムベラでさっくり混ぜてください。
 
 <!-- card id="baking-lesson3-instructor-simulation" kind="recognition" -->
 生地がなめらかになるまで、ゴムベラで混ぜてください。

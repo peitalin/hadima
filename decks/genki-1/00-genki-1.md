@@ -6,9 +6,9 @@ answer_language: en
 tags: [japanese, genki]
 ---
 
-# Genki I · Lessons 8 to 12
+# Genki I · Lessons 5 to 12
 
-These lessons follow the vocabulary lists and the grammar points of Genki I (3rd edition), Lessons 8 to 12.
+These lessons follow the vocabulary lists and the grammar points of Genki I (3rd edition), Lessons 5 to 12.
 Each textbook lesson has five decks: two word decks, a grammar deck, a listening deck and a kanji deck.
 The example sentences are new. They use only the words and the grammar of that lesson and the lessons before it.
 
@@ -19,6 +19,21 @@ Listening cards play a sentence and ask for its meaning. Kanji cards come from t
 
 | Deck | Cards |
 | --- | ---: |
+| Lesson 5 · Words 1: nouns | 16 |
+| Lesson 5 · Words 2: adjectives, verbs, and expressions | 36 |
+| Lesson 5 · Grammar | 30 |
+| Lesson 5 · Listening | 18 |
+| Lesson 5 · Kanji | 42 |
+| Lesson 6 · Words 1: nouns | 17 |
+| Lesson 6 · Words 2: verbs and expressions | 30 |
+| Lesson 6 · Grammar | 30 |
+| Lesson 6 · Listening | 15 |
+| Lesson 6 · Kanji | 55 |
+| Lesson 7 · Words 1: nouns | 24 |
+| Lesson 7 · Words 2: adjectives, verbs, and expressions | 28 |
+| Lesson 7 · Grammar | 30 |
+| Lesson 7 · Listening | 18 |
+| Lesson 7 · Kanji | 50 |
 | Lesson 8 · Words 1: nouns | 26 |
 | Lesson 8 · Words 2: verbs and expressions | 30 |
 | Lesson 8 · Grammar | 29 |
@@ -44,4 +59,4 @@ Listening cards play a sentence and ask for its meaning. Kanji cards come from t
 | Lesson 12 · Grammar | 27 |
 | Lesson 12 · Listening | 18 |
 | Lesson 12 · Kanji | 49 |
-| Total | 738 |
+| Total | 1177 |

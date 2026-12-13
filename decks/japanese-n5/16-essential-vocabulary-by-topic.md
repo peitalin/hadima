@@ -1970,6 +1970,7 @@ mouth
 tooth
 **Romaji:** ha
 **Source:** Chapter 16 · Body & basic health · line 1184.
+**Audio:** ハ。
 
 <!-- card id="n5-c16-10ad786d65bcd8db" kind="recognition" prompt_language="ja" answer_language="en" -->
 はな

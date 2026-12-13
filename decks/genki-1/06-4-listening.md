@@ -1,0 +1,147 @@
+---
+deck_id: genki-1-l06-listening
+title: "Genki I · Lesson 6 · Listening"
+parent_deck_id: genki-1
+prompt_language: ja
+answer_language: en
+tags: [japanese, genki, lesson-06]
+---
+
+# Lesson 6 · Listening
+
+Listen to each sentence, then choose or say its English meaning. Play it again as often as you need.
+The sentence, its furigana and its romaji show after you answer.
+The sentences come from the Lesson 6 grammar deck, so they use only the words and the grammar of this lesson and the lessons before it.
+
+<!-- card id="genki1-l06-listen-chotto-matte" kind="listening" audio_language="ja" -->
+ちょっと待ってください。
+?
+Please wait a moment.
+**Reading:** ちょっとまってください。
+**Romaji:** chotto matte kudasai.
+**Category:** 〜てください
+**Notes:** て-form + ください makes a polite request.
+
+<!-- card id="genki1-l06-listen-namae-kaite" kind="listening" audio_language="ja" -->
+ここに名前を書いてください。
+?
+Please write your name here.
+**Reading:** ここになまえをかいてください。
+**Romaji:** koko ni namae o kaite kudasai.
+**Category:** 〜てください
+
+<!-- card id="genki1-l06-listen-yukkuri-yasunde" kind="listening" audio_language="ja" -->
+ゆっくり休んでください。
+?
+Please get a good rest.
+**Reading:** ゆっくりやすんでください。
+**Romaji:** yukkuri yasunde kudasai.
+**Category:** 〜てください
+**Notes:** Here ゆっくり means “without hurry”.
+
+<!-- card id="genki1-l06-listen-shawaa-nemasu" kind="listening" audio_language="ja" -->
+夜、シャワーを浴びて、寝ます。
+?
+At night, I take a shower and go to bed.
+**Reading:** よる、シャワーをあびて、ねます。
+**Romaji:** yoru, shawaa o abite, nemasu.
+**Category:** Describing two activities
+**Notes:** The て-form joins two actions in order.
+
+<!-- card id="genki1-l06-listen-densha-orite" kind="listening" audio_language="ja" -->
+電車を降りて、喫茶店に行きました。
+?
+I got off the train and went to a cafe.
+**Reading:** でんしゃをおりて、きっさてんにいきました。
+**Romaji:** densha o orite, kissaten ni ikimashita.
+**Category:** Describing two activities
+**Notes:** The last verb gives the tense of the whole sentence.
+
+<!-- card id="genki1-l06-listen-jitensha-notte" kind="listening" audio_language="ja" -->
+自転車に乗って、公園に行きます。
+?
+I go to the park by bicycle.
+**Reading:** じてんしゃにのって、こうえんにいきます。
+**Romaji:** jitensha ni notte, kouen ni ikimasu.
+**Category:** Describing two activities
+**Notes:** Here the て-form tells how you go.
+
+<!-- card id="genki1-l06-listen-yasunde-ii" kind="listening" audio_language="ja" -->
+あしたクラスを休んでもいいですか。
+?
+May I be absent from class tomorrow?
+**Reading:** あしたクラスをやすんでもいいですか。
+**Romaji:** ashita kurasu o yasunde mo ii desu ka.
+**Category:** 〜てもいいです
+**Notes:** て-form + もいいですか asks for permission.
+
+<!-- card id="genki1-l06-listen-jisho-tsukatte" kind="listening" audio_language="ja" -->
+テストの時、辞書を使ってもいいです。
+?
+You may use a dictionary during the test.
+**Reading:** テストのとき、じしょをつかってもいいです。
+**Romaji:** tesuto no toki, jisho o tsukatte mo ii desu.
+**Category:** 〜てもいいです
+**Notes:** て-form + もいいです gives permission.
+
+<!-- card id="genki1-l06-listen-heya-haitte" kind="listening" audio_language="ja" -->
+この部屋に入ってはいけません。
+?
+You must not enter this room.
+**Reading:** このへやにはいってはいけません。
+**Romaji:** kono heya ni haitte wa ikemasen.
+**Category:** 〜てはいけません
+**Notes:** て-form + はいけません says that a thing is not allowed.
+**Audio:** この部屋に入ってはいけません。
+
+<!-- card id="genki1-l06-listen-umi-oyoide" kind="listening" audio_language="ja" -->
+夜、海で泳いではいけません。
+?
+You must not swim in the sea at night.
+**Reading:** よる、うみでおよいではいけません。
+**Romaji:** yoru, umi de oyoide wa ikemasen.
+**Category:** 〜てはいけません
+**Audio:** 夜、海で泳いではいけません。
+
+<!-- card id="genki1-l06-listen-isoide-kara" kind="listening" audio_language="ja" -->
+急いでください。電車が来ますから。
+?
+Please hurry, because the train is coming.
+**Reading:** いそいでください。でんしゃがきますから。
+**Romaji:** isoide kudasai. densha ga kimasu kara.
+**Category:** 〜から
+**Notes:** The sentence that ends in から gives the reason.
+
+<!-- card id="genki1-l06-listen-asobimasen-kara" kind="listening" audio_language="ja" -->
+今日は遊びません。宿題がたくさんありますから。
+?
+I won't hang out today, because I have a lot of homework.
+**Reading:** きょうはあそびません。しゅくだいがたくさんありますから。
+**Romaji:** kyou wa asobimasen. shukudai ga takusan arimasu kara.
+**Category:** 〜から
+**Audio:** 今日は遊びません。宿題がたくさんありますから。
+
+<!-- card id="genki1-l06-listen-tetsudaimashouka" kind="listening" audio_language="ja" -->
+手伝いましょうか。
+?
+Shall I help you?
+**Reading:** てつだいましょうか。
+**Romaji:** tetsudaimashou ka.
+**Category:** 〜ましょうか (offering help)
+**Notes:** 〜ましょうか offers help: “Shall I ...?”.
+
+<!-- card id="genki1-l06-listen-oshiemashouka" kind="listening" audio_language="ja" -->
+日本語を教えましょうか。
+?
+Shall I teach you Japanese?
+**Reading:** にほんごをおしえましょうか。
+**Romaji:** nihongo o oshiemashou ka.
+**Category:** 〜ましょうか (offering help)
+
+<!-- card id="genki1-l06-listen-eakon-keshimashouka" kind="listening" audio_language="ja" -->
+エアコンを消しましょうか。
+?
+Shall I turn off the air conditioner?
+**Reading:** エアコンをけしましょうか。
+**Romaji:** eakon o keshimashou ka.
+**Category:** 〜ましょうか (offering help)
