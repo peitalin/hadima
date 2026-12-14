@@ -1,0 +1,163 @@
+---
+deck_id: genki-1-l06-expressions
+title: "Genki I · Lesson 6 · Useful expressions: directions"
+parent_deck_id: genki-1
+prompt_language: ja
+answer_language: en
+tags: [japanese, genki, lesson-06]
+---
+
+# Lesson 6: A Day in Robert's Life · Useful expressions: directions
+
+Words and sentences to ask the way and to give directions, from the Useful Expressions page of Lesson 6.
+Read each card, say it aloud, and recall the English meaning.
+
+## Asking the way
+
+<!-- card id="genki1-l06-ex-michi-o-kiku" kind="recognition" -->
+道を聞く
+?
+To ask the way
+**Reading:** みちをきく
+**Romaji:** michi o kiku
+**Category:** Asking the way
+
+<!-- card id="genki1-l06-ex-michi-o-oshieru" kind="recognition" -->
+道を教える
+?
+To tell someone the way
+**Reading:** みちをおしえる
+**Romaji:** michi o oshieru
+**Category:** Asking the way
+
+<!-- card id="genki1-l06-ex-yuubinkyoku-wa-doko" kind="recognition" -->
+すみません。郵便局はどこですか。
+?
+Excuse me, where is a post office?
+**Reading:** すみません。ゆうびんきょくはどこですか。
+**Romaji:** sumimasen. yuubinkyoku wa doko desu ka.
+**Category:** Asking the way
+
+<!-- card id="genki1-l06-ex-doumo-arigatou-gozaimasu" kind="recognition" -->
+どうもありがとうございます。
+?
+Thank you very much.
+**Romaji:** doumo arigatou gozaimasu.
+**Category:** Asking the way
+
+## Giving directions
+
+<!-- card id="genki1-l06-ex-massugu-iku" kind="recognition" -->
+まっすぐ行く
+?
+To go straight
+**Reading:** まっすぐいく
+**Romaji:** massugu iku
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-hidari-ni-magaru" kind="recognition" -->
+左に曲がる
+?
+To turn left
+**Reading:** ひだりにまがる
+**Romaji:** hidari ni magaru
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-migi-ni-magaru" kind="recognition" -->
+右に曲がる
+?
+To turn right
+**Reading:** みぎにまがる
+**Romaji:** migi ni magaru
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-michi-o-wataru" kind="recognition" -->
+道を渡る
+?
+To cross the street
+**Reading:** みちをわたる
+**Romaji:** michi o wataru
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-futatsume-no-kado" kind="recognition" -->
+二つ目の角を左に曲がる
+?
+To turn left at the second corner
+**Reading:** ふたつめのかどをひだりにまがる
+**Romaji:** futatsume no kado o hidari ni magaru
+**Category:** Giving directions
+**Notes:** 〜つ目 makes an order number: 一つ目 (first), 二つ目 (second), 三つ目 (third).
+
+<!-- card id="genki1-l06-ex-hitotsume-no-shingou" kind="recognition" -->
+一つ目の信号を右に曲がる
+?
+To turn right at the first traffic light
+**Reading:** ひとつめのしんごうをみぎにまがる
+**Romaji:** hitotsume no shingou o migi ni magaru
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-michi-no-hidarigawa" kind="recognition" -->
+道の左側
+?
+The left side of the street
+**Reading:** みちのひだりがわ
+**Romaji:** michi no hidarigawa
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-michi-no-migigawa" kind="recognition" -->
+道の右側
+?
+The right side of the street
+**Reading:** みちのみぎがわ
+**Romaji:** michi no migigawa
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-mittsume-no-kado-o-migi" kind="recognition" -->
+まっすぐ行って、三つ目の角を右に曲がってください。
+?
+Go straight and turn right at the third corner.
+**Reading:** まっすぐいって、みっつめのかどをみぎにまがってください。
+**Romaji:** massugu itte, mittsume no kado o migi ni magatte kudasai.
+**Category:** Giving directions
+
+<!-- card id="genki1-l06-ex-migigawa-ni-arimasu" kind="recognition" -->
+郵便局は右側にありますよ。
+?
+The post office is on the right.
+**Reading:** ゆうびんきょくはみぎがわにありますよ。
+**Romaji:** yuubinkyoku wa migigawa ni arimasu yo.
+**Category:** Giving directions
+
+## Compass directions
+
+<!-- card id="genki1-l06-ex-kita" kind="recognition" -->
+北
+?
+North
+**Reading:** きた
+**Romaji:** kita
+**Category:** Compass directions
+
+<!-- card id="genki1-l06-ex-minami" kind="recognition" -->
+南
+?
+South
+**Reading:** みなみ
+**Romaji:** minami
+**Category:** Compass directions
+
+<!-- card id="genki1-l06-ex-higashi" kind="recognition" -->
+東
+?
+East
+**Reading:** ひがし
+**Romaji:** higashi
+**Category:** Compass directions
+
+<!-- card id="genki1-l06-ex-nishi" kind="recognition" -->
+西
+?
+West
+**Reading:** にし
+**Romaji:** nishi
+**Category:** Compass directions
