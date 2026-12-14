@@ -760,3 +760,22 @@ lines. Sixteen sampled new recordings load with the same size as the repo. The
 Today page keeps the earlier progress, such as 27 of 29 learned in Lesson 9
 Grammar. The production build contains no local API address. Typecheck and all
 7 end-to-end tests passed, with a fake audio output.
+
+## Genki I Useful Expressions — 2026-12-14
+
+Deployed `47f92e3`. Applied migration `0024` to production D1 and deployed the
+frontend Worker as version `cf631240` with 308 new recordings. The API Worker did
+not change.
+
+Lessons 6 to 12 each get a deck for the Useful Expressions page of the 3rd
+edition: directions, parts of the body, at the supermarket, colors, at the
+station, in Japanese class, and health and illness. 7 decks and 194 cards.
+Lesson 5 has no such page. Words that the lesson word decks already have are
+left out. The migration only adds decks and cards and updates the root deck
+table, so the 1,177 earlier Genki cards did not change.
+
+No new recording is silent. A Whisper scan flagged some of them, and 10 takes,
+such as ベージュ and にんじん, were replaced with fresh takes that the recognizer
+heard correctly. The local app resolves all 388 prompt recordings of the new
+cards. The signed-in site syncs 3,135 cards in 47 Genki decks, and the 118 new
+recordings sampled from Audio lines and kana prompts load with sound.
