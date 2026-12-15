@@ -96,3 +96,47 @@ Well, it can't be helped!
 **Category:** しょうがない
 **Words:** [["ま、", "well"], ["しようがないわよね！", "it can't be helped, right!"]]
 **Usage:** "It can't be helped." Female form.
+
+<!-- card id="pokemon1997-ep14-b637f1bb" kind="recognition" -->
+オレが負けると思ってんのか？
+?
+You think I'm going to lose?
+**Reading:** オレがまけるとおもってんのか？
+**Audio:** オレが負けると思ってんのか？
+**Voice:** Charon
+**Category:** 〜のか
+**Words:** [["オレが", "I"], ["負けると", "will lose"], ["思ってんのか？", "do you think?"]]
+**Usage:** Plain question, often male or rough.
+
+<!-- card id="pokemon1997-ep14-f322e624" kind="recognition" -->
+オレのピカチュウを甘く見るな！
+?
+Don't underestimate my Pikachu!
+**Reading:** オレのピカチュウをあまくみるな！
+**Audio:** オレのピカチュウを甘く見るな！
+**Voice:** Charon
+**Category:** 〜な (don't!)
+**Words:** [["オレの", "my"], ["ピカチュウを", "Pikachu"], ["甘く見るな！", "don't underestimate!"]]
+**Usage:** Plain "don't": dictionary form + な. Rough.
+
+<!-- card id="pokemon1997-ep14-1f3860a1" kind="recognition" -->
+ピカチュウが本気を出せば今度は勝つさ
+?
+If Pikachu goes all out, it'll win next time.
+**Reading:** ピカチュウがほんきをだせばこんどはかつさ
+**Audio:** ピカチュウが本気を出せば今度は勝つさ
+**Voice:** Charon
+**Category:** 〜さ
+**Words:** [["ピカチュウが", "Pikachu"], ["本気を出せば", "if it goes all out"], ["今度は", "this time"], ["勝つさ", "will win, see"]]
+**Usage:** Relaxed, casual ending. Also あのさ / けどさ at the start of a sentence.
+
+<!-- card id="pokemon1997-ep14-ddd556d9" kind="recognition" -->
+あんたじゃなくてピカチュウの心配してんの
+?
+I'm worried about Pikachu, not you!
+**Reading:** あんたじゃなくてピカチュウのしんぱいしてんの
+**Audio:** あんたじゃなくてピカチュウの心配してんの
+**Voice:** Aoede
+**Category:** アンタ
+**Words:** [["あんたじゃなくて", "not you"], ["ピカチュウの", "about Pikachu"], ["心配してんの", "I'm worried"]]
+**Usage:** "You" — rough, often from a girl who is angry.
