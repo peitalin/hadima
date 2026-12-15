@@ -802,3 +802,22 @@ takes replaced the weak ones, and kana Audio texts fix chunks that Chirp reads
 wrongly alone, such as 元 (もと) and 何よ (なによ！). The E2E suite passed (7
 tests). The signed-in site syncs 3,303 cards, and all 508 Pokémon recordings (168
 lines and 340 chunks) load with sound.
+
+## Pokémon 1997 all 82 episodes — 2026-12-15
+
+Deployed `0c979e2`. Applied migration `0026` to production D1 and deployed the
+frontend Worker as version `cdec534f` with 3,214 new recordings. The API Worker
+did not change.
+
+The Pokémon 1997 root deck now has one deck for each of the 82 episodes and the
+short reactions deck: 84 decks and 1,139 cards. The migration adds 73 episode
+decks and 971 cards, adds 4 cards to episode 14, and moves the reactions deck to
+the end. No earlier card changed, so progress on episodes 7 to 15 stays.
+
+Each new line is a caption from its episode transcript. A check script tested
+that the chunks join to the line, the readings match, and no line repeats. A
+Whisper scan flagged some recordings. Fresh takes replaced 126 of them, and kana
+Audio texts fix kanji that Chirp misreads, such as 雪山 (ゆきやま) and 銀河一
+(ぎんがいち). The titles of episodes 79 and 80 are not confirmed by a transcript
+preview. The signed-in site syncs 4,274 cards, and all 4,297 Pokémon recordings
+(lines and chunks) load with sound.
