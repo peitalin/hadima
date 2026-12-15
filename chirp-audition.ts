@@ -9,9 +9,12 @@ import { cardSchema } from "./src/domain/model.ts";
 import {
   japaneseAnswerReading,
   japaneseReading,
+  cardVoice,
   japaneseAudioRequest,
   type JapaneseVoice,
+  wordReading,
 } from "./src/domain/japanese-audio.ts";
+import { wordGlosses } from "./src/domain/card-content.ts";
 
 const samples = [
   { label: "小麦粉 · wheat flour", reading: "こむぎこ" },
@@ -161,7 +164,16 @@ async function generateCollection(
   const collection = z
     .object({ cards: z.array(cardSchema) })
     .parse(JSON.parse(await readFile(source, "utf8")));
-  const texts = new Set<string>(["こんにちは"]);
+  // Each text maps to its voices. A prompt with a Voice line needs only that
+  // voice; other texts can play in either voice from the settings.
+  const texts = new Map<string, Set<JapaneseVoice>>([
+    ["こんにちは", new Set(voices)],
+  ]);
+  const add = (text: string, only: JapaneseVoice | null) => {
+    const set = texts.get(text) ?? new Set<JapaneseVoice>();
+    for (const voice of only ? [only] : voices) set.add(voice);
+    texts.set(text, set);
+  };
   // A prompt with kanji and no Reading uses the device voice in the app.
   // List these prompts, so that a missing Reading is easy to see.
   const withoutReading: string[] = [];
@@ -172,10 +184,13 @@ async function generateCollection(
       card.answerLanguage === "ja" &&
       !card.recordings.some((recording) => recording.language === "ja")
     )
-      texts.add(japaneseAnswerReading(card));
+      add(japaneseAnswerReading(card), null);
     if (card.promptLanguage !== "ja") continue;
     try {
-      texts.add(japaneseReading(card));
+      add(japaneseReading(card), cardVoice(card));
+      // Each word chunk plays alone, in the voice of the prompt.
+      for (const word of wordGlosses(card))
+        add(wordReading(word), cardVoice(card));
     } catch {
       withoutReading.push(card.id);
     }
@@ -188,17 +203,16 @@ async function generateCollection(
   let generated = 0;
   let cached = 0;
   const silent: { text: string; voice: JapaneseVoice }[] = [];
+  let recordings = 0;
   let characters = 0;
-  for (const reading of texts) characters += [...reading].length;
-  console.log(
-    JSON.stringify({
-      recordings: texts.size * voices.length,
-      characters: characters * voices.length,
-    }),
-  );
+  for (const [reading, set] of texts) {
+    recordings += set.size;
+    characters += [...reading].length * set.size;
+  }
+  console.log(JSON.stringify({ recordings, characters }));
   let pending: Promise<void>[] = [];
-  for (const reading of texts) {
-    for (const voice of voices) {
+  for (const [reading, set] of texts) {
+    for (const voice of set) {
       const body = japaneseAudioRequest(reading, voice);
       const filename = `${createHash("sha256").update(body).digest("hex")}.mp3`;
       const file = resolve(destination, filename);

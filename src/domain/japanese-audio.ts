@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { Card } from "./model.ts";
-import { answerContent } from "./card-content.ts";
+import { answerContent, type WordGloss } from "./card-content.ts";
 
 export const japaneseVoiceSchema = z.enum(["Aoede", "Charon"]);
 export type JapaneseVoice = z.infer<typeof japaneseVoiceSchema>;
@@ -33,6 +33,20 @@ const readings: Record<string, string> = {
   焼き色がつくまで: "やきいろがつくまで",
   さっくり混ぜる: "さっくりまぜる",
 };
+
+// A Voice line fixes the voice of a prompt whose speaker is a man or a woman,
+// such as an anime line. Other prompts use the voice in the settings.
+export function cardVoice(card: Pick<Card, "back">): JapaneseVoice | null {
+  const voice = /^\*\*Voice:\*\*\s*(\w+)/m.exec(card.back)?.[1];
+  const parsed = japaneseVoiceSchema.safeParse(voice);
+  return parsed.success ? parsed.data : null;
+}
+
+// A word chunk plays its own recording. A long mark (〜) in the chunk is read
+// as a long vowel (ー).
+export function wordReading(word: WordGloss): string {
+  return word.audio ?? word.ja.replace(/[〜~]/g, "ー");
+}
 
 // A drill prompt can start with an English instruction and a colon, as in
 // "Give the て form: かう". Audio and furigana use only the Japanese after it.

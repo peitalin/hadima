@@ -106,13 +106,20 @@ const decks = [...preview.decks].sort((a, b) =>
   a.sourcePath.localeCompare(b.sourcePath, "en", { numeric: true }),
 );
 // A new deck is added to each collection, then every changed deck is set.
+// A new root deck goes to every collection that has decks, so a learner's
+// collection gets it. An empty collection gets nothing; import the folder
+// there. The other decks follow the root deck.
 for (const deck of decks) {
   const previous = collection.decks.find((d) => d.id === deck.id);
   if (JSON.stringify(previous) === JSON.stringify(deck)) continue;
   const kind = previous ? "deck edit" : "deck add";
   counts[kind] = (counts[kind] ?? 0) + 1;
+  const holders =
+    deck.id === root && !storedRoot
+      ? "SELECT DISTINCT collection_id FROM decks"
+      : `SELECT collection_id FROM decks WHERE id = ${id(root)}`;
   lines.push(
-    `INSERT OR IGNORE INTO decks (collection_id, id, payload) SELECT collection_id, ${id(deck.id)}, ${json(deck)} FROM decks WHERE id = ${id(root)};`,
+    `INSERT OR IGNORE INTO decks (collection_id, id, payload) SELECT collection_id, ${id(deck.id)}, ${json(deck)} FROM (${holders});`,
     `UPDATE decks SET payload = ${json(deck)} WHERE id = ${id(deck.id)} AND ${scope(root)};`,
     "",
   );

@@ -1,13 +1,15 @@
 import {
+  cardVoice,
   japaneseAnswerReading,
   japaneseAudioPath,
   japaneseReading,
   japaneseVoiceSchema,
   promptText,
   type JapaneseVoice,
+  wordReading,
 } from "../domain/japanese-audio";
 import { answerAttempt, answerChoices } from "../domain/answer-choices";
-import { answerContent } from "../domain/card-content";
+import { answerContent, wordGlosses } from "../domain/card-content";
 import { categories, deckCollection } from "../domain/categories";
 import { z } from "zod";
 import {
@@ -1690,6 +1692,9 @@ export async function action(name: string, value: string): Promise<void> {
     case "speak-answer":
       await speakAnswer();
       return;
+    case "speak-word":
+      await speakWord(Number(value));
+      return;
     case "reset-progress":
       await resetProgress();
       return;
@@ -1907,9 +1912,7 @@ async function speakPrompt(automatic = false): Promise<void> {
   if (!question) return;
   const card = question.item.card;
   if (await playCardRecording(card, card.promptLanguage, automatic)) return;
-  // The play button shows this ID for a cached recording and for the device
-  // voice.
-  const id = `japanese-${card.id}-${state.japaneseVoice}`;
+  const id = promptSpeechId(card);
   if (card.promptLanguage !== "ja") {
     speakText(id, card.front, card.promptLanguage === "fr" ? "fr-FR" : "en-US");
     return;
@@ -1923,7 +1926,33 @@ async function speakPrompt(automatic = false): Promise<void> {
     speakText(id, promptText(card.front), "ja-JP");
     return;
   }
-  await speakJapanese(id, reading, state.japaneseVoice, automatic);
+  await speakJapanese(id, reading, promptVoice(card), automatic);
+}
+// A word chunk of the prompt plays in the prompt's voice.
+async function speakWord(index: number): Promise<void> {
+  const question = currentQuestion(state.study);
+  if (!question) return;
+  const card = question.item.card;
+  const word = wordGlosses(card)[index];
+  if (!word) return;
+  await speakJapanese(
+    wordSpeechId(card, index),
+    wordReading(word),
+    promptVoice(card),
+  );
+}
+// The chunk's button shows this ID while the chunk plays.
+export function wordSpeechId(card: Card, index: number): string {
+  return `word-${card.id}-${index}`;
+}
+// A card with a Voice line keeps that voice. Other cards use the settings.
+function promptVoice(card: Card): JapaneseVoice {
+  return cardVoice(card) ?? state.japaneseVoice;
+}
+// The play button shows this ID for a cached recording and for the device
+// voice.
+export function promptSpeechId(card: Card): string {
+  return `japanese-${card.id}-${promptVoice(card)}`;
 }
 // Japanese text plays its cached Chirp recording. Without one, the device's
 // Japanese voice reads the fallback text.

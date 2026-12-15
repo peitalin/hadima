@@ -411,26 +411,30 @@ For mixed text, supply the full reading, including kana and punctuation:
 Katakana in readings is converted to hiragana. Cards with missing or unaligned
 readings keep their original text. Readings do not change stored answers or grading.
 
-### Word context and phrase translations
+### Word glosses, usage notes and speaker voices
 
-After revealing an answer, open **Word context** or **English translation**.
-The drawers use shadcn's Base UI primitives, adapted to the existing theme.
-Escape closes the drawer and restores focus. Phrase numbers provide a second
-way to match phrases without relying on color.
-
-Add one JSON line to the answer's metadata to author an example:
+After the answer is revealed, a card can show its Japanese prompt word by word.
+Each chunk is a button: the Japanese sits above its English meaning, both in
+one of five theme colours (red, blue, green, orange, purple, then again). A tap
+plays only that chunk; the round red button plays the whole line. Both use the
+speed control. Add the chunks as one JSON line:
 
 ```markdown
-**Context:** {"usage":"を marks the ingredient. Japanese puts the action last.","phrases":[{"id":1,"ja":"小麦粉を","reading":"こむぎこを","en":"the flour"},{"id":2,"ja":"ふるってください。","reading":"","en":"Please sift"}],"englishOrder":[2,1]}
+**Words:** [["オレも", "I also"], ["元", "former", "もと"], ["ジムリーダー", "Gym Leader"], ["なんだ", "(you see)"]]
+**Usage:** "I" — casual, male. Satoshi, Takeshi and many rivals use it.
+**Voice:** Charon
 ```
 
-`phrases` preserves Japanese order. `englishOrder` lists each phrase ID once
-in English order. Use 1–6 unique IDs. `reading` is required; use an empty string
-for kana-only phrases. Match meaningful groups, including particles, rather
-than forcing one-to-one word matches. Examples remain separate from the reference
-answer. Cards without this metadata show an explicit empty state.
-The baking ingredients deck includes examples for flour, sugar, and eggs.
-Reimport the edited Markdown file to sync new examples while retaining card IDs.
+The chunks join to the prompt, in Japanese order, with 1 to 8 chunks. A third
+text is what Chirp reads for that chunk, such as kana for a kanji that it reads
+wrongly alone (元 as げん). A line that is not valid JSON shows nothing. The
+Usage line appears below the answer. The Voice line (`Aoede` or `Charon`) fixes
+the voice of the prompt and its chunks for a speaker who is a woman or a man.
+Cards without it use the card voice from the settings. `chirp-audition.ts`
+makes one recording for each chunk, and only in the fixed voice. A chunk that
+starts with っ, such as ってば, cannot be said alone, so it sounds like てば.
+The Pokémon 1997 decks use all three lines. Older Context lines in the baking
+decks stay hidden.
 
 ### Multiple-choice reviews
 

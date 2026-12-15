@@ -16,12 +16,14 @@ import {
   LoaderCircle,
   Minus,
   Pause,
+  Play,
   Plus,
   Star,
   Type,
   Volume2,
 } from "lucide-react";
 import { answerChoices } from "../domain/answer-choices";
+import { usageNote, wordGlosses, type WordGloss } from "../domain/card-content";
 import { cardCategory } from "../domain/categories";
 import {
   assertNever,
@@ -546,7 +548,7 @@ function PromptAudio(props: { state: store.AppState; card: Card }) {
   return (
     <span className="prompt-audio">
       {recordings.length === 0 ? (
-        <PronunciationButton state={props.state} cardId={card.id} />
+        <PronunciationButton state={props.state} card={card} />
       ) : (
         recordings.map(promptAudioButton.bind(null, props.state))
       )}
@@ -564,11 +566,10 @@ function promptAudioButton(state: store.AppState, recording: Recording) {
     />
   );
 }
-function PronunciationButton(props: { state: store.AppState; cardId: string }) {
+function PronunciationButton(props: { state: store.AppState; card: Card }) {
   const active =
     props.state.audio.kind !== "idle" &&
-    props.state.audio.id ===
-      `japanese-${props.cardId}-${props.state.japaneseVoice}`;
+    props.state.audio.id === store.promptSpeechId(props.card);
   const size = 22;
   let icon = <Volume2 size={size} />;
   if (active) icon = <Pause size={size} />;
@@ -679,6 +680,7 @@ function FeedbackView(props: {
             {classified ? t(outcome) : t("reference")}
           </h2>
         </div>
+        <WordChunks state={props.state} card={card} />
         <div className="reference">
           {classified && <span className="small">{t("reference")}</span>}
           <div
@@ -700,9 +702,62 @@ function FeedbackView(props: {
             <p lang={card.answerLanguage}>{feedback.answer}</p>
           </div>
         )}
+        <UsageNote card={card} />
       </div>
     </div>
   );
+}
+// Each Japanese chunk sits above its English meaning, and both take the
+// chunk's colour, so the learner can match them by place and by colour. The
+// round button plays the whole line; a chunk plays only its own words.
+function WordChunks(props: { state: store.AppState; card: Card }) {
+  const words = wordGlosses(props.card);
+  if (words.length === 0) return null;
+  const audio = props.state.audio;
+  const line =
+    audio.kind !== "idle" && audio.id === store.promptSpeechId(props.card);
+  return (
+    <div className="word-line">
+      <Button
+        action="speak-prompt"
+        className="play-line"
+        label={t(line ? "pauseAudio" : "playAudio")}
+        pressed={line}
+      >
+        {line ? <Pause size={18} /> : <Play size={18} />}
+      </Button>
+      <ol className="word-glosses" aria-label={t("wordByWord")}>
+        {words.map(wordChunk.bind(null, props.state, props.card))}
+      </ol>
+    </div>
+  );
+}
+function wordChunk(
+  state: store.AppState,
+  card: Card,
+  word: WordGloss,
+  index: number,
+) {
+  const id = store.wordSpeechId(card, index);
+  const active = state.audio.kind !== "idle" && state.audio.id === id;
+  return (
+    <li key={index}>
+      <Button
+        action="speak-word"
+        value={String(index)}
+        className={`word-chunk gloss-${(index % 5) + 1}`}
+        label={`${word.ja}, ${word.en}`}
+        pressed={active}
+      >
+        <span lang="ja">{word.ja}</span>
+        <span lang="en">{word.en}</span>
+      </Button>
+    </li>
+  );
+}
+function UsageNote(props: { card: Card }) {
+  const usage = usageNote(props.card);
+  return usage ? <p className="word-usage">{usage}</p> : null;
 }
 function suggestedRating(feedback: store.Feedback): RecallRating | null {
   const outcome = store.effectiveOutcome(feedback);

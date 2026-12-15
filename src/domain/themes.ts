@@ -34,6 +34,12 @@ const baseColors = z.strictObject({
   onEasy: color,
   easySolid: color,
   onEasySolid: color,
+  // Word glosses: each Japanese chunk and its English meaning share a colour.
+  gloss1: color,
+  gloss2: color,
+  gloss3: color,
+  gloss4: color,
+  gloss5: color,
 });
 const accentColors = z.strictObject({
   primary: color,
@@ -75,7 +81,8 @@ export type ChartAccent = z.infer<typeof chartAccentSchema>;
 // fills also differ in lightness: amber is light, red and blue are dark, and
 // green sits between. So every pair stays apart with deuteranopia,
 // protanopia, and tritanopia (simulated OKLab distance 10 or more). Text on a
-// tint and text on a fill keep at least 4.5:1.
+// tint and text on a fill keep at least 4.5:1. The gloss colours are red,
+// blue, green, orange and purple, with at least 4.5:1 on the card surface.
 const light: z.infer<typeof baseColors> = {
   frame: "#ebebed",
   panel: "#f6f6f7",
@@ -105,6 +112,11 @@ const light: z.infer<typeof baseColors> = {
   onEasy: "#2151e8",
   easySolid: "#1b48dc",
   onEasySolid: "#ffffff",
+  gloss1: "#d62828",
+  gloss2: "#1d62c9",
+  gloss3: "#18804a",
+  gloss4: "#b35c00",
+  gloss5: "#7c3aed",
 };
 const dark: z.infer<typeof baseColors> = {
   frame: "#09090a",
@@ -135,6 +147,11 @@ const dark: z.infer<typeof baseColors> = {
   onEasy: "#7f9fe3",
   easySolid: "#315dd5",
   onEasySolid: "#ffffff",
+  gloss1: "#ff7b7b",
+  gloss2: "#82b4ff",
+  gloss3: "#6fd49a",
+  gloss4: "#ffb45e",
+  gloss5: "#c4a3ff",
 };
 // Village of Hollows: warm parchment, moss, rose and heather from the art.
 const hollows: z.infer<typeof baseColors> = {
@@ -166,6 +183,11 @@ const hollows: z.infer<typeof baseColors> = {
   onEasy: "#544ec5",
   easySolid: "#4f49bc",
   onEasySolid: "#ffffff",
+  gloss1: "#d62828",
+  gloss2: "#1d62c9",
+  gloss3: "#18804a",
+  gloss4: "#b35c00",
+  gloss5: "#7c3aed",
 };
 
 export const themes: Theme[] = z.array(themeSchema).parse([
