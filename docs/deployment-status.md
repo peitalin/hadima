@@ -779,3 +779,26 @@ such as ベージュ and にんじん, were replaced with fresh takes that the r
 heard correctly. The local app resolves all 388 prompt recordings of the new
 cards. The signed-in site syncs 3,135 cards in 47 Genki decks, and the 118 new
 recordings sampled from Audio lines and kana prompts load with sound.
+
+## Pokémon 1997 casual Japanese — 2026-12-15
+
+Deployed `88863ac`. Applied migration `0025` to production D1 and deployed the
+frontend Worker as version `79b68dc7` with 435 new recordings. The API Worker did
+not change.
+
+A new root deck, Pokémon 1997 · Casual Japanese, has one deck for each of
+episodes 7 to 15 of the 1997 anime and a deck of short reactions: 11 decks and
+168 cards. The migration script now adds a new root deck to every collection
+that has decks; production has one.
+
+Cards use three new lines. Words splits the prompt into chunks with English
+meanings, Usage explains the casual pattern, and Voice fixes the Chirp voice for
+a male or female speaker. After the answer, each chunk is a button in one of
+five theme colours that plays only that chunk, and a round red button plays the
+whole line.
+
+No new recording is silent. A Whisper scan flagged some lines and chunks. Fresh
+takes replaced the weak ones, and kana Audio texts fix chunks that Chirp reads
+wrongly alone, such as 元 (もと) and 何よ (なによ！). The E2E suite passed (7
+tests). The signed-in site syncs 3,303 cards, and all 508 Pokémon recordings (168
+lines and 340 chunks) load with sound.
