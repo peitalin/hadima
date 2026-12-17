@@ -821,3 +821,15 @@ Audio texts fix kanji that Chirp misreads, such as 雪山 (ゆきやま) and 銀
 (ぎんがいち). The titles of episodes 79 and 80 are not confirmed by a transcript
 preview. The signed-in site syncs 4,274 cards, and all 4,297 Pokémon recordings
 (lines and chunks) load with sound.
+
+## Favicon — 2026-12-18
+
+Deployed `b003d61`. Deployed the frontend Worker as version `97abf015` with 4 new
+files: `favicon.ico` (16, 32 and 48 px), `icon-192.png` and
+`apple-touch-icon.png`, linked from `index.html`. No migration; the API Worker did
+not change. Before this, the site had no favicon, so Chrome kept the Google icon
+of the Cloudflare Access sign-in page on the tab. The first deploy attempt failed
+at the asset upload with Cloudflare error 10013; the second attempt worked. The
+local dev server serves all three icons with the correct content types. The live
+site was not checked from the browser pane, because the pane is not signed in to
+Cloudflare Access.
