@@ -833,3 +833,21 @@ at the asset upload with Cloudflare error 10013; the second attempt worked. The
 local dev server serves all three icons with the correct content types. The live
 site was not checked from the browser pane, because the pane is not signed in to
 Cloudflare Access.
+
+## Particle は in two recordings — 2026-12-20
+
+Deployed `670bc7d`. Deployed the frontend Worker as version `ce5913a0` with 4 new
+recordings, then applied migration `0027` to production D1. The API Worker did not
+change. The frontend went first, so that each recording existed before a card
+asked for it.
+
+Chirp read the kana あねはとしょかん as "ane ha", and ふくろはいりますか as ふくろ +
+はいりますか. Three cards now have an Audio line with kanji after は: 姉は図書館に
+本を返しに行きました。 in the Genki I Lesson 7 grammar and listening decks, and
+ふくろ は いりますか。 in the N5 survival dialogues. A Whisper scan of 879 recordings
+with は or へ found no other clear fault, but Whisper can correct a weak one from
+context.
+
+Production has content revision 37, and the numbers of cards (4,274), decks (182)
+and progress rows (4,274) did not change. The live site was not checked from the
+browser pane, because the pane is not signed in to Cloudflare Access.
