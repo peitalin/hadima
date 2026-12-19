@@ -147,6 +147,7 @@ My older sister went to the library to return a book.
 **Reading:** あねはとしょかんにほんをかえしにいきました。
 **Romaji:** ane wa toshokan ni hon o kaeshi ni ikimashita.
 **Category:** Verb stem + に行く
+**Audio:** 姉は図書館に本を返しに行きました。
 
 <!-- card id="genki1-l07-listen-hirugohan-tabe" kind="listening" audio_language="ja" -->
 父はうちに昼ご飯を食べに帰りました。

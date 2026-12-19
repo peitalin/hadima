@@ -587,6 +587,7 @@ Do you need a bag?
 **Romaji:** fukuro wa irimasu ka.
 **Notes:** Dialogue: Konbini. Speaker B.
 **Source:** Chapter 20 · Konbini · line 1693.
+**Audio:** 袋は要りますか？
 
 <!-- card id="n5-c20-2ff81946556a6d69" kind="recognition" prompt_language="ja" answer_language="en" -->
 いいえ、だいじょうぶ です。
