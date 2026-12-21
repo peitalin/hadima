@@ -158,14 +158,6 @@ To drink · いん · の(む)
 
 ## Read the word
 
-<!-- card id="genki1-l05-kw-yamakawasan" kind="recognition" prompt_language="ja" answer_language="ja" -->
-山川さん
-?
-やまかわさん
-**Category:** Read the word
-**Audio:** やまかわさん
-**Notes:** Mr./Ms. Yamakawa. Romaji: yamakawasan.
-
 <!-- card id="genki1-l05-kw-genkina" kind="recognition" prompt_language="ja" answer_language="ja" -->
 元気な
 ?
@@ -270,13 +262,6 @@ Write in kanji: かわ
 **Category:** Write in kanji
 **Notes:** River.
 
-<!-- card id="genki1-l05-kwrite-yamakawasan" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: やまかわさん
-?
-山川さん
-**Category:** Write in kanji
-**Notes:** Mr./Ms. Yamakawa.
-
 <!-- card id="genki1-l05-kwrite-genkina" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: げんきな
 ?
@@ -311,20 +296,6 @@ Write in kanji: きょう
 今日
 **Category:** Write in kanji
 **Notes:** Today.
-
-<!-- card id="genki1-l05-kwrite-tanakasan" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: たなかさん
-?
-田中さん
-**Category:** Write in kanji
-**Notes:** Mr./Ms. Tanaka.
-
-<!-- card id="genki1-l05-kwrite-yamadasan" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: やまださん
-?
-山田さん
-**Category:** Write in kanji
-**Notes:** Mr./Ms. Yamada.
 
 <!-- card id="genki1-l05-kwrite-onnanohito" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: おんなのひと

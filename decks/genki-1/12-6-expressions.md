@@ -204,23 +204,6 @@ Dermatologist
 **Romaji:** hifuka
 **Category:** Doctor's office
 
-<!-- card id="genki1-l12-ex-geka" kind="recognition" -->
-外科
-?
-Surgeon
-**Reading:** げか
-**Romaji:** geka
-**Category:** Doctor's office
-**Audio:** 外科。
-
-<!-- card id="genki1-l12-ex-sanfujinka" kind="recognition" -->
-産婦人科
-?
-Obstetrician and gynecologist
-**Reading:** さんふじんか
-**Romaji:** sanfujinka
-**Category:** Doctor's office
-
 <!-- card id="genki1-l12-ex-seikeigeka" kind="recognition" -->
 整形外科
 ?
@@ -294,12 +277,4 @@ Injection
 Thermometer
 **Reading:** たいおんけい
 **Romaji:** taionkei
-**Category:** Medical care
-
-<!-- card id="genki1-l12-ex-tenteki" kind="recognition" -->
-点滴
-?
-IV drip (intravenous feeding)
-**Reading:** てんてき
-**Romaji:** tenteki
 **Category:** Medical care

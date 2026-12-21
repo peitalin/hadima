@@ -343,13 +343,6 @@ Write in kanji: やすむ
 **Category:** Write in kanji
 **Notes:** To be absent / to rest.
 
-<!-- card id="genki1-l08-kwrite-yasumi" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: やすみ
-?
-休み
-**Category:** Write in kanji
-**Notes:** Holiday / absence.
-
 <!-- card id="genki1-l08-kwrite-iu" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: いう
 ?

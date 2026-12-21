@@ -68,55 +68,6 @@ That is no good.
 **Romaji:** dame desu.
 **Category:** Classroom expressions
 
-<!-- card id="genki1-l11-ex-te-o-agete-kudasai" kind="recognition" -->
-手をあげてください。
-?
-Raise your hand.
-**Reading:** てをあげてください。
-**Romaji:** te o agete kudasai.
-**Category:** Classroom expressions
-
-<!-- card id="genki1-l11-ex-yonde-kite-kudasai" kind="recognition" -->
-読んできてください。
-?
-Read it before you come to class.
-**Reading:** よんできてください。
-**Romaji:** yonde kite kudasai.
-**Category:** Classroom expressions
-
-<!-- card id="genki1-l11-ex-shukudai-o-dashite-kudasai" kind="recognition" -->
-宿題を出してください。
-?
-Hand in the homework.
-**Reading:** しゅくだいをだしてください。
-**Romaji:** shukudai o dashite kudasai.
-**Category:** Classroom expressions
-
-<!-- card id="genki1-l11-ex-juppeeji-o-hiraite-kudasai" kind="recognition" -->
-10ページを開いてください。
-?
-Open the book to page 10.
-**Reading:** じゅっページをひらいてください。
-**Romaji:** juppeeji o hiraite kudasai.
-**Category:** Classroom expressions
-**Audio:** 十ページを開いてください。
-
-<!-- card id="genki1-l11-ex-kyoukasho-o-tojite-kudasai" kind="recognition" -->
-教科書を閉じてください。
-?
-Close the textbook.
-**Reading:** きょうかしょをとじてください。
-**Romaji:** kyoukasho o tojite kudasai.
-**Category:** Classroom expressions
-
-<!-- card id="genki1-l11-ex-tonari-no-hito-ni-kiite-kudasai" kind="recognition" -->
-となりの人に聞いてください。
-?
-Ask the person next to you.
-**Reading:** となりのひとにきいてください。
-**Romaji:** tonari no hito ni kiite kudasai.
-**Category:** Classroom expressions
-
 <!-- card id="genki1-l11-ex-yamete-kudasai" kind="recognition" -->
 やめてください。
 ?
@@ -141,23 +92,6 @@ That's it for today.
 Deadline
 **Romaji:** shimekiri
 **Category:** Study words
-
-<!-- card id="genki1-l11-ex-renshuu" kind="recognition" -->
-練習
-?
-Exercise (in a textbook)
-**Reading:** れんしゅう
-**Romaji:** renshuu
-**Category:** Study words
-
-<!-- card id="genki1-l11-ex-imi" kind="recognition" -->
-意味
-?
-Meaning
-**Reading:** いみ
-**Romaji:** imi
-**Category:** Study words
-**Audio:** 意味。
 
 <!-- card id="genki1-l11-ex-hatsuon" kind="recognition" -->
 発音
@@ -201,13 +135,6 @@ Example
 **Category:** Study words
 **Audio:** 例。
 
-<!-- card id="genki1-l11-ex-kakko" kind="recognition" -->
-かっこ
-?
-Parentheses ( )
-**Romaji:** kakko
-**Category:** Study words
-
 <!-- card id="genki1-l11-ex-maru" kind="recognition" -->
 まる
 ?
@@ -233,15 +160,6 @@ Number ... (of a question)
 **Category:** Study words
 **Notes:** 三番 means “number three”.
 **Audio:** 三番。
-
-<!-- card id="genki1-l11-ex-gyoume" kind="recognition" -->
-〜行目
-?
-Line number ...
-**Reading:** 〜ぎょうめ
-**Romaji:** ~gyoume
-**Category:** Study words
-**Notes:** 五行目 means “line number five”.
 
 <!-- card id="genki1-l11-ex-futari-zutsu" kind="recognition" -->
 二人ずつ
@@ -269,22 +187,6 @@ Anything else
 
 ## Ways of speaking
 
-<!-- card id="genki1-l11-ex-kudaketa-iikata" kind="recognition" -->
-くだけた言い方
-?
-Colloquial expression
-**Reading:** くだけたいいかた
-**Romaji:** kudaketa iikata
-**Category:** Ways of speaking
-
-<!-- card id="genki1-l11-ex-katai-iikata" kind="recognition" -->
-かたい言い方
-?
-Bookish expression
-**Reading:** かたいいいかた
-**Romaji:** katai iikata
-**Category:** Ways of speaking
-
 <!-- card id="genki1-l11-ex-teineina-iikata" kind="recognition" -->
 ていねいな言い方
 ?
@@ -299,12 +201,4 @@ Polite expression
 Dialect
 **Reading:** ほうげん
 **Romaji:** hougen
-**Category:** Ways of speaking
-
-<!-- card id="genki1-l11-ex-kyoutsuugo" kind="recognition" -->
-共通語
-?
-Common language (standard Japanese)
-**Reading:** きょうつうご
-**Romaji:** kyoutsuugo
 **Category:** Ways of speaking

@@ -60,14 +60,6 @@ Can I have a bag?
 
 ## Fruit
 
-<!-- card id="genki1-l08-ex-kudamono" kind="recognition" -->
-果物
-?
-Fruit
-**Reading:** くだもの
-**Romaji:** kudamono
-**Category:** Fruit
-
 <!-- card id="genki1-l08-ex-ichigo" kind="recognition" -->
 いちご
 ?
@@ -87,13 +79,6 @@ Watermelon
 ?
 Mandarin orange
 **Romaji:** mikan
-**Category:** Fruit
-
-<!-- card id="genki1-l08-ex-ringo" kind="recognition" -->
-りんご
-?
-Apple
-**Romaji:** ringo
 **Category:** Fruit
 
 <!-- card id="genki1-l08-ex-momo" kind="recognition" -->

@@ -123,14 +123,6 @@ Celebrity
 **Romaji:** yuumeijin
 **Category:** People and sports
 
-<!-- card id="genki1-l10-kao" kind="recognition" -->
-顔
-?
-Face
-**Reading:** かお
-**Romaji:** kao
-**Category:** People and sports
-
 <!-- card id="genki1-l10-toshiue" kind="recognition" -->
 年上
 ?

@@ -24,47 +24,47 @@ Listening cards play a sentence and ask for its meaning. Kanji cards come from t
 | Lesson 5 · Words 2: adjectives, verbs, and expressions | 36 |
 | Lesson 5 · Grammar | 30 |
 | Lesson 5 · Listening | 18 |
-| Lesson 5 · Kanji | 42 |
+| Lesson 5 · Kanji | 38 |
 | Lesson 6 · Words 1: nouns | 17 |
 | Lesson 6 · Words 2: verbs and expressions | 30 |
 | Lesson 6 · Grammar | 30 |
 | Lesson 6 · Listening | 15 |
-| Lesson 6 · Kanji | 55 |
+| Lesson 6 · Kanji | 49 |
 | Lesson 6 · Useful expressions: directions | 18 |
 | Lesson 7 · Words 1: nouns | 24 |
 | Lesson 7 · Words 2: adjectives, verbs, and expressions | 28 |
 | Lesson 7 · Grammar | 30 |
 | Lesson 7 · Listening | 18 |
-| Lesson 7 · Kanji | 50 |
+| Lesson 7 · Kanji | 47 |
 | Lesson 7 · Useful expressions: parts of the body | 16 |
 | Lesson 8 · Words 1: nouns | 26 |
 | Lesson 8 · Words 2: verbs and expressions | 30 |
 | Lesson 8 · Grammar | 29 |
 | Lesson 8 · Listening | 15 |
-| Lesson 8 · Kanji | 45 |
-| Lesson 8 · Useful expressions: at the supermarket | 24 |
+| Lesson 8 · Kanji | 44 |
+| Lesson 8 · Useful expressions: at the supermarket | 22 |
 | Lesson 9 · Words 1: nouns and counting | 30 |
 | Lesson 9 · Words 2: verbs and expressions | 25 |
 | Lesson 9 · Grammar | 29 |
 | Lesson 9 · Listening | 15 |
-| Lesson 9 · Kanji | 55 |
-| Lesson 9 · Useful expressions: colors | 28 |
-| Lesson 10 · Words 1: nouns | 30 |
+| Lesson 9 · Kanji | 52 |
+| Lesson 9 · Useful expressions: colors | 18 |
+| Lesson 10 · Words 1: nouns | 29 |
 | Lesson 10 · Words 2: verbs and expressions | 26 |
 | Lesson 10 · Grammar | 25 |
 | Lesson 10 · Listening | 17 |
-| Lesson 10 · Kanji | 46 |
-| Lesson 10 · Useful expressions: at the station | 37 |
+| Lesson 10 · Kanji | 59 |
+| Lesson 10 · Useful expressions: at the station | 34 |
 | Lesson 11 · Words 1: nouns | 26 |
-| Lesson 11 · Words 2: verbs, expressions, and jobs | 36 |
+| Lesson 11 · Words 2: verbs, expressions, and jobs | 34 |
 | Lesson 11 · Grammar | 23 |
 | Lesson 11 · Listening | 15 |
-| Lesson 11 · Kanji | 48 |
-| Lesson 11 · Useful expressions: in Japanese class | 36 |
-| Lesson 12 · Words 1: nouns | 26 |
+| Lesson 11 · Kanji | 60 |
+| Lesson 11 · Useful expressions: in Japanese class | 23 |
+| Lesson 12 · Words 1: nouns | 23 |
 | Lesson 12 · Words 2: verbs and expressions | 27 |
 | Lesson 12 · Grammar | 27 |
 | Lesson 12 · Listening | 18 |
-| Lesson 12 · Kanji | 49 |
-| Lesson 12 · Useful expressions: health and illness | 35 |
-| Total | 1371 |
+| Lesson 12 · Kanji | 59 |
+| Lesson 12 · Useful expressions: health and illness | 32 |
+| Total | 1352 |

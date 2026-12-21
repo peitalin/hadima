@@ -99,7 +99,8 @@ function scope(deckId: string): string {
   return `collection_id IN (SELECT collection_id FROM decks WHERE id = ${id(root)}) AND collection_id IN (SELECT collection_id FROM decks WHERE id = ${id(deckId)})`;
 }
 
-const lines = [...values.comment.map((line) => `-- ${line}`), ""];
+const comment = values.comment.flatMap((text) => text.split("\n"));
+const lines = [...comment.map((line) => `-- ${line}`), ""];
 const due = Date.now();
 const counts: Record<string, number> = {};
 const decks = [...preview.decks].sort((a, b) =>

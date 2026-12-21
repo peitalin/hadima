@@ -9,7 +9,7 @@ tags: [japanese, genki, lesson-10]
 
 # Lesson 10 · Kanji (The Folktale Kasajizo)
 
-The kanji of the Lesson 10 reading section, with the words that the textbook marks for study.
+The kanji of the Lesson 10 reading section, with the words that the textbook marks for study and the useful words of the Kanji Practice exercises.
 
 - **Kanji** cards show one kanji. Give its meaning and its readings: on (Chinese) reading, then kun (Japanese) reading.
 - **Read the word** cards show a word with no furigana. Give its reading in kana.
@@ -264,6 +264,122 @@ To hold · じ · も(つ)
 **Category:** Read the word
 **Audio:** もってくる
 **Notes:** To bring. Romaji: mottekuru.
+
+<!-- card id="genki1-l10-kw-juusho" kind="recognition" prompt_language="ja" answer_language="ja" -->
+住所
+?
+じゅうしょ
+**Category:** Read the word
+**Audio:** じゅうしょ
+**Notes:** Address. Romaji: juusho.
+**Notes:** 住 (じゅう) live + 所 (しょ) place.
+
+<!-- card id="genki1-l10-kw-tadashii" kind="recognition" prompt_language="ja" answer_language="ja" -->
+正しい
+?
+ただしい
+**Category:** Read the word
+**Audio:** ただしい
+**Notes:** Right / correct. Romaji: tadashii.
+
+<!-- card id="genki1-l10-kw-kaimono" kind="recognition" prompt_language="ja" answer_language="ja" -->
+買い物
+?
+かいもの
+**Category:** Read the word
+**Audio:** かいもの
+**Notes:** Shopping. Romaji: kaimono.
+**Notes:** 買い (かい) buy + 物 (もの) thing.
+
+<!-- card id="genki1-l10-kw-jidouhanbaiki" kind="recognition" prompt_language="ja" answer_language="ja" -->
+自動販売機
+?
+じどうはんばいき
+**Category:** Read the word
+**Audio:** じどうはんばいき
+**Notes:** Vending machine. Romaji: jidouhanbaiki.
+**Notes:** 自動 (じどう) automatic + 販売 (はんばい) sale + 機 (き) machine.
+
+<!-- card id="genki1-l10-kw-chounan" kind="recognition" prompt_language="ja" answer_language="ja" -->
+長男
+?
+ちょうなん
+**Category:** Read the word
+**Audio:** ちょうなん
+**Notes:** Eldest son. Romaji: chounan.
+**Notes:** 長 (ちょう) eldest + 男 (なん) man.
+
+<!-- card id="genki1-l10-kw-shodou" kind="recognition" prompt_language="ja" answer_language="ja" -->
+書道
+?
+しょどう
+**Category:** Read the word
+**Audio:** 書道
+**Notes:** Calligraphy. Romaji: shodou.
+**Notes:** 書 (しょ) write + 道 (どう) way.
+
+<!-- card id="genki1-l10-kw-juudou" kind="recognition" prompt_language="ja" answer_language="ja" -->
+柔道
+?
+じゅうどう
+**Category:** Read the word
+**Audio:** じゅうどう
+**Notes:** Judo. Romaji: juudou.
+**Notes:** 柔 (じゅう) soft + 道 (どう) way.
+
+<!-- card id="genki1-l10-kw-jidousha" kind="recognition" prompt_language="ja" answer_language="ja" -->
+自動車
+?
+じどうしゃ
+**Category:** Read the word
+**Audio:** じどうしゃ
+**Notes:** Automobile / car. Romaji: jidousha.
+**Notes:** 自動 (じどう) automatic + 車 (しゃ) vehicle.
+
+<!-- card id="genki1-l10-kw-yonaka" kind="recognition" prompt_language="ja" answer_language="ja" -->
+夜中
+?
+よなか
+**Category:** Read the word
+**Audio:** よなか
+**Notes:** Middle of the night. Romaji: yonaka.
+**Notes:** 夜 (よ) night + 中 (なか) middle.
+
+<!-- card id="genki1-l10-kw-konya" kind="recognition" prompt_language="ja" answer_language="ja" -->
+今夜
+?
+こんや
+**Category:** Read the word
+**Audio:** こんや
+**Notes:** Tonight. Romaji: konya.
+**Notes:** 今 (こん) now + 夜 (や) night.
+
+<!-- card id="genki1-l10-kw-choushoku" kind="recognition" prompt_language="ja" answer_language="ja" -->
+朝食
+?
+ちょうしょく
+**Category:** Read the word
+**Audio:** ちょうしょく
+**Notes:** Breakfast (formal, as at a hotel). Romaji: choushoku.
+**Notes:** 朝 (ちょう) morning + 食 (しょく) meal.
+
+<!-- card id="genki1-l10-kw-maiasa" kind="recognition" prompt_language="ja" answer_language="ja" -->
+毎朝
+?
+まいあさ
+**Category:** Read the word
+**Audio:** まいあさ
+**Notes:** Every morning. Romaji: maiasa.
+**Notes:** 毎 (まい) every + 朝 (あさ) morning.
+
+<!-- card id="genki1-l10-kw-kimochi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+気持ち
+?
+きもち
+**Category:** Read the word
+**Audio:** きもち
+**Notes:** Feeling. Romaji: kimochi.
+**Notes:** 気 (き) spirit + 持ち (もち) hold.
 
 ## Write in kanji
 

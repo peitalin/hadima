@@ -13,36 +13,12 @@ Body, health, and everyday nouns from Lesson 12.
 
 ## Body and health
 
-<!-- card id="genki1-l12-onaka" kind="recognition" -->
-おなか
-?
-Stomach
-**Romaji:** onaka
-**Category:** Body and health
-
-<!-- card id="genki1-l12-ashi" kind="recognition" -->
-足
-?
-Leg / foot
-**Reading:** あし
-**Romaji:** ashi
-**Category:** Body and health
-
 <!-- card id="genki1-l12-nodo" kind="recognition" -->
 のど
 ?
 Throat
 **Romaji:** nodo
 **Category:** Body and health
-
-<!-- card id="genki1-l12-wa" kind="recognition" -->
-歯
-?
-Tooth
-**Reading:** は
-**Romaji:** ha
-**Category:** Body and health
-**Audio:** ハ。
 
 <!-- card id="genki1-l12-infuruenza" kind="recognition" -->
 インフルエンザ

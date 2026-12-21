@@ -9,7 +9,7 @@ tags: [japanese, genki, lesson-12]
 
 # Lesson 12 · Kanji (Tanabata Festival)
 
-The kanji of the Lesson 12 reading section, with the words that the textbook marks for study.
+The kanji of the Lesson 12 reading section, with the words that the textbook marks for study and the useful words of the Kanji Practice exercises.
 
 - **Kanji** cards show one kanji. Give its meaning and its readings: on (Chinese) reading, then kun (Japanese) reading.
 - **Read the word** cards show a word with no furigana. Give its reading in kana.
@@ -278,6 +278,113 @@ Color · しき、しょく · いろ
 **Audio:** あおい
 **Notes:** Blue. Romaji: aoi.
 
+<!-- card id="genki1-l12-kw-mukashibanashi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+昔話
+?
+むかしばなし
+**Category:** Read the word
+**Audio:** むかしばなし
+**Notes:** Old tale / folktale. Romaji: mukashibanashi.
+**Notes:** 昔 (むかし) old times + 話 (ばなし) story.
+
+<!-- card id="genki1-l12-kw-tokidoki" kind="recognition" prompt_language="ja" answer_language="ja" -->
+時々
+?
+ときどき
+**Category:** Read the word
+**Audio:** ときどき
+**Notes:** Sometimes. Romaji: tokidoki.
+**Notes:** 時 (とき) time + 々 repeats it (どき).
+
+<!-- card id="genki1-l12-kw-iroirona" kind="recognition" prompt_language="ja" answer_language="ja" -->
+色々な
+?
+いろいろな
+**Category:** Read the word
+**Audio:** いろいろな
+**Notes:** Various. Romaji: iroirona.
+**Notes:** 色 (いろ) color, kind + 々 repeats it.
+
+<!-- card id="genki1-l12-kw-hayaokisuru" kind="recognition" prompt_language="ja" answer_language="ja" -->
+早起きする
+?
+はやおきする
+**Category:** Read the word
+**Audio:** はやおきする
+**Notes:** To get up early. Romaji: hayaokisuru.
+**Notes:** 早 (はや) early + 起き (おき) get up.
+
+<!-- card id="genki1-l12-kw-okosu" kind="recognition" prompt_language="ja" answer_language="ja" -->
+起こす
+?
+おこす
+**Category:** Read the word
+**Audio:** おこす
+**Notes:** To wake someone up. Romaji: okosu.
+
+<!-- card id="genki1-l12-kw-shiyouchuu" kind="recognition" prompt_language="ja" answer_language="ja" -->
+使用中
+?
+しようちゅう
+**Category:** Read the word
+**Audio:** しようちゅう
+**Notes:** In use / occupied. Romaji: shiyouchuu.
+**Notes:** 使用 (しよう) use + 中 (ちゅう) in the middle of.
+
+<!-- card id="genki1-l12-kw-renkyuu" kind="recognition" prompt_language="ja" answer_language="ja" -->
+連休
+?
+れんきゅう
+**Category:** Read the word
+**Audio:** れんきゅう
+**Notes:** Consecutive holidays. Romaji: renkyuu.
+**Notes:** 連 (れん) in a row + 休 (きゅう) rest.
+
+<!-- card id="genki1-l12-kw-tokubetsuna" kind="recognition" prompt_language="ja" answer_language="ja" -->
+特別な
+?
+とくべつな
+**Category:** Read the word
+**Audio:** とくべつな
+**Notes:** Special. Romaji: tokubetsuna.
+**Notes:** 特 (とく) special + 別 (べつ) separate.
+
+<!-- card id="genki1-l12-kw-betsubetsuni" kind="recognition" prompt_language="ja" answer_language="ja" -->
+別々に
+?
+べつべつに
+**Category:** Read the word
+**Audio:** べつべつに
+**Notes:** Separately (as when you pay). Romaji: betsubetsuni.
+**Notes:** 別 (べつ) separate + 々 repeats it.
+
+<!-- card id="genki1-l12-kw-ondo" kind="recognition" prompt_language="ja" answer_language="ja" -->
+温度
+?
+おんど
+**Category:** Read the word
+**Audio:** おんど
+**Notes:** Temperature. Romaji: ondo.
+**Notes:** 温 (おん) warm + 度 (ど) degree.
+
+<!-- card id="genki1-l12-kw-akachan" kind="recognition" prompt_language="ja" answer_language="ja" -->
+赤ちゃん
+?
+あかちゃん
+**Category:** Read the word
+**Audio:** あかちゃん
+**Notes:** Baby. Romaji: akachan.
+**Notes:** 赤 (あか) red + ちゃん, a friendly name ending.
+
+<!-- card id="genki1-l12-kw-keshiki" kind="recognition" prompt_language="ja" answer_language="ja" -->
+景色
+?
+けしき
+**Category:** Read the word
+**Audio:** けしき
+**Notes:** Scenery / view. Romaji: keshiki.
+**Notes:** 景 (け) view + 色 (しき) color.
+
 ## Write in kanji
 
 <!-- card id="genki1-l12-kwrite-mukashi" kind="production" prompt_language="ja" answer_language="ja" -->
@@ -386,26 +493,12 @@ Write in kanji: こんど
 **Notes:** Near future.
 **Audio:** 今度
 
-<!-- card id="genki1-l12-kwrite-aka" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: あか
-?
-赤
-**Category:** Write in kanji
-**Notes:** Red color.
-
 <!-- card id="genki1-l12-kwrite-akai" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: あかい
 ?
 赤い
 **Category:** Write in kanji
 **Notes:** Red.
-
-<!-- card id="genki1-l12-kwrite-ao" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: あお
-?
-青
-**Category:** Write in kanji
-**Notes:** Blue color.
 
 <!-- card id="genki1-l12-kwrite-aoi" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: あおい

@@ -9,7 +9,7 @@ tags: [japanese, genki, lesson-11]
 
 # Lesson 11 · Kanji (Looking for Friends/Members)
 
-The kanji of the Lesson 11 reading section, with the words that the textbook marks for study.
+The kanji of the Lesson 11 reading section, with the words that the textbook marks for study and the useful words of the Kanji Practice exercises.
 
 - **Kanji** cards show one kanji. Give its meaning and its readings: on (Chinese) reading, then kun (Japanese) reading.
 - **Read the word** cards show a word with no furigana. Give its reading in kana.
@@ -267,14 +267,6 @@ Travel · りょ · たび
 **Audio:** うたう
 **Notes:** To sing. Romaji: utau.
 
-<!-- card id="genki1-l11-kw-kawaguchishi" kind="recognition" prompt_language="ja" answer_language="ja" -->
-川口市
-?
-かわぐちし
-**Category:** Read the word
-**Audio:** かわぐちし
-**Notes:** Kawaguchi City. Romaji: kawaguchishi.
-
 <!-- card id="genki1-l11-kw-benkyousuru" kind="recognition" prompt_language="ja" answer_language="ja" -->
 勉強する
 ?
@@ -299,6 +291,139 @@ Travel · りょ · たび
 **Audio:** りょこう
 **Notes:** Travel. Romaji: ryokou.
 
+<!-- card id="genki1-l11-kw-konomi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+好み
+?
+このみ
+**Category:** Read the word
+**Audio:** このみ
+**Notes:** Liking / taste. Romaji: konomi.
+
+<!-- card id="genki1-l11-kw-saikin" kind="recognition" prompt_language="ja" answer_language="ja" -->
+最近
+?
+さいきん
+**Category:** Read the word
+**Audio:** さいきん
+**Notes:** Recently. Romaji: saikin.
+**Notes:** 最 (さい) most + 近 (きん) near.
+
+<!-- card id="genki1-l11-kw-ashita" kind="recognition" prompt_language="ja" answer_language="ja" -->
+明日
+?
+あした
+**Category:** Read the word
+**Audio:** あした
+**Notes:** Tomorrow. Romaji: ashita.
+**Notes:** The two kanji together read あした.
+
+<!-- card id="genki1-l11-kw-setsumei" kind="recognition" prompt_language="ja" answer_language="ja" -->
+説明
+?
+せつめい
+**Category:** Read the word
+**Audio:** せつめい
+**Notes:** Explanation. Romaji: setsumei.
+**Notes:** 説 (せつ) explain + 明 (めい) clear.
+
+<!-- card id="genki1-l11-kw-daigakuin" kind="recognition" prompt_language="ja" answer_language="ja" -->
+大学院
+?
+だいがくいん
+**Category:** Read the word
+**Audio:** だいがくいん
+**Notes:** Graduate school. Romaji: daigakuin.
+**Notes:** 大学 (だいがく) university + 院 (いん) institution.
+
+<!-- card id="genki1-l11-kw-eigakan" kind="recognition" prompt_language="ja" answer_language="ja" -->
+映画館
+?
+えいがかん
+**Category:** Read the word
+**Audio:** えいがかん
+**Notes:** Movie theater. Romaji: eigakan.
+**Notes:** 映画 (えいが) movie + 館 (かん) large building.
+
+<!-- card id="genki1-l11-kw-keikaku" kind="recognition" prompt_language="ja" answer_language="ja" -->
+計画
+?
+けいかく
+**Category:** Read the word
+**Audio:** けいかく
+**Notes:** Plan. Romaji: keikaku.
+**Notes:** 計 (けい) measure + 画 (かく) draw up.
+
+<!-- card id="genki1-l11-kw-kashi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+歌詞
+?
+かし
+**Category:** Read the word
+**Audio:** かし
+**Notes:** Lyrics. Romaji: kashi.
+**Notes:** 歌 (か) song + 詞 (し) words.
+
+<!-- card id="genki1-l11-kw-shiyakusho" kind="recognition" prompt_language="ja" answer_language="ja" -->
+市役所
+?
+しやくしょ
+**Category:** Read the word
+**Audio:** しやくしょ
+**Notes:** City hall. Romaji: shiyakusho.
+**Notes:** 市 (し) city + 役所 (やくしょ) public office.
+
+<!-- card id="genki1-l11-kw-ichiba" kind="recognition" prompt_language="ja" answer_language="ja" -->
+市場
+?
+いちば
+**Category:** Read the word
+**Audio:** いちば
+**Notes:** Market. Romaji: ichiba.
+**Notes:** 市 (いち) market + 場 (ば) place.
+
+<!-- card id="genki1-l11-kw-daidokoro" kind="recognition" prompt_language="ja" answer_language="ja" -->
+台所
+?
+だいどころ
+**Category:** Read the word
+**Audio:** だいどころ
+**Notes:** Kitchen. Romaji: daidokoro.
+**Notes:** 台 (だい) stand + 所 (どころ) place.
+
+<!-- card id="genki1-l11-kw-tsuyoi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+強い
+?
+つよい
+**Category:** Read the word
+**Audio:** つよい
+**Notes:** Strong. Romaji: tsuyoi.
+
+<!-- card id="genki1-l11-kw-yuuryou" kind="recognition" prompt_language="ja" answer_language="ja" -->
+有料
+?
+ゆうりょう
+**Category:** Read the word
+**Audio:** ゆうりょう
+**Notes:** With a charge / not free. Romaji: yuuryou.
+**Notes:** 有 (ゆう) exist + 料 (りょう) fee.
+
+<!-- card id="genki1-l11-kw-ryokan" kind="recognition" prompt_language="ja" answer_language="ja" -->
+旅館
+?
+りょかん
+**Category:** Read the word
+**Audio:** りょかん
+**Notes:** Japanese inn. Romaji: ryokan.
+**Notes:** 旅 (りょ) travel + 館 (かん) large building.
+
+<!-- card id="genki1-l11-kw-hitoritabi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+一人旅
+?
+ひとりたび
+**Category:** Read the word
+**Audio:** ひとりたび
+**Notes:** Traveling alone. Romaji: hitoritabi.
+**Notes:** 一人 (ひとり) one person + 旅 (たび) trip.
+
 ## Write in kanji
 
 <!-- card id="genki1-l11-kwrite-tegami" kind="production" prompt_language="ja" answer_language="ja" -->
@@ -321,13 +446,6 @@ Write in kanji: すきな
 好きな
 **Category:** Write in kanji
 **Notes:** To like.
-
-<!-- card id="genki1-l11-kwrite-daisukina" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: だいすきな
-?
-大好きな
-**Category:** Write in kanji
-**Notes:** To love.
 
 <!-- card id="genki1-l11-kwrite-chikaku" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: ちかく
@@ -384,13 +502,6 @@ Write in kanji: うた
 歌
 **Category:** Write in kanji
 **Notes:** Song.
-
-<!-- card id="genki1-l11-kwrite-kawaguchishi" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: かわぐちし
-?
-川口市
-**Category:** Write in kanji
-**Notes:** Kawaguchi City.
 
 <!-- card id="genki1-l11-kwrite-tokoro" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: ところ

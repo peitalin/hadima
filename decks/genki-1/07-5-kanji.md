@@ -164,14 +164,6 @@ To enter · にゅう · はい(る)、い(れる)、いり
 **Audio:** とうきょう
 **Notes:** Tokyo. Romaji: toukyou.
 
-<!-- card id="genki1-l07-kw-kyouko" kind="recognition" prompt_language="ja" answer_language="ja" -->
-京子
-?
-きょうこ
-**Category:** Read the word
-**Audio:** きょうこ
-**Notes:** Kyoko (a given name). Romaji: kyouko.
-
 <!-- card id="genki1-l07-kw-kodomo" kind="recognition" prompt_language="ja" answer_language="ja" -->
 子ども
 ?
@@ -301,13 +293,6 @@ Write in kanji: とうきょう
 **Category:** Write in kanji
 **Notes:** Tokyo.
 
-<!-- card id="genki1-l07-kwrite-kyouko" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: きょうこ
-?
-京子
-**Category:** Write in kanji
-**Notes:** Kyoko (a given name).
-
 <!-- card id="genki1-l07-kwrite-kodomo" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: こども
 ?
@@ -377,13 +362,6 @@ Write in kanji: こうこう
 高校
 **Category:** Write in kanji
 **Notes:** High school.
-
-<!-- card id="genki1-l07-kwrite-koukousei" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: こうこうせい
-?
-高校生
-**Category:** Write in kanji
-**Notes:** High school student.
 
 <!-- card id="genki1-l07-kwrite-gakkou" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: がっこう

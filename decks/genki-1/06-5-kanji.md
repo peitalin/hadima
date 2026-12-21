@@ -318,26 +318,12 @@ Write in kanji: ひがし
 **Category:** Write in kanji
 **Notes:** East.
 
-<!-- card id="genki1-l06-kwrite-higashiguchi" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: ひがしぐち
-?
-東口
-**Category:** Write in kanji
-**Notes:** East exit.
-
 <!-- card id="genki1-l06-kwrite-nishi" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: にし
 ?
 西
 **Category:** Write in kanji
 **Notes:** West.
-
-<!-- card id="genki1-l06-kwrite-nishiguchi" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: にしぐち
-?
-西口
-**Category:** Write in kanji
-**Notes:** West exit.
 
 <!-- card id="genki1-l06-kwrite-minami" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: みなみ
@@ -346,26 +332,12 @@ Write in kanji: みなみ
 **Category:** Write in kanji
 **Notes:** South.
 
-<!-- card id="genki1-l06-kwrite-minamiguchi" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: みなみぐち
-?
-南口
-**Category:** Write in kanji
-**Notes:** South exit.
-
 <!-- card id="genki1-l06-kwrite-kita" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: きた
 ?
 北
 **Category:** Write in kanji
 **Notes:** North.
-
-<!-- card id="genki1-l06-kwrite-kitaguchi" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: きたぐち
-?
-北口
-**Category:** Write in kanji
-**Notes:** North exit.
 
 <!-- card id="genki1-l06-kwrite-deru" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: でる
@@ -430,13 +402,6 @@ Write in kanji: がくせい
 **Category:** Write in kanji
 **Notes:** Student.
 
-<!-- card id="genki1-l06-kwrite-daigakusei" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: だいがくせい
-?
-大学生
-**Category:** Write in kanji
-**Notes:** College student.
-
 <!-- card id="genki1-l06-kwrite-ookii" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: おおきい
 ?
@@ -457,13 +422,6 @@ Write in kanji: がいこく
 外国
 **Category:** Write in kanji
 **Notes:** Foreign country.
-
-<!-- card id="genki1-l06-kwrite-gaikokujin" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: がいこくじん
-?
-外国人
-**Category:** Write in kanji
-**Notes:** Foreigner.
 
 <!-- card id="genki1-l06-kwrite-chuugoku" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: ちゅうごく

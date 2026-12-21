@@ -213,16 +213,6 @@ Transfer (to another train)
 **Romaji:** norikae
 **Category:** Transport terms
 
-<!-- card id="genki1-l10-ex-tsugi-wa" kind="recognition" -->
-次は〜
-?
-Next stop: ...
-**Reading:** つぎは〜
-**Romaji:** tsugi wa ~
-**Category:** Transport terms
-**Notes:** 次は東京 means “Next stop: Tokyo”.
-**Audio:** 次は、東京。
-
 <!-- card id="genki1-l10-ex-senpatsu" kind="recognition" -->
 先発
 ?
@@ -312,15 +302,6 @@ One reserved ticket to Tokyo, please.
 **Romaji:** toukyou made no shiteiseki o ichimai onegaishimasu.
 **Category:** Asking at the station
 
-<!-- card id="genki1-l10-ex-gakuwari-ga-tsukaemasu-ka" kind="recognition" -->
-学割が使えますか。
-?
-Can I get a student discount?
-**Reading:** がくわりがつかえますか。
-**Romaji:** gakuwari ga tsukaemasu ka.
-**Category:** Asking at the station
-**Audio:** 学割が使えますか？
-
 <!-- card id="genki1-l10-ex-kamakura-iki-wa-dore" kind="recognition" -->
 鎌倉行きの電車はどれですか。
 ?
@@ -329,11 +310,3 @@ Which one is the train bound for Kamakura?
 **Romaji:** kamakura iki no densha wa dore desu ka.
 **Category:** Asking at the station
 **Audio:** 鎌倉いきの電車はどれですか？
-
-<!-- card id="genki1-l10-ex-nibansen-desu" kind="recognition" -->
-二番線です。
-?
-It is track number two.
-**Reading:** にばんせんです。
-**Romaji:** nibansen desu.
-**Category:** Asking at the station

@@ -218,13 +218,6 @@ Writer
 **Category:** Occupations
 **Audio:** 作家
 
-<!-- card id="genki1-l11-jaanarisuto" kind="recognition" -->
-ジャーナリスト
-?
-Journalist
-**Romaji:** jaanarisuto
-**Category:** Occupations
-
 <!-- card id="genki1-l11-keisatsukan" kind="recognition" -->
 警察官
 ?
@@ -256,14 +249,6 @@ Schoolteacher
 Researcher
 **Reading:** けんきゅうしゃ
 **Romaji:** kenkyuusha
-**Category:** Occupations
-
-<!-- card id="genki1-l11-uchuuhikoushi" kind="recognition" -->
-宇宙飛行士
-?
-Astronaut
-**Reading:** うちゅうひこうし
-**Romaji:** uchuuhikoushi
 **Category:** Occupations
 
 <!-- card id="genki1-l11-supootsusenshu" kind="recognition" -->

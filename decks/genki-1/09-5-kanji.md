@@ -394,13 +394,6 @@ Write in kanji: じかん
 **Category:** Write in kanji
 **Notes:** Time.
 
-<!-- card id="genki1-l09-kwrite-nijikan" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: にじかん
-?
-二時間
-**Category:** Write in kanji
-**Notes:** Two hours.
-
 <!-- card id="genki1-l09-kwrite-ie" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: いえ
 ?
@@ -456,17 +449,3 @@ Write in kanji: くる
 来る
 **Category:** Write in kanji
 **Notes:** To come.
-
-<!-- card id="genki1-l09-kwrite-kimasu" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: きます
-?
-来ます
-**Category:** Write in kanji
-**Notes:** To come (polite form).
-
-<!-- card id="genki1-l09-kwrite-konai" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: こない
-?
-来ない
-**Category:** Write in kanji
-**Notes:** Not to come.
