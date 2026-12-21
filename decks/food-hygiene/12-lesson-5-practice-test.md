@@ -56,6 +56,10 @@ Chapter 3 has no chapter test, so these questions use the style of the other cha
 **Category:** Lesson 5 practice test
 **Audio:** 問3。疾病の予防について、正しいものの組み合わせはどれか。エー、健康増進や予防接種は、一次予防である。ビー、リハビリテーションは、二次予防である。シー、健康診断による早期発見・早期治療は、二次予防である。ディー、食中毒の予防は、さんじ予防である。1、エーとビー。2、エーとシー。3、ビーとディー。4、シーとディー。
 **Notes:** About the prevention of illness, which pair of statements is correct?
+**Notes:** a: Health promotion and vaccination are primary prevention.
+**Notes:** b: Rehabilitation is secondary prevention.
+**Notes:** c: Early finding and early treatment by health checks are secondary prevention.
+**Notes:** d: The prevention of food poisoning is tertiary prevention.
 **Notes:** Answer 2: aとc (a and c)
 **Notes:** Primary prevention stops an illness before it starts. Secondary prevention finds it early. Rehabilitation is tertiary prevention, so b is wrong. Food poisoning prevention stops the illness before it starts, so d is wrong.
 

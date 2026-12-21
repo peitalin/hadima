@@ -55,6 +55,10 @@ After you answer, the notes give the English, the answer and the reason. These a
 **Category:** Lesson 4 practice test
 **Audio:** 問3。次の記述のうち、正しいものの組み合わせはどれか。エー、食品衛生監視員は、保健所などの行政の職員である。ビー、食品衛生推進員は、営業者が店ごとに定める。シー、食品衛生管理者は、ハムやソーセージの製造施設に置く。ディー、食品衛生責任者になれるのは、医師と薬剤師だけである。1、エーとビー。2、ビーとシー。3、エーとシー。4、シーとディー。
 **Notes:** Which pair of statements is correct?
+**Notes:** a: A 食品衛生監視員 is a government official, for example at a 保健所.
+**Notes:** b: The operator appoints a 食品衛生推進員 for each shop.
+**Notes:** c: A factory that makes ham or sausage has a 食品衛生管理者.
+**Notes:** d: Only doctors and pharmacists can be a 食品衛生責任者.
 **Notes:** Answer 3: aとc (a and c)
 **Notes:** b is wrong: the prefecture or city appoints the 推進員. The operator appoints the 責任者. d is wrong: the 6-hour course is enough, and 栄養士 and 調理師 also qualify.
 

@@ -139,6 +139,10 @@ After you answer, the notes give the English, the answer and the reason. These a
 **Category:** Lesson 6 practice test
 **Audio:** 問9。アレルギー表示について、正しいものの組み合わせはどれか。エー、加工助剤やキャリーオーバーであっても、特定原材料は表示する。ビー、特定原材料に準ずるもの（20品目）の表示は、義務である。シー、製造ラインでの混入が防げない場合は、注意喚起表示が推奨される。ディー、容器包装に入れずに、製造した場所で直接販売する食品にも、表示が必要である。1、エーとビー。2、エーとシー。3、ビーとディー。4、シーとディー。
 **Notes:** About allergen labels, which pair of statements is correct?
+**Notes:** a: A processing aid or a carry-over must still show a 特定原材料.
+**Notes:** b: The label must show the 20 recommended foods.
+**Notes:** c: If cross-contact on the line cannot be stopped, a warning is recommended.
+**Notes:** d: Food sold without a package at the place where it is made must also show allergens.
 **Notes:** Answer 2: aとc (a and c)
 **Notes:** b is wrong: the 20 foods are recommended, not a duty. d is wrong: food that is made and sold at the same place without a package needs no label. a and c are true.
 

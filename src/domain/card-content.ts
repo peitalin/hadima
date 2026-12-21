@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Card } from "./model";
 
 // The back of a card holds the reference answer, then labelled metadata
-// lines. Learners see the Words and Usage lines below the answer.
+// lines. Learners see the Words, Usage and Notes lines below the answer.
 export function answerContent(card: Card): {
   reference: string;
   reading: string;

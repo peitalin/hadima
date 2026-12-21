@@ -139,6 +139,10 @@ After you answer, the notes give the English, the answer and the reason. These a
 **Category:** Lesson 2 practice test
 **Audio:** 問9。メニューの分類について、正しいものの組み合わせはどれか。エー、刺身は、第1グループ（非加熱のもの）である。ビー、カレーは、第3グループ（加熱後冷却するもの）である。シー、唐揚げは、第3グループである。ディー、ポテトサラダは、第1グループである。1、エーとシー。2、エーとビー。3、ビーとディー。4、シーとディー。
 **Notes:** About the menu groups, which pair of statements is correct?
+**Notes:** a: Sashimi is in group 1 (no heating).
+**Notes:** b: Curry is in group 3 (heat, then cool).
+**Notes:** c: Fried chicken is in group 3.
+**Notes:** d: Potato salad is in group 1.
 **Notes:** Answer 2: aとb (a and b)
 **Notes:** Sashimi has no heating: group 1. Curry is heated, cooled and heated again: group 3. Fried chicken is heated and served hot: group 2. Potato salad is heated, cooled and served cold: group 3.
 

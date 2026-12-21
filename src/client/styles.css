@@ -2366,11 +2366,19 @@ blockquote.submitted {
   font-size: 0.8125rem;
   line-height: 1.25;
 }
-.word-usage {
+.word-usage,
+.card-notes {
   margin: 0;
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--muted);
+}
+.card-notes {
+  display: grid;
+  gap: 6px;
+}
+.card-notes p {
+  margin: 0;
 }
 
 .rating-footer {

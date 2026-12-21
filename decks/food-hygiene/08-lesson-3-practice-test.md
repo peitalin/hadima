@@ -125,6 +125,10 @@ After you answer, the notes give the English, the answer and the reason. These a
 **Category:** Lesson 3 practice test
 **Audio:** 問8。生食の禁止について、正しいものの組み合わせはどれか。エー、牛の肝臓は、生食用として販売・提供できない。ビー、豚の肉は、新鮮であれば生食用として提供できる。シー、豚の肉や内臓は、中心部まで十分に加熱して提供する。ディー、シカやイノシシの肉は、生で食べても危険はない。1、エーとビー。2、エーとシー。3、ビーとディー。4、シーとディー。
 **Notes:** About bans on eating raw meat, which pair of statements is correct?
+**Notes:** a: Raw beef liver cannot be sold or served for eating raw.
+**Notes:** b: Fresh pork can be served for eating raw.
+**Notes:** c: Pork and pork organs are served after enough heating to the centre.
+**Notes:** d: Raw deer and wild boar meat has no risk.
 **Notes:** Answer 2: aとc (a and c)
 **Notes:** Raw beef liver has been banned since 2012, and raw pork since 2015. Pork, wild boar and deer can have E型肝炎ウイルス (hepatitis E), so heat them fully. b and d are wrong.
 

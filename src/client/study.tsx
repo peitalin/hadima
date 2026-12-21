@@ -23,7 +23,12 @@ import {
   Volume2,
 } from "lucide-react";
 import { answerChoices } from "../domain/answer-choices";
-import { usageNote, wordGlosses, type WordGloss } from "../domain/card-content";
+import {
+  answerContent,
+  usageNote,
+  wordGlosses,
+  type WordGloss,
+} from "../domain/card-content";
 import { cardCategory } from "../domain/categories";
 import {
   assertNever,
@@ -703,6 +708,7 @@ function FeedbackView(props: {
           </div>
         )}
         <UsageNote card={card} />
+        <CardNotes card={card} />
       </div>
     </div>
   );
@@ -758,6 +764,17 @@ function wordChunk(
 function UsageNote(props: { card: Card }) {
   const usage = usageNote(props.card);
   return usage ? <p className="word-usage">{usage}</p> : null;
+}
+// The Notes lines give the meaning or the reason for the answer. They show
+// below the answer without a tap, because the answer alone, such as a reading
+// or an option number, does not teach the card.
+function CardNotes(props: { card: Card }) {
+  const notes = answerContent(props.card).notes;
+  return notes ? (
+    <div className="card-notes">
+      <CardMarkdown card={props.card} text={notes} />
+    </div>
+  ) : null;
 }
 function suggestedRating(feedback: store.Feedback): RecallRating | null {
   const outcome = store.effectiveOutcome(feedback);

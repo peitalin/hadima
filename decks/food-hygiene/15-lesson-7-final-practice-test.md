@@ -392,6 +392,10 @@ After you answer, the notes give the English, the answer and the reason. These a
 **Category:** Final test · Lesson 4
 **Audio:** 問27。営業者について、正しいものの組み合わせはどれか。エー、食中毒が疑われるときは、すぐに保健所に連絡する。ビー、残った食品は、保健所が来る前に捨てる。シー、食品衛生責任者の意見を尊重する。ディー、届出の営業では、食品衛生責任者を置かなくてよい。1、エーとビー。2、エーとシー。3、ビーとディー。4、シーとディー。
 **Notes:** About the operator, which pair of statements is correct?
+**Notes:** a: If food poisoning is suspected, contact the 保健所 at once.
+**Notes:** b: Throw away the leftover food before the 保健所 comes.
+**Notes:** c: Respect the opinions of the 食品衛生責任者.
+**Notes:** d: A business with a notification does not need a 食品衛生責任者.
 **Notes:** Answer 2: aとc (a and c)
 **Notes:** b is wrong: keep the leftover food and the stored samples for the investigation. d is wrong: a business with a notification also appoints a 食品衛生責任者. a and c are true.
 
