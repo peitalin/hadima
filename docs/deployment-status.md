@@ -875,3 +875,23 @@ The first build had the local API address, because `.env` was loaded into the
 shell for the token. That build was not deployed. The deployed build uses
 `VITE_API_URL=/`, and its JS has no `127.0.0.1:8787`. The live site was not checked
 from the browser pane, because the pane is not signed in to Cloudflare Access.
+
+## Card notes under the answer and statement English — 2026-12-22
+
+Deployed `e77193f`. Deployed the frontend Worker as version `54e7ccd3`, then
+applied migration `0029` to production D1. The API Worker did not change.
+
+The answer view lost its Notes section in `a21007f` (9 December), so a test
+question showed only the option number, and a "Read the word" card showed only
+the reading. The notes now show below the answer without a tap. On a phone the
+card scrolls and the rating buttons stay in view. All 7 end-to-end tests passed.
+
+The 6 food hygiene combination questions got the English of their a–d statements.
+A check before this change found that production had all 16 food hygiene decks
+and 553 cards, and that all 114 questions matched the lesson pages in
+`/Users/pta/Downloads/kiji-business/food-hygiene-course`.
+
+Migration `0029` was tested on a new export (`output/deploy/backup29.sql`,
+ignored). Production now has content revision 39, sync revision 4941, 4,314 cards
+and 4,314 progress rows. All 2,170 reviews stay. The live site was not checked
+from the browser pane, because the pane is not signed in to Cloudflare Access.
