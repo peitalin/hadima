@@ -851,3 +851,27 @@ context.
 Production has content revision 37, and the numbers of cards (4,274), decks (182)
 and progress rows (4,274) did not change. The live site was not checked from the
 browser pane, because the pane is not signed in to Cloudflare Access.
+
+## Genki I kanji words and card sweep — 2026-12-21
+
+Deployed `c46d6ad`. Deployed the frontend Worker as version `fe4c105f` with 65 new
+recordings, then applied migration `0028` to production D1. The API Worker did not
+change. The frontend went first, so that each recording existed before a card
+asked for it.
+
+Genki I Lessons 10 to 12 got 40 "Read the word" cards from the Kanji Practice
+exercises. 59 weak cards were archived: exact repeats, kanji spellings of words
+that other cards cover, colour nouns and loanwords, classroom talk, station
+phrases, rare medical words and jobs, and names in kanji. Their progress and
+review history stay.
+
+The learner studied after the first backup, so a new export
+(`output/deploy/backup28b.sql`, ignored) was taken, and migration `0028` was tested
+on it before the deploy. Production now has content revision 38, sync revision
+4708, 4,314 cards and 4,314 progress rows. Genki I has 1,352 active and 112
+archived cards. All 2,054 reviews stay, and no card outside Genki I changed.
+
+The first build had the local API address, because `.env` was loaded into the
+shell for the token. That build was not deployed. The deployed build uses
+`VITE_API_URL=/`, and its JS has no `127.0.0.1:8787`. The live site was not checked
+from the browser pane, because the pane is not signed in to Cloudflare Access.

@@ -366,6 +366,8 @@ npm run deploy:api
 
 Instead of `wrangler login`, you can deploy with an API token. Put `CLOUDFLARE_API_TOKEN` and
 `CLOUDFLARE_ACCOUNT_ID` in the ignored `.env` file. Wrangler reads them from there and then uses the token, not the login.
+Do not load `.env` into the shell before a production build. Its local `VITE_API_URL` then overrides `.env.production`,
+and the build sends API requests to `127.0.0.1:8787`. Before a deploy, check that `dist` has no `127.0.0.1:8787`.
 The token needs Account · Workers Scripts · Edit for both Worker deploys, including the custom domain,
 and Account · D1 · Edit for the migrations. Without Workers access, Wrangler fails with "No access to the specified service".
 
