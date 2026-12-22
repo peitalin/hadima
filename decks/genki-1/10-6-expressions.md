@@ -153,6 +153,7 @@ Track number ...
 ?
 Ticket vending area
 **Reading:** きっぷうりば
+**Audio:** 切符売り場
 **Romaji:** kippu uriba
 **Category:** Places in stations
 

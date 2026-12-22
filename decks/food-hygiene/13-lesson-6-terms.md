@@ -256,6 +256,7 @@ Peanut
 ?
 Milk
 **Reading:** にゅう
+**Audio:** 乳
 **Romaji:** nyuu
 **Category:** Allergens
 **Notes:** A 特定原材料.

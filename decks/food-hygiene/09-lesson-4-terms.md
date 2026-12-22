@@ -37,6 +37,7 @@ Food hygiene manager
 ?
 Food sanitation inspector
 **Reading:** しょくひんえいせいかんしいん
+**Audio:** 食品衛生監視員
 **Romaji:** shokuhin eisei kanshiin
 **Category:** Four names
 **Notes:** A government official, for example at a 保健所.

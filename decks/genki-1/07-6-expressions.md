@@ -128,7 +128,7 @@ Hand
 **Reading:** て
 **Romaji:** te
 **Category:** Body parts
-**Audio:** テ。
+**Audio:** 手
 
 <!-- card id="genki1-l07-ex-yubi" kind="recognition" -->
 指

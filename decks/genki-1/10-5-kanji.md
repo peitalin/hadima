@@ -315,6 +315,7 @@ To hold · じ · も(つ)
 しょどう
 **Category:** Read the word
 **Audio:** 書道
+**Answer audio:** 書道
 **Notes:** Calligraphy. Romaji: shodou.
 **Notes:** 書 (しょ) write + 道 (どう) way.
 

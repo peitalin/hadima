@@ -654,6 +654,7 @@ Lifestyle disease
 ?
 Cause of death
 **Reading:** しいん
+**Audio:** 死因
 **Romaji:** shiin
 **Category:** Smoking and lifestyle diseases
 

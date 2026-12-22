@@ -72,10 +72,10 @@ Of course it does, I made them myself.
 ?
 I never miss a chance.
 **Reading:** おれはチャンスをのがさないのさ。
-**Audio:** 俺はチャンスを逃さないのさ。
+**Audio:** 俺はチャンスをのがさないのさ。
 **Voice:** Charon
 **Category:** 〜さ
-**Words:** [["俺は", "I"], ["チャンスを", "a chance"], ["逃さないのさ。", "never miss"]]
+**Words:** [["俺は", "I"], ["チャンスを", "a chance"], ["逃さないのさ。", "never miss", "のがさないのさ。"]]
 **Usage:** Relaxed, casual ending. Also あのさ / けどさ at the start of a sentence.
 
 <!-- card id="pokemon1997-ep25-66558762" kind="recognition" -->

@@ -107,6 +107,7 @@ Choose the WRONG one
 ?
 Choose the MOST appropriate one
 **Reading:** おうとぶつのしょりについて、もっともてきせつなものはどれか。
+**Audio:** 嘔吐物の処理について、最も適切なものはどれか。
 **Romaji:** outobutsu no shori ni tsuite, mottomo tekisetsuna mono wa dore ka.
 **Category:** Lesson 2 questions
 
@@ -254,6 +255,7 @@ Choose the WRONG one
 ?
 Choose the correct one
 **Reading:** しょくひんえいせいせきにんしゃについて、ただしいものはどれか。
+**Audio:** 食品衛生責任者について、正しいものはどれか。
 **Romaji:** shokuhin eisei sekininsha ni tsuite, tadashii mono wa dore ka.
 **Category:** Lesson 4 questions
 
@@ -262,6 +264,7 @@ Choose the correct one
 ?
 Choose the WRONG one
 **Reading:** しょくひんえいせいせきにんしゃのせきむについて、あやまっているものはどれか。
+**Audio:** 食品衛生責任者の責務について、誤っているものはどれか。
 **Romaji:** shokuhin eisei sekininsha no sekimu ni tsuite, ayamatte iru mono wa dore ka.
 **Category:** Lesson 4 questions
 
@@ -328,6 +331,7 @@ Choose the correct one
 ?
 Choose the one that is NOT included
 **Reading:** へいせい30ねんのしょくひんえいせいほうかいせいのないようにふくまれないものはどれか。
+**Audio:** 平成30年の食品衛生法改正の内容に含まれないものはどれか。
 **Romaji:** heisei 30nen no shokuhin eisei hou kaisei no naiyou ni fukumarenai mono wa dore ka.
 **Category:** Lesson 4 questions
 
@@ -470,6 +474,7 @@ Choose the correct one
 ?
 Choose the one that does NOT apply
 **Reading:** とくていげんざいりょう（ひょうじぎむ）にがいとうしないものはどれか。
+**Audio:** 特定原材料（表示義務）に該当しないものはどれか。
 **Romaji:** tokutei genzairyou(hyouji gimu) ni gaitou shinai mono wa dore ka.
 **Category:** Lesson 6 questions
 **Notes:** 義務 is not the asked-for word. 該当しない is.
@@ -519,6 +524,7 @@ Choose the WRONG one
 ?
 Choose the one that does NOT apply
 **Reading:** 「10℃いか」にがいとうしないおんどはどれか。
+**Audio:** 「10℃以下」に該当しない温度はどれか。
 **Romaji:** "10°Cika" ni gaitou shinai ondo wa dore ka.
 **Category:** Lesson 1 questions
 **Notes:** 以下 includes 10℃ itself.
@@ -650,6 +656,7 @@ Choose the one that is NOT appropriate
 ?
 Choose the correct one
 **Reading:** しょくひんえいせいかんしいんについて、ただしいものはどれか。
+**Audio:** 食品衛生監視員について、正しいものはどれか。
 **Romaji:** shokuhin eisei kanshiin ni tsuite, tadashii mono wa dore ka.
 **Category:** Lesson 4 questions
 
@@ -667,6 +674,7 @@ Choose the one that does NOT apply
 ?
 Choose the WRONG one
 **Reading:** しょくひんえいせいせきにんしゃになれるひととして、あやまっているものはどれか。
+**Audio:** 食品衛生責任者になれる人として、誤っているものはどれか。
 **Romaji:** shokuhin eisei sekininsha ni nareru hito to shite, ayamatte iru mono wa dore ka.
 **Category:** Lesson 4 questions
 

@@ -60,7 +60,7 @@ They're super strong.
 ?
 Hey! Pay for your meal!
 **Reading:** こら！メシだいはらってけ！
-**Audio:** こら！メシ代払ってけ！
+**Audio:** こら！メシだい払ってけ！
 **Voice:** Charon
 **Category:** 命令形 — commands
 **Words:** [["こら！", "hey!"], ["メシ代", "meal money", "メシだい"], ["払ってけ！", "pay before you go!"]]

@@ -18,7 +18,7 @@ The answer shows each word with its meaning, and a note on the casual pattern.
 ?
 Satoshi, we'll leave you to look after the house.
 **Reading:** サトシ、おるすばんたのむわね
-**Audio:** サトシ、お留守番頼むわね
+**Audio:** サトシ、お留守番たのむわね
 **Voice:** Aoede
 **Category:** 〜わ
 **Words:** [["サトシ、", "Satoshi"], ["お留守番", "house-sitting"], ["頼むわね", "we're counting on you"]]
@@ -105,7 +105,7 @@ You think so too, don't you?
 ?
 Why are you copying him?!
 **Reading:** なにマネしてんのよ！
-**Audio:** 何マネしてんのよ！
+**Audio:** なにマネしてんのよ！
 **Voice:** Aoede
 **Category:** 〜てる / 〜てん
 **Words:** [["何", "what", "なに"], ["マネしてんのよ！", "are you copying!"]]

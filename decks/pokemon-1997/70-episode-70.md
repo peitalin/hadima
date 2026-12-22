@@ -128,7 +128,7 @@ What are you going on about all by yourself?
 ?
 Isn't that numbing grass still working on you?
 **Reading:** さっきのシビレぐさまだきいてるんじゃないの？
-**Audio:** さっきのシビレ草まだ効いてるんじゃないの？
+**Audio:** さっきのシビレぐさまだ効いてるんじゃないの？
 **Voice:** Aoede
 **Category:** 〜んじゃない?
 **Words:** [["さっきの", "from earlier"], ["シビレ草", "the numbing grass", "しびれぐさ"], ["まだ", "still"], ["効いてるんじゃないの？", "is working, isn't it?"]]

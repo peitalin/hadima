@@ -498,7 +498,11 @@ Before you replace a recording, compare it with new takes that the recognizer he
 Existing files are reused by a hash of the complete synthesis request. Playback
 uses static assets and does not call Google. Keep these assets with the deployment.
 Browsers cache these files for a year as `immutable`. To fix a recording, change the
-synthesized text, for example with an Audio line. Do not replace a file under the same name.
+synthesized text, for example with an Audio line. If a better take of the same text replaces a file
+under the same name, give the file a revision in `src/domain/audio-revisions.ts`. Its address then
+gets `?v=<revision>`, and every device loads the new file.
+A kana answer that Chirp reads as another word takes its text from an `**Answer audio:**` line,
+such as `書道` for しょどう, which Chirp read as 初動.
 Google credentials stay on the machine running the command (`gcloud auth login`).
 
 For a small voice comparison, omit `--collection`. Open the resulting

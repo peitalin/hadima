@@ -128,7 +128,7 @@ You teamed up with the jellyfish?
 ?
 Was that Dokukurage a god of the sea?
 **Reading:** あのドククラゲうみのかみさまだったのかな？
-**Audio:** あのドククラゲ海の神様だったのかな？
+**Audio:** あのドククラゲうみの神様だったのかな？
 **Voice:** Charon
 **Category:** 〜かな
 **Words:** [["あのドククラゲ", "that Dokukurage (Tentacruel)"], ["海の", "of the sea"], ["神様だったのかな？", "was a god, I wonder?"]]

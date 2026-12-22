@@ -18,10 +18,10 @@ The answer shows each word with its meaning, and a note on the casual pattern.
 ?
 Mt. Otsukimi is such an elegant name, isn't it?
 **Reading:** おつきみやまってふうりゅうななまえよね。
-**Audio:** お月見山って風流な名前よね。
+**Audio:** お月見山ってふうりゅうな名前よね。
 **Voice:** Aoede
 **Category:** 〜よな / 〜よね
-**Words:** [["お月見山って", "Mt. Otsukimi", "おつきみやまって"], ["風流な", "elegant"], ["名前よね。", "a name, isn't it"]]
+**Words:** [["お月見山って", "Mt. Otsukimi", "おつきみやまって"], ["風流な", "elegant", "ふうりゅうな"], ["名前よね。", "a name, isn't it"]]
 **Usage:** "…right?" — you check that the listener agrees.
 
 <!-- card id="pokemon1997-ep06-30c83eea" kind="recognition" -->

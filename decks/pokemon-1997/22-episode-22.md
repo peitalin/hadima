@@ -128,7 +128,7 @@ Show them your fighting spirit!
 ?
 What's wrong? Why are you dancing around?
 **Reading:** どうした？なにのんきにおどってんだよ。
-**Audio:** どうした？何のんきに踊ってんだよ。
+**Audio:** どうした？なにのんきに踊ってんだよ。
 **Voice:** Charon
 **Category:** どうした?
 **Words:** [["どうした？", "what's wrong?"], ["何", "why", "なに"], ["のんきに", "without a care"], ["踊ってんだよ。", "are you dancing"]]
