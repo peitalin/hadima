@@ -140,7 +140,7 @@ What are you doing? I said gas attack!
 **Audio:** 何やってんだ！ガス攻撃だってば
 **Voice:** Charon
 **Category:** 〜ってば
-**Words:** [["何やってんだ！", "what are you doing!", "なにやってんだ！"], ["ガス攻撃だ", "it's a gas attack"], ["ってば", "I said"]]
+**Words:** [["何やってんだ！", "what are you doing!", "なにやってんだ！"], ["ガス攻撃だ", "it's a gas attack"], ["ってば", "I said", "ガス攻撃だってば"]]
 **Usage:** "I'm telling you!" — you are impatient.
 
 <!-- card id="pokemon1997-ep47-83beef4d" kind="recognition" -->

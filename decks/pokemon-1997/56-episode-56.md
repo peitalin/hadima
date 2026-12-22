@@ -139,7 +139,7 @@ I told you, I'm taking notes!
 **Audio:** だからメモってるってば
 **Voice:** Charon
 **Category:** 〜ってば
-**Words:** [["だから", "like I said"], ["メモってる", "I'm taking notes"], ["ってば", "I'm telling you"]]
+**Words:** [["だから", "like I said"], ["メモってる", "I'm taking notes"], ["ってば", "I'm telling you", "メモってるってば"]]
 **Usage:** "I'm telling you!" — you are impatient.
 
 <!-- card id="pokemon1997-ep56-00e6e13e" kind="recognition" -->

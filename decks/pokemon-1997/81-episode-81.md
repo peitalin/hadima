@@ -152,7 +152,7 @@ It's true, I'm telling you!
 **Audio:** ホントだってば！
 **Voice:** Charon
 **Category:** 〜ってば
-**Words:** [["ホントだ", "it's true"], ["ってば！", "I'm telling you!"]]
+**Words:** [["ホントだ", "it's true"], ["ってば！", "I'm telling you!", "ホントだってば！"]]
 **Usage:** "I'm telling you!" — you are impatient.
 
 <!-- card id="pokemon1997-ep81-d773dbcb" kind="recognition" -->

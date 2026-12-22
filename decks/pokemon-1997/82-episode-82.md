@@ -64,7 +64,7 @@ Cut it out, I said!
 **Audio:** やめろってば
 **Voice:** Charon
 **Category:** 〜ってば
-**Words:** [["やめろ", "stop it"], ["ってば", "I said!"]]
+**Words:** [["やめろ", "stop it"], ["ってば", "I said!", "やめろってば"]]
 **Usage:** "I'm telling you!" — you are impatient.
 
 <!-- card id="pokemon1997-ep82-75eab785" kind="recognition" -->

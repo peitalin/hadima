@@ -219,6 +219,7 @@ Give the full form of this spoken contraction: 〜なきゃ
 Give the full form of this spoken contraction: って
 ?
 という
+**Audio:** これってなに？
 **Notes:** A って なに？ = What is A?
 **Source:** Chapter 19 · Contractions to recognize · line 1550.
 
@@ -226,6 +227,7 @@ Give the full form of this spoken contraction: って
 Give the full form of this spoken contraction: んです
 ?
 の です / ん です
+**Audio:** どうしたんですか？
 **Notes:** explanation / context: どうしたんですか
 **Source:** Chapter 19 · Contractions to recognize · line 1551.
 

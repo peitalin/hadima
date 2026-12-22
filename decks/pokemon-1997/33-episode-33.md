@@ -87,7 +87,7 @@ What's gotten into you all of a sudden?
 **Audio:** 突然どうしたってんだよ？
 **Voice:** Charon
 **Category:** どうした?
-**Words:** [["突然", "suddenly"], ["どうした", "what happened"], ["ってんだよ？", "I'm asking"]]
+**Words:** [["突然", "suddenly"], ["どうした", "what happened"], ["ってんだよ？", "I'm asking", "どうしたってんだよ？"]]
 **Usage:** "What's wrong?" — to a friend, a Pokémon, or a rival.
 
 <!-- card id="pokemon1997-ep33-ac8a22da" kind="recognition" -->
@@ -98,7 +98,7 @@ You said I'd get burned!
 **Audio:** ヤケドさせられちゃうって言ったじゃん！
 **Voice:** Charon
 **Category:** じゃん
-**Words:** [["ヤケドさせられちゃう", "I'd get burned"], ["って", "that"], ["言ったじゃん！", "you said!"]]
+**Words:** [["ヤケドさせられちゃう", "I'd get burned"], ["って", "that", "ヤケドさせられちゃうって"], ["言ったじゃん！", "you said!"]]
 **Usage:** "…you know!" or "isn't it!" — very casual.
 
 <!-- card id="pokemon1997-ep33-f0a98d37" kind="recognition" -->

@@ -128,7 +128,7 @@ I bet even he doesn't know.
 **Audio:** 自分でも分かってないんじゃない？
 **Voice:** Aoede
 **Category:** 〜んじゃない?
-**Words:** [["自分でも", "even himself"], ["分かってない", "doesn't know"], ["んじゃない？", "I bet"]]
+**Words:** [["自分でも", "even himself"], ["分かってない", "doesn't know"], ["んじゃない？", "I bet", "分かってないんじゃない？"]]
 **Usage:** "Isn't it ~?" — a soft guess.
 
 <!-- card id="pokemon1997-ep42-04851ee2" kind="recognition" -->

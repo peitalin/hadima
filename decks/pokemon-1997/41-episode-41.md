@@ -76,7 +76,7 @@ Hey, wake up already!
 **Audio:** おい、起きろってば
 **Voice:** Charon
 **Category:** 〜ってば
-**Words:** [["おい、", "hey"], ["起きろ", "wake up"], ["ってば...", "I said"]]
+**Words:** [["おい、", "hey"], ["起きろ", "wake up"], ["ってば...", "I said", "起きろってば。"]]
 **Usage:** "I'm telling you!" — you are impatient.
 
 <!-- card id="pokemon1997-ep41-a04c9328" kind="recognition" -->

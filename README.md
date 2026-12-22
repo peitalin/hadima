@@ -503,6 +503,11 @@ under the same name, give the file a revision in `src/domain/audio-revisions.ts`
 gets `?v=<revision>`, and every device loads the new file.
 A kana answer that Chirp reads as another word takes its text from an `**Answer audio:**` line,
 such as `書道` for しょどう, which Chirp read as 初動.
+A fragment that starts with っ, such as って or ってば, has no sound of its own. Give it the word before
+it: a third text in the Words line (`わかってるってば！`), or an Audio line with an example (`これってなに？`).
+Chirp says ううん ("no") with the falling pitch of うん ("yes"), in every take. The files for ううん and
+んなわけ come from the model `gemini-2.5-pro-tts` with the same voice names and a prompt that asks for the
+pitch dip. Each has a revision, and a measured fall and rise of more than 4 semitones. Do not generate them again with Chirp.
 Google credentials stay on the machine running the command (`gcloud auth login`).
 
 For a small voice comparison, omit `--collection`. Open the resulting

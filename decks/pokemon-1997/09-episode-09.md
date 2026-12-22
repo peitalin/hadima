@@ -53,7 +53,7 @@ What do you mean, "beginner level"?
 **Audio:** 初級って？
 **Voice:** Charon
 **Category:** 〜って
-**Words:** [["初級", "beginner level"], ["って？", "you say?"]]
+**Words:** [["初級", "beginner level"], ["って？", "you say?", "初級って？"]]
 **Usage:** Quote or hearsay: "they say", "you mean…?"
 
 <!-- card id="pokemon1997-ep09-730e04b6" kind="recognition" -->

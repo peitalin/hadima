@@ -32,7 +32,7 @@ Didn't we meet you in Aopulco?
 **Audio:** アオプルコでお会いしませんでしたっけ？
 **Voice:** Charon
 **Category:** 〜っけ
-**Words:** [["アオプルコで", "in Aopulco"], ["お会いしませんでした", "didn't we meet"], ["っけ？", "was it?"]]
+**Words:** [["アオプルコで", "in Aopulco"], ["お会いしませんでした", "didn't we meet"], ["っけ？", "was it?", "お会いしませんでしたっけ？"]]
 **Usage:** "What was it again?" — you try to remember.
 
 <!-- card id="pokemon1997-ep19-9cb9c604" kind="recognition" -->

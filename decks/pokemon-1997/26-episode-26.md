@@ -85,7 +85,7 @@ I'm telling you to get out!
 **Audio:** 出てけって言ってんのよ！
 **Voice:** Aoede
 **Category:** 〜って
-**Words:** [["出てけ", "get out"], ["って", "(I said)"], ["言ってんのよ！", "I'm telling you!"]]
+**Words:** [["出てけ", "get out"], ["って", "(I said)", "出てけって"], ["言ってんのよ！", "I'm telling you!"]]
 **Usage:** Quote or hearsay: "they say", "you mean…?"
 
 <!-- card id="pokemon1997-ep26-69fe5273" kind="recognition" -->

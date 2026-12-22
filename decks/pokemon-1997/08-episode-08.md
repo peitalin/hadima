@@ -267,5 +267,5 @@ Let's go, I said!
 **Audio:** 行こうってば
 **Voice:** Aoede
 **Category:** 〜ってば
-**Words:** [["行こう", "let's go"], ["ってば", "I'm telling you!"]]
+**Words:** [["行こう", "let's go"], ["ってば", "I'm telling you!", "行こうってば"]]
 **Usage:** "I'm telling you!" — you are impatient.

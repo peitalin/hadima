@@ -75,7 +75,7 @@ Don't be shy about it.
 **Audio:** 照れるなって
 **Voice:** Charon
 **Category:** 〜な (don't!)
-**Words:** [["照れるな", "don't be shy"], ["って...", "come on"]]
+**Words:** [["照れるな", "don't be shy"], ["って...", "come on", "照れるなって。"]]
 **Usage:** Plain "don't": dictionary form + な. Rough.
 
 <!-- card id="pokemon1997-ep44-ba312631" kind="recognition" -->

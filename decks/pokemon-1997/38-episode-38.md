@@ -141,5 +141,5 @@ I know, I know!
 **Audio:** 分かってるってば
 **Voice:** Charon
 **Category:** 〜ってば
-**Words:** [["分かってる", "I know"], ["ってば", "I'm telling you"]]
+**Words:** [["分かってる", "I know"], ["ってば", "I'm telling you", "分かってるってば"]]
 **Usage:** "I'm telling you!" — you are impatient.

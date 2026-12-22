@@ -171,5 +171,5 @@ Geez! I know already!
 **Audio:** んっもう！わかってるってば！
 **Voice:** Charon
 **Category:** 〜ってば
-**Words:** [["んっもう！", "geez!"], ["わかってる", "I know"], ["ってば！", "I'm telling you!"]]
+**Words:** [["んっもう！", "geez!"], ["わかってる", "I know"], ["ってば！", "I'm telling you!", "わかってるってば！"]]
 **Usage:** "I'm telling you!" — you are impatient.
