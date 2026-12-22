@@ -928,3 +928,22 @@ and 4,314 progress rows, and all 2,170 reviews stay. All 7 end-to-end tests
 passed, and in the local app all 8,427 recording addresses loaded as audio. The
 live site was not checked from the browser pane, because the pane is not signed
 in to Cloudflare Access.
+
+## Spoken fragments and ううん — 2026-12-22
+
+Deployed `9958ddc`. Deployed the frontend Worker as version `c755d4a9`, then
+applied migration `0031` to production D1. The API Worker did not change.
+
+- A fragment that starts with っ has no sound alone. 15 Pokémon word chunks
+  (って, ってば, っけ, ってんだよ and んじゃない) now play with the chunk before them.
+  The N5 cards って and んです play これってなに？ and どうしたんですか？.
+- Chirp says ううん ("no") with the rise and fall of うん ("yes"). 7 recordings with
+  ううん, and 2 with んなわけ, now come from `gemini-2.5-pro-tts` with the same voices.
+  The ううん takes have a measured fall and rise of more than 4 semitones. These 9
+  files kept their names and got a new revision.
+
+Migration `0031` was tested on a new export (`output/deploy/backup31.sql`,
+ignored). It changed the audio text of 17 cards. Production has content revision
+44, sync revision 4946, 4,314 cards and 4,314 progress rows, and all 2,170 reviews
+stay. All 7 end-to-end tests passed, and no recording is missing. The live site
+was not checked, because the browser pane is not signed in to Cloudflare Access.
