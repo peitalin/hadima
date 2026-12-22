@@ -895,3 +895,36 @@ Migration `0029` was tested on a new export (`output/deploy/backup29.sql`,
 ignored). Production now has content revision 39, sync revision 4941, 4,314 cards
 and 4,314 progress rows. All 2,170 reviews stay. The live site was not checked
 from the browser pane, because the pane is not signed in to Cloudflare Access.
+
+## Audio review of all cards — 2026-12-22
+
+Deployed `72d6aa8`. Deployed the frontend Worker as version `40272f38` with 250
+new or changed recordings, then applied migration `0030` to production D1. The
+API Worker did not change.
+
+Whisper transcribed all 8,427 recordings of the 4,174 active cards. Each result
+was compared with the text of its card, and each file was measured for volume
+and pauses. A doubtful recording got 3 new takes, and a take replaced it only if
+Whisper heard the take correctly and it had no pause or volume fault.
+
+- 181 recordings got a better take of the same text, and 33 got a volume
+  correction. Each of these 214 files has a revision in
+  `src/domain/audio-revisions.ts`, so its address has `?v=2` and a browser that
+  cached the old file loads the new one.
+- 13 cards got an Audio line with kanji, because the kana text broke a word
+  (衛生, 該当, 嘔吐物, 切符売り場).
+- 8 Pokémon lines now write a wrongly read kanji in kana: 海, 逃さない, シビレ草,
+  風流, 何 (two lines), メシ代 and 頼む.
+- The 書道 card has an "Answer audio" line, because its kana answer had no
+  recording and Chirp reads しょどう as 初動.
+
+Not fixed: fragments that Chirp cannot say alone (んです, って, ってば), ううん
+that sounds like うん in some takes, and 9 pauses at phrase boundaries. Whisper
+does not judge pitch accent, and it is not reliable for words of one or two kana.
+
+Migration `0030` was tested on a new export (`output/deploy/backup30.sql`,
+ignored). Production has content revision 42, sync revision 4944, 4,314 cards
+and 4,314 progress rows, and all 2,170 reviews stay. All 7 end-to-end tests
+passed, and in the local app all 8,427 recording addresses loaded as audio. The
+live site was not checked from the browser pane, because the pane is not signed
+in to Cloudflare Access.
