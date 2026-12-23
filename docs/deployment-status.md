@@ -947,3 +947,21 @@ ignored). It changed the audio text of 17 cards. Production has content revision
 44, sync revision 4946, 4,314 cards and 4,314 progress rows, and all 2,170 reviews
 stay. All 7 end-to-end tests passed, and no recording is missing. The live site
 was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Direct translations — 2026-12-23
+
+Deployed `746c30c`. Deployed the frontend Worker as version `f55e910f`, then the
+API Worker as version `ed8a0f99`, then applied migration `0032` to production D1.
+The API Worker had to change before the data, because it checks multiple-choice
+answers with `answerContent`, which must know the new Direct line.
+
+- 527 sentence cards of Genki I and N5 have a `**Direct:**` line: English that
+  keeps the Japanese grammar. It leads an English answer and follows a Japanese one.
+- Typed answers and choices still use the usual English.
+- The food hygiene and baking cards have no Direct lines yet.
+
+Migration `0032` was tested on a new export (`output/deploy/backup32.sql`,
+ignored). It added only the Direct lines, and changed no front and no review.
+Production has content revision 46, sync revision 4977, 4,314 cards and 4,314
+progress rows, and all 2,184 reviews stay. All 7 end-to-end tests passed. The live
+site was not checked, because the browser pane is not signed in to Cloudflare Access.
