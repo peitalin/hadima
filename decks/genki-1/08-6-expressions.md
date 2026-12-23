@@ -26,6 +26,7 @@ Supermarket
 ?
 Do you have avocado?
 **Direct:** As for avocado, does (it) exist?
+**Words:** [["アボカドは", "as for avocado,"], ["ありますか。", "does (it) exist?"]]
 **Romaji:** abokado wa arimasu ka.
 **Category:** Shopping
 
@@ -34,6 +35,7 @@ Do you have avocado?
 ?
 Is there alcohol in this?
 **Direct:** Inside this, is alcohol in the state “went in”?
+**Words:** [["この", "this"], ["中に", "inside", "なかに"], ["お酒が", "alcohol"], ["入っていますか。", "is in the state “went in”?", "はいっていますか。"]]
 **Reading:** このなかにおさけがはいっていますか。
 **Romaji:** kono naka ni osake ga haitte imasu ka.
 **Category:** Shopping
@@ -43,6 +45,7 @@ Is there alcohol in this?
 ?
 Is this halal?
 **Direct:** As for this, is (it) halal food?
+**Words:** [["これは", "as for this,"], ["ハラルフードですか。", "is (it) halal food?"]]
 **Romaji:** kore wa hararu fuudo desu ka.
 **Category:** Shopping
 
@@ -51,6 +54,7 @@ Is this halal?
 ?
 I have an allergy to peanuts.
 **Direct:** A peanut allergy exists.
+**Words:** [["ピーナッツ", "peanut"], ["アレルギーが", "an allergy"], ["あります。", "exists"]]
 **Romaji:** piinattsu arerugii ga arimasu.
 **Category:** Shopping
 
@@ -59,6 +63,7 @@ I have an allergy to peanuts.
 ?
 Can I have a bag?
 **Direct:** A bag, (I) request.
+**Words:** [["袋を", "a bag (object)"], ["お願いします。", "(I) request"]]
 **Reading:** ふくろをおねがいします。
 **Romaji:** fukuro o onegai shimasu.
 **Category:** Shopping

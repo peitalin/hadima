@@ -702,9 +702,11 @@ function FeedbackView(props: {
               <CardMarkdown card={card} text={answerLines(card).main} />
             </div>
             {answerRecordings.map(audioButton.bind(null, props.state))}
-            {answerRecordings.length === 0 && card.answerLanguage === "ja" && (
-              <AnswerSpeechButton state={props.state} card={card} />
-            )}
+            {answerRecordings.length === 0 &&
+              card.answerLanguage === "ja" &&
+              wordGlosses(card).length === 0 && (
+                <AnswerSpeechButton state={props.state} card={card} />
+              )}
           </div>
           <SecondAnswerLine card={card} />
         </div>
@@ -722,17 +724,21 @@ function FeedbackView(props: {
 }
 // Each Japanese chunk sits above its English meaning, and both take the
 // chunk's colour, so the learner can match them by place and by colour. The
-// round button plays the whole line; a chunk plays only its own words.
+// round button plays the whole line; a chunk plays only its own words. The
+// chunks split a Japanese answer, or else the prompt.
 function WordChunks(props: { state: store.AppState; card: Card }) {
   const words = wordGlosses(props.card);
   if (words.length === 0) return null;
   const audio = props.state.audio;
-  const line =
-    audio.kind !== "idle" && audio.id === store.promptSpeechId(props.card);
+  const answer = props.card.answerLanguage === "ja";
+  const id = answer
+    ? store.answerSpeechId(props.card)
+    : store.promptSpeechId(props.card);
+  const line = audio.kind !== "idle" && audio.id === id;
   return (
     <div className="word-line">
       <Button
-        action="speak-prompt"
+        action={answer ? "speak-answer" : "speak-prompt"}
         className="play-line"
         label={t(line ? "pauseAudio" : "playAudio")}
         pressed={line}

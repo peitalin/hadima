@@ -138,6 +138,7 @@ Te-form: 来る
 ?
 Please wait a moment.
 **Direct:** A little, please wait.
+**Words:** [["ちょっと", "a little"], ["待ってください。", "please wait"]]
 **Reading:** ちょっとまってください。
 **Romaji:** chotto matte kudasai.
 **Category:** 〜てください
@@ -148,6 +149,7 @@ Please wait a moment.
 ?
 Please write your name here.
 **Direct:** Here, please write (your) name.
+**Words:** [["ここに", "here"], ["名前を", "(your) name (object)"], ["書いてください。", "please write"]]
 **Reading:** ここになまえをかいてください。
 **Romaji:** koko ni namae o kaite kudasai.
 **Category:** 〜てください
@@ -157,6 +159,7 @@ Please write your name here.
 ?
 Please get a good rest.
 **Direct:** Slowly and fully, please rest.
+**Words:** [["ゆっくり", "slowly, fully"], ["休んでください。", "please rest"]]
 **Reading:** ゆっくりやすんでください。
 **Romaji:** yukkuri yasunde kudasai.
 **Category:** 〜てください
@@ -167,6 +170,7 @@ Make a request: 電気を消します。
 ?
 電気を消してください。
 **Direct:** Please turn off the electric light.
+**Words:** [["電気を", "the light (object)"], ["消してください。", "please turn off"]]
 **Reading:** でんきをけします。
 **Romaji:** denki o keshimasu.
 **Category:** 〜てください
@@ -180,6 +184,7 @@ Make a request: 電気を消します。
 ?
 At night, I take a shower and go to bed.
 **Direct:** At night, (I) shower, and then sleep.
+**Words:** [["夜、", "at night,"], ["シャワーを", "a shower (object)"], ["浴びて、", "(I) take, and then"], ["寝ます。", "(I) sleep"]]
 **Reading:** よる、シャワーをあびて、ねます。
 **Romaji:** yoru, shawaa o abite, nemasu.
 **Category:** Describing two activities
@@ -190,6 +195,7 @@ At night, I take a shower and go to bed.
 ?
 I got off the train and went to a cafe.
 **Direct:** (I) got off the train, and then went to a cafe.
+**Words:** [["電車を", "the train (object)"], ["降りて、", "(I) got off, and then", "おりて、"], ["喫茶店に", "to a cafe"], ["行きました。", "(I) went"]]
 **Reading:** でんしゃをおりて、きっさてんにいきました。
 **Romaji:** densha o orite, kissaten ni ikimashita.
 **Category:** Describing two activities
@@ -200,6 +206,7 @@ I got off the train and went to a cafe.
 ?
 I go to the park by bicycle.
 **Direct:** (I) ride a bicycle, and in that way go to the park.
+**Words:** [["自転車に", "onto a bicycle"], ["乗って、", "(I) get, and so"], ["公園に", "to the park"], ["行きます。", "(I) go"]]
 **Reading:** じてんしゃにのって、こうえんにいきます。
 **Romaji:** jitensha ni notte, kouen ni ikimasu.
 **Category:** Describing two activities
@@ -210,6 +217,7 @@ Join with the て-form: デパートに行きました。かばんを買いま�
 ?
 デパートに行って、かばんを買いました。
 **Direct:** (I) went to the department store, and then bought a bag.
+**Words:** [["デパートに", "to the department store"], ["行って、", "(I) went, and then", "いって、"], ["かばんを", "a bag (object)"], ["買いました。", "(I) bought"]]
 **Reading:** デパートにいきました。かばんをかいました。
 **Romaji:** depaato ni ikimashita. kaban o kaimashita.
 **Category:** Describing two activities
@@ -223,6 +231,7 @@ Join with the て-form: デパートに行きました。かばんを買いま�
 ?
 May I be absent from class tomorrow?
 **Direct:** Tomorrow, even if (I) take the class off, is (it) good?
+**Words:** [["あした", "tomorrow"], ["クラスを", "class (object)"], ["休んでも", "even if (I) take off"], ["いいですか。", "is (it) good?"]]
 **Reading:** あしたクラスをやすんでもいいですか。
 **Romaji:** ashita kurasu o yasunde mo ii desu ka.
 **Category:** 〜てもいいです
@@ -233,6 +242,7 @@ May I be absent from class tomorrow?
 ?
 You may use a dictionary during the test.
 **Direct:** At the time of the test, even if (you) use a dictionary, (it) is good.
+**Words:** [["テストの", "of the test"], ["時、", "at the time,", "とき、"], ["辞書を", "a dictionary (object)"], ["使っても", "even if (you) use"], ["いいです。", "(it) is good"]]
 **Reading:** テストのとき、じしょをつかってもいいです。
 **Romaji:** tesuto no toki, jisho o tsukatte mo ii desu.
 **Category:** 〜てもいいです
@@ -243,6 +253,7 @@ Ask for permission: 傘を借ります。
 ?
 傘を借りてもいいですか。
 **Direct:** Even if (I) borrow an umbrella, is (it) good?
+**Words:** [["傘を", "an umbrella (object)"], ["借りても", "even if (I) borrow"], ["いいですか。", "is (it) good?"]]
 **Reading:** かさをかります。
 **Romaji:** kasa o karimasu.
 **Category:** 〜てもいいです
@@ -256,6 +267,7 @@ Ask for permission: 傘を借ります。
 ?
 You must not enter this room.
 **Direct:** As for entering this room, (it) will not do.
+**Words:** [["この", "this"], ["部屋に", "into the room"], ["入っては", "as for entering,", "へやにはいっては、"], ["いけません。", "(it) will not do"]]
 **Reading:** このへやにはいってはいけません。
 **Romaji:** kono heya ni haitte wa ikemasen.
 **Category:** 〜てはいけません
@@ -267,6 +279,7 @@ You must not enter this room.
 ?
 You must not swim in the sea at night.
 **Direct:** At night, as for swimming in the sea, (it) will not do.
+**Words:** [["夜、", "at night,"], ["海で", "in the sea"], ["泳いでは", "as for swimming,"], ["いけません。", "(it) will not do"]]
 **Reading:** よる、うみでおよいではいけません。
 **Romaji:** yoru, umi de oyoide wa ikemasen.
 **Category:** 〜てはいけません
@@ -277,6 +290,7 @@ Make a rule with てはいけません: ここに座ります。
 ?
 ここに座ってはいけません。
 **Direct:** As for sitting here, (it) will not do.
+**Words:** [["ここに", "here"], ["座っては", "as for sitting,"], ["いけません。", "(it) will not do"]]
 **Reading:** ここにすわります。
 **Romaji:** koko ni suwarimasu.
 **Category:** 〜てはいけません
@@ -290,6 +304,7 @@ Make a rule with てはいけません: ここに座ります。
 ?
 Please hurry, because the train is coming.
 **Direct:** Please hurry. Because the train comes.
+**Words:** [["急いでください。", "please hurry"], ["電車が", "the train"], ["来ますから。", "because (it) comes", "きますから。"]]
 **Reading:** いそいでください。でんしゃがきますから。
 **Romaji:** isoide kudasai. densha ga kimasu kara.
 **Category:** 〜から
@@ -300,6 +315,7 @@ Please hurry, because the train is coming.
 ?
 I won't hang out today, because I have a lot of homework.
 **Direct:** As for today, (I) do not play. Because there is a lot of homework.
+**Words:** [["今日は", "as for today,", "きょうは"], ["遊びません。", "(I) do not play"], ["宿題が", "homework"], ["たくさん", "a lot"], ["ありますから。", "because (it) exists"]]
 **Reading:** きょうはあそびません。しゅくだいがたくさんありますから。
 **Romaji:** kyou wa asobimasen. shukudai ga takusan arimasu kara.
 **Category:** 〜から
@@ -310,6 +326,7 @@ Add the reason with から: エアコンをつけてください。暑いです�
 ?
 エアコンをつけてください。暑いですから。
 **Direct:** Please turn on the air conditioner. Because (it) is hot.
+**Words:** [["エアコンを", "the air conditioner (object)"], ["つけてください。", "please turn on"], ["暑いですから。", "because (it) is hot"]]
 **Reading:** エアコンをつけてください。あついです。
 **Romaji:** eakon o tsukete kudasai. atsui desu.
 **Category:** 〜から
@@ -323,6 +340,7 @@ Add the reason with から: エアコンをつけてください。暑いです�
 ?
 Shall I help you?
 **Direct:** Shall (I) help?
+**Words:** [["手伝いましょうか。", "shall (I) help?"]]
 **Reading:** てつだいましょうか。
 **Romaji:** tetsudaimashou ka.
 **Category:** 〜ましょうか (offering help)
@@ -332,6 +350,7 @@ Shall I help you?
 日本語を教えましょうか。
 ?
 Shall I teach you Japanese?
+**Words:** [["日本語を", "Japanese (object)"], ["教えましょうか。", "shall (I) teach?"]]
 **Reading:** にほんごをおしえましょうか。
 **Romaji:** nihongo o oshiemashou ka.
 **Category:** 〜ましょうか (offering help)
@@ -340,6 +359,7 @@ Shall I teach you Japanese?
 エアコンを消しましょうか。
 ?
 Shall I turn off the air conditioner?
+**Words:** [["エアコンを", "the air conditioner (object)"], ["消しましょうか。", "shall (I) turn off?"]]
 **Reading:** エアコンをけしましょうか。
 **Romaji:** eakon o keshimashou ka.
 **Category:** 〜ましょうか (offering help)

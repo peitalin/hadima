@@ -134,6 +134,7 @@ Short negative: 学生です
 ?
 Are you going to school today? (casual)
 **Direct:** Today, go to school?
+**Words:** [["今日、", "today,", "きょう、"], ["学校に", "to school"], ["行く？", "go?", "いく？"]]
 **Reading:** きょう、がっこうにいく？
 **Romaji:** kyou, gakkou ni iku?
 **Category:** Casual speech
@@ -144,6 +145,7 @@ Are you going to school today? (casual)
 ?
 No, I'm not going. (casual)
 **Direct:** No, not go.
+**Words:** [["ううん、", "no,"], ["行かない。", "not go"]]
 **Reading:** ううん、いかない。
 **Romaji:** uun, ikanai.
 **Category:** Casual speech
@@ -154,6 +156,7 @@ No, I'm not going. (casual)
 ?
 Yeah, I am well. (casual)
 **Direct:** Yeah, healthy.
+**Words:** [["うん、", "yeah,"], ["元気。", "healthy"]]
 **Reading:** うん、げんき。
 **Romaji:** un, genki.
 **Category:** Casual speech
@@ -166,6 +169,7 @@ Yeah, I am well. (casual)
 ?
 I think it will rain tomorrow.
 **Direct:** “As for tomorrow, rain falls,” (I) think.
+**Words:** [["あしたは", "as for tomorrow,"], ["雨が", "rain"], ["降ると", "“falls”"], ["思います。", "(I) think"]]
 **Reading:** あしたはあめがふるとおもいます。
 **Romaji:** ashita wa ame ga furu to omoimasu.
 **Category:** 〜と思います
@@ -176,6 +180,7 @@ I think it will rain tomorrow.
 ?
 I think Mary is good at cooking.
 **Direct:** “As for Mary, cooking is a strong point,” (I) think.
+**Words:** [["メアリーさんは", "as for Mary,"], ["料理が", "cooking"], ["上手だと", "“is a strong point”", "じょうずだと"], ["思います。", "(I) think"]]
 **Reading:** メアリーさんはりょうりがじょうずだとおもいます。
 **Romaji:** meariisan wa ryouri ga jouzu da to omoimasu.
 **Category:** 〜と思います
@@ -186,6 +191,7 @@ I think Mary is good at cooking.
 ?
 I don't think Takeshi will come.
 **Direct:** “As for Takeshi, (he) does not come,” (I) think.
+**Words:** [["たけしさんは", "as for Takeshi,"], ["来ないと", "“(he) does not come”", "こないと"], ["思います。", "(I) think"]]
 **Reading:** たけしさんはこないとおもいます。
 **Romaji:** takeshisan wa konai to omoimasu.
 **Category:** 〜と思います
@@ -196,6 +202,7 @@ Add と思います: あしたは晴れです。
 ?
 あしたは晴れだと思います。
 **Direct:** “As for tomorrow, (it) is clear weather,” (I) think.
+**Words:** [["あしたは", "as for tomorrow,"], ["晴れだと", "“is clear weather”"], ["思います。", "(I) think"]]
 **Reading:** あしたははれです。
 **Romaji:** ashita wa hare desu.
 **Category:** 〜と思います
@@ -209,6 +216,7 @@ Add と思います: あしたは晴れです。
 ?
 The weather forecast said that it will snow tomorrow.
 **Direct:** As for the weather forecast, “tomorrow snow falls,” (it) was saying.
+**Words:** [["天気予報は", "as for the weather forecast,"], ["あした", "tomorrow"], ["雪が", "snow"], ["降ると", "“falls”"], ["言っていました。", "(it) was saying", "いっていました。"]]
 **Reading:** てんきよほうはあしたゆきがふるといっていました。
 **Romaji:** tenkiyohou wa ashita yuki ga furu to itte imashita.
 **Category:** 〜と言っていました
@@ -219,6 +227,7 @@ The weather forecast said that it will snow tomorrow.
 ?
 My friend said that they are busy this month.
 **Direct:** As for (my) friend, “this month (I) am busy,” (the friend) was saying.
+**Words:** [["友だちは", "as for (my) friend,"], ["今月", "this month", "こんげつ"], ["忙しいと", "“(I) am busy”"], ["言っていました。", "(the friend) was saying", "いっていました。"]]
 **Reading:** ともだちはこんげついそがしいといっていました。
 **Romaji:** tomodachi wa kongetsu isogashii to itte imashita.
 **Category:** 〜と言っていました
@@ -228,6 +237,7 @@ Report with と言っていました: カメラを持っていきます。
 ?
 カメラを持っていくと言っていました。
 **Direct:** “(I) will hold a camera and go,” (the person) was saying.
+**Words:** [["カメラを", "a camera (object)"], ["持っていくと", "“(I) will hold and go”", "もっていくと"], ["言っていました。", "(the person) was saying", "いっていました。"]]
 **Reading:** カメラをもっていきます。
 **Romaji:** kamera o motte ikimasu.
 **Category:** 〜と言っていました
@@ -241,6 +251,7 @@ Report with と言っていました: カメラを持っていきます。
 ?
 Please don't take pictures here.
 **Direct:** Here, please do not take photos.
+**Words:** [["ここで", "here"], ["写真を", "photos (object)"], ["撮らないでください。", "please do not take"]]
 **Reading:** ここでしゃしんをとらないでください。
 **Romaji:** koko de shashin o toranaide kudasai.
 **Category:** 〜ないでください
@@ -251,6 +262,7 @@ Please don't take pictures here.
 ?
 Please don't throw it away yet.
 **Direct:** Still, please do not throw (it) away.
+**Words:** [["まだ", "still"], ["捨てないでください。", "please do not throw away"]]
 **Reading:** まだすてないでください。
 **Romaji:** mada sutenaide kudasai.
 **Category:** 〜ないでください
@@ -260,6 +272,7 @@ Ask the person not to do it: 遅くなります。
 ?
 遅くならないでください。
 **Direct:** Please do not become late.
+**Words:** [["遅く", "late"], ["ならないでください。", "please do not become"]]
 **Reading:** おそくなります。
 **Romaji:** osoku narimasu.
 **Category:** 〜ないでください
@@ -273,6 +286,7 @@ Ask the person not to do it: 遅くなります。
 ?
 I like cooking.
 **Direct:** As for me, the act of cooking is liked.
+**Words:** [["私は", "as for me,", "わたしは"], ["料理する", "cook"], ["のが", "the act of"], ["好きです。", "is liked"]]
 **Reading:** わたしはりょうりするのがすきです。
 **Romaji:** watashi wa ryouri suru no ga suki desu.
 **Category:** Verb + のが好きです
@@ -283,6 +297,7 @@ I like cooking.
 ?
 My father is poor at driving.
 **Direct:** As for (my) father, the act of driving is a weak point.
+**Words:** [["父は", "as for (my) father,"], ["運転する", "drive"], ["のが", "the act of"], ["下手です。", "is a weak point", "へたです。"]]
 **Reading:** ちちはうんてんするのがへたです。
 **Romaji:** chichi wa unten suru no ga heta desu.
 **Category:** Verb + のが好きです
@@ -292,6 +307,7 @@ Add のが好きです: 歌を歌う
 ?
 歌を歌うのが好きです。
 **Direct:** The act of singing songs is liked (by me).
+**Words:** [["歌を", "songs (object)"], ["歌う", "sing"], ["のが", "the act of"], ["好きです。", "is liked"]]
 **Reading:** うたをうたう
 **Romaji:** uta o utau
 **Category:** Verb + のが好きです
@@ -304,6 +320,7 @@ Add のが好きです: 歌を歌う
 だれがトマトを切りましたか。
 ?
 Who cut the tomatoes?
+**Words:** [["だれが", "who"], ["トマトを", "the tomatoes (object)"], ["切りましたか。", "cut?"]]
 **Reading:** だれがトマトをきりましたか。
 **Romaji:** dare ga tomato o kirimashita ka.
 **Category:** が and 何か／何も
@@ -314,6 +331,7 @@ Who cut the tomatoes?
 ?
 Did you eat anything?
 **Direct:** Did (you) eat something?
+**Words:** [["何か", "something", "なにか"], ["食べましたか。", "did (you) eat?"]]
 **Reading:** なにかたべましたか。
 **Romaji:** nanika tabemashita ka.
 **Category:** が and 何か／何も
@@ -323,6 +341,7 @@ Did you eat anything?
 ?
 No, I didn't eat anything.
 **Direct:** No, (I) did not eat anything.
+**Words:** [["いいえ、", "no,"], ["何も", "(not) anything", "なにも"], ["食べませんでした。", "(I) did not eat"]]
 **Reading:** いいえ、なにもたべませんでした。
 **Romaji:** iie, nanimo tabemasen deshita.
 **Category:** が and 何か／何も

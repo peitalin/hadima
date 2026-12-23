@@ -53,9 +53,9 @@ const wordsSchema = z
   .max(8);
 export type WordGloss = { ja: string; en: string; audio?: string };
 
-// A Words line splits a Japanese prompt into chunks, each with its English
-// meaning, as a JSON list: [["オレも","I also"],["元","former","もと"]]. The
-// chunks join to the prompt. An optional third text is what speech synthesis
+// A Words line splits a Japanese answer, or else the prompt, into chunks, each
+// with its English meaning, as a JSON list: [["オレも","I also"],["元","former","もと"]]. The
+// chunks join to that line. An optional third text is what speech synthesis
 // reads for the chunk, such as kana for a kanji that it reads wrongly alone.
 // A line that is not valid gives no chunks.
 export function wordGlosses(card: Pick<Card, "back">): WordGloss[] {

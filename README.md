@@ -438,7 +438,8 @@ Leave the line out if it is the same as the usual English.
 
 ### Word glosses, usage notes and speaker voices
 
-After the answer is revealed, a card can show its Japanese prompt word by word.
+After the answer is revealed, a card can show its Japanese line word by word: the
+answer if it is Japanese, or else the prompt.
 Each chunk is a button: the Japanese sits above its English meaning, both in
 one of five theme colours (red, blue, green, orange, purple, then again). A tap
 plays only that chunk; the round red button plays the whole line. Both use the
@@ -450,7 +451,7 @@ speed control. Add the chunks as one JSON line:
 **Voice:** Charon
 ```
 
-The chunks join to the prompt, in Japanese order, with 1 to 8 chunks. A third
+The chunks join to that line, in Japanese order, with 1 to 8 chunks. A third
 text is what Chirp reads for that chunk, such as kana for a kanji that it reads
 wrongly alone (元 as げん). A line that is not valid JSON shows nothing. The
 Usage line appears below the answer. The Voice line (`Aoede` or `Charon`) fixes
@@ -458,8 +459,9 @@ the voice of the prompt and its chunks for a speaker who is a woman or a man.
 Cards without it use the card voice from the settings. `chirp-audition.ts`
 makes one recording for each chunk, and only in the fixed voice. A chunk that
 starts with っ, such as ってば, cannot be said alone, so it sounds like てば.
-The Pokémon 1997 decks use all three lines. Older Context lines in the baking
-decks stay hidden.
+The Pokémon 1997 decks use all three lines. The Genki sentence cards use Words,
+with English that keeps the grammar: 温泉に "to a hot spring", ことが "the
+experience of". Older Context lines in the baking decks stay hidden.
 
 ### Multiple-choice reviews
 

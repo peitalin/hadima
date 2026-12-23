@@ -35,6 +35,7 @@ To tell someone the way
 ?
 Excuse me, where is a post office?
 **Direct:** Excuse me. As for the post office, where is (it)?
+**Words:** [["すみません。", "excuse me"], ["郵便局は", "as for the post office,"], ["どこですか。", "where is (it)?"]]
 **Reading:** すみません。ゆうびんきょくはどこですか。
 **Romaji:** sumimasen. yuubinkyoku wa doko desu ka.
 **Category:** Asking the way
@@ -44,6 +45,7 @@ Excuse me, where is a post office?
 ?
 Thank you very much.
 **Direct:** Very much, thank you.
+**Words:** [["どうも", "very much"], ["ありがとうございます。", "thank you"]]
 **Romaji:** doumo arigatou gozaimasu.
 **Category:** Asking the way
 
@@ -119,6 +121,7 @@ The right side of the street
 ?
 Go straight and turn right at the third corner.
 **Direct:** Go straight, and then the third corner, to the right, please turn.
+**Words:** [["まっすぐ", "straight"], ["行って、", "go, and then", "いって、"], ["三つ目の", "the third", "みっつめの"], ["角を", "corner (object)", "かどを"], ["右に", "to the right", "みぎに"], ["曲がってください。", "please turn"]]
 **Reading:** まっすぐいって、みっつめのかどをみぎにまがってください。
 **Romaji:** massugu itte, mittsume no kado o migi ni magatte kudasai.
 **Category:** Giving directions
@@ -128,6 +131,7 @@ Go straight and turn right at the third corner.
 ?
 The post office is on the right.
 **Direct:** As for the post office, (it) exists on the right side, you know.
+**Words:** [["郵便局は", "as for the post office,"], ["右側に", "on the right side", "みぎがわに"], ["ありますよ。", "(it) exists, you know"]]
 **Reading:** ゆうびんきょくはみぎがわにありますよ。
 **Romaji:** yuubinkyoku wa migigawa ni arimasu yo.
 **Category:** Giving directions

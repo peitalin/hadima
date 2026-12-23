@@ -44,9 +44,9 @@ export function cardVoice(card: Pick<Card, "back">): JapaneseVoice | null {
 }
 
 // A word chunk plays its own recording. A long mark (〜) in the chunk is read
-// as a long vowel (ー).
+// as a long vowel (ー), and a polite question rises.
 export function wordReading(word: WordGloss): string {
-  return word.audio ?? word.ja.replace(/[〜~]/g, "ー");
+  return raiseQuestion(word.audio ?? word.ja.replace(/[〜~]/g, "ー"));
 }
 
 // A drill prompt can start with an English instruction and a colon, as in
@@ -100,14 +100,18 @@ export function japaneseAnswerReading(card: Card): string {
   return speechText(reference);
 }
 
-// Exercise notation and numbers become text that speech synthesis reads well.
 // Chirp reads a question that ends in か。 with the falling tone of a
 // statement, so a polite question (ですか, ましたか, でしょうか, ませんか,
 // んですか) ends in ？ and rises. A kanji reading list such as か。いえ。 does
 // not change, and そうですか。 ("I see") keeps its falling tone. An Audio line
 // is used as written, so a question there ends in ？.
+function raiseQuestion(text: string): string {
+  return text.replace(/(?<=[すたうん])か。/g, "か？");
+}
+
+// Exercise notation and numbers become text that speech synthesis reads well.
 function speechText(text: string): string {
-  return text
+  const spoken = text
     .replace(/HACCP/g, "ハサップ")
     .replace(/O157/g, "オーいちごーなな")
     .replace(/(\d)\s*[〜~～]\s*(\d)/g, "$1から$2")
@@ -128,8 +132,8 @@ function speechText(text: string): string {
     .replace(/[_]{2,}/g, "、")
     .replace(/[~〜～*#]/g, "")
     .replace(/\s*[/／]\s*/g, "。")
-    .replace(/\s+/g, "")
-    .replace(/(?<=[すたうん])か。/g, "か？")
+    .replace(/\s+/g, "");
+  return raiseQuestion(spoken)
     .replace(/^そうですか？$/, "そうですか。")
     .trim();
 }

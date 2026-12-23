@@ -69,6 +69,7 @@ Negative: いいです
 ?
 This room is not very quiet.
 **Direct:** As for this room, (it) is not very quiet.
+**Words:** [["この", "this"], ["部屋は", "as for the room,"], ["あまり", "(not) very"], ["静かじゃないです。", "is not quiet"]]
 **Reading:** このへやはあまりしずかじゃないです。
 **Romaji:** kono heya wa amari shizuka janai desu.
 **Category:** Present tense
@@ -79,6 +80,7 @@ This room is not very quiet.
 ?
 This coffee is a little hot.
 **Direct:** As for this coffee, (it) is a little hot.
+**Words:** [["この", "this"], ["コーヒーは", "as for the coffee,"], ["ちょっと", "a little"], ["熱いです。", "is hot"]]
 **Reading:** このコーヒーはちょっとあついです。
 **Romaji:** kono koohii wa chotto atsui desu.
 **Category:** Present tense
@@ -121,6 +123,7 @@ Past: 静かです
 ?
 Yesterday's date was extremely fun.
 **Direct:** As for yesterday’s date, (it) was extremely fun.
+**Words:** [["きのうの", "yesterday’s"], ["デートは", "as for the date,"], ["すごく", "extremely"], ["楽しかったです。", "was fun"]]
 **Reading:** きのうのデートはすごくたのしかったです。
 **Romaji:** kinou no deeto wa sugoku tanoshikatta desu.
 **Category:** Past tense
@@ -131,6 +134,7 @@ Yesterday's date was extremely fun.
 ?
 The weather was not very good on the weekend.
 **Direct:** As for the weekend, the weather was not very good.
+**Words:** [["週末は", "as for the weekend,"], ["天気が", "the weather"], ["あまり", "(not) very"], ["よくなかったです。", "was not good"]]
 **Reading:** しゅうまつはてんきがあまりよくなかったです。
 **Romaji:** shuumatsu wa tenki ga amari yokunakatta desu.
 **Category:** Past tense
@@ -141,6 +145,7 @@ The weather was not very good on the weekend.
 ?
 The park was very lively on Sunday.
 **Direct:** As for Sunday’s park, (it) was very lively.
+**Words:** [["日曜日の", "Sunday’s"], ["公園は", "as for the park,"], ["とても", "very"], ["にぎやかでした。", "was lively"]]
 **Reading:** にちようびのこうえんはとてもにぎやかでした。
 **Romaji:** nichiyoubi no kouen wa totemo nigiyaka deshita.
 **Category:** Past tense
@@ -151,6 +156,7 @@ The park was very lively on Sunday.
 ?
 I was not free yesterday.
 **Direct:** As for yesterday, (I) was not free.
+**Words:** [["きのうは", "as for yesterday,"], ["ひまじゃなかったです。", "(I) was not free"]]
 **Romaji:** kinou wa hima janakatta desu.
 **Category:** Past tense
 **Notes:** な-adjective: じゃなかったです.
@@ -162,6 +168,7 @@ I was not free yesterday.
 ?
 Takeshi is a kind person.
 **Direct:** As for Takeshi, (he) is a kind person.
+**Words:** [["たけしさんは", "as for Takeshi,"], ["やさしい", "kind"], ["人です。", "is a person", "ひとです。"]]
 **Reading:** たけしさんはやさしいひとです。
 **Romaji:** takeshisan wa yasashii hito desu.
 **Category:** Adjective + noun
@@ -172,6 +179,7 @@ Takeshi is a kind person.
 ?
 I saw an old temple in Kyoto.
 **Direct:** In Kyoto, (I) saw an old temple.
+**Words:** [["京都で", "in Kyoto"], ["古い", "old"], ["お寺を", "a temple (object)"], ["見ました。", "(I) saw"]]
 **Reading:** きょうとでふるいおてらをみました。
 **Romaji:** kyouto de furui otera o mimashita.
 **Category:** Adjective + noun
@@ -181,6 +189,7 @@ I saw an old temple in Kyoto.
 ?
 I did my homework in a quiet room.
 **Direct:** In a quiet room, (I) did homework.
+**Words:** [["静かな", "quiet"], ["部屋で", "in a room"], ["宿題を", "homework (object)"], ["しました。", "(I) did"]]
 **Reading:** しずかなへやでしゅくだいをしました。
 **Romaji:** shizuka na heya de shukudai o shimashita.
 **Category:** Adjective + noun
@@ -202,6 +211,7 @@ Add 町 after the adjective: にぎやか
 ?
 What kind of fruit do you like?
 **Direct:** What kind of fruit is liked (by you)?
+**Words:** [["どんな", "what kind of"], ["果物が", "fruit", "くだものが"], ["好きですか。", "is liked?"]]
 **Reading:** どんなくだものがすきですか。
 **Romaji:** donna kudamono ga suki desu ka.
 **Category:** 好き and きらい
@@ -212,6 +222,7 @@ What kind of fruit do you like?
 ?
 Ken loves surfing.
 **Direct:** As for Ken, surfing is very liked.
+**Words:** [["けんさんは", "as for Ken,"], ["サーフィンが", "surfing"], ["大好きです。", "is very liked"]]
 **Reading:** けんさんはサーフィンがだいすきです。
 **Romaji:** kensan wa saafin ga daisuki desu.
 **Category:** 好き and きらい
@@ -222,6 +233,7 @@ Ken loves surfing.
 ?
 I dislike homework.
 **Direct:** As for me, homework is disliked.
+**Words:** [["私は", "as for me,", "わたしは"], ["宿題が", "homework"], ["きらいです。", "is disliked"]]
 **Reading:** わたしはしゅくだいがきらいです。
 **Romaji:** watashi wa shukudai ga kirai desu.
 **Category:** 好き and きらい
@@ -232,6 +244,7 @@ I dislike homework.
 ?
 I neither like nor dislike tennis.
 **Direct:** As for tennis, (it) is not liked and also not disliked.
+**Words:** [["テニスは", "as for tennis,"], ["好きでも", "not liked, and", "すきでも"], ["きらいでもないです。", "not disliked either"]]
 **Reading:** テニスはすきでもきらいでもないです。
 **Romaji:** tenisu wa suki demo kirai demo nai desu.
 **Category:** 好き and きらい
@@ -241,6 +254,7 @@ I neither like nor dislike tennis.
 ?
 My favorite food is tonkatsu.
 **Direct:** As for my liked food, (it) is tonkatsu.
+**Words:** [["私の", "my", "わたしの"], ["好きな", "liked"], ["食べ物は", "as for the food,"], ["とんかつです。", "is tonkatsu"]]
 **Reading:** わたしのすきなたべものはとんかつです。
 **Romaji:** watashi no suki na tabemono wa tonkatsu desu.
 **Category:** 好き and きらい
@@ -251,6 +265,7 @@ Make it stronger: 日本の音楽が好きです。
 ?
 日本の音楽が大好きです。
 **Direct:** Japan’s music is very liked (by me).
+**Words:** [["日本の", "Japan’s"], ["音楽が", "music"], ["大好きです。", "is very liked"]]
 **Reading:** にほんのおんがくがすきです。
 **Romaji:** nihon no ongaku ga suki desu.
 **Category:** 好き and きらい
@@ -264,6 +279,7 @@ Make it stronger: 日本の音楽が好きです。
 ?
 Let's take the bus.
 **Direct:** Let’s get onto the bus.
+**Words:** [["バスに", "onto the bus"], ["乗りましょう。", "let’s get"]]
 **Reading:** バスにのりましょう。
 **Romaji:** basu ni norimashou.
 **Category:** 〜ましょう／〜ましょうか
@@ -274,6 +290,7 @@ Let's take the bus.
 ?
 Shall we go out together this weekend?
 **Direct:** The weekend: together, shall (we) go out?
+**Words:** [["週末、", "the weekend:"], ["一緒に", "together"], ["出かけましょうか。", "shall (we) go out?"]]
 **Reading:** しゅうまつ、いっしょにでかけましょうか。
 **Romaji:** shuumatsu, issho ni dekakemashou ka.
 **Category:** 〜ましょう／〜ましょうか
@@ -283,6 +300,7 @@ Shall we go out together this weekend?
 ?
 Shall we ask the teacher?
 **Direct:** To the teacher, shall (we) ask?
+**Words:** [["先生に", "to the teacher"], ["聞きましょうか。", "shall (we) ask?"]]
 **Reading:** せんせいにききましょうか。
 **Romaji:** sensei ni kikimashou ka.
 **Category:** 〜ましょう／〜ましょうか
@@ -293,6 +311,7 @@ Suggest it with ましょう: 海に行きます。
 ?
 海に行きましょう。
 **Direct:** To the sea, let’s go.
+**Words:** [["海に", "to the sea"], ["行きましょう。", "let’s go"]]
 **Reading:** うみにいきます。
 **Romaji:** umi ni ikimasu.
 **Category:** 〜ましょう／〜ましょうか
@@ -304,6 +323,7 @@ Suggest it with ましょうか: テニスをやります。
 ?
 テニスをやりましょうか。
 **Direct:** Shall (we) do tennis?
+**Words:** [["テニスを", "tennis (object)"], ["やりましょうか。", "shall (we) do?"]]
 **Romaji:** tenisu o yarimasu.
 **Category:** 〜ましょう／〜ましょうか
 **Notes:** Answer: tenisu o yarimashou ka.
@@ -316,6 +336,7 @@ Suggest it with ましょうか: テニスをやります。
 ?
 I took six pictures of the sea.
 **Direct:** Photos of the sea, six flat things, (I) took.
+**Words:** [["海の", "of the sea"], ["写真を", "photos (object)"], ["六枚", "six flat things", "ろくまい"], ["撮りました。", "(I) took"]]
 **Reading:** うみのしゃしんをろくまいとりました。
 **Romaji:** umi no shashin o rokumai torimashita.
 **Category:** Counting
@@ -326,6 +347,7 @@ I took six pictures of the sea.
 ?
 How many pictures did you take?
 **Direct:** Photos, how many flat things, did (you) take?
+**Words:** [["写真を", "photos (object)"], ["何枚", "how many flat things", "なんまい"], ["撮りましたか。", "did (you) take?"]]
 **Reading:** しゃしんをなんまいとりましたか。
 **Romaji:** shashin o nanmai torimashita ka.
 **Category:** Counting
@@ -336,6 +358,7 @@ Add 一枚 after the particle: Tシャツをください。
 ?
 Tシャツを一枚ください。
 **Direct:** A T-shirt, one flat thing, please give (me).
+**Words:** [["Tシャツを", "a T-shirt (object)", "ティーシャツを"], ["一枚", "one flat thing", "いちまい"], ["ください。", "please give (me)"]]
 **Reading:** ティーシャツをください。
 **Romaji:** tiishatsu o kudasai.
 **Category:** Counting

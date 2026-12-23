@@ -35,6 +35,7 @@ what
 ?
 Could you speak a little more slowly?
 **Direct:** A little more slowly, can (I) not receive (your) speaking?
+**Words:** [["もう少し", "a little more"], ["ゆっくり", "slowly"], ["話していただけますか。", "can (I) not receive (your) speaking?"]]
 **Reading:** もうすこしゆっくりはなしていただけますか。
 **Notes:** A polite request when you need more time to understand.
 **Source:** Classroom notes.
@@ -225,6 +226,11 @@ async function reviewInterface(
   await expect(page.locator(".reference-row")).toHaveText(
     "A little more slowly, can (I) not receive (your) speaking?",
   );
+  await expect(page.locator(".word-chunk [lang=ja]")).toHaveText([
+    "もう少し",
+    "ゆっくり",
+    "話していただけますか。",
+  ]);
   await expect(page.locator(".answer-second")).toHaveText(
     "Could you speak a little more slowly?",
   );

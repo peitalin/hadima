@@ -50,6 +50,7 @@ import {
   type StudyResponse,
 } from "../domain/model";
 import { toast } from "sonner";
+import { newVersionReady } from "./app-version";
 import { copy } from "./copy";
 import { chartColorsFor, themeFor } from "../domain/themes";
 import * as api from "./api";
@@ -739,7 +740,24 @@ export async function refresh(): Promise<void> {
   }
 }
 function refreshVisible(): void {
-  if (document.visibilityState === "visible") void refresh();
+  if (document.visibilityState !== "visible") return;
+  void refresh();
+  void offerNewVersion();
+}
+// The learner chooses when to reload, so a review is never interrupted.
+async function offerNewVersion(): Promise<void> {
+  if (!(await newVersionReady())) return;
+  toast(copy(displayLocale, "newVersion"), {
+    id: "new-version",
+    duration: Infinity,
+    action: {
+      label: copy(displayLocale, "reload"),
+      onClick: reloadApp,
+    },
+  });
+}
+function reloadApp(): void {
+  window.location.reload();
 }
 export function startSync(): void {
   window.addEventListener("popstate", restoreRoute);
@@ -1928,7 +1946,7 @@ async function speakPrompt(automatic = false): Promise<void> {
   }
   await speakJapanese(id, reading, promptVoice(card), automatic);
 }
-// A word chunk of the prompt plays in the prompt's voice.
+// A word chunk plays in the voice of its line: the answer or the prompt.
 async function speakWord(index: number): Promise<void> {
   const question = currentQuestion(state.study);
   if (!question) return;
@@ -1938,7 +1956,7 @@ async function speakWord(index: number): Promise<void> {
   await speakJapanese(
     wordSpeechId(card, index),
     wordReading(word),
-    promptVoice(card),
+    card.answerLanguage === "ja" ? state.answerVoice : promptVoice(card),
   );
 }
 // The chunk's button shows this ID while the chunk plays.

@@ -18,6 +18,7 @@ The sentences come from the Lesson 7 grammar deck, so they use only the words an
 ?
 My younger brother is watching TV now.
 **Direct:** Now, as for (my) younger brother, (he) is watching TV.
+**Words:** [["今、", "now,", "いま、"], ["弟は", "as for (my) younger brother,", "おとうとは"], ["テレビを", "TV (object)"], ["見ています。", "(he) is watching"]]
 **Reading:** いま、おとうとはテレビをみています。
 **Romaji:** ima, otouto wa terebi o mite imasu.
 **Category:** 〜ている: action in progress
@@ -28,6 +29,7 @@ My younger brother is watching TV now.
 ?
 My mother works at a bank.
 **Direct:** As for (my) mother, (she) is working at a bank.
+**Words:** [["母は", "as for (my) mother,"], ["銀行で", "at a bank"], ["働いています。", "(she) is working"]]
 **Reading:** はははぎんこうではたらいています。
 **Romaji:** haha wa ginkou de hataraite imasu.
 **Category:** 〜ている: action in progress
@@ -39,6 +41,7 @@ My mother works at a bank.
 ?
 What is Mary eating in the cafeteria?
 **Direct:** As for Mary, in the cafeteria, what is (she) eating?
+**Words:** [["メアリーさんは", "as for Mary,"], ["食堂で", "in the cafeteria"], ["何を", "what (object)", "なにを"], ["食べていますか。", "is (she) eating?"]]
 **Reading:** メアリーさんはしょくどうでなにをたべていますか。
 **Romaji:** meariisan wa shokudou de nani o tabete imasu ka.
 **Category:** 〜ている: action in progress
@@ -48,6 +51,7 @@ What is Mary eating in the cafeteria?
 ?
 Is your older brother married?
 **Direct:** As for (your) older brother, is (he) in the state “got married”?
+**Words:** [["お兄さんは", "as for (your) older brother,"], ["結婚していますか。", "is (he) in the state “got married”?"]]
 **Reading:** おにいさんはけっこんしていますか。
 **Romaji:** oniisan wa kekkon shite imasu ka.
 **Category:** 〜ている: result of a change
@@ -58,6 +62,7 @@ Is your older brother married?
 ?
 My grandmother lives alone in Osaka.
 **Direct:** As for (my) grandmother, as one person, (she) is living in Osaka.
+**Words:** [["おばあさんは", "as for (my) grandmother,"], ["一人で", "as one person", "ひとりで"], ["大阪に", "in Osaka"], ["住んでいます。", "(she) is living"]]
 **Reading:** おばあさんはひとりでおおさかにすんでいます。
 **Romaji:** obaasan wa hitori de oosaka ni sunde imasu.
 **Category:** 〜ている: result of a change
@@ -68,6 +73,7 @@ My grandmother lives alone in Osaka.
 ?
 I don't know that person's name.
 **Direct:** As for that person’s name, (I) do not know (it).
+**Words:** [["その", "that"], ["人の", "person’s", "ひとの"], ["名前は", "as for the name,"], ["知りません。", "(I) do not know"]]
 **Reading:** そのひとのなまえはしりません。
 **Romaji:** sono hito no namae wa shirimasen.
 **Category:** 〜ている: result of a change
@@ -78,6 +84,7 @@ I don't know that person's name.
 ?
 My cat is overweight, but my dog is thin.
 **Direct:** As for my cat, (it) is in the state “got fat”, but as for (my) dog, (it) is in the state “got thin”.
+**Words:** [["私の", "my", "わたしの"], ["猫は", "as for the cat,"], ["太っていますが、", "(it) is in the state “got fat”, but"], ["犬は", "as for the dog,"], ["やせています。", "(it) is in the state “got thin”"]]
 **Reading:** わたしのねこはふとっていますが、いぬはやせています。
 **Romaji:** watashi no neko wa futotte imasu ga, inu wa yasete imasu.
 **Category:** 〜ている: result of a change
@@ -89,6 +96,7 @@ My cat is overweight, but my dog is thin.
 ?
 Takeshi is wearing jeans and a hat.
 **Direct:** As for Takeshi, (he) has jeans on, and has a hat on.
+**Words:** [["たけしさんは", "as for Takeshi,"], ["ジーンズを", "jeans (object)"], ["はいて、", "(he) has on, and"], ["ぼうしを", "a hat (object)"], ["かぶっています。", "(he) has on (the head)"]]
 **Romaji:** takeshisan wa jiinzu o haite, boushi o kabutte imasu.
 **Category:** 〜ている: result of a change
 **Notes:** Use はく for items below the waist and かぶる for a hat.
@@ -98,6 +106,7 @@ Takeshi is wearing jeans and a hat.
 ?
 My younger sister has big eyes.
 **Direct:** As for (my) younger sister, the eyes are big.
+**Words:** [["妹は", "as for (my) younger sister,", "いもうとは"], ["目が", "the eyes", "めが"], ["大きいです。", "are big"]]
 **Reading:** いもうとはめがおおきいです。
 **Romaji:** imouto wa me ga ookii desu.
 **Category:** Describing people
@@ -109,6 +118,7 @@ My younger sister has big eyes.
 ?
 Yui has short hair.
 **Direct:** As for Yui, the hair is short.
+**Words:** [["ゆいさんは", "as for Yui,"], ["髪が", "the hair"], ["短いです。", "is short"]]
 **Reading:** ゆいさんはかみがみじかいです。
 **Romaji:** yuisan wa kami ga mijikai desu.
 **Category:** Describing people
@@ -119,6 +129,7 @@ Yui has short hair.
 ?
 This car is small and convenient.
 **Direct:** As for this car, (it) is small, and is convenient.
+**Words:** [["この", "this"], ["車は", "as for the car,"], ["小さくて、", "is small, and"], ["便利です。", "is convenient"]]
 **Reading:** このくるまはちいさくて、べんりです。
 **Romaji:** kono kuruma wa chiisakute, benri desu.
 **Category:** Adjective and noun て-forms
@@ -129,6 +140,7 @@ This car is small and convenient.
 ?
 Yesterday's test was long and difficult.
 **Direct:** As for yesterday’s test, (it) was long, and was difficult.
+**Words:** [["きのうの", "yesterday’s"], ["テストは", "as for the test,"], ["長くて、", "was long, and"], ["難しかったです。", "was difficult"]]
 **Reading:** きのうのテストはながくて、むずかしかったです。
 **Romaji:** kinou no tesuto wa nagakute, muzukashikatta desu.
 **Category:** Adjective and noun て-forms
@@ -139,6 +151,7 @@ Yesterday's test was long and difficult.
 ?
 My younger brother is a college student and lives in Tokyo.
 **Direct:** As for (my) younger brother, (he) is a college student, and is living in Tokyo.
+**Words:** [["弟は", "as for (my) younger brother,", "おとうとは"], ["大学生で、", "is a college student, and"], ["東京に", "in Tokyo"], ["住んでいます。", "(he) is living"]]
 **Reading:** おとうとはだいがくせいで、とうきょうにすんでいます。
 **Romaji:** otouto wa daigakusei de, toukyou ni sunde imasu.
 **Category:** Adjective and noun て-forms
@@ -149,6 +162,7 @@ My younger brother is a college student and lives in Tokyo.
 ?
 I went to Kyoto on the weekend to take pictures.
 **Direct:** The weekend: to Kyoto, (I) went to take photos.
+**Words:** [["週末、", "the weekend:"], ["京都に", "to Kyoto"], ["写真を", "photos (object)"], ["撮りに", "to take"], ["行きました。", "(I) went"]]
 **Reading:** しゅうまつ、きょうとにしゃしんをとりにいきました。
 **Romaji:** shuumatsu, kyouto ni shashin o tori ni ikimashita.
 **Category:** Verb stem + に行く
@@ -159,6 +173,7 @@ I went to Kyoto on the weekend to take pictures.
 ?
 My older sister went to the library to return a book.
 **Direct:** As for (my) older sister, to the library, (she) went to return a book.
+**Words:** [["姉は", "as for (my) older sister,"], ["図書館に", "to the library", "としょかんに"], ["本を", "a book (object)"], ["返しに", "to return"], ["行きました。", "(she) went"]]
 **Reading:** あねはとしょかんにほんをかえしにいきました。
 **Romaji:** ane wa toshokan ni hon o kaeshi ni ikimashita.
 **Category:** Verb stem + に行く
@@ -169,6 +184,7 @@ My older sister went to the library to return a book.
 ?
 My father went home to eat lunch.
 **Direct:** As for (my) father, to home, (he) returned to eat lunch.
+**Words:** [["父は", "as for (my) father,"], ["うちに", "to home"], ["昼ご飯を", "lunch (object)"], ["食べに", "to eat"], ["帰りました。", "(he) returned"]]
 **Reading:** ちちはうちにひるごはんをたべにかえりました。
 **Romaji:** chichi wa uchi ni hirugohan o tabe ni kaerimashita.
 **Category:** Verb stem + に行く
@@ -179,6 +195,7 @@ My father went home to eat lunch.
 ?
 There are four international students in this club.
 **Direct:** In this club, international students exist, four people.
+**Words:** [["この", "this"], ["サークルには", "in the club,"], ["留学生が", "international students"], ["四人", "four people", "よにん"], ["います。", "exist"]]
 **Reading:** このサークルにはりゅうがくせいがよにんいます。
 **Romaji:** kono saakuru ni wa ryuugakusei ga yonin imasu.
 **Category:** Counting people
@@ -189,6 +206,7 @@ There are four international students in this club.
 ?
 I have two older sisters and one younger brother.
 **Direct:** Older sisters, two people, and a younger brother, one person, exist.
+**Words:** [["姉が", "older sisters"], ["二人と、", "two people, and", "ふたりと、"], ["弟が", "a younger brother", "おとうとが"], ["一人", "one person", "ひとり"], ["います。", "exist"]]
 **Reading:** あねがふたりと、おとうとがひとりいます。
 **Romaji:** ane ga futari to, otouto ga hitori imasu.
 **Category:** Counting people

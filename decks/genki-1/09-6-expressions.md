@@ -45,6 +45,7 @@ A red bag
 ?
 I like red the best.
 **Direct:** Red is number-one liked (by me).
+**Words:** [["赤が", "red"], ["いちばん", "number one"], ["好きです。", "is liked"]]
 **Reading:** あかがいちばんすきです。
 **Romaji:** aka ga ichiban suki desu.
 **Category:** い-adjective colors
@@ -144,6 +145,7 @@ A green sweater
 ?
 You look pale.
 **Direct:** The face is blue, isn’t it?
+**Words:** [["顔が", "the face"], ["青いですね。", "is blue, isn’t it?"]]
 **Reading:** かおがあおいですね。
 **Romaji:** kao ga aoi desu ne.
 **Category:** Color phrases

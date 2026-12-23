@@ -19,6 +19,7 @@ Read each word or sentence, say it aloud, and recall the English meaning.
 ?
 Excuse me. This is my first visit.
 **Direct:** Excuse me. It is that (this) is the first time, but…
+**Words:** [["すみません。", "excuse me"], ["初めてなんですが。", "it is that (this) is the first time, but…"]]
 **Reading:** すみません。はじめてなんですが。
 **Romaji:** sumimasen. hajimete nan desu ga.
 **Category:** At the clinic
@@ -28,6 +29,7 @@ Excuse me. This is my first visit.
 ?
 Okay. Please show me your health insurance certificate.
 **Direct:** Yes, please show (me) the insurance certificate.
+**Words:** [["はい、", "yes,"], ["保険証を", "the insurance certificate (object)", "ほけんしょうを"], ["見せてください。", "please show (me)"]]
 **Reading:** はい、ほけんしょうをみせてください。
 **Romaji:** hai, hokenshou o misete kudasai.
 **Category:** At the clinic
@@ -37,6 +39,7 @@ Okay. Please show me your health insurance certificate.
 ?
 What kind of medicine is this?
 **Direct:** As for this, what’s medicine is (it)?
+**Words:** [["これは", "as for this,"], ["何の", "what’s", "なんの"], ["薬ですか。", "medicine is (it)?"]]
 **Reading:** これはなんのくすりですか。
 **Romaji:** kore wa nan no kusuri desu ka.
 **Category:** At the clinic
@@ -47,6 +50,7 @@ What kind of medicine is this?
 ?
 These are painkillers. Please take one after meals.
 **Direct:** (It) is a pain-stopper. After a meal, please drink (it).
+**Words:** [["痛み止めです。", "(it) is a pain-stopper", "いたみどめです。"], ["食後に", "after a meal"], ["飲んでください。", "please drink"]]
 **Reading:** いたみどめです。しょくごにのんでください。
 **Romaji:** itamidome desu. shokugo ni nonde kudasai.
 **Category:** At the clinic
@@ -56,6 +60,7 @@ These are painkillers. Please take one after meals.
 ?
 I see. / I understand.
 **Direct:** (It) became clear.
+**Words:** [["わかりました。", "(it) became clear"]]
 **Romaji:** wakarimashita.
 **Category:** At the clinic
 
@@ -66,6 +71,7 @@ I see. / I understand.
 ?
 I have diarrhea.
 **Direct:** (It) is diarrhea.
+**Words:** [["下痢です。", "(it) is diarrhea"]]
 **Reading:** げりです。
 **Romaji:** geri desu.
 **Category:** Symptoms
@@ -75,6 +81,7 @@ I have diarrhea.
 ?
 I am constipated.
 **Direct:** (It) is constipation.
+**Words:** [["便秘です。", "(it) is constipation"]]
 **Reading:** べんぴです。
 **Romaji:** benpi desu.
 **Category:** Symptoms
@@ -84,6 +91,7 @@ I am constipated.
 ?
 I have my period.
 **Direct:** (It) is (my) period.
+**Words:** [["生理です。", "(it) is (my) period"]]
 **Reading:** せいりです。
 **Romaji:** seiri desu.
 **Category:** Symptoms
@@ -93,6 +101,7 @@ I have my period.
 ?
 I have hay fever.
 **Direct:** (It) is hay fever.
+**Words:** [["花粉症です。", "(it) is hay fever"]]
 **Reading:** かふんしょうです。
 **Romaji:** kafunshou desu.
 **Category:** Symptoms
@@ -102,6 +111,7 @@ I have hay fever.
 ?
 I have an allergy (to ...).
 **Direct:** To …, an allergy exists.
+**Words:** [["（〜に）", "(to …)", "に"], ["アレルギーが", "an allergy"], ["あります。", "exists"]]
 **Romaji:** (~ni) arerugii ga arimasu.
 **Category:** Symptoms
 **Notes:** Mark the cause with に: 卵にアレルギーがあります.
@@ -112,6 +122,7 @@ I have an allergy (to ...).
 ?
 I have a bad tooth.
 **Direct:** A bad tooth exists.
+**Words:** [["虫歯が", "a bad tooth"], ["あります。", "exists"]]
 **Reading:** むしばがあります。
 **Romaji:** mushiba ga arimasu.
 **Category:** Symptoms
@@ -122,6 +133,7 @@ I have a bad tooth.
 ?
 I sneeze.
 **Direct:** A sneeze comes out.
+**Words:** [["くしゃみが", "a sneeze"], ["出ます。", "comes out", "でます。"]]
 **Reading:** くしゃみがでます。
 **Romaji:** kushami ga demasu.
 **Category:** Symptoms
@@ -131,6 +143,7 @@ I sneeze.
 ?
 I have a runny nose.
 **Direct:** Nose water comes out.
+**Words:** [["鼻水が", "nose water"], ["出ます。", "comes out", "でます。"]]
 **Reading:** はなみずがでます。
 **Romaji:** hanamizu ga demasu.
 **Category:** Symptoms
@@ -140,6 +153,7 @@ I have a runny nose.
 ?
 My back itches.
 **Direct:** The back is itchy.
+**Words:** [["背中が", "the back"], ["かゆいです。", "is itchy"]]
 **Reading:** せなかがかゆいです。
 **Romaji:** senaka ga kayui desu.
 **Category:** Symptoms
@@ -149,6 +163,7 @@ My back itches.
 ?
 I have a rash.
 **Direct:** A rash exists.
+**Words:** [["発疹が", "a rash", "ほっしんが"], ["あります。", "exists"]]
 **Reading:** はっしんがあります。
 **Romaji:** hasshin ga arimasu.
 **Category:** Symptoms
@@ -158,6 +173,7 @@ I have a rash.
 ?
 I feel dizzy.
 **Direct:** Dizziness does (= is felt).
+**Words:** [["めまいが", "dizziness"], ["します。", "does (= is felt)"]]
 **Romaji:** memai ga shimasu.
 **Category:** Symptoms
 
@@ -166,6 +182,7 @@ I feel dizzy.
 ?
 I threw up.
 **Direct:** (I) vomited.
+**Words:** [["吐きました。", "(I) vomited"]]
 **Reading:** はきました。
 **Romaji:** hakimashita.
 **Category:** Symptoms
@@ -175,6 +192,7 @@ I threw up.
 ?
 I am not feeling well.
 **Direct:** The feeling is bad.
+**Words:** [["気分が", "the feeling"], ["悪いです。", "is bad"]]
 **Reading:** きぶんがわるいです。
 **Romaji:** kibun ga warui desu.
 **Category:** Symptoms
@@ -186,6 +204,7 @@ I am not feeling well.
 ?
 I burned myself.
 **Direct:** (I) did a burn.
+**Words:** [["やけどを", "a burn (object)"], ["しました。", "(I) did"]]
 **Romaji:** yakedo o shimashita.
 **Category:** Injuries
 
@@ -194,6 +213,7 @@ I burned myself.
 ?
 I broke my leg.
 **Direct:** (I) broke the leg bone.
+**Words:** [["足を", "the leg (object)"], ["骨折しました。", "(I) broke the bone"]]
 **Reading:** あしをこっせつしました。
 **Romaji:** ashi o kossetsu shimashita.
 **Category:** Injuries
@@ -203,6 +223,7 @@ I broke my leg.
 ?
 I hurt myself.
 **Direct:** (I) did an injury.
+**Words:** [["けがを", "an injury (object)"], ["しました。", "(I) did"]]
 **Romaji:** kega o shimashita.
 **Category:** Injuries
 **Notes:** けが means “injury”.

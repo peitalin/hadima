@@ -27,6 +27,7 @@ Do you have any questions?
 ?
 Both are fine.
 **Direct:** Even if (it) is either one, (it) is good.
+**Words:** [["どちらでも", "even if (it) is either one,"], ["いいです。", "(it) is good"]]
 **Romaji:** dochira demo ii desu.
 **Category:** Classroom expressions
 
@@ -35,6 +36,7 @@ Both are fine.
 ?
 It is the same thing.
 **Direct:** (It) is the same.
+**Words:** [["同じです。", "(it) is the same"]]
 **Reading:** おなじです。
 **Romaji:** onaji desu.
 **Category:** Classroom expressions
@@ -44,6 +46,7 @@ It is the same thing.
 ?
 It is more or less the same.
 **Direct:** Mostly, (it) is the same.
+**Words:** [["だいたい", "mostly"], ["同じです。", "(it) is the same"]]
 **Reading:** だいたいおなじです。
 **Romaji:** daitai onaji desu.
 **Category:** Classroom expressions
@@ -53,6 +56,7 @@ It is more or less the same.
 ?
 It is a little different.
 **Direct:** A little, (it) differs.
+**Words:** [["ちょっと", "a little"], ["違います。", "(it) differs"]]
 **Reading:** ちょっとちがいます。
 **Romaji:** chotto chigaimasu.
 **Category:** Classroom expressions
@@ -62,6 +66,7 @@ It is a little different.
 ?
 You can't use it.
 **Direct:** (It) cannot be used.
+**Words:** [["使えません。", "(it) cannot be used"]]
 **Reading:** つかえません。
 **Romaji:** tsukaemasen.
 **Category:** Classroom expressions
@@ -71,6 +76,7 @@ You can't use it.
 ?
 That is no good.
 **Direct:** (It) is no good.
+**Words:** [["だめです。", "(it) is no good"]]
 **Romaji:** dame desu.
 **Category:** Classroom expressions
 
@@ -79,6 +85,7 @@ That is no good.
 ?
 Please stop.
 **Direct:** Please stop (it).
+**Words:** [["やめてください。", "please stop (it)"]]
 **Romaji:** yamete kudasai.
 **Category:** Classroom expressions
 
@@ -87,6 +94,7 @@ Please stop.
 ?
 That's it for today.
 **Direct:** As for today, with this, (we) end.
+**Words:** [["今日は", "as for today,", "きょうは"], ["これで", "with this"], ["終わります。", "(we) end"]]
 **Reading:** きょうはこれでおわります。
 **Romaji:** kyou wa kore de owarimasu.
 **Category:** Classroom expressions

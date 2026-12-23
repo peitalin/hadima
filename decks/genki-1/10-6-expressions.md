@@ -247,6 +247,7 @@ Last train
 ?
 We will be leaving soon.
 **Direct:** Soon, (the train) departs.
+**Words:** [["まもなく", "soon"], ["発車します。", "(the train) departs"]]
 **Reading:** まもなくはっしゃします。
 **Romaji:** mamonaku hassha shimasu.
 **Category:** Announcements
@@ -256,6 +257,7 @@ We will be leaving soon.
 ?
 A train is arriving.
 **Direct:** A train comes (humble).
+**Words:** [["電車が", "a train"], ["参ります。", "comes (humble)"]]
 **Reading:** でんしゃがまいります。
 **Romaji:** densha ga mairimasu.
 **Category:** Announcements
@@ -265,6 +267,7 @@ A train is arriving.
 ?
 Next, we will stop at ...
 **Direct:** As for next, at …, (the train) stops.
+**Words:** [["次は", "as for next,"], ["〜に", "at …", "に"], ["止まります。", "(it) stops"]]
 **Reading:** つぎは〜にとまります。
 **Romaji:** tsugi wa ~ ni tomarimasu.
 **Category:** Announcements
@@ -275,6 +278,7 @@ Next, we will stop at ...
 ?
 The doors are closing. Please be careful.
 **Direct:** The doors close. Please give caution.
+**Words:** [["ドアが", "the doors"], ["閉まります。", "close"], ["ご注意", "caution"], ["ください。", "please give"]]
 **Reading:** ドアがしまります。ごちゅういください。
 **Romaji:** doa ga shimarimasu. gochuui kudasai.
 **Category:** Announcements
@@ -286,6 +290,7 @@ The doors are closing. Please be careful.
 ?
 Does this train stop at Akihabara?
 **Direct:** As for this train, does (it) stop at Akihabara?
+**Words:** [["この", "this"], ["電車は", "as for the train,"], ["秋葉原に", "at Akihabara", "あきはばらに"], ["止まりますか。", "does (it) stop?"]]
 **Reading:** このでんしゃはあきはばらにとまりますか。
 **Romaji:** kono densha wa akihabara ni tomarimasu ka.
 **Category:** Asking at the station
@@ -296,6 +301,7 @@ Does this train stop at Akihabara?
 ?
 What time is the last train?
 **Direct:** As for the last train, what hour is (it)?
+**Words:** [["終電は", "as for the last train,"], ["何時ですか。", "what hour is (it)?", "なんじですか？"]]
 **Reading:** しゅうでんはなんじですか。
 **Romaji:** shuuden wa nanji desu ka.
 **Category:** Asking at the station
@@ -306,6 +312,7 @@ What time is the last train?
 ?
 One reserved ticket to Tokyo, please.
 **Direct:** A reserved seat as far as Tokyo, one flat thing, (I) request.
+**Words:** [["東京までの", "as far as Tokyo"], ["指定席を", "a reserved seat (object)"], ["一枚", "one flat thing", "いちまい"], ["お願いします。", "(I) request"]]
 **Reading:** とうきょうまでのしていせきをいちまいおねがいします。
 **Romaji:** toukyou made no shiteiseki o ichimai onegaishimasu.
 **Category:** Asking at the station
@@ -315,6 +322,7 @@ One reserved ticket to Tokyo, please.
 ?
 Which one is the train bound for Kamakura?
 **Direct:** As for the bound-for-Kamakura train, which is (it)?
+**Words:** [["鎌倉行きの", "bound for Kamakura", "かまくらゆきの"], ["電車は", "as for the train,"], ["どれですか。", "which is (it)?"]]
 **Reading:** かまくらいきのでんしゃはどれですか。
 **Romaji:** kamakura iki no densha wa dore desu ka.
 **Category:** Asking at the station

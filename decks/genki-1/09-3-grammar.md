@@ -129,6 +129,7 @@ Short past: 学生じゃないです
 ?
 Did you eat breakfast this morning? (casual)
 **Direct:** This morning, ate breakfast?
+**Words:** [["今朝、", "this morning,", "けさ、"], ["朝ご飯を", "breakfast (object)"], ["食べた？", "ate?"]]
 **Reading:** けさ、あさごはんをたべた？
 **Romaji:** kesa, asagohan o tabeta?
 **Category:** Casual speech in the past
@@ -138,6 +139,7 @@ Did you eat breakfast this morning? (casual)
 ?
 No, I didn't eat. (casual)
 **Direct:** No, did not eat.
+**Words:** [["ううん、", "no,"], ["食べなかった。", "did not eat"]]
 **Reading:** ううん、たべなかった。
 **Romaji:** uun, tabenakatta.
 **Category:** Casual speech in the past
@@ -147,6 +149,7 @@ No, I didn't eat. (casual)
 ?
 Were you busy last week? (casual)
 **Direct:** As for last week, was busy?
+**Words:** [["先週は", "as for last week,"], ["忙しかった？", "was busy?", "いそがしかった？"]]
 **Reading:** せんしゅうはいそがしかった？
 **Romaji:** senshuu wa isogashikatta?
 **Category:** Casual speech in the past
@@ -158,6 +161,7 @@ Were you busy last week? (casual)
 ?
 I think the concert has already started.
 **Direct:** “As for the concert, (it) already started,” (I) think.
+**Words:** [["コンサートは", "as for the concert,"], ["もう", "already"], ["始まったと", "“(it) started”"], ["思います。", "(I) think"]]
 **Reading:** コンサートはもうはじまったとおもいます。
 **Romaji:** konsaato wa mou hajimatta to omoimasu.
 **Category:** Past + と思います／と言っていました
@@ -167,6 +171,7 @@ I think the concert has already started.
 ?
 I don't think last winter was cold.
 **Direct:** “As for last year’s winter, (it) was not cold,” (I) think.
+**Words:** [["去年の", "last year’s"], ["冬は", "as for the winter,"], ["寒くなかったと", "“(it) was not cold”"], ["思います。", "(I) think"]]
 **Reading:** きょねんのふゆはさむくなかったとおもいます。
 **Romaji:** kyonen no fuyu wa samukunakatta to omoimasu.
 **Category:** Past + と思います／と言っていました
@@ -176,6 +181,7 @@ I don't think last winter was cold.
 ?
 My friend said that they took medicine.
 **Direct:** As for (my) friend, “(I) drank medicine,” (the friend) was saying.
+**Words:** [["友だちは", "as for (my) friend,"], ["薬を", "medicine (object)"], ["飲んだと", "“(I) drank”"], ["言っていました。", "(the friend) was saying", "いっていました。"]]
 **Reading:** ともだちはくすりをのんだといっていました。
 **Romaji:** tomodachi wa kusuri o nonda to itte imashita.
 **Category:** Past + と思います／と言っていました
@@ -185,6 +191,7 @@ My friend said that they took medicine.
 ?
 The teacher said that the exam was not difficult.
 **Direct:** As for the teacher, “as for the exam, (it) was not difficult,” (the teacher) was saying.
+**Words:** [["先生は", "as for the teacher,"], ["試験は", "“as for the exam,"], ["難しくなかったと", "(it) was not difficult”"], ["言っていました。", "(the teacher) was saying", "いっていました。"]]
 **Reading:** せんせいはしけんはむずかしくなかったといっていました。
 **Romaji:** sensei wa shiken wa muzukashikunakatta to itte imashita.
 **Category:** Past + と思います／と言っていました
@@ -194,6 +201,7 @@ Add と思います: メアリーさんは手紙をもらいました。
 ?
 メアリーさんは手紙をもらったと思います。
 **Direct:** “As for Mary, (she) received a letter,” (I) think.
+**Words:** [["メアリーさんは", "as for Mary,"], ["手紙を", "a letter (object)"], ["もらったと", "“(she) received”"], ["思います。", "(I) think"]]
 **Reading:** メアリーさんはてがみをもらいました。
 **Romaji:** meariisan wa tegami o moraimashita.
 **Category:** Past + と思います／と言っていました
@@ -207,6 +215,7 @@ Add と思います: メアリーさんは手紙をもらいました。
 ?
 The person who is playing the guitar over there is Tanaka.
 **Direct:** As for the “is playing guitar over there” person, (that) is Tanaka.
+**Words:** [["あそこで", "over there"], ["ギターを", "a guitar (object)"], ["弾いている", "is playing", "ギターを弾いている"], ["人は", "as for the person,", "ひとは"], ["田中さんです。", "is Tanaka"]]
 **Reading:** あそこでギターをひいているひとはたなかさんです。
 **Romaji:** asoko de gitaa o hiite iru hito wa tanakasan desu.
 **Category:** Describing a noun
@@ -218,6 +227,7 @@ The person who is playing the guitar over there is Tanaka.
 ?
 The person who wears glasses is my older brother.
 **Direct:** As for the “has glasses on” person, (that) is my older brother.
+**Words:** [["めがねを", "glasses (object)"], ["かけている", "has on"], ["人は", "as for the person,", "ひとは"], ["私の", "my", "わたしの"], ["兄です。", "is older brother"]]
 **Reading:** めがねをかけているひとはわたしのあにです。
 **Romaji:** megane o kakete iru hito wa watashi no ani desu.
 **Category:** Describing a noun
@@ -239,6 +249,7 @@ Make a phrase that describes 人: あそこで踊っています。
 ?
 Have you eaten lunch already?
 **Direct:** Already, did (you) eat lunch?
+**Words:** [["もう", "already"], ["昼ご飯を", "lunch (object)"], ["食べましたか。", "did (you) eat?"]]
 **Reading:** もうひるごはんをたべましたか。
 **Romaji:** mou hirugohan o tabemashita ka.
 **Category:** もう and まだ
@@ -248,6 +259,7 @@ Have you eaten lunch already?
 ?
 No, I haven't eaten yet.
 **Direct:** No, still, (I) am in the state “not eaten”.
+**Words:** [["いいえ、", "no,"], ["まだ", "still"], ["食べていません。", "(I) am in the state “not eaten”"]]
 **Reading:** いいえ、まだたべていません。
 **Romaji:** iie, mada tabete imasen.
 **Category:** もう and まだ
@@ -258,6 +270,7 @@ No, I haven't eaten yet.
 ?
 I haven't memorized the vocabulary yet.
 **Direct:** Still, (I) am in the state “not memorized the words”.
+**Words:** [["まだ", "still"], ["単語を", "the words (object)"], ["覚えていません。", "(I) am in the state “not memorized”"]]
 **Reading:** まだたんごをおぼえていません。
 **Romaji:** mada tango o oboete imasen.
 **Category:** もう and まだ
@@ -267,6 +280,7 @@ Answer with まだ: もう作文を書きましたか。
 ?
 いいえ、まだ書いていません。
 **Direct:** No, still, (I) am in the state “not written”.
+**Words:** [["いいえ、", "no,"], ["まだ", "still"], ["書いていません。", "(I) am in the state “not written”"]]
 **Reading:** もうさくぶんをかきましたか。
 **Romaji:** mou sakubun o kakimashita ka.
 **Category:** もう and まだ
@@ -280,6 +294,7 @@ Answer with まだ: もう作文を書きましたか。
 ?
 I didn't attend the class, because I was sick.
 **Direct:** Because (I) was sick, (I) did not attend the class.
+**Words:** [["病気だったから、", "because (I) was sick,"], ["クラスに", "to the class"], ["出ませんでした。", "(I) did not attend", "でませんでした。"]]
 **Reading:** びょうきだったから、クラスにでませんでした。
 **Romaji:** byouki datta kara, kurasu ni demasen deshita.
 **Category:** 〜から and counting
@@ -290,6 +305,7 @@ I didn't attend the class, because I was sick.
 ?
 I have tickets, so let's go together.
 **Direct:** Because tickets exist, let’s go together.
+**Words:** [["チケットが", "tickets"], ["ありますから、", "because (they) exist,"], ["一緒に", "together"], ["行きましょう。", "let’s go"]]
 **Reading:** チケットがありますから、いっしょにいきましょう。
 **Romaji:** chiketto ga arimasu kara, issho ni ikimashou.
 **Category:** 〜から and counting
@@ -300,6 +316,7 @@ Join with から: 寒かったです。出かけませんでした。
 ?
 寒かったから、出かけませんでした。
 **Direct:** Because (it) was cold, (I) did not go out.
+**Words:** [["寒かったから、", "because (it) was cold,"], ["出かけませんでした。", "(I) did not go out"]]
 **Reading:** さむかったです。でかけませんでした。
 **Romaji:** samukatta desu. dekakemasen deshita.
 **Category:** 〜から and counting
@@ -311,6 +328,7 @@ Join with から: 寒かったです。出かけませんでした。
 ?
 Two boxed lunches, please.
 **Direct:** Boxed lunches, two things, please give (me).
+**Words:** [["お弁当を", "boxed lunches (object)"], ["二つ", "two things", "ふたつ"], ["ください。", "please give (me)"]]
 **Reading:** おべんとうをふたつください。
 **Romaji:** obentou o futatsu kudasai.
 **Category:** 〜から and counting
