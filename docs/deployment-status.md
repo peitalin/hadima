@@ -1004,3 +1004,25 @@ ignored). It added only the Words lines, and changed no front and no review.
 Production has content revision 48, sync revision 4995, 4,314 cards and 4,314
 progress rows, and all 2,195 reviews stay. All 8 end-to-end tests passed. The live
 site was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Phrase parts and choices on every card — 2026-12-23
+
+Deployed `306657e`. Deployed the API Worker as version `1309653c` first, then the
+frontend Worker as version `4d2a7b39`, then applied migration `0035` to production D1.
+The old API refused choices that contain "!", so the API had to go first.
+
+- 103 Genki and N5 phrase cards of two or more words (本当ですか, 背が高い) have a
+  `**Words:**` line, and a `**Direct:**` line where the direct English differs from the
+  usual English. Kanji decks and patterns with 〜 have no parts.
+- 203 new recordings, one for each part in both voices. Weak short parts have a "。"
+  after them (せん。, 吸う。).
+- All 4,174 active cards now have four choices. Before this, 623 cards had none,
+  because their answer contained "!". Answers that differ only in end marks count as one.
+- The API no longer checks a choice against its own list of options. An open window
+  with older content or code can therefore still save its answer.
+
+Migration `0035` was tested on a new export (`output/deploy/backup35.sql`,
+ignored). It changed only the answers of the 103 cards, and changed no front and no
+review. Production has content revision 50, sync revision 5,021, 4,314 cards and 4,314
+progress rows, and all 2,208 reviews stay. All 8 end-to-end tests passed. The live
+site was not checked, because the browser pane is not signed in to Cloudflare Access.
