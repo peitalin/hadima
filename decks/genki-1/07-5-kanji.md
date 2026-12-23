@@ -273,7 +273,8 @@ To enter · にゅう · はい(る)、い(れる)、いり
 ?
 かえる
 **Category:** Read the word
-**Audio:** かえる
+**Audio:** 帰る
+**Answer audio:** 帰る
 **Notes:** To return. Romaji: kaeru.
 
 <!-- card id="genki1-l07-kw-hairu" kind="recognition" prompt_language="ja" answer_language="ja" -->
@@ -396,6 +397,8 @@ Write in kanji: かえる
 ?
 帰る
 **Category:** Write in kanji
+**Audio:** 帰る
+**Answer audio:** 帰る
 **Notes:** To return.
 
 <!-- card id="genki1-l07-kwrite-hairu" kind="production" prompt_language="ja" answer_language="ja" -->

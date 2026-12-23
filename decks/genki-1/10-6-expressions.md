@@ -229,6 +229,7 @@ Departing first
 Departing second
 **Reading:** じはつ
 **Romaji:** jihatsu
+**Audio:** 次発
 **Category:** Transport terms
 **Notes:** The train after the next one.
 

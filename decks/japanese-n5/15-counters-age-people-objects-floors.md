@@ -206,6 +206,7 @@ How many people?
 ?
 7 item(s)
 **Romaji:** nanatsu
+**Audio:** 七つ
 **Source:** Chapter 15 · General counter: 〜つ · line 880.
 
 <!-- card id="n5-c15-0bdaa79409f0e158" kind="recognition" prompt_language="ja" answer_language="en" -->

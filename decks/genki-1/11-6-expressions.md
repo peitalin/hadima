@@ -167,7 +167,7 @@ Circle ○ (correct)
 Cross × (wrong)
 **Romaji:** batsu
 **Category:** Study words
-**Audio:** バツ。
+**Audio:** ばつ
 
 <!-- card id="genki1-l11-ex-ban" kind="recognition" -->
 〜番

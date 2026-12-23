@@ -254,7 +254,8 @@ To hold · じ · も(つ)
 ?
 もつ
 **Category:** Read the word
-**Audio:** もつ
+**Audio:** 持つ
+**Answer audio:** 持つ
 **Notes:** To carry / to hold. Romaji: motsu.
 
 <!-- card id="genki1-l10-kw-mottekuru" kind="recognition" prompt_language="ja" answer_language="ja" -->
@@ -424,6 +425,8 @@ Write in kanji: とし
 ?
 年
 **Category:** Write in kanji
+**Audio:** 年
+**Answer audio:** 年
 **Notes:** Year.
 
 <!-- card id="genki1-l10-kwrite-uru" kind="production" prompt_language="ja" answer_language="ja" -->
@@ -508,6 +511,8 @@ Write in kanji: もつ
 ?
 持つ
 **Category:** Write in kanji
+**Audio:** 持つ
+**Answer audio:** 持つ
 **Notes:** To carry / to hold.
 
 <!-- card id="genki1-l10-kwrite-mottekuru" kind="production" prompt_language="ja" answer_language="ja" -->

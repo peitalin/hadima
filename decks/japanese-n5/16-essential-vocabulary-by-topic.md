@@ -883,6 +883,7 @@ desk / work table
 ?
 chair
 **Romaji:** isu
+**Audio:** 椅子
 **Source:** Chapter 16 · Home · line 991.
 
 <!-- card id="n5-c16-281274ed23547f66" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -1233,6 +1234,7 @@ bill
 ?
 chopsticks
 **Romaji:** hashi
+**Audio:** 箸
 **Source:** Chapter 16 · Restaurant · line 1051.
 
 <!-- card id="n5-c16-14593839f8930b8d" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -1499,6 +1501,7 @@ train
 ?
 underground / subway
 **Romaji:** chikatetsu
+**Audio:** 地下鉄
 **Source:** Chapter 16 · Transport · line 1099.
 
 <!-- card id="n5-c16-8628dfd7450e26e4" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -2011,6 +2014,7 @@ hand
 ?
 foot / leg
 **Romaji:** ashi
+**Audio:** 足
 **Source:** Chapter 16 · Body & basic health · line 1187.
 
 <!-- card id="n5-c16-38980ad399f961ba" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -2039,6 +2043,7 @@ throat
 ?
 illness
 **Romaji:** byouki
+**Audio:** 病気
 **Source:** Chapter 16 · Body & basic health · line 1191.
 
 <!-- card id="n5-c16-c24c48cf490e43b6" kind="recognition" prompt_language="ja" answer_language="en" -->

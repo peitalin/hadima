@@ -463,6 +463,7 @@ Sunday
 ?
 5 month (calendar month number)
 **Romaji:** gogatsu
+**Audio:** 5月
 **Source:** Chapter 14 · Months · line 783.
 
 <!-- card id="n5-c14-1a8b960345ea58a8" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -512,6 +513,7 @@ Sunday
 ?
 12 month (calendar month number)
 **Romaji:** juunigatsu
+**Audio:** 12月
 **Source:** Chapter 14 · Months · line 790.
 
 <!-- card id="n5-c14-d0ee547e7e26771b" kind="recognition" prompt_language="ja" answer_language="en" -->

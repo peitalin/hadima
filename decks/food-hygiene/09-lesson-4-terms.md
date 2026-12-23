@@ -104,6 +104,7 @@ Minister of Health, Labour and Welfare
 Doctor
 **Reading:** いし
 **Romaji:** ishi
+**Audio:** 医師
 **Category:** People and offices
 
 ## Your duties

@@ -155,6 +155,7 @@ Shinkansen / bullet train
 Subway
 **Reading:** ちかてつ
 **Romaji:** chikatetsu
+**Audio:** 地下鉄
 **Category:** Travel
 
 <!-- card id="genki1-l10-fune" kind="recognition" -->

@@ -144,4 +144,5 @@ Finger
 Leg / foot
 **Reading:** あし
 **Romaji:** ashi
+**Audio:** 足
 **Category:** Body parts

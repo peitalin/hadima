@@ -152,6 +152,7 @@ come
 ?
 return home
 **Romaji:** kaeru
+**Audio:** 帰る
 **Notes:** Polite form: かえります. Full readings: kaeru / kaerimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1313.
 
@@ -298,6 +299,7 @@ give
 ?
 lend
 **Romaji:** kasu
+**Audio:** 貸す
 **Notes:** Polite form: かします. Full readings: kasu / kashimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1331.
 
@@ -518,6 +520,7 @@ take off clothing
 ?
 hold / have on you
 **Romaji:** motsu
+**Audio:** 持つ
 **Notes:** Polite form: もちます. Full readings: motsu / mochimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1358.
 
@@ -574,6 +577,7 @@ turn on / attach
 ?
 turn off / erase
 **Romaji:** kesu
+**Audio:** 消す
 **Notes:** Polite form: けします. Full readings: kesu / keshimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1365.
 

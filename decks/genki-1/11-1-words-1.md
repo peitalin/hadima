@@ -178,6 +178,7 @@ New Year's
 Snack / sweets
 **Reading:** おかし
 **Romaji:** okashi
+**Audio:** お菓子
 **Category:** Events and things
 
 <!-- card id="genki1-l11-biiru" kind="recognition" -->

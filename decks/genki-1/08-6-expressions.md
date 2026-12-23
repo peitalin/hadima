@@ -143,7 +143,7 @@ Potato
 Eggplant
 **Romaji:** nasu
 **Category:** Vegetables
-**Audio:** ナス。
+**Audio:** 茄子
 
 <!-- card id="genki1-l08-ex-kyuuri" kind="recognition" -->
 きゅうり

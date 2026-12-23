@@ -248,7 +248,8 @@ Travel · りょ · たび
 ?
 びょうき
 **Category:** Read the word
-**Audio:** びょうき
+**Audio:** 病気
+**Answer audio:** 病気
 **Notes:** Illness. Romaji: byouki.
 
 <!-- card id="genki1-l11-kw-eiga" kind="recognition" prompt_language="ja" answer_language="ja" -->
@@ -480,6 +481,8 @@ Write in kanji: びょうき
 ?
 病気
 **Category:** Write in kanji
+**Audio:** 病気
+**Answer audio:** 病気
 **Notes:** Illness.
 
 <!-- card id="genki1-l11-kwrite-eiga" kind="production" prompt_language="ja" answer_language="ja" -->

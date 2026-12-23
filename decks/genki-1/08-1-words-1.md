@@ -172,6 +172,7 @@ Tomato
 ?
 Chopsticks
 **Romaji:** hashi
+**Audio:** 箸
 **Category:** People and things
 
 <!-- card id="genki1-l08-paatii" kind="recognition" -->

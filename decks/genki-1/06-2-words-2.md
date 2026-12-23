@@ -49,6 +49,7 @@ To hurry
 To return (a thing)
 **Reading:** かえす
 **Romaji:** kaesu
+**Audio:** 返す
 **Category:** Verbs
 **Notes:** U-verb. Mark the person with に and the thing with を. て-form: 返して.
 
@@ -58,6 +59,7 @@ To return (a thing)
 To turn off / to erase
 **Reading:** けす
 **Romaji:** kesu
+**Audio:** 消す
 **Category:** Verbs
 **Notes:** U-verb. Takes を. て-form: 消して.
 
@@ -132,6 +134,7 @@ To enter
 To carry / to hold
 **Reading:** もつ
 **Romaji:** motsu
+**Audio:** 持つ
 **Category:** Verbs
 **Notes:** U-verb. Takes を. て-form: 持って.
 

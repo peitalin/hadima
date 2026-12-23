@@ -121,6 +121,7 @@ Pizza
 Illness / sickness
 **Reading:** びょうき
 **Romaji:** byouki
+**Audio:** 病気
 **Category:** Everyday nouns
 
 <!-- card id="genki1-l09-kusuri" kind="recognition" -->
@@ -229,6 +230,7 @@ Six (items)
 Seven (items)
 **Reading:** ななつ
 **Romaji:** nanatsu
+**Audio:** 七つ
 **Category:** Counting small items
 
 <!-- card id="genki1-l09-yattsu" kind="recognition" -->

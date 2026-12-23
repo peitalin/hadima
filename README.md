@@ -513,6 +513,10 @@ Keep kana for a number that Chirp misreads: it reads `二三日` as にさんか
 Chirp gives a different take for each request, so you can also make several takes and keep the best one.
 To check a doubtful sound, cut the recording just before it and transcribe the rest with a speech
 recognizer. Without the context, the recognizer writes what it hears, not the expected word.
+Chirp often drops the last vowel of a short word in kana that ends in す, つ, or し: it read `かえす` as "kais" and `けす`
+as "kes". A speech recognizer still writes the correct word, so measure whether a vowel follows the last consonant.
+Kanji without a `。` (`返す`, `消す`) gives the full vowel, and also the pitch of the correct word: `かえる` alone gets the
+flat pitch of 変える, not of 帰る. Chirp reads `五月` as さつき, so that card uses `5月`.
 For a very short text, such as one kana, Chirp sometimes returns about 0.3 s of near silence.
 The command does not save a take shorter than 0.4 s and asks again, up to 4 times. It also lists
 saved files that are too short as `silent` and exits with an error. To fix one, give the card an
