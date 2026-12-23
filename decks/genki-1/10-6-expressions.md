@@ -246,6 +246,7 @@ Last train
 まもなく発車します。
 ?
 We will be leaving soon.
+**Direct:** Soon, (the train) departs.
 **Reading:** まもなくはっしゃします。
 **Romaji:** mamonaku hassha shimasu.
 **Category:** Announcements
@@ -254,6 +255,7 @@ We will be leaving soon.
 電車が参ります。
 ?
 A train is arriving.
+**Direct:** A train comes (humble).
 **Reading:** でんしゃがまいります。
 **Romaji:** densha ga mairimasu.
 **Category:** Announcements
@@ -262,6 +264,7 @@ A train is arriving.
 次は〜に止まります。
 ?
 Next, we will stop at ...
+**Direct:** As for next, at …, (the train) stops.
 **Reading:** つぎは〜にとまります。
 **Romaji:** tsugi wa ~ ni tomarimasu.
 **Category:** Announcements
@@ -271,6 +274,7 @@ Next, we will stop at ...
 ドアが閉まります。ご注意ください。
 ?
 The doors are closing. Please be careful.
+**Direct:** The doors close. Please give caution.
 **Reading:** ドアがしまります。ごちゅういください。
 **Romaji:** doa ga shimarimasu. gochuui kudasai.
 **Category:** Announcements
@@ -281,6 +285,7 @@ The doors are closing. Please be careful.
 この電車は秋葉原に止まりますか。
 ?
 Does this train stop at Akihabara?
+**Direct:** As for this train, does (it) stop at Akihabara?
 **Reading:** このでんしゃはあきはばらにとまりますか。
 **Romaji:** kono densha wa akihabara ni tomarimasu ka.
 **Category:** Asking at the station
@@ -290,6 +295,7 @@ Does this train stop at Akihabara?
 終電は何時ですか。
 ?
 What time is the last train?
+**Direct:** As for the last train, what hour is (it)?
 **Reading:** しゅうでんはなんじですか。
 **Romaji:** shuuden wa nanji desu ka.
 **Category:** Asking at the station
@@ -299,6 +305,7 @@ What time is the last train?
 東京までの指定席を一枚お願いします。
 ?
 One reserved ticket to Tokyo, please.
+**Direct:** A reserved seat as far as Tokyo, one flat thing, (I) request.
 **Reading:** とうきょうまでのしていせきをいちまいおねがいします。
 **Romaji:** toukyou made no shiteiseki o ichimai onegaishimasu.
 **Category:** Asking at the station
@@ -307,6 +314,7 @@ One reserved ticket to Tokyo, please.
 鎌倉行きの電車はどれですか。
 ?
 Which one is the train bound for Kamakura?
+**Direct:** As for the bound-for-Kamakura train, which is (it)?
 **Reading:** かまくらいきのでんしゃはどれですか。
 **Romaji:** kamakura iki no densha wa dore desu ka.
 **Category:** Asking at the station

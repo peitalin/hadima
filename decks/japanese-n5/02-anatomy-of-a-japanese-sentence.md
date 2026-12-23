@@ -62,6 +62,7 @@ Common pattern: \[topic\] \+ \[time\] \+ \[place\] \+ \[object\] \+ VERB. The ve
 わたし は フランスじん です。
 ?
 I am French.
+**Direct:** As for me, (I) am a French person.
 **Romaji:** watashi wa furansujin desu.
 **Source:** Chapter 2 · Basic structure · line 124.
 
@@ -69,6 +70,7 @@ I am French.
 がくせい です。
 ?
 I am a student. / He or she is a student.
+**Direct:** (I) am a student.
 **Romaji:** gakusei desu.
 **Source:** Chapter 2 · Basic structure · line 129.
 
@@ -76,6 +78,7 @@ I am a student. / He or she is a student.
 わたし は コーヒー を のみます。
 ?
 I drink coffee.
+**Direct:** As for me, (I) drink coffee.
 **Romaji:** watashi wa koohii o nomimasu.
 **Source:** Chapter 2 · A sentence with a verb · line 134.
 
@@ -83,6 +86,7 @@ I drink coffee.
 あした とうきょう で すし を たべます。
 ?
 Tomorrow, I will eat sushi in Tokyo.
+**Direct:** Tomorrow, in Tokyo, (I) eat sushi.
 **Romaji:** ashita toukyou de sushi o tabemasu.
 **Source:** Chapter 2 · A sentence with a verb · line 139.
 
@@ -90,6 +94,7 @@ Tomorrow, I will eat sushi in Tokyo.
 きょう は ひま です。
 ?
 I am free today.
+**Direct:** As for today, (I) am free.
 **Romaji:** kyou wa hima desu.
 **Source:** Chapter 2 · です: to be / politeness · line 156.
 
@@ -97,5 +102,6 @@ I am free today.
 きのう は ひま では ありませんでした。
 ?
 I was not free yesterday.
+**Direct:** As for yesterday, (I) was not free.
 **Romaji:** kinou wa hima dewa arimasen deshita.
 **Source:** Chapter 2 · です: to be / politeness · line 159.

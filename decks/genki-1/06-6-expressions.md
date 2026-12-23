@@ -34,6 +34,7 @@ To tell someone the way
 すみません。郵便局はどこですか。
 ?
 Excuse me, where is a post office?
+**Direct:** Excuse me. As for the post office, where is (it)?
 **Reading:** すみません。ゆうびんきょくはどこですか。
 **Romaji:** sumimasen. yuubinkyoku wa doko desu ka.
 **Category:** Asking the way
@@ -42,6 +43,7 @@ Excuse me, where is a post office?
 どうもありがとうございます。
 ?
 Thank you very much.
+**Direct:** Very much, thank you.
 **Romaji:** doumo arigatou gozaimasu.
 **Category:** Asking the way
 
@@ -116,6 +118,7 @@ The right side of the street
 まっすぐ行って、三つ目の角を右に曲がってください。
 ?
 Go straight and turn right at the third corner.
+**Direct:** Go straight, and then the third corner, to the right, please turn.
 **Reading:** まっすぐいって、みっつめのかどをみぎにまがってください。
 **Romaji:** massugu itte, mittsume no kado o migi ni magatte kudasai.
 **Category:** Giving directions
@@ -124,6 +127,7 @@ Go straight and turn right at the third corner.
 郵便局は右側にありますよ。
 ?
 The post office is on the right.
+**Direct:** As for the post office, (it) exists on the right side, you know.
 **Reading:** ゆうびんきょくはみぎがわにありますよ。
 **Romaji:** yuubinkyoku wa migigawa ni arimasu yo.
 **Category:** Giving directions

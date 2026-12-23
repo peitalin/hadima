@@ -17,6 +17,7 @@ The sentences come from the Lesson 6 grammar deck, so they use only the words an
 ちょっと待ってください。
 ?
 Please wait a moment.
+**Direct:** A little, please wait.
 **Reading:** ちょっとまってください。
 **Romaji:** chotto matte kudasai.
 **Category:** 〜てください
@@ -26,6 +27,7 @@ Please wait a moment.
 ここに名前を書いてください。
 ?
 Please write your name here.
+**Direct:** Here, please write (your) name.
 **Reading:** ここになまえをかいてください。
 **Romaji:** koko ni namae o kaite kudasai.
 **Category:** 〜てください
@@ -34,6 +36,7 @@ Please write your name here.
 ゆっくり休んでください。
 ?
 Please get a good rest.
+**Direct:** Slowly and fully, please rest.
 **Reading:** ゆっくりやすんでください。
 **Romaji:** yukkuri yasunde kudasai.
 **Category:** 〜てください
@@ -43,6 +46,7 @@ Please get a good rest.
 夜、シャワーを浴びて、寝ます。
 ?
 At night, I take a shower and go to bed.
+**Direct:** At night, (I) shower, and then sleep.
 **Reading:** よる、シャワーをあびて、ねます。
 **Romaji:** yoru, shawaa o abite, nemasu.
 **Category:** Describing two activities
@@ -52,6 +56,7 @@ At night, I take a shower and go to bed.
 電車を降りて、喫茶店に行きました。
 ?
 I got off the train and went to a cafe.
+**Direct:** (I) got off the train, and then went to a cafe.
 **Reading:** でんしゃをおりて、きっさてんにいきました。
 **Romaji:** densha o orite, kissaten ni ikimashita.
 **Category:** Describing two activities
@@ -61,6 +66,7 @@ I got off the train and went to a cafe.
 自転車に乗って、公園に行きます。
 ?
 I go to the park by bicycle.
+**Direct:** (I) ride a bicycle, and in that way go to the park.
 **Reading:** じてんしゃにのって、こうえんにいきます。
 **Romaji:** jitensha ni notte, kouen ni ikimasu.
 **Category:** Describing two activities
@@ -70,6 +76,7 @@ I go to the park by bicycle.
 あしたクラスを休んでもいいですか。
 ?
 May I be absent from class tomorrow?
+**Direct:** Tomorrow, even if (I) take the class off, is (it) good?
 **Reading:** あしたクラスをやすんでもいいですか。
 **Romaji:** ashita kurasu o yasunde mo ii desu ka.
 **Category:** 〜てもいいです
@@ -79,6 +86,7 @@ May I be absent from class tomorrow?
 テストの時、辞書を使ってもいいです。
 ?
 You may use a dictionary during the test.
+**Direct:** At the time of the test, even if (you) use a dictionary, (it) is good.
 **Reading:** テストのとき、じしょをつかってもいいです。
 **Romaji:** tesuto no toki, jisho o tsukatte mo ii desu.
 **Category:** 〜てもいいです
@@ -88,6 +96,7 @@ You may use a dictionary during the test.
 この部屋に入ってはいけません。
 ?
 You must not enter this room.
+**Direct:** As for entering this room, (it) will not do.
 **Reading:** このへやにはいってはいけません。
 **Romaji:** kono heya ni haitte wa ikemasen.
 **Category:** 〜てはいけません
@@ -98,6 +107,7 @@ You must not enter this room.
 夜、海で泳いではいけません。
 ?
 You must not swim in the sea at night.
+**Direct:** At night, as for swimming in the sea, (it) will not do.
 **Reading:** よる、うみでおよいではいけません。
 **Romaji:** yoru, umi de oyoide wa ikemasen.
 **Category:** 〜てはいけません
@@ -107,6 +117,7 @@ You must not swim in the sea at night.
 急いでください。電車が来ますから。
 ?
 Please hurry, because the train is coming.
+**Direct:** Please hurry. Because the train comes.
 **Reading:** いそいでください。でんしゃがきますから。
 **Romaji:** isoide kudasai. densha ga kimasu kara.
 **Category:** 〜から
@@ -116,6 +127,7 @@ Please hurry, because the train is coming.
 今日は遊びません。宿題がたくさんありますから。
 ?
 I won't hang out today, because I have a lot of homework.
+**Direct:** As for today, (I) do not play. Because there is a lot of homework.
 **Reading:** きょうはあそびません。しゅくだいがたくさんありますから。
 **Romaji:** kyou wa asobimasen. shukudai ga takusan arimasu kara.
 **Category:** 〜から
@@ -125,6 +137,7 @@ I won't hang out today, because I have a lot of homework.
 手伝いましょうか。
 ?
 Shall I help you?
+**Direct:** Shall (I) help?
 **Reading:** てつだいましょうか。
 **Romaji:** tetsudaimashou ka.
 **Category:** 〜ましょうか (offering help)

@@ -17,6 +17,7 @@ The sentences come from the Lesson 5 grammar deck, so they use only the words an
 この部屋はあまり静かじゃないです。
 ?
 This room is not very quiet.
+**Direct:** As for this room, (it) is not very quiet.
 **Reading:** このへやはあまりしずかじゃないです。
 **Romaji:** kono heya wa amari shizuka janai desu.
 **Category:** Present tense
@@ -26,6 +27,7 @@ This room is not very quiet.
 このコーヒーはちょっと熱いです。
 ?
 This coffee is a little hot.
+**Direct:** As for this coffee, (it) is a little hot.
 **Reading:** このコーヒーはちょっとあついです。
 **Romaji:** kono koohii wa chotto atsui desu.
 **Category:** Present tense
@@ -35,6 +37,7 @@ This coffee is a little hot.
 きのうのデートはすごく楽しかったです。
 ?
 Yesterday's date was extremely fun.
+**Direct:** As for yesterday’s date, (it) was extremely fun.
 **Reading:** きのうのデートはすごくたのしかったです。
 **Romaji:** kinou no deeto wa sugoku tanoshikatta desu.
 **Category:** Past tense
@@ -44,6 +47,7 @@ Yesterday's date was extremely fun.
 週末は天気があまりよくなかったです。
 ?
 The weather was not very good on the weekend.
+**Direct:** As for the weekend, the weather was not very good.
 **Reading:** しゅうまつはてんきがあまりよくなかったです。
 **Romaji:** shuumatsu wa tenki ga amari yokunakatta desu.
 **Category:** Past tense
@@ -53,6 +57,7 @@ The weather was not very good on the weekend.
 日曜日の公園はとてもにぎやかでした。
 ?
 The park was very lively on Sunday.
+**Direct:** As for Sunday’s park, (it) was very lively.
 **Reading:** にちようびのこうえんはとてもにぎやかでした。
 **Romaji:** nichiyoubi no kouen wa totemo nigiyaka deshita.
 **Category:** Past tense
@@ -62,6 +67,7 @@ The park was very lively on Sunday.
 きのうはひまじゃなかったです。
 ?
 I was not free yesterday.
+**Direct:** As for yesterday, (I) was not free.
 **Romaji:** kinou wa hima janakatta desu.
 **Category:** Past tense
 **Notes:** な-adjective: じゃなかったです.
@@ -70,6 +76,7 @@ I was not free yesterday.
 たけしさんはやさしい人です。
 ?
 Takeshi is a kind person.
+**Direct:** As for Takeshi, (he) is a kind person.
 **Reading:** たけしさんはやさしいひとです。
 **Romaji:** takeshisan wa yasashii hito desu.
 **Category:** Adjective + noun
@@ -79,6 +86,7 @@ Takeshi is a kind person.
 京都で古いお寺を見ました。
 ?
 I saw an old temple in Kyoto.
+**Direct:** In Kyoto, (I) saw an old temple.
 **Reading:** きょうとでふるいおてらをみました。
 **Romaji:** kyouto de furui otera o mimashita.
 **Category:** Adjective + noun
@@ -87,6 +95,7 @@ I saw an old temple in Kyoto.
 静かな部屋で宿題をしました。
 ?
 I did my homework in a quiet room.
+**Direct:** In a quiet room, (I) did homework.
 **Reading:** しずかなへやでしゅくだいをしました。
 **Romaji:** shizuka na heya de shukudai o shimashita.
 **Category:** Adjective + noun
@@ -96,6 +105,7 @@ I did my homework in a quiet room.
 どんな果物が好きですか。
 ?
 What kind of fruit do you like?
+**Direct:** What kind of fruit is liked (by you)?
 **Reading:** どんなくだものがすきですか。
 **Romaji:** donna kudamono ga suki desu ka.
 **Category:** 好き and きらい
@@ -105,6 +115,7 @@ What kind of fruit do you like?
 けんさんはサーフィンが大好きです。
 ?
 Ken loves surfing.
+**Direct:** As for Ken, surfing is very liked.
 **Reading:** けんさんはサーフィンがだいすきです。
 **Romaji:** kensan wa saafin ga daisuki desu.
 **Category:** 好き and きらい
@@ -114,6 +125,7 @@ Ken loves surfing.
 私は宿題がきらいです。
 ?
 I dislike homework.
+**Direct:** As for me, homework is disliked.
 **Reading:** わたしはしゅくだいがきらいです。
 **Romaji:** watashi wa shukudai ga kirai desu.
 **Category:** 好き and きらい
@@ -123,6 +135,7 @@ I dislike homework.
 テニスは好きでもきらいでもないです。
 ?
 I neither like nor dislike tennis.
+**Direct:** As for tennis, (it) is not liked and also not disliked.
 **Reading:** テニスはすきでもきらいでもないです。
 **Romaji:** tenisu wa suki demo kirai demo nai desu.
 **Category:** 好き and きらい
@@ -131,6 +144,7 @@ I neither like nor dislike tennis.
 私の好きな食べ物はとんかつです。
 ?
 My favorite food is tonkatsu.
+**Direct:** As for my liked food, (it) is tonkatsu.
 **Reading:** わたしのすきなたべものはとんかつです。
 **Romaji:** watashi no suki na tabemono wa tonkatsu desu.
 **Category:** 好き and きらい
@@ -140,6 +154,7 @@ My favorite food is tonkatsu.
 週末、一緒に出かけましょうか。
 ?
 Shall we go out together this weekend?
+**Direct:** The weekend: together, shall (we) go out?
 **Reading:** しゅうまつ、いっしょにでかけましょうか。
 **Romaji:** shuumatsu, issho ni dekakemashou ka.
 **Category:** 〜ましょう／〜ましょうか
@@ -148,6 +163,7 @@ Shall we go out together this weekend?
 先生に聞きましょうか。
 ?
 Shall we ask the teacher?
+**Direct:** To the teacher, shall (we) ask?
 **Reading:** せんせいにききましょうか。
 **Romaji:** sensei ni kikimashou ka.
 **Category:** 〜ましょう／〜ましょうか
@@ -157,6 +173,7 @@ Shall we ask the teacher?
 海の写真を六枚撮りました。
 ?
 I took six pictures of the sea.
+**Direct:** Photos of the sea, six flat things, (I) took.
 **Reading:** うみのしゃしんをろくまいとりました。
 **Romaji:** umi no shashin o rokumai torimashita.
 **Category:** Counting
@@ -166,6 +183,7 @@ I took six pictures of the sea.
 写真を何枚撮りましたか。
 ?
 How many pictures did you take?
+**Direct:** Photos, how many flat things, did (you) take?
 **Reading:** しゃしんをなんまいとりましたか。
 **Romaji:** shashin o nanmai torimashita ka.
 **Category:** Counting

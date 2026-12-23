@@ -26,6 +26,7 @@ Do you have any questions?
 どちらでもいいです。
 ?
 Both are fine.
+**Direct:** Even if (it) is either one, (it) is good.
 **Romaji:** dochira demo ii desu.
 **Category:** Classroom expressions
 
@@ -33,6 +34,7 @@ Both are fine.
 同じです。
 ?
 It is the same thing.
+**Direct:** (It) is the same.
 **Reading:** おなじです。
 **Romaji:** onaji desu.
 **Category:** Classroom expressions
@@ -41,6 +43,7 @@ It is the same thing.
 だいたい同じです。
 ?
 It is more or less the same.
+**Direct:** Mostly, (it) is the same.
 **Reading:** だいたいおなじです。
 **Romaji:** daitai onaji desu.
 **Category:** Classroom expressions
@@ -49,6 +52,7 @@ It is more or less the same.
 ちょっと違います。
 ?
 It is a little different.
+**Direct:** A little, (it) differs.
 **Reading:** ちょっとちがいます。
 **Romaji:** chotto chigaimasu.
 **Category:** Classroom expressions
@@ -57,6 +61,7 @@ It is a little different.
 使えません。
 ?
 You can't use it.
+**Direct:** (It) cannot be used.
 **Reading:** つかえません。
 **Romaji:** tsukaemasen.
 **Category:** Classroom expressions
@@ -65,6 +70,7 @@ You can't use it.
 だめです。
 ?
 That is no good.
+**Direct:** (It) is no good.
 **Romaji:** dame desu.
 **Category:** Classroom expressions
 
@@ -72,6 +78,7 @@ That is no good.
 やめてください。
 ?
 Please stop.
+**Direct:** Please stop (it).
 **Romaji:** yamete kudasai.
 **Category:** Classroom expressions
 
@@ -79,6 +86,7 @@ Please stop.
 今日はこれで終わります。
 ?
 That's it for today.
+**Direct:** As for today, with this, (we) end.
 **Reading:** きょうはこれでおわります。
 **Romaji:** kyou wa kore de owarimasu.
 **Category:** Classroom expressions

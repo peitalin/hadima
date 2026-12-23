@@ -18,6 +18,7 @@ Read each word or sentence, say it aloud, and recall the English meaning.
 すみません。初めてなんですが。
 ?
 Excuse me. This is my first visit.
+**Direct:** Excuse me. It is that (this) is the first time, but…
 **Reading:** すみません。はじめてなんですが。
 **Romaji:** sumimasen. hajimete nan desu ga.
 **Category:** At the clinic
@@ -26,6 +27,7 @@ Excuse me. This is my first visit.
 はい、保険証を見せてください。
 ?
 Okay. Please show me your health insurance certificate.
+**Direct:** Yes, please show (me) the insurance certificate.
 **Reading:** はい、ほけんしょうをみせてください。
 **Romaji:** hai, hokenshou o misete kudasai.
 **Category:** At the clinic
@@ -34,6 +36,7 @@ Okay. Please show me your health insurance certificate.
 これは何の薬ですか。
 ?
 What kind of medicine is this?
+**Direct:** As for this, what’s medicine is (it)?
 **Reading:** これはなんのくすりですか。
 **Romaji:** kore wa nan no kusuri desu ka.
 **Category:** At the clinic
@@ -43,6 +46,7 @@ What kind of medicine is this?
 痛み止めです。食後に飲んでください。
 ?
 These are painkillers. Please take one after meals.
+**Direct:** (It) is a pain-stopper. After a meal, please drink (it).
 **Reading:** いたみどめです。しょくごにのんでください。
 **Romaji:** itamidome desu. shokugo ni nonde kudasai.
 **Category:** At the clinic
@@ -51,6 +55,7 @@ These are painkillers. Please take one after meals.
 わかりました。
 ?
 I see. / I understand.
+**Direct:** (It) became clear.
 **Romaji:** wakarimashita.
 **Category:** At the clinic
 
@@ -60,6 +65,7 @@ I see. / I understand.
 下痢です。
 ?
 I have diarrhea.
+**Direct:** (It) is diarrhea.
 **Reading:** げりです。
 **Romaji:** geri desu.
 **Category:** Symptoms
@@ -68,6 +74,7 @@ I have diarrhea.
 便秘です。
 ?
 I am constipated.
+**Direct:** (It) is constipation.
 **Reading:** べんぴです。
 **Romaji:** benpi desu.
 **Category:** Symptoms
@@ -76,6 +83,7 @@ I am constipated.
 生理です。
 ?
 I have my period.
+**Direct:** (It) is (my) period.
 **Reading:** せいりです。
 **Romaji:** seiri desu.
 **Category:** Symptoms
@@ -84,6 +92,7 @@ I have my period.
 花粉症です。
 ?
 I have hay fever.
+**Direct:** (It) is hay fever.
 **Reading:** かふんしょうです。
 **Romaji:** kafunshou desu.
 **Category:** Symptoms
@@ -92,6 +101,7 @@ I have hay fever.
 （〜に）アレルギーがあります。
 ?
 I have an allergy (to ...).
+**Direct:** To …, an allergy exists.
 **Romaji:** (~ni) arerugii ga arimasu.
 **Category:** Symptoms
 **Notes:** Mark the cause with に: 卵にアレルギーがあります.
@@ -101,6 +111,7 @@ I have an allergy (to ...).
 虫歯があります。
 ?
 I have a bad tooth.
+**Direct:** A bad tooth exists.
 **Reading:** むしばがあります。
 **Romaji:** mushiba ga arimasu.
 **Category:** Symptoms
@@ -110,6 +121,7 @@ I have a bad tooth.
 くしゃみが出ます。
 ?
 I sneeze.
+**Direct:** A sneeze comes out.
 **Reading:** くしゃみがでます。
 **Romaji:** kushami ga demasu.
 **Category:** Symptoms
@@ -118,6 +130,7 @@ I sneeze.
 鼻水が出ます。
 ?
 I have a runny nose.
+**Direct:** Nose water comes out.
 **Reading:** はなみずがでます。
 **Romaji:** hanamizu ga demasu.
 **Category:** Symptoms
@@ -126,6 +139,7 @@ I have a runny nose.
 背中がかゆいです。
 ?
 My back itches.
+**Direct:** The back is itchy.
 **Reading:** せなかがかゆいです。
 **Romaji:** senaka ga kayui desu.
 **Category:** Symptoms
@@ -134,6 +148,7 @@ My back itches.
 発疹があります。
 ?
 I have a rash.
+**Direct:** A rash exists.
 **Reading:** はっしんがあります。
 **Romaji:** hasshin ga arimasu.
 **Category:** Symptoms
@@ -142,6 +157,7 @@ I have a rash.
 めまいがします。
 ?
 I feel dizzy.
+**Direct:** Dizziness does (= is felt).
 **Romaji:** memai ga shimasu.
 **Category:** Symptoms
 
@@ -149,6 +165,7 @@ I feel dizzy.
 吐きました。
 ?
 I threw up.
+**Direct:** (I) vomited.
 **Reading:** はきました。
 **Romaji:** hakimashita.
 **Category:** Symptoms
@@ -157,6 +174,7 @@ I threw up.
 気分が悪いです。
 ?
 I am not feeling well.
+**Direct:** The feeling is bad.
 **Reading:** きぶんがわるいです。
 **Romaji:** kibun ga warui desu.
 **Category:** Symptoms
@@ -167,6 +185,7 @@ I am not feeling well.
 やけどをしました。
 ?
 I burned myself.
+**Direct:** (I) did a burn.
 **Romaji:** yakedo o shimashita.
 **Category:** Injuries
 
@@ -174,6 +193,7 @@ I burned myself.
 足を骨折しました。
 ?
 I broke my leg.
+**Direct:** (I) broke the leg bone.
 **Reading:** あしをこっせつしました。
 **Romaji:** ashi o kossetsu shimashita.
 **Category:** Injuries
@@ -182,6 +202,7 @@ I broke my leg.
 けがをしました。
 ?
 I hurt myself.
+**Direct:** (I) did an injury.
 **Romaji:** kega o shimashita.
 **Category:** Injuries
 **Notes:** けが means “injury”.

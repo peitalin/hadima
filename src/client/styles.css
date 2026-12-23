@@ -2366,6 +2366,7 @@ blockquote.submitted {
   font-size: 0.8125rem;
   line-height: 1.25;
 }
+.answer-second,
 .word-usage,
 .card-notes {
   margin: 0;
@@ -2377,7 +2378,8 @@ blockquote.submitted {
   display: grid;
   gap: 6px;
 }
-.card-notes p {
+.card-notes p,
+.answer-second p {
   margin: 0;
 }
 

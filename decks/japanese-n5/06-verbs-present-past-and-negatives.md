@@ -98,6 +98,7 @@ I did not eat
 まいにち コーヒー を のみます。
 ?
 I drink coffee every day.
+**Direct:** Every day, (I) drink coffee.
 **Romaji:** mainichi koohii o nomimasu.
 **Source:** Chapter 6 · Time and frequency · line 352.
 
@@ -112,6 +113,7 @@ Yesterday, I watched a film.
 あした はたらきません。
 ?
 I am not working tomorrow.
+**Direct:** Tomorrow, (I) do not work.
 **Romaji:** ashita hatarakimasen.
 **Source:** Chapter 6 · Time and frequency · line 358.
 

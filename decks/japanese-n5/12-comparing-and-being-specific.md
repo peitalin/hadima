@@ -49,6 +49,7 @@ More, less, the most, about, only
 とうきょう は おおさか より おおきい です。
 ?
 Tokyo is bigger than Osaka.
+**Direct:** As for Tokyo, compared with Osaka, (it) is big.
 **Romaji:** toukyou wa oosaka yori ookii desu.
 **Source:** Chapter 12 · A is more… than B · line 605.
 
@@ -56,6 +57,7 @@ Tokyo is bigger than Osaka.
 コーヒー と おちゃ と どちら が すき ですか。
 ?
 Which do you prefer, coffee or tea?
+**Direct:** Coffee and tea: which is liked (by you)?
 **Romaji:** koohii to ocha to dochira ga suki desu ka.
 **Source:** Chapter 12 · Which is more…? · line 610.
 
@@ -63,6 +65,7 @@ Which do you prefer, coffee or tea?
 コーヒー の ほう が すき です。
 ?
 I prefer coffee.
+**Direct:** The side of coffee is liked (by me).
 **Romaji:** koohii no hou ga suki desu.
 **Source:** Chapter 12 · Which is more…? · line 613.
 
@@ -70,6 +73,7 @@ I prefer coffee.
 くだもの の なか で いちご が いちばん すき です。
 ?
 Of all fruits, I like strawberries best.
+**Direct:** Among fruits, strawberries are number-one liked (by me).
 **Romaji:** kudamono no naka de ichigo ga ichiban suki desu.
 **Source:** Chapter 12 · The most · line 618.
 

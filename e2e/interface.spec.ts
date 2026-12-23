@@ -34,6 +34,7 @@ what
 もう少しゆっくり話していただけますか。
 ?
 Could you speak a little more slowly?
+**Direct:** A little more slowly, can (I) not receive (your) speaking?
 **Reading:** もうすこしゆっくりはなしていただけますか。
 **Notes:** A polite request when you need more time to understand.
 **Source:** Classroom notes.
@@ -222,6 +223,9 @@ async function reviewInterface(
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.locator("[data-action=reveal]").click();
   await expect(page.locator(".reference-row")).toHaveText(
+    "A little more slowly, can (I) not receive (your) speaking?",
+  );
+  await expect(page.locator(".answer-second")).toHaveText(
     "Could you speak a little more slowly?",
   );
   await expect(page.locator(".reference-row")).not.toContainText("Source:");

@@ -193,6 +193,7 @@ how long / to what extent
 どこ へ いきますか。
 ?
 Where are you going?
+**Direct:** Toward where do (you) go?
 **Romaji:** doko e ikimasu ka.
 **Source:** Chapter 4 · Polite questions with か · line 278.
 
@@ -200,6 +201,7 @@ Where are you going?
 なに を たべますか。
 ?
 What are you eating?
+**Direct:** What do (you) eat?
 **Romaji:** nani o tabemasu ka.
 **Source:** Chapter 4 · Polite questions with か · line 281.
 
@@ -215,6 +217,7 @@ Huh? / Sorry?
 もう いちど おねがいします。
 ?
 Once more, please.
+**Direct:** One more time, (I) request.
 **Romaji:** mou ichido onegai shimasu.
 **Source:** Chapter 4 · Useful responses · line 297.
 
@@ -222,6 +225,7 @@ Once more, please.
 ゆっくり おねがいします。
 ?
 More slowly, please.
+**Direct:** Slowly, (I) request.
 **Romaji:** yukkuri onegai shimasu.
 **Source:** Chapter 4 · Useful responses · line 298.
 
@@ -229,6 +233,7 @@ More slowly, please.
 どういう いみ ですか。
 ?
 What does that mean?
+**Direct:** What kind of meaning is (it)?
 **Romaji:** dou iu imi desu ka.
 **Source:** Chapter 4 · Useful responses · line 299.
 
@@ -236,6 +241,7 @@ What does that mean?
 わかりません。
 ?
 I do not understand / I do not know.
+**Direct:** (It) is not clear (to me).
 **Romaji:** wakarimasen.
 **Source:** Chapter 4 · Useful responses · line 300.
 
@@ -243,5 +249,6 @@ I do not understand / I do not know.
 わかりました。
 ?
 I understand.
+**Direct:** (It) became clear.
 **Romaji:** wakarimashita.
 **Source:** Chapter 4 · Useful responses · line 301.

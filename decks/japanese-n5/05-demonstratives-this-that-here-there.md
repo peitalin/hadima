@@ -150,6 +150,7 @@ which way / which person? (polite)
 これ は なん ですか。
 ?
 What is this?
+**Direct:** As for this, what is (it)?
 **Romaji:** kore wa nan desu ka.
 **Source:** Chapter 5 · Demonstratives: this, that, here, there · line 314.
 
@@ -157,6 +158,7 @@ What is this?
 その かばん は いくら ですか。
 ?
 How much is that bag?
+**Direct:** As for that bag, how much is (it)?
 **Romaji:** sono kaban wa ikura desu ka.
 **Source:** Chapter 5 · Demonstratives: this, that, here, there · line 317.
 
@@ -164,6 +166,7 @@ How much is that bag?
 トイレ は どこ ですか。
 ?
 Where are the toilets?
+**Direct:** As for the toilet, where is (it)?
 **Romaji:** toire wa doko desu ka.
 **Source:** Chapter 5 · Demonstratives: this, that, here, there · line 320.
 
@@ -171,5 +174,6 @@ Where are the toilets?
 えき は あちら です。
 ?
 The station is over there.
+**Direct:** As for the station, (it) is over there.
 **Romaji:** eki wa achira desu.
 **Source:** Chapter 5 · Demonstratives: this, that, here, there · line 323.

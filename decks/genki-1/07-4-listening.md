@@ -17,6 +17,7 @@ The sentences come from the Lesson 7 grammar deck, so they use only the words an
 今、弟はテレビを見ています。
 ?
 My younger brother is watching TV now.
+**Direct:** Now, as for (my) younger brother, (he) is watching TV.
 **Reading:** いま、おとうとはテレビをみています。
 **Romaji:** ima, otouto wa terebi o mite imasu.
 **Category:** 〜ている: action in progress
@@ -26,6 +27,7 @@ My younger brother is watching TV now.
 母は銀行で働いています。
 ?
 My mother works at a bank.
+**Direct:** As for (my) mother, (she) is working at a bank.
 **Reading:** はははぎんこうではたらいています。
 **Romaji:** haha wa ginkou de hataraite imasu.
 **Category:** 〜ている: action in progress
@@ -36,6 +38,7 @@ My mother works at a bank.
 メアリーさんは食堂で何を食べていますか。
 ?
 What is Mary eating in the cafeteria?
+**Direct:** As for Mary, in the cafeteria, what is (she) eating?
 **Reading:** メアリーさんはしょくどうでなにをたべていますか。
 **Romaji:** meariisan wa shokudou de nani o tabete imasu ka.
 **Category:** 〜ている: action in progress
@@ -44,6 +47,7 @@ What is Mary eating in the cafeteria?
 お兄さんは結婚していますか。
 ?
 Is your older brother married?
+**Direct:** As for (your) older brother, is (he) in the state “got married”?
 **Reading:** おにいさんはけっこんしていますか。
 **Romaji:** oniisan wa kekkon shite imasu ka.
 **Category:** 〜ている: result of a change
@@ -53,6 +57,7 @@ Is your older brother married?
 おばあさんは一人で大阪に住んでいます。
 ?
 My grandmother lives alone in Osaka.
+**Direct:** As for (my) grandmother, as one person, (she) is living in Osaka.
 **Reading:** おばあさんはひとりでおおさかにすんでいます。
 **Romaji:** obaasan wa hitori de oosaka ni sunde imasu.
 **Category:** 〜ている: result of a change
@@ -62,6 +67,7 @@ My grandmother lives alone in Osaka.
 その人の名前は知りません。
 ?
 I don't know that person's name.
+**Direct:** As for that person’s name, (I) do not know (it).
 **Reading:** そのひとのなまえはしりません。
 **Romaji:** sono hito no namae wa shirimasen.
 **Category:** 〜ている: result of a change
@@ -71,6 +77,7 @@ I don't know that person's name.
 私の猫は太っていますが、犬はやせています。
 ?
 My cat is overweight, but my dog is thin.
+**Direct:** As for my cat, (it) is in the state “got fat”, but as for (my) dog, (it) is in the state “got thin”.
 **Reading:** わたしのねこはふとっていますが、いぬはやせています。
 **Romaji:** watashi no neko wa futotte imasu ga, inu wa yasete imasu.
 **Category:** 〜ている: result of a change
@@ -81,6 +88,7 @@ My cat is overweight, but my dog is thin.
 たけしさんはジーンズをはいて、ぼうしをかぶっています。
 ?
 Takeshi is wearing jeans and a hat.
+**Direct:** As for Takeshi, (he) has jeans on, and has a hat on.
 **Romaji:** takeshisan wa jiinzu o haite, boushi o kabutte imasu.
 **Category:** 〜ている: result of a change
 **Notes:** Use はく for items below the waist and かぶる for a hat.
@@ -89,6 +97,7 @@ Takeshi is wearing jeans and a hat.
 妹は目が大きいです。
 ?
 My younger sister has big eyes.
+**Direct:** As for (my) younger sister, the eyes are big.
 **Reading:** いもうとはめがおおきいです。
 **Romaji:** imouto wa me ga ookii desu.
 **Category:** Describing people
@@ -99,6 +108,7 @@ My younger sister has big eyes.
 ゆいさんは髪が短いです。
 ?
 Yui has short hair.
+**Direct:** As for Yui, the hair is short.
 **Reading:** ゆいさんはかみがみじかいです。
 **Romaji:** yuisan wa kami ga mijikai desu.
 **Category:** Describing people
@@ -108,6 +118,7 @@ Yui has short hair.
 この車は小さくて、便利です。
 ?
 This car is small and convenient.
+**Direct:** As for this car, (it) is small, and is convenient.
 **Reading:** このくるまはちいさくて、べんりです。
 **Romaji:** kono kuruma wa chiisakute, benri desu.
 **Category:** Adjective and noun て-forms
@@ -117,6 +128,7 @@ This car is small and convenient.
 きのうのテストは長くて、難しかったです。
 ?
 Yesterday's test was long and difficult.
+**Direct:** As for yesterday’s test, (it) was long, and was difficult.
 **Reading:** きのうのテストはながくて、むずかしかったです。
 **Romaji:** kinou no tesuto wa nagakute, muzukashikatta desu.
 **Category:** Adjective and noun て-forms
@@ -126,6 +138,7 @@ Yesterday's test was long and difficult.
 弟は大学生で、東京に住んでいます。
 ?
 My younger brother is a college student and lives in Tokyo.
+**Direct:** As for (my) younger brother, (he) is a college student, and is living in Tokyo.
 **Reading:** おとうとはだいがくせいで、とうきょうにすんでいます。
 **Romaji:** otouto wa daigakusei de, toukyou ni sunde imasu.
 **Category:** Adjective and noun て-forms
@@ -135,6 +148,7 @@ My younger brother is a college student and lives in Tokyo.
 週末、京都に写真を撮りに行きました。
 ?
 I went to Kyoto on the weekend to take pictures.
+**Direct:** The weekend: to Kyoto, (I) went to take photos.
 **Reading:** しゅうまつ、きょうとにしゃしんをとりにいきました。
 **Romaji:** shuumatsu, kyouto ni shashin o tori ni ikimashita.
 **Category:** Verb stem + に行く
@@ -144,6 +158,7 @@ I went to Kyoto on the weekend to take pictures.
 姉は図書館に本を返しに行きました。
 ?
 My older sister went to the library to return a book.
+**Direct:** As for (my) older sister, to the library, (she) went to return a book.
 **Reading:** あねはとしょかんにほんをかえしにいきました。
 **Romaji:** ane wa toshokan ni hon o kaeshi ni ikimashita.
 **Category:** Verb stem + に行く
@@ -153,6 +168,7 @@ My older sister went to the library to return a book.
 父はうちに昼ご飯を食べに帰りました。
 ?
 My father went home to eat lunch.
+**Direct:** As for (my) father, to home, (he) returned to eat lunch.
 **Reading:** ちちはうちにひるごはんをたべにかえりました。
 **Romaji:** chichi wa uchi ni hirugohan o tabe ni kaerimashita.
 **Category:** Verb stem + に行く
@@ -162,6 +178,7 @@ My father went home to eat lunch.
 このサークルには留学生が四人います。
 ?
 There are four international students in this club.
+**Direct:** In this club, international students exist, four people.
 **Reading:** このサークルにはりゅうがくせいがよにんいます。
 **Romaji:** kono saakuru ni wa ryuugakusei ga yonin imasu.
 **Category:** Counting people
@@ -171,6 +188,7 @@ There are four international students in this club.
 姉が二人と、弟が一人います。
 ?
 I have two older sisters and one younger brother.
+**Direct:** Older sisters, two people, and a younger brother, one person, exist.
 **Reading:** あねがふたりと、おとうとがひとりいます。
 **Romaji:** ane ga futari to, otouto ga hitori imasu.
 **Category:** Counting people

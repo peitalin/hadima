@@ -25,6 +25,7 @@ import {
 import { answerChoices } from "../domain/answer-choices";
 import {
   answerContent,
+  answerLines,
   usageNote,
   wordGlosses,
   type WordGloss,
@@ -38,7 +39,12 @@ import {
   type Recording,
   type Schedule,
 } from "../domain/model";
-import { CardMarkdown, readingFrom, referenceFrom } from "./card-markdown";
+import {
+  CardMarkdown,
+  SecondAnswerLine,
+  readingFrom,
+  referenceFrom,
+} from "./card-markdown";
 import { languageName, type CopyKey } from "./copy";
 import { handleChange } from "./events";
 import { cardAnnotation } from "./furigana";
@@ -690,16 +696,17 @@ function FeedbackView(props: {
           {classified && <span className="small">{t("reference")}</span>}
           <div
             className="reference-row"
-            data-length={textLength(referenceFrom(card))}
+            data-length={textLength(answerLines(card).main)}
           >
             <div lang={card.answerLanguage}>
-              <CardMarkdown card={card} text={referenceFrom(card)} />
+              <CardMarkdown card={card} text={answerLines(card).main} />
             </div>
             {answerRecordings.map(audioButton.bind(null, props.state))}
             {answerRecordings.length === 0 && card.answerLanguage === "ja" && (
               <AnswerSpeechButton state={props.state} card={card} />
             )}
           </div>
+          <SecondAnswerLine card={card} />
         </div>
         {feedback.answer && differentAnswer && (
           <div className="submitted">

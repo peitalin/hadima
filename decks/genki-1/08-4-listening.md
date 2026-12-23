@@ -17,6 +17,7 @@ The sentences come from the Lesson 8 grammar deck, so they use only the words an
 今日、学校に行く？
 ?
 Are you going to school today? (casual)
+**Direct:** Today, go to school?
 **Reading:** きょう、がっこうにいく？
 **Romaji:** kyou, gakkou ni iku?
 **Category:** Casual speech
@@ -26,6 +27,7 @@ Are you going to school today? (casual)
 ううん、行かない。
 ?
 No, I'm not going. (casual)
+**Direct:** No, not go.
 **Reading:** ううん、いかない。
 **Romaji:** uun, ikanai.
 **Category:** Casual speech
@@ -35,6 +37,7 @@ No, I'm not going. (casual)
 うん、元気。
 ?
 Yeah, I am well. (casual)
+**Direct:** Yeah, healthy.
 **Reading:** うん、げんき。
 **Romaji:** un, genki.
 **Category:** Casual speech
@@ -44,6 +47,7 @@ Yeah, I am well. (casual)
 あしたは雨が降ると思います。
 ?
 I think it will rain tomorrow.
+**Direct:** “As for tomorrow, rain falls,” (I) think.
 **Reading:** あしたはあめがふるとおもいます。
 **Romaji:** ashita wa ame ga furu to omoimasu.
 **Category:** 〜と思います
@@ -53,6 +57,7 @@ I think it will rain tomorrow.
 メアリーさんは料理が上手だと思います。
 ?
 I think Mary is good at cooking.
+**Direct:** “As for Mary, cooking is a strong point,” (I) think.
 **Reading:** メアリーさんはりょうりがじょうずだとおもいます。
 **Romaji:** meariisan wa ryouri ga jouzu da to omoimasu.
 **Category:** 〜と思います
@@ -62,6 +67,7 @@ I think Mary is good at cooking.
 たけしさんは来ないと思います。
 ?
 I don't think Takeshi will come.
+**Direct:** “As for Takeshi, (he) does not come,” (I) think.
 **Reading:** たけしさんはこないとおもいます。
 **Romaji:** takeshisan wa konai to omoimasu.
 **Category:** 〜と思います
@@ -71,6 +77,7 @@ I don't think Takeshi will come.
 天気予報はあした雪が降ると言っていました。
 ?
 The weather forecast said that it will snow tomorrow.
+**Direct:** As for the weather forecast, “tomorrow snow falls,” (it) was saying.
 **Reading:** てんきよほうはあしたゆきがふるといっていました。
 **Romaji:** tenkiyohou wa ashita yuki ga furu to itte imashita.
 **Category:** 〜と言っていました
@@ -80,6 +87,7 @@ The weather forecast said that it will snow tomorrow.
 友だちは今月忙しいと言っていました。
 ?
 My friend said that they are busy this month.
+**Direct:** As for (my) friend, “this month (I) am busy,” (the friend) was saying.
 **Reading:** ともだちはこんげついそがしいといっていました。
 **Romaji:** tomodachi wa kongetsu isogashii to itte imashita.
 **Category:** 〜と言っていました
@@ -88,6 +96,7 @@ My friend said that they are busy this month.
 ここで写真を撮らないでください。
 ?
 Please don't take pictures here.
+**Direct:** Here, please do not take photos.
 **Reading:** ここでしゃしんをとらないでください。
 **Romaji:** koko de shashin o toranaide kudasai.
 **Category:** 〜ないでください
@@ -97,6 +106,7 @@ Please don't take pictures here.
 まだ捨てないでください。
 ?
 Please don't throw it away yet.
+**Direct:** Still, please do not throw (it) away.
 **Reading:** まだすてないでください。
 **Romaji:** mada sutenaide kudasai.
 **Category:** 〜ないでください
@@ -105,6 +115,7 @@ Please don't throw it away yet.
 私は料理するのが好きです。
 ?
 I like cooking.
+**Direct:** As for me, the act of cooking is liked.
 **Reading:** わたしはりょうりするのがすきです。
 **Romaji:** watashi wa ryouri suru no ga suki desu.
 **Category:** Verb + のが好きです
@@ -114,6 +125,7 @@ I like cooking.
 父は運転するのが下手です。
 ?
 My father is poor at driving.
+**Direct:** As for (my) father, the act of driving is a weak point.
 **Reading:** ちちはうんてんするのがへたです。
 **Romaji:** chichi wa unten suru no ga heta desu.
 **Category:** Verb + のが好きです
@@ -131,6 +143,7 @@ Who cut the tomatoes?
 何か食べましたか。
 ?
 Did you eat anything?
+**Direct:** Did (you) eat something?
 **Reading:** なにかたべましたか。
 **Romaji:** nanika tabemashita ka.
 **Category:** が and 何か／何も
@@ -139,6 +152,7 @@ Did you eat anything?
 いいえ、何も食べませんでした。
 ?
 No, I didn't eat anything.
+**Direct:** No, (I) did not eat anything.
 **Reading:** いいえ、なにもたべませんでした。
 **Romaji:** iie, nanimo tabemasen deshita.
 **Category:** が and 何か／何も

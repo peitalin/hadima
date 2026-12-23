@@ -27,6 +27,7 @@ For the wish of another person, use たいと言っていました or 〜たが�
 週末は温泉に行きたいです。
 ?
 I want to go to a hot spring on the weekend.
+**Direct:** As for the weekend, (I) want to go to a hot spring.
 **Reading:** しゅうまつはおんせんにいきたいです。
 **Romaji:** shuumatsu wa onsen ni ikitai desu.
 **Category:** 〜たい
@@ -36,6 +37,7 @@ I want to go to a hot spring on the weekend.
 今日は何も食べたくないです。
 ?
 I don't want to eat anything today.
+**Direct:** As for today, (I) do not want to eat anything.
 **Reading:** きょうはなにもたべたくないです。
 **Romaji:** kyou wa nanimo tabetakunai desu.
 **Category:** 〜たい
@@ -45,6 +47,7 @@ I don't want to eat anything today.
 子供の時、歌手になりたかったです。
 ?
 When I was a child, I wanted to become a singer.
+**Direct:** At the time of being a child, (I) wanted to become a singer.
 **Reading:** こどものとき、かしゅになりたかったです。
 **Romaji:** kodomo no toki, kashu ni naritakatta desu.
 **Category:** 〜たい
@@ -53,6 +56,7 @@ When I was a child, I wanted to become a singer.
 日本に留学したいと思っています。
 ?
 I have wanted to study abroad in Japan.
+**Direct:** “(I) want to study abroad in Japan,” (I) am thinking.
 **Reading:** にほんにりゅうがくしたいとおもっています。
 **Romaji:** nihon ni ryuugaku shitai to omotte imasu.
 **Category:** 〜たい
@@ -63,6 +67,7 @@ I have wanted to study abroad in Japan.
 メアリーさんは山に登りたいと言っていました。
 ?
 Mary said that she wants to climb a mountain.
+**Direct:** As for Mary, “(I) want to climb a mountain,” (she) was saying.
 **Reading:** メアリーさんはやまにのぼりたいといっていました。
 **Romaji:** meariisan wa yama ni noboritai to itte imashita.
 **Category:** 〜たい
@@ -72,6 +77,7 @@ Mary said that she wants to climb a mountain.
 ロバートさんはビールを飲みたがっています。
 ?
 Robert wants to drink beer. (It seems so.)
+**Direct:** As for Robert, (he) is showing signs of “want to drink beer”.
 **Reading:** ロバートさんはビールをのみたがっています。
 **Romaji:** robaatosan wa biiru o nomitagatte imasu.
 **Category:** 〜たい
@@ -81,6 +87,7 @@ Robert wants to drink beer. (It seems so.)
 Add たいです: ギターを習います。
 ?
 ギターを習いたいです。
+**Direct:** (I) want to learn guitar.
 **Reading:** ギターをならいます。
 **Romaji:** gitaa o naraimasu.
 **Category:** 〜たい
@@ -91,6 +98,7 @@ Add たいです: ギターを習います。
 Make it 〜たくないです: けんかします。
 ?
 けんかしたくないです。
+**Direct:** (I) do not want to fight.
 **Romaji:** kenka shimasu.
 **Category:** 〜たい
 **Notes:** Answer: kenka shitakunai desu.
@@ -100,6 +108,7 @@ Make it 〜たくないです: けんかします。
 Make it 〜たかったです: 犬を飼います。
 ?
 犬を飼いたかったです。
+**Direct:** (I) wanted to keep a dog.
 **Reading:** いぬをかいます。
 **Romaji:** inu o kaimasu.
 **Category:** 〜たい
@@ -109,6 +118,7 @@ Make it 〜たかったです: 犬を飼います。
 Add たいです: 美術館に行きます。
 ?
 美術館に行きたいです。
+**Direct:** (I) want to go to an art museum.
 **Reading:** びじゅつかんにいきます。
 **Romaji:** bijutsukan ni ikimasu.
 **Category:** 〜たい
@@ -120,6 +130,7 @@ Add たいです: 美術館に行きます。
 休みに、釣りをしたり、キャンプをしたりしました。
 ?
 During the holiday, I did things like fishing and camping.
+**Direct:** On the holiday, (I) did things like “fished” and “camped”.
 **Reading:** やすみに、つりをしたり、キャンプをしたりしました。
 **Romaji:** yasumi ni, tsuri o shitari, kyanpu o shitari shimashita.
 **Category:** 〜たり〜たりする
@@ -129,6 +140,7 @@ During the holiday, I did things like fishing and camping.
 週末は、うちでごろごろしたり、友だちに会ったりします。
 ?
 On weekends, I do things like relaxing at home and meeting friends.
+**Direct:** As for the weekend, (I) do things like “lazed at home” and “met friends”.
 **Reading:** しゅうまつは、うちでごろごろしたり、ともだちにあったりします。
 **Romaji:** shuumatsu wa, uchi de gorogoro shitari, tomodachi ni attari shimasu.
 **Category:** 〜たり〜たりする
@@ -137,6 +149,7 @@ On weekends, I do things like relaxing at home and meeting friends.
 Join with 〜たり〜たりします: 走ります・本を読みます
 ?
 走ったり、本を読んだりします。
+**Direct:** (I) do things like “ran” and “read a book”.
 **Reading:** はしります・ほんをよみます
 **Romaji:** hashirimasu / hon o yomimasu
 **Category:** 〜たり〜たりする
@@ -149,6 +162,7 @@ Join with 〜たり〜たりします: 走ります・本を読みます
 温泉に行ったことがあります。
 ?
 I have been to a hot spring.
+**Direct:** The experience of “went to a hot spring” exists.
 **Reading:** おんせんにいったことがあります。
 **Romaji:** onsen ni itta koto ga arimasu.
 **Category:** 〜ことがある
@@ -158,6 +172,7 @@ I have been to a hot spring.
 授業をサボったことがありません。
 ?
 I have never cut a class.
+**Direct:** The experience of “skipped class” does not exist.
 **Reading:** じゅぎょうをサボったことがありません。
 **Romaji:** jugyou o sabotta koto ga arimasen.
 **Category:** 〜ことがある
@@ -166,6 +181,7 @@ I have never cut a class.
 外国に行ったことがありますか。
 ?
 Have you ever been to a foreign country?
+**Direct:** Does the experience of “went to a foreign country” exist?
 **Reading:** がいこくにいったことがありますか。
 **Romaji:** gaikoku ni itta koto ga arimasu ka.
 **Category:** 〜ことがある
@@ -175,6 +191,7 @@ Have you ever been to a foreign country?
 Ask with ことがありますか: うそをつきます。
 ?
 うそをついたことがありますか。
+**Direct:** Does the experience of “told a lie” exist?
 **Romaji:** uso o tsukimasu.
 **Category:** 〜ことがある
 **Notes:** Answer: uso o tsuita koto ga arimasu ka.
@@ -184,6 +201,7 @@ Ask with ことがありますか: うそをつきます。
 Say that you never did it: 遅刻します。
 ?
 遅刻したことがありません。
+**Direct:** The experience of “was late” does not exist.
 **Reading:** ちこくします。
 **Romaji:** chikoku shimasu.
 **Category:** 〜ことがある
@@ -196,6 +214,7 @@ Say that you never did it: 遅刻します。
 神社やお寺に行きました。
 ?
 I went to shrines, temples, and other places.
+**Direct:** To shrines and temples, for example, (I) went.
 **Reading:** じんじゃやおてらにいきました。
 **Romaji:** jinja ya otera ni ikimashita.
 **Category:** A や B and introductions
@@ -205,6 +224,7 @@ I went to shrines, temples, and other places.
 お祭りでお菓子やおもちゃを買いました。
 ?
 I bought things like sweets and toys at the festival.
+**Direct:** At a festival, (I) bought sweets and toys, for example.
 **Reading:** おまつりでおかしやおもちゃをかいました。
 **Romaji:** omatsuri de okashi ya omocha o kaimashita.
 **Category:** A や B and introductions
@@ -213,6 +233,7 @@ I bought things like sweets and toys at the festival.
 Join with や: すし・天ぷら・食べました
 ?
 すしや天ぷらを食べました。
+**Direct:** (I) ate sushi and tempura, for example.
 **Reading:** すし・てんぷら・たべました
 **Romaji:** sushi / tenpura / tabemashita
 **Category:** A や B and introductions
@@ -223,6 +244,7 @@ Join with や: すし・天ぷら・食べました
 私は大阪の出身です。
 ?
 I come from Osaka.
+**Direct:** As for me, (I) am of Osaka origin.
 **Reading:** わたしはおおさかのしゅっしんです。
 **Romaji:** watashi wa oosaka no shusshin desu.
 **Category:** A や B and introductions
@@ -231,6 +253,7 @@ I come from Osaka.
 こちらは私のルームメイトです。
 ?
 This is my roommate. (introduction)
+**Direct:** As for this person here, (this) is my roommate.
 **Reading:** こちらはわたしのルームメイトです。
 **Romaji:** kochira wa watashi no ruumumeito desu.
 **Category:** A や B and introductions

@@ -163,6 +163,7 @@ Give the て form: いく
 ちょっと まって ください。
 ?
 Please wait a moment.
+**Direct:** A little, please wait.
 **Romaji:** chotto matte kudasai.
 **Source:** Chapter 7 · Polite requests · line 405.
 
@@ -170,6 +171,7 @@ Please wait a moment.
 もう いちど いって ください。
 ?
 Please say it again.
+**Direct:** One more time, please say (it).
 **Romaji:** mou ichido itte kudasai.
 **Source:** Chapter 7 · Polite requests · line 408.
 
@@ -177,6 +179,7 @@ Please say it again.
 いま なに を して いますか。
 ?
 What are you doing now?
+**Direct:** Now, what are (you) doing?
 **Romaji:** ima nani o shite imasu ka.
 **Source:** Chapter 7 · Action in progress · line 413.
 
@@ -184,6 +187,7 @@ What are you doing now?
 いま しごと を して います。
 ?
 I am working at the moment.
+**Direct:** Now, (I) am doing work.
 **Romaji:** ima shigoto o shite imasu.
 **Source:** Chapter 7 · Action in progress · line 416.
 
@@ -191,5 +195,6 @@ I am working at the moment.
 あさ おきて、コーヒー を のみます。
 ?
 In the morning, I get up and then have a coffee.
+**Direct:** In the morning, (I) get up, and then drink coffee.
 **Romaji:** asa okite, koohii o nomimasu.
 **Source:** Chapter 7 · Linking two actions · line 424.

@@ -307,6 +307,7 @@ Count quickly without thinking
 これ は いくら ですか。
 ?
 How much is this?
+**Direct:** As for this, how much is (it)?
 **Romaji:** kore wa ikura desu ka.
 **Source:** Chapter 13 · Money: えん · line 691.
 
@@ -314,6 +315,7 @@ How much is this?
 せん ごひゃくえん です。
 ?
 It is 1,500 yen.
+**Direct:** (It) is one thousand five hundred yen.
 **Romaji:** sen gohyaku en desu.
 **Source:** Chapter 13 · Money: えん · line 694.
 
@@ -321,6 +323,7 @@ It is 1,500 yen.
 カード で おねがいします。
 ?
 By card, please.
+**Direct:** By card, (I) request.
 **Romaji:** kaado de onegai shimasu.
 **Source:** Chapter 13 · Payment · line 701.
 
@@ -328,6 +331,7 @@ By card, please.
 げんきん だけ ですか。
 ?
 Cash only?
+**Direct:** Is (it) only cash?
 **Romaji:** genkin dake desu ka.
 **Source:** Chapter 13 · Payment · line 702.
 
@@ -335,6 +339,7 @@ Cash only?
 べつべつ に おねがいします。
 ?
 Separately, please.
+**Direct:** Separately, (I) request.
 **Romaji:** betsubetsu ni onegai shimasu.
 **Source:** Chapter 13 · Payment · line 703.
 
@@ -342,6 +347,7 @@ Separately, please.
 いっしょ で だいじょうぶ です。
 ?
 Together is fine.
+**Direct:** Together is all right.
 **Romaji:** issho de daijoubu desu.
 **Source:** Chapter 13 · Payment · line 704.
 
@@ -349,5 +355,6 @@ Together is fine.
 レシート を おねがいします。
 ?
 The receipt, please.
+**Direct:** A receipt, (I) request.
 **Romaji:** reshiito o onegai shimasu.
 **Source:** Chapter 13 · Payment · line 705.

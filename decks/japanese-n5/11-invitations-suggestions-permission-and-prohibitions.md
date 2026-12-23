@@ -57,6 +57,7 @@ A common structure to recognize is 〜なければ なりません \= must / hav
 いっしょ に いきましょう。
 ?
 Let's go together.
+**Direct:** Together, let’s go.
 **Romaji:** issho ni ikimashou.
 **Source:** Chapter 11 · Suggesting: 〜ましょう · line 563.
 
@@ -64,6 +65,7 @@ Let's go together.
 コーヒー を のみませんか。
 ?
 Would you like to have a coffee?
+**Direct:** Do (you) not drink coffee?
 **Romaji:** koohii o nomimasen ka.
 **Source:** Chapter 11 · Inviting: 〜ませんか · line 568.
 
@@ -71,6 +73,7 @@ Would you like to have a coffee?
 ここ に すわっても いい ですか。
 ?
 May I sit here?
+**Direct:** Even if (I) sit here, is (it) good?
 **Romaji:** koko ni suwatte mo ii desu ka.
 **Source:** Chapter 11 · Permission: 〜ても いい ですか · line 573.
 
@@ -78,6 +81,7 @@ May I sit here?
 しゃしん を とっても いい ですか。
 ?
 May I take a photo?
+**Direct:** Even if (I) take a photo, is (it) good?
 **Romaji:** shashin o totte mo ii desu ka.
 **Source:** Chapter 11 · Permission: 〜ても いい ですか · line 576.
 
@@ -85,6 +89,7 @@ May I take a photo?
 ここ で たばこ を すっては いけません。
 ?
 You must not smoke here.
+**Direct:** Here, as for smoking tobacco, (it) will not do.
 **Romaji:** koko de tabako o sutte wa ikemasen.
 **Source:** Chapter 11 · Prohibition: 〜ては いけません · line 581.
 
@@ -92,6 +97,7 @@ You must not smoke here.
 ここ に はいらないで ください。
 ?
 Please do not enter here.
+**Direct:** Here, please do not enter.
 **Romaji:** koko ni hairanaide kudasai.
 **Source:** Chapter 11 · Asking someone not to do something · line 586.
 
@@ -99,5 +105,6 @@ Please do not enter here.
 あした はやく おきなければ なりません。
 ?
 I have to get up early tomorrow.
+**Direct:** Tomorrow, if (I) do not get up early, (it) will not do.
 **Romaji:** ashita hayaku okinakereba narimasen.
 **Source:** Chapter 11 · Simple obligation · line 593.

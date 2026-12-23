@@ -58,6 +58,7 @@ With すき, きらい, じょうず, へた, が is often used for what is like
 ねこ が すき です。
 ?
 I like cats.
+**Direct:** Cats are liked (by me).
 **Romaji:** neko ga suki desu.
 **Source:** Chapter 10 · すき / きらい · line 520.
 
@@ -65,6 +66,7 @@ I like cats.
 さかな が あまり すき では ありません。
 ?
 I do not like fish very much.
+**Direct:** Fish is not very liked (by me).
 **Romaji:** sakana ga amari suki dewa arimasen.
 **Source:** Chapter 10 · すき / きらい · line 523.
 
@@ -72,6 +74,7 @@ I do not like fish very much.
 みず が ほしい です。
 ?
 I want some water.
+**Direct:** Water is wanted (by me).
 **Romaji:** mizu ga hoshii desu.
 **Source:** Chapter 10 · Wanting an object: ほしい · line 530.
 
@@ -79,6 +82,7 @@ I want some water.
 にほん へ いきたい です。
 ?
 I want to go to Japan.
+**Direct:** Toward Japan, (I) want to go.
 **Romaji:** nihon e ikitai desu.
 **Source:** Chapter 10 · Wanting to do something: 〜たい · line 535.
 **Audio:** 日本へ行きたいです。
@@ -87,6 +91,7 @@ I want to go to Japan.
 きょう は はたらきたく ない です。
 ?
 I do not want to work today.
+**Direct:** As for today, (I) do not want to work.
 **Romaji:** kyou wa hatarakitaku nai desu.
 **Source:** Chapter 10 · Wanting to do something: 〜たい · line 538.
 
@@ -94,6 +99,7 @@ I do not want to work today.
 にほんご が じょうず ですね。
 ?
 You are good at Japanese.
+**Direct:** Japanese is a strong point (of yours), isn’t it?
 **Romaji:** nihongo ga jouzu desu ne.
 **Source:** Chapter 10 · Being good / bad at something · line 543.
 
@@ -101,6 +107,7 @@ You are good at Japanese.
 りょうり が へた です。
 ?
 I am bad at cooking.
+**Direct:** Cooking is a weak point (of mine).
 **Romaji:** ryouri ga heta desu.
 **Source:** Chapter 10 · Being good / bad at something · line 546.
 
@@ -108,6 +115,7 @@ I am bad at cooking.
 にほんご が すこし できます。
 ?
 I can speak / use a little Japanese.
+**Direct:** Japanese is a little possible (for me).
 **Romaji:** nihongo ga sukoshi dekimasu.
 **Source:** Chapter 10 · Expressing ability at N5: できます · line 551.
 
@@ -115,5 +123,6 @@ I can speak / use a little Japanese.
 カード で はらう こと が できますか。
 ?
 Can I pay by card?
+**Direct:** Is the act of paying by card possible?
 **Romaji:** kaado de harau koto ga dekimasu ka.
 **Source:** Chapter 10 · Expressing ability at N5: できます · line 554.

@@ -60,6 +60,7 @@ tags: [japanese, n5, conversation, manual]
 つくえ が あります。
 ?
 There is a desk.
+**Direct:** A desk exists.
 **Notes:** あります · arimasu: objects, places, plants, events.
 **Source:** Chapter 9 · あります vs います · line 477.
 
@@ -67,6 +68,7 @@ There is a desk.
 ねこ が います。
 ?
 There is a cat.
+**Direct:** A cat exists.
 **Notes:** います · imasu: people and animals.
 **Source:** Chapter 9 · あります vs います · line 478.
 
@@ -74,6 +76,7 @@ There is a cat.
 えき の まえ に コンビニ が あります。
 ?
 There is a convenience store in front of the station.
+**Direct:** In front of the station, a convenience store exists.
 **Romaji:** eki no mae ni konbini ga arimasu.
 **Source:** Chapter 9 · Saying “there is / there are” · line 482.
 
@@ -81,6 +84,7 @@ There is a convenience store in front of the station.
 へや に だれか いますか。
 ?
 Is there anyone in the room?
+**Direct:** In the room, does someone exist?
 **Romaji:** heya ni dareka imasu ka.
 **Source:** Chapter 9 · Saying “there is / there are” · line 485.
 
@@ -88,6 +92,7 @@ Is there anyone in the room?
 きょう じかん が あります。
 ?
 I have time today.
+**Direct:** Today, time exists.
 **Romaji:** kyou jikan ga arimasu.
 **Source:** Chapter 9 · Saying “to have” · line 490.
 
@@ -95,6 +100,7 @@ I have time today.
 きょう おかね が ありません。
 ?
 I have no money today.
+**Direct:** Today, money does not exist.
 **Romaji:** kyou okane ga arimasen.
 **Source:** Chapter 9 · Saying “to have” · line 493.
 
@@ -172,5 +178,6 @@ between
 ぎんこう は スーパー の となり です。
 ?
 The bank is next to the supermarket.
+**Direct:** As for the bank, (it) is the supermarket’s next-door place.
 **Romaji:** ginkou wa suupaa no tonari desu.
 **Source:** Chapter 9 · Position · line 511.

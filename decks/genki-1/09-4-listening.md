@@ -17,6 +17,7 @@ The sentences come from the Lesson 9 grammar deck, so they use only the words an
 今朝、朝ご飯を食べた？
 ?
 Did you eat breakfast this morning? (casual)
+**Direct:** This morning, ate breakfast?
 **Reading:** けさ、あさごはんをたべた？
 **Romaji:** kesa, asagohan o tabeta?
 **Category:** Casual speech in the past
@@ -25,6 +26,7 @@ Did you eat breakfast this morning? (casual)
 ううん、食べなかった。
 ?
 No, I didn't eat. (casual)
+**Direct:** No, did not eat.
 **Reading:** ううん、たべなかった。
 **Romaji:** uun, tabenakatta.
 **Category:** Casual speech in the past
@@ -33,6 +35,7 @@ No, I didn't eat. (casual)
 先週は忙しかった？
 ?
 Were you busy last week? (casual)
+**Direct:** As for last week, was busy?
 **Reading:** せんしゅうはいそがしかった？
 **Romaji:** senshuu wa isogashikatta?
 **Category:** Casual speech in the past
@@ -41,6 +44,7 @@ Were you busy last week? (casual)
 コンサートはもう始まったと思います。
 ?
 I think the concert has already started.
+**Direct:** “As for the concert, (it) already started,” (I) think.
 **Reading:** コンサートはもうはじまったとおもいます。
 **Romaji:** konsaato wa mou hajimatta to omoimasu.
 **Category:** Past + と思います／と言っていました
@@ -49,6 +53,7 @@ I think the concert has already started.
 去年の冬は寒くなかったと思います。
 ?
 I don't think last winter was cold.
+**Direct:** “As for last year’s winter, (it) was not cold,” (I) think.
 **Reading:** きょねんのふゆはさむくなかったとおもいます。
 **Romaji:** kyonen no fuyu wa samukunakatta to omoimasu.
 **Category:** Past + と思います／と言っていました
@@ -57,6 +62,7 @@ I don't think last winter was cold.
 友だちは薬を飲んだと言っていました。
 ?
 My friend said that they took medicine.
+**Direct:** As for (my) friend, “(I) drank medicine,” (the friend) was saying.
 **Reading:** ともだちはくすりをのんだといっていました。
 **Romaji:** tomodachi wa kusuri o nonda to itte imashita.
 **Category:** Past + と思います／と言っていました
@@ -65,6 +71,7 @@ My friend said that they took medicine.
 先生は試験は難しくなかったと言っていました。
 ?
 The teacher said that the exam was not difficult.
+**Direct:** As for the teacher, “as for the exam, (it) was not difficult,” (the teacher) was saying.
 **Reading:** せんせいはしけんはむずかしくなかったといっていました。
 **Romaji:** sensei wa shiken wa muzukashikunakatta to itte imashita.
 **Category:** Past + と思います／と言っていました
@@ -73,6 +80,7 @@ The teacher said that the exam was not difficult.
 あそこでギターを弾いている人は田中さんです。
 ?
 The person who is playing the guitar over there is Tanaka.
+**Direct:** As for the “is playing guitar over there” person, (that) is Tanaka.
 **Reading:** あそこでギターをひいているひとはたなかさんです。
 **Romaji:** asoko de gitaa o hiite iru hito wa tanakasan desu.
 **Category:** Describing a noun
@@ -83,6 +91,7 @@ The person who is playing the guitar over there is Tanaka.
 めがねをかけている人は私の兄です。
 ?
 The person who wears glasses is my older brother.
+**Direct:** As for the “has glasses on” person, (that) is my older brother.
 **Reading:** めがねをかけているひとはわたしのあにです。
 **Romaji:** megane o kakete iru hito wa watashi no ani desu.
 **Category:** Describing a noun
@@ -91,6 +100,7 @@ The person who wears glasses is my older brother.
 もう昼ご飯を食べましたか。
 ?
 Have you eaten lunch already?
+**Direct:** Already, did (you) eat lunch?
 **Reading:** もうひるごはんをたべましたか。
 **Romaji:** mou hirugohan o tabemashita ka.
 **Category:** もう and まだ
@@ -99,6 +109,7 @@ Have you eaten lunch already?
 いいえ、まだ食べていません。
 ?
 No, I haven't eaten yet.
+**Direct:** No, still, (I) am in the state “not eaten”.
 **Reading:** いいえ、まだたべていません。
 **Romaji:** iie, mada tabete imasen.
 **Category:** もう and まだ
@@ -108,6 +119,7 @@ No, I haven't eaten yet.
 まだ単語を覚えていません。
 ?
 I haven't memorized the vocabulary yet.
+**Direct:** Still, (I) am in the state “not memorized the words”.
 **Reading:** まだたんごをおぼえていません。
 **Romaji:** mada tango o oboete imasen.
 **Category:** もう and まだ
@@ -116,6 +128,7 @@ I haven't memorized the vocabulary yet.
 病気だったから、クラスに出ませんでした。
 ?
 I didn't attend the class, because I was sick.
+**Direct:** Because (I) was sick, (I) did not attend the class.
 **Reading:** びょうきだったから、クラスにでませんでした。
 **Romaji:** byouki datta kara, kurasu ni demasen deshita.
 **Category:** 〜から and counting
@@ -125,6 +138,7 @@ I didn't attend the class, because I was sick.
 チケットがありますから、一緒に行きましょう。
 ?
 I have tickets, so let's go together.
+**Direct:** Because tickets exist, let’s go together.
 **Reading:** チケットがありますから、いっしょにいきましょう。
 **Romaji:** chiketto ga arimasu kara, issho ni ikimashou.
 **Category:** 〜から and counting
@@ -134,6 +148,7 @@ I have tickets, so let's go together.
 お弁当を二つください。
 ?
 Two boxed lunches, please.
+**Direct:** Boxed lunches, two things, please give (me).
 **Reading:** おべんとうをふたつください。
 **Romaji:** obentou o futatsu kudasai.
 **Category:** 〜から and counting

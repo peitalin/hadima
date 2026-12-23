@@ -311,6 +311,7 @@ The others generally use the number \+ にち: 11にち juuichinichi, 15にち j
 いま なんじ ですか。
 ?
 What time is it?
+**Direct:** Now, what hour is (it)?
 **Romaji:** ima nanji desu ka.
 **Source:** Chapter 14 · Minutes : 〜ふん / 〜ぷん · line 744.
 
@@ -318,6 +319,7 @@ What time is it?
 3じ はん です。
 ?
 It is 3:30.
+**Direct:** (It) is 3 o’clock and a half.
 **Romaji:** sanji han desu.
 **Source:** Chapter 14 · Minutes : 〜ふん / 〜ぷん · line 747.
 

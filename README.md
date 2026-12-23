@@ -413,6 +413,29 @@ For mixed text, supply the full reading, including kana and punctuation:
 Katakana in readings is converted to hiragana. Cards with missing or unaligned
 readings keep their original text. Readings do not change stored answers or grading.
 
+### Direct translations
+
+A sentence card can have English that keeps the Japanese grammar:
+
+```markdown
+温泉に行ったことがあります。
+?
+I have been to a hot spring.
+**Direct:** The experience of “went to a hot spring” exists.
+```
+
+The app shows the Direct line first and the usual English small below it. For a
+Japanese answer, the Direct line is below the answer. Typed answers and choices
+still use the usual English. Use the same words for the same pattern:
+
+- は is “As for X,” and a topic is not the subject.
+- Words that Japanese leaves out are in brackets: (I), (it).
+- A clause inside the sentence is in quotation marks: “rain falls,” (I) think.
+- あります and います are “exists”, 好き is “is liked”, ほうがいい is “the side of … is good”,
+  and なければいけません is “if (I) do not …, (it) will not do”.
+
+Leave the line out if it is the same as the usual English.
+
 ### Word glosses, usage notes and speaker voices
 
 After the answer is revealed, a card can show its Japanese prompt word by word.

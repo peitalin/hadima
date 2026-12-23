@@ -127,6 +127,7 @@ a quiet town
 やすくて、おいしい です。
 ?
 It is cheap and tasty.
+**Direct:** (It) is cheap, and is tasty.
 **Romaji:** yasukute, oishii desu.
 **Source:** Chapter 8 · Linking adjectives · line 463.
 
@@ -134,5 +135,6 @@ It is cheap and tasty.
 しずか で、きれい です。
 ?
 It is quiet and pretty/clean.
+**Direct:** (It) is quiet, and is pretty.
 **Romaji:** shizuka de, kirei desu.
 **Source:** Chapter 8 · Linking adjectives · line 466.

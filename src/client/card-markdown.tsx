@@ -2,7 +2,7 @@ import type { ComponentPropsWithoutRef } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { assertNever, type Card } from "../domain/model";
-import { answerContent } from "../domain/card-content";
+import { answerContent, answerLines } from "../domain/card-content";
 import { apiUrl } from "./api";
 import type { CopyKey } from "./copy";
 import { cardAnnotation, rehypeFurigana } from "./furigana";
@@ -24,6 +24,16 @@ export function cardLabel(card: Card): CopyKey {
     default:
       return assertNever(card);
   }
+}
+// The second line is always English: the usual translation of an English
+// answer, or the direct translation of a Japanese one.
+export function SecondAnswerLine(props: { card: Card }) {
+  const text = answerLines(props.card).second;
+  return text ? (
+    <div className="answer-second" lang="en">
+      <CardMarkdown card={props.card} text={text} />
+    </div>
+  ) : null;
 }
 function imagePath(card: Card, src: string): string {
   const entry = card.images.find(imageReferenceMatches.bind(null, src));

@@ -217,6 +217,7 @@ As for me, I am Sara.
 だれ が きますか。
 ?
 Who is coming?
+**Direct:** Who comes?
 **Romaji:** dare ga kimasu ka.
 **Source:** Chapter 3 · Examples to make automatic · line 192.
 
@@ -231,6 +232,7 @@ I eat bread.
 7じ に おきます。
 ?
 I get up at 7.
+**Direct:** At 7 o’clock, (I) get up.
 **Romaji:** shichiji ni okimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 198.
 
@@ -238,6 +240,7 @@ I get up at 7.
 にほん へ いきます。
 ?
 I am going to Japan.
+**Direct:** Toward Japan, (I) go.
 **Romaji:** nihon e ikimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 201.
 **Audio:** 日本へ、行きます。
@@ -246,6 +249,7 @@ I am going to Japan.
 カフェ で はなします。
 ?
 I talk at the café.
+**Direct:** At the café, (I) talk.
 **Romaji:** kafe de hanashimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 204.
 
@@ -253,6 +257,7 @@ I talk at the café.
 ともだち と いきます。
 ?
 I am going with a friend.
+**Direct:** With a friend, (I) go.
 **Romaji:** tomodachi to ikimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 207.
 
@@ -260,6 +265,7 @@ I am going with a friend.
 わたし も いきます。
 ?
 I am going too.
+**Direct:** I, too, go.
 **Romaji:** watashi mo ikimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 210.
 
@@ -274,6 +280,7 @@ my bag
 9じ から はたらきます。
 ?
 I work from 9.
+**Direct:** From 9 o’clock, (I) work.
 **Romaji:** kuji kara hatarakimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 216.
 
@@ -281,6 +288,7 @@ I work from 9.
 5じ まで です。
 ?
 It is until 5.
+**Direct:** (It) is until 5 o’clock.
 **Romaji:** goji made desu.
 **Source:** Chapter 3 · Examples to make automatic · line 219.
 
@@ -316,6 +324,7 @@ It is cheap, you know.
 へや に ねこ が います。
 ?
 There is a cat in the room.
+**Direct:** In the room, a cat exists.
 **Romaji:** heya ni neko ga imasu.
 **Notes:** Where is something located / where does it exist?
 **Source:** Chapter 3 · に or で? · line 238.
@@ -324,6 +333,7 @@ There is a cat in the room.
 へや で べんきょうします。
 ?
 I study in the room.
+**Direct:** In the room, (I) study.
 **Romaji:** heya de benkyou shimasu.
 **Notes:** Where does an action take place?
 **Source:** Chapter 3 · に or で? · line 239.
@@ -339,5 +349,6 @@ Who is the teacher?
 たなかさん が せんせい です。
 ?
 Mr./Ms. Tanaka is the one who is the teacher.
+**Direct:** Tanaka is the teacher.
 **Romaji:** Tanaka-san ga sensei desu.
 **Source:** Chapter 3 · は or が? Simple N5 version · line 248.

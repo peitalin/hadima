@@ -2,23 +2,26 @@ import { z } from "zod";
 import type { Card } from "./model";
 
 // The back of a card holds the reference answer, then labelled metadata
-// lines. Learners see the Words, Usage and Notes lines below the answer.
+// lines. Learners see the Words, Direct, Usage and Notes lines with the answer.
 export function answerContent(card: Card): {
   reference: string;
+  direct: string;
   reading: string;
   notes: string;
 } {
   const boundary =
-    /\n\*\*(?:Romaji|Reading|Audio|Voice|Words|Usage|Notes|Source|Context|Category):\*\*/i.exec(
+    /\n\*\*(?:Direct|Romaji|Reading|Audio|Voice|Words|Usage|Notes|Source|Context|Category):\*\*/i.exec(
       card.back,
     );
   if (!boundary)
     return {
       reference: card.back,
+      direct: "",
       reading: "",
       notes: "",
     };
   const metadata = card.back.slice(boundary.index).trim();
+  const direct = /^\*\*Direct:\*\*\s*([^\n]*)/im.exec(metadata);
   const reading = /^\*\*Romaji:\*\*\s*([^\n]*)/im.exec(metadata);
   const notes: string[] = [];
   for (const line of metadata.matchAll(/^\*\*Notes:\*\*\s*([^\n]*)/gim)) {
@@ -27,9 +30,20 @@ export function answerContent(card: Card): {
   }
   return {
     reference: card.back.slice(0, boundary.index).trim(),
+    direct: direct?.[1]?.trim() ?? "",
     reading: reading?.[1]?.trim() ?? "",
     notes: notes.join("\n\n"),
   };
+}
+
+// A Direct line is English that keeps the Japanese grammar: "The experience of
+// “went to a hot spring” exists." It leads an English answer, so that the
+// learner reads the structure first, and it follows a Japanese answer.
+export function answerLines(card: Card): { main: string; second: string } {
+  const { reference, direct } = answerContent(card);
+  return direct && card.answerLanguage !== "ja"
+    ? { main: direct, second: reference }
+    : { main: reference, second: direct };
 }
 
 const chunk = z.string().min(1);

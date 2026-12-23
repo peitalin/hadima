@@ -23,7 +23,13 @@ import {
   type Review,
   type Snapshot,
 } from "../domain/model";
-import { CardMarkdown, cardLabel, referenceFrom } from "./card-markdown";
+import { answerLines } from "../domain/card-content";
+import {
+  CardMarkdown,
+  SecondAnswerLine,
+  cardLabel,
+  referenceFrom,
+} from "./card-markdown";
 import type { CopyKey } from "./copy";
 import { childDecks, deckCounts, matchesDeck, shortDeckTitle } from "./decks";
 import { handleChange } from "./events";
@@ -368,8 +374,9 @@ function CardDetail(props: { state: store.AppState; snapshot: Snapshot }) {
             <CardMarkdown card={card} text={card.front} />
           </div>
           <div className="detail-answer" lang={card.answerLanguage}>
-            <CardMarkdown card={card} text={referenceFrom(card)} />
+            <CardMarkdown card={card} text={answerLines(card).main} />
           </div>
+          <SecondAnswerLine card={card} />
           <dl className="facts">
             <dt>{t("nextReview")}</dt>
             <dd>
