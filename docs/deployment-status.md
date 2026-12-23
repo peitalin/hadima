@@ -965,3 +965,24 @@ ignored). It added only the Direct lines, and changed no front and no review.
 Production has content revision 46, sync revision 4977, 4,314 cards and 4,314
 progress rows, and all 2,184 reviews stay. All 7 end-to-end tests passed. The live
 site was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Genki word parts and the new-version notice — 2026-12-23
+
+Deployed `76c34c4`. Deployed the frontend Worker as version `47ee072a`, then
+applied migration `0033` to production D1. The API Worker did not change.
+
+- 364 Genki sentence cards have a `**Words:**` line: each Japanese part with its
+  direct English in the same colour. On a card with a Japanese answer, the parts
+  split the answer, and the play button plays the answer.
+- 986 new recordings, one for each part in both voices. Whisper matched 965 to the
+  text. Short parts use kanji where kana gives the pitch of another word (撮りに, 髪が).
+  入っては, はしで, 弾いている and のを play with a word beside them.
+- An open window now checks for a new build at most once a minute and offers a
+  reload. Before this, a window that stayed open got new cards but kept old code,
+  and showed the raw Direct label after migration `0032`.
+
+Migration `0033` was tested on a new export (`output/deploy/backup33.sql`,
+ignored). It added only the Words lines, and changed no front and no review.
+Production has content revision 47, sync revision 4994, 4,314 cards and 4,314
+progress rows, and all 2,195 reviews stay. All 8 end-to-end tests passed. The live
+site was not checked, because the browser pane is not signed in to Cloudflare Access.
