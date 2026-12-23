@@ -1026,3 +1026,21 @@ ignored). It changed only the answers of the 103 cards, and changed no front and
 review. Production has content revision 50, sync revision 5,021, 4,314 cards and 4,314
 progress rows, and all 2,208 reviews stay. All 8 end-to-end tests passed. The live
 site was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Short words with their full last vowel — 2026-12-23
+
+Deployed `9eb8202`. Deployed the frontend Worker as version `b707aec7`, then
+applied migration `0036` to production D1. The API Worker did not change.
+
+- 返す sounded like "kais" in both voices: Chirp drops the last vowel of many short
+  kana words. The audio text is now the kanji, which gives the full vowel. The same
+  fault is fixed on 消す, 貸す, 持つ, 椅子, 箸, 足, 地下鉄 and other words.
+- 帰る had the flat pitch of 変える, because both are かえる in kana. It now falls.
+- 47 new or replaced recordings for 27 words. A measurement finds a clear last vowel
+  in each. The pitch of other kana words with a homophone is not checked.
+
+Migration `0036` was tested on a new export (`output/deploy/backup36.sql`,
+ignored). It changed only the audio text of 32 cards, and changed no front and no
+review. Production has content revision 53, sync revision 5,196, 4,314 cards and 4,314
+progress rows, and all 2,294 reviews stay. All 8 end-to-end tests passed. The live
+site was not checked, because the browser pane is not signed in to Cloudflare Access.
