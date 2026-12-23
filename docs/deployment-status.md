@@ -986,3 +986,21 @@ ignored). It added only the Words lines, and changed no front and no review.
 Production has content revision 47, sync revision 4994, 4,314 cards and 4,314
 progress rows, and all 2,195 reviews stay. All 8 end-to-end tests passed. The live
 site was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## N5 word parts — 2026-12-23
+
+Deployed `8438816`. Deployed the frontend Worker as version `50b3ddfb`, then
+applied migration `0034` to production D1. The API Worker did not change.
+
+- 179 N5 sentence cards have a `**Words:**` line, with the same rules as the Genki
+  cards. The parts show kana, and the audio text uses kanji where that gives the
+  correct pitch. Short replies such as はい and うん have no parts.
+- 307 new recordings, one for each part in both voices. Whisper matched 300 to the
+  text. Chirp gives silence for え alone, so 〜は and 〜へ are read なになには and
+  なになにへ.
+
+Migration `0034` was tested on a new export (`output/deploy/backup34.sql`,
+ignored). It added only the Words lines, and changed no front and no review.
+Production has content revision 48, sync revision 4995, 4,314 cards and 4,314
+progress rows, and all 2,195 reviews stay. All 8 end-to-end tests passed. The live
+site was not checked, because the browser pane is not signed in to Cloudflare Access.
