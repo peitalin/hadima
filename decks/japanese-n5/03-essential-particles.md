@@ -210,6 +210,7 @@ emphasized information
 わたし は サラ です。
 ?
 As for me, I am Sara.
+**Words:** [["わたしは", "as for me,"], ["サラです。", "(I) am Sara"]]
 **Romaji:** watashi wa Sara desu.
 **Source:** Chapter 3 · Examples to make automatic · line 189.
 
@@ -218,6 +219,7 @@ As for me, I am Sara.
 ?
 Who is coming?
 **Direct:** Who comes?
+**Words:** [["だれが", "who"], ["きますか。", "comes?", "来ますか？"]]
 **Romaji:** dare ga kimasu ka.
 **Source:** Chapter 3 · Examples to make automatic · line 192.
 
@@ -225,6 +227,7 @@ Who is coming?
 パン を たべます。
 ?
 I eat bread.
+**Words:** [["パンを", "bread (object)"], ["たべます。", "(I) eat", "食べます。"]]
 **Romaji:** pan o tabemasu.
 **Source:** Chapter 3 · Examples to make automatic · line 195.
 
@@ -233,6 +236,7 @@ I eat bread.
 ?
 I get up at 7.
 **Direct:** At 7 o’clock, (I) get up.
+**Words:** [["7じに", "at 7 o’clock", "しちじに"], ["おきます。", "(I) get up", "起きます。"]]
 **Romaji:** shichiji ni okimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 198.
 
@@ -241,6 +245,7 @@ I get up at 7.
 ?
 I am going to Japan.
 **Direct:** Toward Japan, (I) go.
+**Words:** [["にほんへ", "toward Japan", "日本へ"], ["いきます。", "(I) go", "行きます。"]]
 **Romaji:** nihon e ikimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 201.
 **Audio:** 日本へ、行きます。
@@ -250,6 +255,7 @@ I am going to Japan.
 ?
 I talk at the café.
 **Direct:** At the café, (I) talk.
+**Words:** [["カフェで", "at the café"], ["はなします。", "(I) talk", "話します。"]]
 **Romaji:** kafe de hanashimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 204.
 
@@ -258,6 +264,7 @@ I talk at the café.
 ?
 I am going with a friend.
 **Direct:** With a friend, (I) go.
+**Words:** [["ともだちと", "with a friend", "友だちと"], ["いきます。", "(I) go", "行きます。"]]
 **Romaji:** tomodachi to ikimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 207.
 
@@ -266,6 +273,7 @@ I am going with a friend.
 ?
 I am going too.
 **Direct:** I, too, go.
+**Words:** [["わたしも", "I, too,"], ["いきます。", "go", "行きます。"]]
 **Romaji:** watashi mo ikimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 210.
 
@@ -281,6 +289,7 @@ my bag
 ?
 I work from 9.
 **Direct:** From 9 o’clock, (I) work.
+**Words:** [["9じから", "from 9 o’clock", "くじから"], ["はたらきます。", "(I) work", "働きます。"]]
 **Romaji:** kuji kara hatarakimasu.
 **Source:** Chapter 3 · Examples to make automatic · line 216.
 
@@ -289,6 +298,7 @@ I work from 9.
 ?
 It is until 5.
 **Direct:** (It) is until 5 o’clock.
+**Words:** [["5じまでです。", "(it) is until 5 o’clock", "ごじまでです。"]]
 **Romaji:** goji made desu.
 **Source:** Chapter 3 · Examples to make automatic · line 219.
 
@@ -303,6 +313,7 @@ bread, fruit, etc.
 コーヒー ですか。
 ?
 Is it coffee?
+**Words:** [["コーヒーですか。", "is (it) coffee?"]]
 **Romaji:** koohii desu ka.
 **Source:** Chapter 3 · Examples to make automatic · line 225.
 
@@ -310,6 +321,7 @@ Is it coffee?
 おいしい です ね。
 ?
 It is tasty, isn't it?
+**Words:** [["おいしいですね。", "(it) is tasty, isn’t it?"]]
 **Romaji:** oishii desu ne.
 **Source:** Chapter 3 · Examples to make automatic · line 228.
 
@@ -317,6 +329,7 @@ It is tasty, isn't it?
 やすい です よ。
 ?
 It is cheap, you know.
+**Words:** [["やすいですよ。", "(it) is cheap, you know", "安いですよ。"]]
 **Romaji:** yasui desu yo.
 **Source:** Chapter 3 · Examples to make automatic · line 231.
 
@@ -325,6 +338,7 @@ It is cheap, you know.
 ?
 There is a cat in the room.
 **Direct:** In the room, a cat exists.
+**Words:** [["へやに", "in the room", "部屋に"], ["ねこが", "a cat", "猫が"], ["います。", "exists"]]
 **Romaji:** heya ni neko ga imasu.
 **Notes:** Where is something located / where does it exist?
 **Source:** Chapter 3 · に or で? · line 238.
@@ -334,6 +348,7 @@ There is a cat in the room.
 ?
 I study in the room.
 **Direct:** In the room, (I) study.
+**Words:** [["へやで", "in the room", "部屋で"], ["べんきょうします。", "(I) study", "勉強します。"]]
 **Romaji:** heya de benkyou shimasu.
 **Notes:** Where does an action take place?
 **Source:** Chapter 3 · に or で? · line 239.
@@ -342,6 +357,7 @@ I study in the room.
 だれ が せんせい ですか。
 ?
 Who is the teacher?
+**Words:** [["だれが", "who"], ["せんせいですか。", "is the teacher?", "先生ですか？"]]
 **Romaji:** dare ga sensei desu ka.
 **Source:** Chapter 3 · は or が? Simple N5 version · line 245.
 
@@ -350,5 +366,6 @@ Who is the teacher?
 ?
 Mr./Ms. Tanaka is the one who is the teacher.
 **Direct:** Tanaka is the teacher.
+**Words:** [["たなかさんが", "Tanaka", "田中さんが"], ["せんせいです。", "is the teacher", "先生です。"]]
 **Romaji:** Tanaka-san ga sensei desu.
 **Source:** Chapter 3 · は or が? Simple N5 version · line 248.

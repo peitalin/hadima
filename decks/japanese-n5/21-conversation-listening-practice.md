@@ -100,6 +100,7 @@ Change to the past tense: コーヒー を のみます。
 ?
 コーヒー を のみました。
 **Direct:** (I) drank coffee.
+**Words:** [["コーヒーを", "coffee (object)"], ["のみました。", "(I) drank", "飲みました。"]]
 **Source:** Chapter 21 · Drill 2 — Change present to past · line 1744.
 
 <!-- card id="n5-c21-048fab9d1a2758ba" kind="production" prompt_language="ja" answer_language="ja" -->
@@ -107,6 +108,7 @@ Change to the past tense: えいが を みます。
 ?
 えいが を みました。
 **Direct:** (I) watched a film.
+**Words:** [["えいがを", "a film (object)", "映画を"], ["みました。", "(I) watched", "見ました。"]]
 **Source:** Chapter 21 · Drill 2 — Change present to past · line 1745.
 
 <!-- card id="n5-c21-4b872c1c9748d88a" kind="production" prompt_language="ja" answer_language="ja" -->
@@ -114,6 +116,7 @@ Change to the past tense: しごと を しません。
 ?
 しごと を しませんでした。
 **Direct:** (I) did not do work.
+**Words:** [["しごとを", "work (object)", "仕事を"], ["しませんでした。", "(I) did not do"]]
 **Source:** Chapter 21 · Drill 2 — Change present to past · line 1746.
 
 <!-- card id="n5-c21-dfbe5f8c59533aef" kind="production" prompt_language="ja" answer_language="ja" -->
@@ -121,6 +124,7 @@ Change to the past tense: ひま です。
 ?
 ひま でした。
 **Direct:** (I) was free.
+**Words:** [["ひまでした。", "(I) was free", "暇でした。"]]
 **Source:** Chapter 21 · Drill 2 — Change present to past · line 1747.
 
 <!-- card id="n5-c21-6a68a85b18bae69f" kind="recognition" prompt_language="ja" answer_language="en" -->

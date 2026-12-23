@@ -50,6 +50,7 @@ More, less, the most, about, only
 ?
 Tokyo is bigger than Osaka.
 **Direct:** As for Tokyo, compared with Osaka, (it) is big.
+**Words:** [["とうきょうは", "as for Tokyo,", "東京は"], ["おおさかより", "compared with Osaka", "大阪より"], ["おおきいです。", "(it) is big", "大きいです。"]]
 **Romaji:** toukyou wa oosaka yori ookii desu.
 **Source:** Chapter 12 · A is more… than B · line 605.
 
@@ -58,6 +59,7 @@ Tokyo is bigger than Osaka.
 ?
 Which do you prefer, coffee or tea?
 **Direct:** Coffee and tea: which is liked (by you)?
+**Words:** [["コーヒーと", "coffee and"], ["おちゃと", "tea:", "お茶と"], ["どちらが", "which"], ["すきですか。", "is liked?", "好きですか？"]]
 **Romaji:** koohii to ocha to dochira ga suki desu ka.
 **Source:** Chapter 12 · Which is more…? · line 610.
 
@@ -66,6 +68,7 @@ Which do you prefer, coffee or tea?
 ?
 I prefer coffee.
 **Direct:** The side of coffee is liked (by me).
+**Words:** [["コーヒーの", "coffee’s"], ["ほうが", "side"], ["すきです。", "is liked", "好きです。"]]
 **Romaji:** koohii no hou ga suki desu.
 **Source:** Chapter 12 · Which is more…? · line 613.
 
@@ -74,6 +77,7 @@ I prefer coffee.
 ?
 Of all fruits, I like strawberries best.
 **Direct:** Among fruits, strawberries are number-one liked (by me).
+**Words:** [["くだものの", "fruits’"], ["なかで", "among", "中で"], ["いちごが", "strawberries"], ["いちばん", "number one"], ["すきです。", "are liked", "好きです。"]]
 **Romaji:** kudamono no naka de ichigo ga ichiban suki desu.
 **Source:** Chapter 12 · The most · line 618.
 

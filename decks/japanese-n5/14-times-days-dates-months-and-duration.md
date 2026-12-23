@@ -312,6 +312,7 @@ The others generally use the number \+ にち: 11にち juuichinichi, 15にち j
 ?
 What time is it?
 **Direct:** Now, what hour is (it)?
+**Words:** [["いま", "now", "今"], ["なんじですか。", "what hour is (it)?"]]
 **Romaji:** ima nanji desu ka.
 **Source:** Chapter 14 · Minutes : 〜ふん / 〜ぷん · line 744.
 
@@ -320,6 +321,7 @@ What time is it?
 ?
 It is 3:30.
 **Direct:** (It) is 3 o’clock and a half.
+**Words:** [["3じ", "3 o’clock", "さんじ"], ["はんです。", "and a half, is (it)", "半です。"]]
 **Romaji:** sanji han desu.
 **Source:** Chapter 14 · Minutes : 〜ふん / 〜ぷん · line 747.
 

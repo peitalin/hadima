@@ -63,6 +63,7 @@ Common pattern: \[topic\] \+ \[time\] \+ \[place\] \+ \[object\] \+ VERB. The ve
 ?
 I am French.
 **Direct:** As for me, (I) am a French person.
+**Words:** [["わたしは", "as for me,"], ["フランスじんです。", "(I) am a French person", "フランス人です。"]]
 **Romaji:** watashi wa furansujin desu.
 **Source:** Chapter 2 · Basic structure · line 124.
 
@@ -71,6 +72,7 @@ I am French.
 ?
 I am a student. / He or she is a student.
 **Direct:** (I) am a student.
+**Words:** [["がくせいです。", "(I) am a student", "学生です。"]]
 **Romaji:** gakusei desu.
 **Source:** Chapter 2 · Basic structure · line 129.
 
@@ -79,6 +81,7 @@ I am a student. / He or she is a student.
 ?
 I drink coffee.
 **Direct:** As for me, (I) drink coffee.
+**Words:** [["わたしは", "as for me,"], ["コーヒーを", "coffee (object)"], ["のみます。", "(I) drink", "飲みます。"]]
 **Romaji:** watashi wa koohii o nomimasu.
 **Source:** Chapter 2 · A sentence with a verb · line 134.
 
@@ -87,6 +90,7 @@ I drink coffee.
 ?
 Tomorrow, I will eat sushi in Tokyo.
 **Direct:** Tomorrow, in Tokyo, (I) eat sushi.
+**Words:** [["あした", "tomorrow"], ["とうきょうで", "in Tokyo", "東京で"], ["すしを", "sushi (object)"], ["たべます。", "(I) eat", "食べます。"]]
 **Romaji:** ashita toukyou de sushi o tabemasu.
 **Source:** Chapter 2 · A sentence with a verb · line 139.
 
@@ -95,6 +99,7 @@ Tomorrow, I will eat sushi in Tokyo.
 ?
 I am free today.
 **Direct:** As for today, (I) am free.
+**Words:** [["きょうは", "as for today,"], ["ひまです。", "(I) am free", "暇です。"]]
 **Romaji:** kyou wa hima desu.
 **Source:** Chapter 2 · です: to be / politeness · line 156.
 
@@ -103,5 +108,6 @@ I am free today.
 ?
 I was not free yesterday.
 **Direct:** As for yesterday, (I) was not free.
+**Words:** [["きのうは", "as for yesterday,"], ["ひまではありませんでした。", "(I) was not free", "暇ではありませんでした。"]]
 **Romaji:** kinou wa hima dewa arimasen deshita.
 **Source:** Chapter 2 · です: to be / politeness · line 159.

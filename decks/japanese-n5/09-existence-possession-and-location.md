@@ -61,6 +61,7 @@ tags: [japanese, n5, conversation, manual]
 ?
 There is a desk.
 **Direct:** A desk exists.
+**Words:** [["つくえが", "a desk", "机が"], ["あります。", "exists"]]
 **Notes:** あります · arimasu: objects, places, plants, events.
 **Source:** Chapter 9 · あります vs います · line 477.
 
@@ -69,6 +70,7 @@ There is a desk.
 ?
 There is a cat.
 **Direct:** A cat exists.
+**Words:** [["ねこが", "a cat", "猫が"], ["います。", "exists"]]
 **Notes:** います · imasu: people and animals.
 **Source:** Chapter 9 · あります vs います · line 478.
 
@@ -77,6 +79,7 @@ There is a cat.
 ?
 There is a convenience store in front of the station.
 **Direct:** In front of the station, a convenience store exists.
+**Words:** [["えきの", "the station’s", "駅の"], ["まえに", "in front", "前に"], ["コンビニが", "a convenience store"], ["あります。", "exists"]]
 **Romaji:** eki no mae ni konbini ga arimasu.
 **Source:** Chapter 9 · Saying “there is / there are” · line 482.
 
@@ -85,6 +88,7 @@ There is a convenience store in front of the station.
 ?
 Is there anyone in the room?
 **Direct:** In the room, does someone exist?
+**Words:** [["へやに", "in the room", "部屋に"], ["だれか", "someone"], ["いますか。", "does (someone) exist?"]]
 **Romaji:** heya ni dareka imasu ka.
 **Source:** Chapter 9 · Saying “there is / there are” · line 485.
 
@@ -93,6 +97,7 @@ Is there anyone in the room?
 ?
 I have time today.
 **Direct:** Today, time exists.
+**Words:** [["きょう", "today"], ["じかんが", "time", "時間が"], ["あります。", "exists"]]
 **Romaji:** kyou jikan ga arimasu.
 **Source:** Chapter 9 · Saying “to have” · line 490.
 
@@ -101,6 +106,7 @@ I have time today.
 ?
 I have no money today.
 **Direct:** Today, money does not exist.
+**Words:** [["きょう", "today"], ["おかねが", "money", "お金が"], ["ありません。", "does not exist"]]
 **Romaji:** kyou okane ga arimasen.
 **Source:** Chapter 9 · Saying “to have” · line 493.
 
@@ -179,5 +185,6 @@ between
 ?
 The bank is next to the supermarket.
 **Direct:** As for the bank, (it) is the supermarket’s next-door place.
+**Words:** [["ぎんこうは", "as for the bank,", "銀行は"], ["スーパーの", "the supermarket’s"], ["となりです。", "is the next-door place", "隣です。"]]
 **Romaji:** ginkou wa suupaa no tonari desu.
 **Source:** Chapter 9 · Position · line 511.

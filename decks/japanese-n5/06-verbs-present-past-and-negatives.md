@@ -99,6 +99,7 @@ I did not eat
 ?
 I drink coffee every day.
 **Direct:** Every day, (I) drink coffee.
+**Words:** [["まいにち", "every day", "毎日"], ["コーヒーを", "coffee (object)"], ["のみます。", "(I) drink", "飲みます。"]]
 **Romaji:** mainichi koohii o nomimasu.
 **Source:** Chapter 6 · Time and frequency · line 352.
 
@@ -106,6 +107,7 @@ I drink coffee every day.
 きのう えいが を みました。
 ?
 Yesterday, I watched a film.
+**Words:** [["きのう", "yesterday"], ["えいがを", "a film (object)", "映画を"], ["みました。", "(I) watched", "見ました。"]]
 **Romaji:** kinou eiga o mimashita.
 **Source:** Chapter 6 · Time and frequency · line 355.
 
@@ -114,6 +116,7 @@ Yesterday, I watched a film.
 ?
 I am not working tomorrow.
 **Direct:** Tomorrow, (I) do not work.
+**Words:** [["あした", "tomorrow"], ["はたらきません。", "(I) do not work", "働きません。"]]
 **Romaji:** ashita hatarakimasen.
 **Source:** Chapter 6 · Time and frequency · line 358.
 

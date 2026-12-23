@@ -59,6 +59,7 @@ With すき, きらい, じょうず, へた, が is often used for what is like
 ?
 I like cats.
 **Direct:** Cats are liked (by me).
+**Words:** [["ねこが", "cats", "猫が"], ["すきです。", "are liked", "好きです。"]]
 **Romaji:** neko ga suki desu.
 **Source:** Chapter 10 · すき / きらい · line 520.
 
@@ -67,6 +68,7 @@ I like cats.
 ?
 I do not like fish very much.
 **Direct:** Fish is not very liked (by me).
+**Words:** [["さかなが", "fish", "魚が"], ["あまり", "(not) very"], ["すきではありません。", "is not liked", "好きではありません。"]]
 **Romaji:** sakana ga amari suki dewa arimasen.
 **Source:** Chapter 10 · すき / きらい · line 523.
 
@@ -75,6 +77,7 @@ I do not like fish very much.
 ?
 I want some water.
 **Direct:** Water is wanted (by me).
+**Words:** [["みずが", "water", "水が"], ["ほしいです。", "is wanted"]]
 **Romaji:** mizu ga hoshii desu.
 **Source:** Chapter 10 · Wanting an object: ほしい · line 530.
 
@@ -83,6 +86,7 @@ I want some water.
 ?
 I want to go to Japan.
 **Direct:** Toward Japan, (I) want to go.
+**Words:** [["にほんへ", "toward Japan", "日本へ"], ["いきたいです。", "(I) want to go", "行きたいです。"]]
 **Romaji:** nihon e ikitai desu.
 **Source:** Chapter 10 · Wanting to do something: 〜たい · line 535.
 **Audio:** 日本へ行きたいです。
@@ -92,6 +96,7 @@ I want to go to Japan.
 ?
 I do not want to work today.
 **Direct:** As for today, (I) do not want to work.
+**Words:** [["きょうは", "as for today,"], ["はたらきたくないです。", "(I) do not want to work", "働きたくないです。"]]
 **Romaji:** kyou wa hatarakitaku nai desu.
 **Source:** Chapter 10 · Wanting to do something: 〜たい · line 538.
 
@@ -100,6 +105,7 @@ I do not want to work today.
 ?
 You are good at Japanese.
 **Direct:** Japanese is a strong point (of yours), isn’t it?
+**Words:** [["にほんごが", "Japanese", "日本語が"], ["じょうずですね。", "is a strong point, isn’t it?"]]
 **Romaji:** nihongo ga jouzu desu ne.
 **Source:** Chapter 10 · Being good / bad at something · line 543.
 
@@ -108,6 +114,7 @@ You are good at Japanese.
 ?
 I am bad at cooking.
 **Direct:** Cooking is a weak point (of mine).
+**Words:** [["りょうりが", "cooking", "料理が"], ["へたです。", "is a weak point"]]
 **Romaji:** ryouri ga heta desu.
 **Source:** Chapter 10 · Being good / bad at something · line 546.
 
@@ -116,6 +123,7 @@ I am bad at cooking.
 ?
 I can speak / use a little Japanese.
 **Direct:** Japanese is a little possible (for me).
+**Words:** [["にほんごが", "Japanese", "日本語が"], ["すこし", "a little", "少し"], ["できます。", "is possible"]]
 **Romaji:** nihongo ga sukoshi dekimasu.
 **Source:** Chapter 10 · Expressing ability at N5: できます · line 551.
 
@@ -124,5 +132,6 @@ I can speak / use a little Japanese.
 ?
 Can I pay by card?
 **Direct:** Is the act of paying by card possible?
+**Words:** [["カードで", "by card"], ["はらう", "pay", "払う"], ["ことが", "the act of"], ["できますか。", "is (it) possible?"]]
 **Romaji:** kaado de harau koto ga dekimasu ka.
 **Source:** Chapter 10 · Expressing ability at N5: できます · line 554.

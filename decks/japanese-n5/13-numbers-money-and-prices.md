@@ -308,6 +308,7 @@ Count quickly without thinking
 ?
 How much is this?
 **Direct:** As for this, how much is (it)?
+**Words:** [["これは", "as for this,"], ["いくらですか。", "how much is (it)?"]]
 **Romaji:** kore wa ikura desu ka.
 **Source:** Chapter 13 · Money: えん · line 691.
 
@@ -316,6 +317,7 @@ How much is this?
 ?
 It is 1,500 yen.
 **Direct:** (It) is one thousand five hundred yen.
+**Words:** [["せんごひゃくえんです。", "(it) is one thousand five hundred yen", "千五百円です。"]]
 **Romaji:** sen gohyaku en desu.
 **Source:** Chapter 13 · Money: えん · line 694.
 
@@ -324,6 +326,7 @@ It is 1,500 yen.
 ?
 By card, please.
 **Direct:** By card, (I) request.
+**Words:** [["カードで", "by card"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** kaado de onegai shimasu.
 **Source:** Chapter 13 · Payment · line 701.
 
@@ -332,6 +335,7 @@ By card, please.
 ?
 Cash only?
 **Direct:** Is (it) only cash?
+**Words:** [["げんきん", "cash", "現金"], ["だけですか。", "is (it) only?"]]
 **Romaji:** genkin dake desu ka.
 **Source:** Chapter 13 · Payment · line 702.
 
@@ -340,6 +344,7 @@ Cash only?
 ?
 Separately, please.
 **Direct:** Separately, (I) request.
+**Words:** [["べつべつに", "separately", "別々に"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** betsubetsu ni onegai shimasu.
 **Source:** Chapter 13 · Payment · line 703.
 
@@ -348,6 +353,7 @@ Separately, please.
 ?
 Together is fine.
 **Direct:** Together is all right.
+**Words:** [["いっしょで", "together", "一緒で"], ["だいじょうぶです。", "(it) is all right", "大丈夫です。"]]
 **Romaji:** issho de daijoubu desu.
 **Source:** Chapter 13 · Payment · line 704.
 
@@ -356,5 +362,6 @@ Together is fine.
 ?
 The receipt, please.
 **Direct:** A receipt, (I) request.
+**Words:** [["レシートを", "a receipt (object)"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** reshiito o onegai shimasu.
 **Source:** Chapter 13 · Payment · line 705.

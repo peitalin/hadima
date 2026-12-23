@@ -177,6 +177,7 @@ Excuse me.
 ?
 Please.
 **Direct:** (I) request.
+**Words:** [["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** onegai shimasu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1856.
 
@@ -192,6 +193,7 @@ Thank you very much.
 ?
 I am OK / that's fine / no thanks.
 **Direct:** (I) am all right.
+**Words:** [["だいじょうぶです。", "(I) am all right", "大丈夫です。"]]
 **Romaji:** daijoubu desu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1858.
 
@@ -200,6 +202,7 @@ I am OK / that's fine / no thanks.
 ?
 I do not understand.
 **Direct:** (It) is not clear (to me).
+**Words:** [["わかりません。", "(it) is not clear (to me)"]]
 **Romaji:** wakarimasen.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1859.
 
@@ -208,6 +211,7 @@ I do not understand.
 ?
 I understand.
 **Direct:** (It) became clear.
+**Words:** [["わかりました。", "(it) became clear"]]
 **Romaji:** wakarimashita.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1860.
 
@@ -216,6 +220,7 @@ I understand.
 ?
 Once more, please.
 **Direct:** One more time, (I) request.
+**Words:** [["もういちど", "one more time", "もう一度"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** mou ichido onegai shimasu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1861.
 
@@ -224,6 +229,7 @@ Once more, please.
 ?
 More slowly, please.
 **Direct:** Slowly, (I) request.
+**Words:** [["ゆっくり", "slowly"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** yukkuri onegai shimasu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1862.
 
@@ -232,6 +238,7 @@ More slowly, please.
 ?
 What is this?
 **Direct:** As for this, what is (it)?
+**Words:** [["これは", "as for this,"], ["なんですか。", "what is (it)?"]]
 **Romaji:** kore wa nan desu ka.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1863.
 
@@ -240,6 +247,7 @@ What is this?
 ?
 Where is ~?
 **Direct:** As for ~, where is (it)?
+**Words:** [["〜は", "as for ~,", "なになには"], ["どこですか。", "where is (it)?"]]
 **Romaji:** ~ wa doko desu ka.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1864.
 
@@ -248,6 +256,7 @@ Where is ~?
 ?
 How much?
 **Direct:** How much is (it)?
+**Words:** [["いくらですか。", "how much is (it)?"]]
 **Romaji:** ikura desu ka.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1865.
 
@@ -256,6 +265,7 @@ How much?
 ?
 This one, please.
 **Direct:** This, (I) request.
+**Words:** [["これを", "this (object)"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** kore o onegai shimasu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1866.
 
@@ -264,6 +274,7 @@ This one, please.
 ?
 Where are the toilets?
 **Direct:** As for the toilet, where is (it)?
+**Words:** [["トイレは", "as for the toilet,"], ["どこですか。", "where is (it)?"]]
 **Romaji:** toire wa doko desu ka.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1867.
 
@@ -272,6 +283,7 @@ Where are the toilets?
 ?
 I want to go to ~.
 **Direct:** Toward ~, (I) want to go.
+**Words:** [["〜へ", "toward ~", "なになにへ"], ["いきたいです。", "(I) want to go", "行きたいです。"]]
 **Romaji:** ~ e ikitai desu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1868.
 **Audio:** へ、行きたいです。
@@ -281,6 +293,7 @@ I want to go to ~.
 ?
 Here is fine.
 **Direct:** Here is all right.
+**Words:** [["ここで", "here"], ["だいじょうぶです。", "(it) is all right", "大丈夫です。"]]
 **Romaji:** koko de daijoubu desu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1869.
 
@@ -289,6 +302,7 @@ Here is fine.
 ?
 By card, please.
 **Direct:** By card, (I) request.
+**Words:** [["カードで", "by card"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** kaado de onegai shimasu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1870.
 
@@ -297,6 +311,7 @@ By card, please.
 ?
 May I take a photo?
 **Direct:** Even if (I) take a photo, is (it) good?
+**Words:** [["しゃしんを", "a photo (object)", "写真を"], ["とっても", "even if (I) take", "撮っても"], ["いいですか。", "is (it) good?"]]
 **Romaji:** shashin o totte mo ii desu ka.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1871.
 
@@ -305,6 +320,7 @@ May I take a photo?
 ?
 Wait a moment.
 **Direct:** A little, please wait.
+**Words:** [["ちょっと", "a little"], ["まってください。", "please wait", "待ってください。"]]
 **Romaji:** chotto matte kudasai.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1872.
 
@@ -313,6 +329,7 @@ Wait a moment.
 ?
 Please help me.
 **Direct:** Please rescue (me).
+**Words:** [["たすけてください。", "please rescue (me)", "助けてください。"]]
 **Romaji:** tasukete kudasai.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1873.
 
@@ -321,5 +338,6 @@ Please help me.
 ?
 I understand a little Japanese.
 **Direct:** Japanese is a little clear (to me).
+**Words:** [["にほんごが", "Japanese", "日本語が"], ["すこし", "a little", "少し"], ["わかります。", "is clear (to me)"]]
 **Romaji:** nihongo ga sukoshi wakarimasu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1874.

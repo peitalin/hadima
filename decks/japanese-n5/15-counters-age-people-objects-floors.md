@@ -113,6 +113,7 @@ How old?
 ?
 How old are you?
 **Direct:** How many years old are (you)?
+**Words:** [["なんさいですか。", "how many years old are (you)?"]]
 **Romaji:** nansai desu ka.
 **Source:** Chapter 15 · Age: 〜さい · line 856.
 

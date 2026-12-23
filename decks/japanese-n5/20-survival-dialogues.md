@@ -169,6 +169,7 @@ Complete exchanges to repeat aloud
 ?
 Nice to meet you. I am Sara.
 **Direct:** (It) is the first time (we meet). (I) am Sara.
+**Words:** [["はじめまして。", "(it) is the first time (we meet)"], ["サラです。", "(I) am Sara"]]
 **Romaji:** hajimemashite. Sara desu.
 **Notes:** Dialogue: Introducing yourself. Speaker A.
 **Source:** Chapter 20 · Introducing yourself · line 1580.
@@ -178,6 +179,7 @@ Nice to meet you. I am Sara.
 ?
 Nice to meet you. I am Tanaka.
 **Direct:** (It) is the first time (we meet). (I) am Tanaka.
+**Words:** [["はじめまして。", "(it) is the first time (we meet)"], ["たなかです。", "(I) am Tanaka", "田中です。"]]
 **Romaji:** hajimemashite. Tanaka desu.
 **Notes:** Dialogue: Introducing yourself. Speaker B.
 **Source:** Chapter 20 · Introducing yourself · line 1581.
@@ -187,6 +189,7 @@ Nice to meet you. I am Tanaka.
 ?
 I come from France. Pleased to meet you.
 **Direct:** From France, (I) came. Well, (I) request (your favour).
+**Words:** [["フランスから", "from France"], ["きました。", "(I) came", "来ました。"], ["よろしく", "well"], ["おねがいします。", "(I) request (your favour)", "お願いします。"]]
 **Romaji:** Furansu kara kimashita. yoroshiku onegai shimasu.
 **Notes:** Dialogue: Introducing yourself. Speaker A.
 **Source:** Chapter 20 · Introducing yourself · line 1582.
@@ -196,6 +199,7 @@ I come from France. Pleased to meet you.
 ?
 Likewise.
 **Direct:** From this side (= mine), well, (I) request (your favour).
+**Words:** [["こちらこそ、", "from this side (= mine), too,"], ["よろしく", "well"], ["おねがいします。", "(I) request (your favour)", "お願いします。"]]
 **Romaji:** kochirakoso, yoroshiku onegai shimasu.
 **Notes:** Dialogue: Introducing yourself. Speaker B.
 **Source:** Chapter 20 · Introducing yourself · line 1583.
@@ -205,6 +209,7 @@ Likewise.
 ?
 Excuse me. One iced coffee, please.
 **Direct:** Excuse me. Iced coffee, one thing, (I) request.
+**Words:** [["すみません。", "excuse me"], ["アイスコーヒーを", "iced coffee (object)"], ["ひとつ", "one thing"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** sumimasen. aisukoohii o hitotsu onegai shimasu.
 **Notes:** Dialogue: At a café. Speaker A.
 **Source:** Chapter 20 · At a café · line 1589.
@@ -214,6 +219,7 @@ Excuse me. One iced coffee, please.
 ?
 What size?
 **Direct:** As for the size?
+**Words:** [["サイズは？", "as for the size?"]]
 **Romaji:** saizu wa?
 **Notes:** Dialogue: At a café. Speaker B.
 **Source:** Chapter 20 · At a café · line 1590.
@@ -223,6 +229,7 @@ M で おねがいします。
 ?
 Size M, please.
 **Direct:** With M, (I) request.
+**Words:** [["Mで", "with M", "エムで"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** emu de onegai shimasu.
 **Notes:** Dialogue: At a café. Speaker A.
 **Source:** Chapter 20 · At a café · line 1591.
@@ -232,6 +239,7 @@ Size M, please.
 ?
 Will you be drinking it here?
 **Direct:** Here, do (you) drink (it)?
+**Words:** [["ここで", "here"], ["のみますか。", "do (you) drink (it)?", "飲みますか？"]]
 **Romaji:** koko de nomimasu ka.
 **Notes:** Dialogue: At a café. Speaker B.
 **Source:** Chapter 20 · At a café · line 1592.
@@ -241,6 +249,7 @@ Will you be drinking it here?
 ?
 Yes, to have here.
 **Direct:** Yes, here.
+**Words:** [["はい、", "yes,"], ["ここで。", "here"]]
 **Romaji:** hai, koko de.
 **Notes:** Dialogue: At a café. Speaker A.
 **Source:** Chapter 20 · At a café · line 1593.
@@ -250,6 +259,7 @@ Yes, to have here.
 ?
 The menu, please.
 **Direct:** Excuse me. The menu, (I) request.
+**Words:** [["すみません。", "excuse me"], ["メニューを", "the menu (object)"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** sumimasen. menyuu o onegai shimasu.
 **Notes:** Dialogue: At a restaurant. Speaker A.
 **Source:** Chapter 20 · At a restaurant · line 1599.
@@ -267,6 +277,7 @@ Yes, here you are.
 ?
 What is this?
 **Direct:** As for this, what is (it)?
+**Words:** [["これは", "as for this,"], ["なんですか。", "what is (it)?"]]
 **Romaji:** kore wa nan desu ka.
 **Notes:** Dialogue: At a restaurant. Speaker A.
 **Source:** Chapter 20 · At a restaurant · line 1601.
@@ -276,6 +287,7 @@ What is this?
 ?
 It is chicken.
 **Direct:** (It) is chicken meat.
+**Words:** [["とりにくです。", "(it) is chicken meat", "鶏肉です。"]]
 **Romaji:** toriniku desu.
 **Notes:** Dialogue: At a restaurant. Speaker B.
 **Source:** Chapter 20 · At a restaurant · line 1602.
@@ -285,6 +297,7 @@ It is chicken.
 ?
 Then this one, please.
 **Direct:** Then, this, (I) request.
+**Words:** [["じゃ、", "then,"], ["これを", "this (object)"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** ja, kore o onegai shimasu.
 **Notes:** Dialogue: At a restaurant. Speaker A.
 **Source:** Chapter 20 · At a restaurant · line 1603.
@@ -294,6 +307,7 @@ Then this one, please.
 ?
 Excuse me, where is the station?
 **Direct:** Excuse me. As for the station, where is (it)?
+**Words:** [["すみません。", "excuse me"], ["えきは", "as for the station,", "駅は"], ["どこですか。", "where is (it)?"]]
 **Romaji:** sumimasen. eki wa doko desu ka.
 **Notes:** Dialogue: Asking for directions. Speaker A.
 **Source:** Chapter 20 · Asking for directions · line 1609.
@@ -303,6 +317,7 @@ Excuse me, where is the station?
 ?
 Go straight ahead, then turn right at the next corner.
 **Direct:** Go straight, and then the next corner, (it) is right.
+**Words:** [["まっすぐ", "straight"], ["いって、", "go, and then", "行って、"], ["つぎの", "the next", "次の"], ["かどを", "corner (object)"], ["みぎです。", "(it) is right", "右です。"]]
 **Romaji:** massugu itte, tsugi no kado o migi desu.
 **Notes:** Dialogue: Asking for directions. Speaker B.
 **Source:** Chapter 20 · Asking for directions · line 1610.
@@ -312,6 +327,7 @@ Go straight ahead, then turn right at the next corner.
 ?
 Is it far from here?
 **Direct:** From here, is (it) far?
+**Words:** [["ここから", "from here"], ["とおいですか。", "is (it) far?", "遠いですか？"]]
 **Romaji:** koko kara tooi desu ka.
 **Notes:** Dialogue: Asking for directions. Speaker A.
 **Source:** Chapter 20 · Asking for directions · line 1611.
@@ -321,6 +337,7 @@ Is it far from here?
 ?
 No, about five minutes.
 **Direct:** No, (it) is about 5 minutes.
+**Words:** [["いいえ、", "no,"], ["5ふん", "5 minutes", "ごふん"], ["ぐらいです。", "(it) is about"]]
 **Romaji:** iie, gofun gurai desu.
 **Notes:** Dialogue: Asking for directions. Speaker B.
 **Source:** Chapter 20 · Asking for directions · line 1612.
@@ -338,6 +355,7 @@ Thank you very much.
 ?
 Excuse me, I want to go to Shibuya.
 **Direct:** Excuse me. Toward Shibuya, (I) want to go.
+**Words:** [["すみません。", "excuse me"], ["しぶやへ", "toward Shibuya", "渋谷へ"], ["いきたいです。", "(I) want to go", "行きたいです。"]]
 **Romaji:** sumimasen. Shibuya e ikitai desu.
 **Notes:** Dialogue: At the station. Speaker A.
 **Source:** Chapter 20 · At the station · line 1619.
@@ -346,6 +364,7 @@ Excuse me, I want to go to Shibuya.
 この でんしゃ です。
 ?
 It is this train.
+**Words:** [["この", "this"], ["でんしゃです。", "(it) is the train", "電車です。"]]
 **Romaji:** kono densha desu.
 **Notes:** Dialogue: At the station. Speaker B.
 **Source:** Chapter 20 · At the station · line 1620.
@@ -355,6 +374,7 @@ It is this train.
 ?
 Which platform?
 **Direct:** What number platform is (it)?
+**Words:** [["なんばん", "what number", "何番"], ["ホームですか。", "platform is (it)?"]]
 **Romaji:** nanban hoomu desu ka.
 **Notes:** Dialogue: At the station. Speaker A.
 **Source:** Chapter 20 · At the station · line 1621.
@@ -364,6 +384,7 @@ Which platform?
 ?
 Platform 3.
 **Direct:** (It) is number 3.
+**Words:** [["3ばんです。", "(it) is number 3", "さんばんです。"]]
 **Romaji:** sanban desu.
 **Notes:** Dialogue: At the station. Speaker B.
 **Source:** Chapter 20 · At the station · line 1622.
@@ -373,6 +394,7 @@ Platform 3.
 ?
 Excuse me, how much is this shirt?
 **Direct:** Excuse me. As for this shirt, how much is (it)?
+**Words:** [["すみません。", "excuse me"], ["この", "this"], ["シャツは", "as for the shirt,"], ["いくらですか。", "how much is (it)?"]]
 **Romaji:** sumimasen. kono shatsu wa ikura desu ka.
 **Notes:** Dialogue: In a shop. Speaker A.
 **Source:** Chapter 20 · In a shop · line 1628.
@@ -382,6 +404,7 @@ Excuse me, how much is this shirt?
 ?
 3,800 yen.
 **Direct:** (It) is 3,800 yen.
+**Words:** [["3,800えんです。", "(it) is 3,800 yen", "さんぜんはっぴゃくえんです。"]]
 **Romaji:** sanzen happyaku en desu.
 **Notes:** Dialogue: In a shop. Speaker B.
 **Source:** Chapter 20 · In a shop · line 1629.
@@ -391,6 +414,7 @@ Mサイズ は ありますか。
 ?
 Do you have size M?
 **Direct:** As for M size, does (it) exist?
+**Words:** [["Mサイズは", "as for M size,", "エムサイズは"], ["ありますか。", "does (it) exist?"]]
 **Romaji:** emu saizu wa arimasu ka.
 **Notes:** Dialogue: In a shop. Speaker A.
 **Source:** Chapter 20 · In a shop · line 1630.
@@ -400,6 +424,7 @@ Do you have size M?
 ?
 Yes.
 **Direct:** Yes, (it) exists.
+**Words:** [["はい、", "yes,"], ["あります。", "(it) exists"]]
 **Romaji:** hai, arimasu.
 **Notes:** Dialogue: In a shop. Speaker B.
 **Source:** Chapter 20 · In a shop · line 1631.
@@ -409,6 +434,7 @@ Yes.
 ?
 I will take this one.
 **Direct:** This, (I) request.
+**Words:** [["これを", "this (object)"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** kore o onegai shimasu.
 **Notes:** Dialogue: In a shop. Speaker A.
 **Source:** Chapter 20 · In a shop · line 1632.
@@ -418,6 +444,7 @@ I will take this one.
 ?
 I would like to check in.
 **Direct:** Check-in, (I) request.
+**Words:** [["チェックイン", "check-in"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** chekkuin onegai shimasu.
 **Notes:** Dialogue: At a hotel. Speaker A.
 **Source:** Chapter 20 · At a hotel · line 1638.
@@ -427,6 +454,7 @@ I would like to check in.
 ?
 Your name?
 **Direct:** As for (your) name?
+**Words:** [["おなまえは？", "as for (your) name?", "お名前は？"]]
 **Romaji:** onamae wa?
 **Notes:** Dialogue: At a hotel. Speaker B.
 **Source:** Chapter 20 · At a hotel · line 1639.
@@ -436,6 +464,7 @@ Your name?
 ?
 Sara.
 **Direct:** (I) am Sara.
+**Words:** [["サラです。", "(I) am Sara"]]
 **Romaji:** Sara desu.
 **Notes:** Dialogue: At a hotel. Speaker A.
 **Source:** Chapter 20 · At a hotel · line 1640.
@@ -445,6 +474,7 @@ Sara.
 ?
 Your passport, please.
 **Direct:** The passport, (I) request.
+**Words:** [["パスポートを", "the passport (object)"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** pasupooto o onegai shimasu.
 **Notes:** Dialogue: At a hotel. Speaker B.
 **Source:** Chapter 20 · At a hotel · line 1641.
@@ -454,6 +484,7 @@ Your passport, please.
 ?
 Where do you live?
 **Direct:** In where are (you) living?
+**Words:** [["どこに", "in where"], ["すんでいますか。", "are (you) living?", "住んでいますか？"]]
 **Romaji:** doko ni sunde imasu ka.
 **Notes:** Dialogue: Getting to know someone. Speaker A.
 **Source:** Chapter 20 · Getting to know someone · line 1648.
@@ -463,6 +494,7 @@ Where do you live?
 ?
 I live in Tokyo.
 **Direct:** In Tokyo, (I) am living.
+**Words:** [["とうきょうに", "in Tokyo", "東京に"], ["すんでいます。", "(I) am living", "住んでいます。"]]
 **Romaji:** Toukyou ni sunde imasu.
 **Notes:** Dialogue: Getting to know someone. Speaker B.
 **Source:** Chapter 20 · Getting to know someone · line 1649.
@@ -472,6 +504,7 @@ I live in Tokyo.
 ?
 What do you do for work?
 **Direct:** As for (your) work, what is (it)?
+**Words:** [["しごとは", "as for (your) work,", "仕事は"], ["なんですか。", "what is (it)?"]]
 **Romaji:** shigoto wa nan desu ka.
 **Notes:** Dialogue: Getting to know someone. Speaker A.
 **Source:** Chapter 20 · Getting to know someone · line 1650.
@@ -481,6 +514,7 @@ What do you do for work?
 ?
 I am an office worker.
 **Direct:** (I) am a company employee.
+**Words:** [["かいしゃいんです。", "(I) am a company employee", "会社員です。"]]
 **Romaji:** kaishain desu.
 **Notes:** Dialogue: Getting to know someone. Speaker B.
 **Source:** Chapter 20 · Getting to know someone · line 1651.
@@ -490,6 +524,7 @@ I am an office worker.
 ?
 What kind of music do you like?
 **Direct:** What kind of music is liked (by you)?
+**Words:** [["どんな", "what kind of"], ["おんがくが", "music", "音楽が"], ["すきですか。", "is liked?", "好きですか？"]]
 **Romaji:** donna ongaku ga suki desu ka.
 **Notes:** Dialogue: Talking about your likes. Speaker A.
 **Source:** Chapter 20 · Talking about your likes · line 1657.
@@ -499,6 +534,7 @@ What kind of music do you like?
 ?
 I like jazz.
 **Direct:** Jazz is liked (by me).
+**Words:** [["ジャズが", "jazz"], ["すきです。", "is liked", "好きです。"]]
 **Romaji:** jazu ga suki desu.
 **Notes:** Dialogue: Talking about your likes. Speaker B.
 **Source:** Chapter 20 · Talking about your likes · line 1658.
@@ -508,6 +544,7 @@ I like jazz.
 ?
 Me too.
 **Direct:** (It) is me, too.
+**Words:** [["わたしも", "me, too,"], ["です。", "(it) is", "わたしもです。"]]
 **Romaji:** watashi mo desu.
 **Notes:** Dialogue: Talking about your likes. Speaker A.
 **Source:** Chapter 20 · Talking about your likes · line 1659.
@@ -517,6 +554,7 @@ Me too.
 ?
 Really?
 **Direct:** Truth?
+**Words:** [["ほんとう？", "truth?", "本当？"]]
 **Romaji:** hontou?
 **Notes:** Dialogue: Talking about your likes. Speaker B.
 **Source:** Chapter 20 · Talking about your likes · line 1660.
@@ -526,6 +564,7 @@ Really?
 ?
 Are you free tomorrow?
 **Direct:** Tomorrow, are (you) free?
+**Words:** [["あした", "tomorrow"], ["ひまですか。", "are (you) free?", "暇ですか？"]]
 **Romaji:** ashita hima desu ka.
 **Notes:** Dialogue: Inviting someone. Speaker A.
 **Source:** Chapter 20 · Inviting someone · line 1666.
@@ -535,6 +574,7 @@ Are you free tomorrow?
 ?
 Yes.
 **Direct:** Yes, (I) am free.
+**Words:** [["はい、", "yes,"], ["ひまです。", "(I) am free", "暇です。"]]
 **Romaji:** hai, hima desu.
 **Notes:** Dialogue: Inviting someone. Speaker B.
 **Source:** Chapter 20 · Inviting someone · line 1667.
@@ -544,6 +584,7 @@ Yes.
 ?
 Would you like to have lunch together?
 **Direct:** Together, do (we) not eat lunch?
+**Words:** [["いっしょに", "together", "一緒に"], ["ランチを", "lunch (object)"], ["たべませんか。", "do (we) not eat?", "食べませんか？"]]
 **Romaji:** issho ni ranchi o tabemasen ka.
 **Notes:** Dialogue: Inviting someone. Speaker A.
 **Source:** Chapter 20 · Inviting someone · line 1668.
@@ -553,6 +594,7 @@ Would you like to have lunch together?
 ?
 Good idea. Let's go.
 **Direct:** (It) is good, isn’t it? Let’s go.
+**Words:** [["いいですね。", "(it) is good, isn’t it?"], ["いきましょう。", "let’s go", "行きましょう。"]]
 **Romaji:** ii desu ne. ikimashou.
 **Notes:** Dialogue: Inviting someone. Speaker B.
 **Source:** Chapter 20 · Inviting someone · line 1669.
@@ -562,6 +604,7 @@ Good idea. Let's go.
 ?
 Excuse me, once more, please.
 **Direct:** Excuse me. One more time, (I) request.
+**Words:** [["すみません。", "excuse me"], ["もういちど", "one more time", "もう一度"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** sumimasen. mou ichido onegai shimasu.
 **Notes:** Dialogue: Saying you do not understand. Speaker A.
 **Source:** Chapter 20 · Saying you do not understand · line 1675.
@@ -579,6 +622,7 @@ Yes.
 ?
 Please speak a little more slowly.
 **Direct:** A little more, slowly, please speak.
+**Words:** [["もうすこし", "a little more", "もう少し"], ["ゆっくり", "slowly"], ["はなしてください。", "please speak", "話してください。"]]
 **Romaji:** mou sukoshi yukkuri hanashite kudasai.
 **Notes:** Dialogue: Saying you do not understand. Speaker A.
 **Source:** Chapter 20 · Saying you do not understand · line 1677.
@@ -588,6 +632,7 @@ Please speak a little more slowly.
 ?
 OK.
 **Direct:** (It) became clear.
+**Words:** [["わかりました。", "(it) became clear"]]
 **Romaji:** wakarimashita.
 **Notes:** Dialogue: Saying you do not understand. Speaker B.
 **Source:** Chapter 20 · Saying you do not understand · line 1678.
@@ -597,6 +642,7 @@ OK.
 ?
 To Shinjuku Station, please.
 **Direct:** As far as Shinjuku Station, (I) request.
+**Words:** [["しんじゅくえきまで", "as far as Shinjuku Station", "新宿駅まで"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** Shinjuku-eki made onegai shimasu.
 **Notes:** Dialogue: Taxi. Speaker A.
 **Source:** Chapter 20 · Taxi · line 1684.
@@ -614,6 +660,7 @@ OK.
 ?
 Here is fine.
 **Direct:** Here is all right.
+**Words:** [["ここで", "here"], ["だいじょうぶです。", "(it) is all right", "大丈夫です。"]]
 **Romaji:** koko de daijoubu desu.
 **Notes:** Dialogue: Taxi. Speaker A.
 **Source:** Chapter 20 · Taxi · line 1686.
@@ -623,6 +670,7 @@ Here is fine.
 ?
 2,400 yen.
 **Direct:** (It) is 2,400 yen.
+**Words:** [["2,400えんです。", "(it) is 2,400 yen", "にせんよんひゃくえんです。"]]
 **Romaji:** nisen yonhyaku en desu.
 **Notes:** Dialogue: Taxi. Speaker B.
 **Source:** Chapter 20 · Taxi · line 1687.
@@ -632,6 +680,7 @@ Here is fine.
 ?
 Do you need a bag?
 **Direct:** As for a bag, is (it) needed?
+**Words:** [["ふくろは", "as for a bag,", "袋は"], ["いりますか。", "is (it) needed?"]]
 **Romaji:** fukuro wa irimasu ka.
 **Notes:** Dialogue: Konbini. Speaker B.
 **Source:** Chapter 20 · Konbini · line 1693.
@@ -642,6 +691,7 @@ Do you need a bag?
 ?
 No, thank you.
 **Direct:** No, (it) is all right.
+**Words:** [["いいえ、", "no,"], ["だいじょうぶです。", "(it) is all right", "大丈夫です。"]]
 **Romaji:** iie, daijoubu desu.
 **Notes:** Dialogue: Konbini. Speaker A.
 **Source:** Chapter 20 · Konbini · line 1694.
@@ -651,6 +701,7 @@ No, thank you.
 ?
 Shall I heat it up?
 **Direct:** Do (I) warm (it)?
+**Words:** [["あたためますか。", "do (I) warm (it)?", "温めますか？"]]
 **Romaji:** atatamemasu ka.
 **Notes:** Dialogue: Konbini. Speaker B.
 **Source:** Chapter 20 · Konbini · line 1695.
@@ -660,6 +711,7 @@ Shall I heat it up?
 ?
 Yes, please.
 **Direct:** Yes, (I) request.
+**Words:** [["はい、", "yes,"], ["おねがいします。", "(I) request", "お願いします。"]]
 **Romaji:** hai, onegai shimasu.
 **Notes:** Dialogue: Konbini. Speaker A.
 **Source:** Chapter 20 · Konbini · line 1696.
@@ -669,6 +721,7 @@ Yes, please.
 ?
 My stomach hurts.
 **Direct:** The stomach is painful.
+**Words:** [["おなかが", "the stomach"], ["いたいです。", "is painful", "痛いです。"]]
 **Romaji:** onaka ga itai desu.
 **Notes:** Dialogue: At the doctor's / basic pharmacy visit. Speaker A.
 **Source:** Chapter 20 · At the doctor's / basic pharmacy visit · line 1702.
@@ -678,6 +731,7 @@ My stomach hurts.
 ?
 Since when?
 **Direct:** From when is (it)?
+**Words:** [["いつから", "from when"], ["ですか。", "is (it)?", "いつからですか？"]]
 **Romaji:** itsu kara desu ka.
 **Notes:** Dialogue: At the doctor's / basic pharmacy visit. Speaker B.
 **Source:** Chapter 20 · At the doctor's / basic pharmacy visit · line 1703.
@@ -687,6 +741,7 @@ Since when?
 ?
 Since yesterday.
 **Direct:** (It) is from yesterday.
+**Words:** [["きのうから", "from yesterday"], ["です。", "(it) is", "きのうからです。"]]
 **Romaji:** kinou kara desu.
 **Notes:** Dialogue: At the doctor's / basic pharmacy visit. Speaker A.
 **Source:** Chapter 20 · At the doctor's / basic pharmacy visit · line 1704.
@@ -696,6 +751,7 @@ Since yesterday.
 ?
 Do you have any medicine?
 **Direct:** As for medicine, does (it) exist?
+**Words:** [["くすりは", "as for medicine,", "薬は"], ["ありますか。", "does (it) exist?"]]
 **Romaji:** kusuri wa arimasu ka.
 **Notes:** Dialogue: At the doctor's / basic pharmacy visit. Speaker A.
 **Source:** Chapter 20 · At the doctor's / basic pharmacy visit · line 1705.
@@ -713,6 +769,7 @@ Hello.
 ?
 Hello, this is Tanaka.
 **Direct:** Hello. (I) am Tanaka.
+**Words:** [["もしもし。", "hello"], ["たなかです。", "(I) am Tanaka", "田中です。"]]
 **Romaji:** moshimoshi. Tanaka desu.
 **Notes:** Dialogue: Telephone. Speaker B.
 **Source:** Chapter 20 · Telephone · line 1712.
@@ -722,6 +779,7 @@ Hello, this is Tanaka.
 ?
 Is now a good time / are you available?
 **Direct:** Now, is (it) all right?
+**Words:** [["いま", "now", "今"], ["だいじょうぶですか。", "is (it) all right?", "大丈夫ですか？"]]
 **Romaji:** ima daijoubu desu ka.
 **Notes:** Dialogue: Telephone. Speaker A.
 **Source:** Chapter 20 · Telephone · line 1713.
@@ -731,6 +789,7 @@ Is now a good time / are you available?
 ?
 Yes.
 **Direct:** Yes, (it) is all right.
+**Words:** [["はい、", "yes,"], ["だいじょうぶです。", "(it) is all right", "大丈夫です。"]]
 **Romaji:** hai, daijoubu desu.
 **Notes:** Dialogue: Telephone. Speaker B.
 **Source:** Chapter 20 · Telephone · line 1714.
@@ -740,6 +799,7 @@ Yes.
 ?
 Does 3 pm tomorrow work for you?
 **Direct:** As for tomorrow’s 3 o’clock, is (it) all right?
+**Words:** [["あしたの", "tomorrow’s"], ["3じは", "as for 3 o’clock,", "さんじは"], ["だいじょうぶですか。", "is (it) all right?", "大丈夫ですか？"]]
 **Romaji:** ashita no sanji wa daijoubu desu ka.
 **Notes:** Dialogue: Making an appointment. Speaker A.
 **Source:** Chapter 20 · Making an appointment · line 1720.
@@ -749,6 +809,7 @@ Does 3 pm tomorrow work for you?
 ?
 Sorry, 3 pm is a bit difficult…
 **Direct:** Sorry, as for 3 o’clock, (it is) a little…
+**Words:** [["すみません、", "sorry,"], ["3じは", "as for 3 o’clock,", "さんじは"], ["ちょっと…。", "(it is) a little…", "ちょっと。"]]
 **Romaji:** sumimasen, sanji wa chotto…
 **Notes:** Dialogue: Making an appointment. Speaker B.
 **Source:** Chapter 20 · Making an appointment · line 1721.
@@ -758,6 +819,7 @@ Sorry, 3 pm is a bit difficult…
 ?
 Then how about 4 pm?
 **Direct:** Then, as for 4 o’clock?
+**Words:** [["じゃ、", "then,"], ["4じは？", "as for 4 o’clock?", "よじは？"]]
 **Romaji:** ja, yoji wa?
 **Notes:** Dialogue: Making an appointment. Speaker A.
 **Source:** Chapter 20 · Making an appointment · line 1722.
@@ -767,6 +829,7 @@ Then how about 4 pm?
 ?
 Yes, that's fine.
 **Direct:** Yes, (it) is all right.
+**Words:** [["はい、", "yes,"], ["だいじょうぶです。", "(it) is all right", "大丈夫です。"]]
 **Romaji:** hai, daijoubu desu.
 **Notes:** Dialogue: Making an appointment. Speaker B.
 **Source:** Chapter 20 · Making an appointment · line 1723.

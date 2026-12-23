@@ -58,6 +58,7 @@ A common structure to recognize is 〜なければ なりません \= must / hav
 ?
 Let's go together.
 **Direct:** Together, let’s go.
+**Words:** [["いっしょに", "together", "一緒に"], ["いきましょう。", "let’s go", "行きましょう。"]]
 **Romaji:** issho ni ikimashou.
 **Source:** Chapter 11 · Suggesting: 〜ましょう · line 563.
 
@@ -66,6 +67,7 @@ Let's go together.
 ?
 Would you like to have a coffee?
 **Direct:** Do (you) not drink coffee?
+**Words:** [["コーヒーを", "coffee (object)"], ["のみませんか。", "do (you) not drink?", "飲みませんか？"]]
 **Romaji:** koohii o nomimasen ka.
 **Source:** Chapter 11 · Inviting: 〜ませんか · line 568.
 
@@ -74,6 +76,7 @@ Would you like to have a coffee?
 ?
 May I sit here?
 **Direct:** Even if (I) sit here, is (it) good?
+**Words:** [["ここに", "here"], ["すわっても", "even if (I) sit", "座っても"], ["いいですか。", "is (it) good?"]]
 **Romaji:** koko ni suwatte mo ii desu ka.
 **Source:** Chapter 11 · Permission: 〜ても いい ですか · line 573.
 
@@ -82,6 +85,7 @@ May I sit here?
 ?
 May I take a photo?
 **Direct:** Even if (I) take a photo, is (it) good?
+**Words:** [["しゃしんを", "a photo (object)", "写真を"], ["とっても", "even if (I) take", "撮っても"], ["いいですか。", "is (it) good?"]]
 **Romaji:** shashin o totte mo ii desu ka.
 **Source:** Chapter 11 · Permission: 〜ても いい ですか · line 576.
 
@@ -90,6 +94,7 @@ May I take a photo?
 ?
 You must not smoke here.
 **Direct:** Here, as for smoking tobacco, (it) will not do.
+**Words:** [["ここで", "here"], ["たばこを", "tobacco (object)"], ["すっては", "as for smoking,", "吸っては"], ["いけません。", "(it) will not do"]]
 **Romaji:** koko de tabako o sutte wa ikemasen.
 **Source:** Chapter 11 · Prohibition: 〜ては いけません · line 581.
 
@@ -98,6 +103,7 @@ You must not smoke here.
 ?
 Please do not enter here.
 **Direct:** Here, please do not enter.
+**Words:** [["ここに", "here"], ["はいらないでください。", "please do not enter"]]
 **Romaji:** koko ni hairanaide kudasai.
 **Source:** Chapter 11 · Asking someone not to do something · line 586.
 
@@ -106,5 +112,6 @@ Please do not enter here.
 ?
 I have to get up early tomorrow.
 **Direct:** Tomorrow, if (I) do not get up early, (it) will not do.
+**Words:** [["あした", "tomorrow"], ["はやく", "early", "早く"], ["おきなければ", "if (I) do not get up,", "起きなければ"], ["なりません。", "(it) will not do"]]
 **Romaji:** ashita hayaku okinakereba narimasen.
 **Source:** Chapter 11 · Simple obligation · line 593.

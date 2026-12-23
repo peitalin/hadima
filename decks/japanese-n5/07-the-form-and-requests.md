@@ -164,6 +164,7 @@ Give the て form: いく
 ?
 Please wait a moment.
 **Direct:** A little, please wait.
+**Words:** [["ちょっと", "a little"], ["まってください。", "please wait", "待ってください。"]]
 **Romaji:** chotto matte kudasai.
 **Source:** Chapter 7 · Polite requests · line 405.
 
@@ -172,6 +173,7 @@ Please wait a moment.
 ?
 Please say it again.
 **Direct:** One more time, please say (it).
+**Words:** [["もういちど", "one more time", "もう一度"], ["いってください。", "please say (it)", "言ってください。"]]
 **Romaji:** mou ichido itte kudasai.
 **Source:** Chapter 7 · Polite requests · line 408.
 
@@ -180,6 +182,7 @@ Please say it again.
 ?
 What are you doing now?
 **Direct:** Now, what are (you) doing?
+**Words:** [["いま", "now", "今"], ["なにを", "what (object)"], ["していますか。", "are (you) doing?"]]
 **Romaji:** ima nani o shite imasu ka.
 **Source:** Chapter 7 · Action in progress · line 413.
 
@@ -188,6 +191,7 @@ What are you doing now?
 ?
 I am working at the moment.
 **Direct:** Now, (I) am doing work.
+**Words:** [["いま", "now", "今"], ["しごとを", "work (object)", "仕事を"], ["しています。", "(I) am doing"]]
 **Romaji:** ima shigoto o shite imasu.
 **Source:** Chapter 7 · Action in progress · line 416.
 
@@ -196,5 +200,6 @@ I am working at the moment.
 ?
 In the morning, I get up and then have a coffee.
 **Direct:** In the morning, (I) get up, and then drink coffee.
+**Words:** [["あさ", "in the morning", "朝"], ["おきて、", "(I) get up, and then", "起きて、"], ["コーヒーを", "coffee (object)"], ["のみます。", "(I) drink", "飲みます。"]]
 **Romaji:** asa okite, koohii o nomimasu.
 **Source:** Chapter 7 · Linking two actions · line 424.

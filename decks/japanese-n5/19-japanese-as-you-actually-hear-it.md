@@ -72,6 +72,7 @@ Neither “you” nor “I” is said. The context is enough. This is normal, no
 ?
 Oh really / I see.
 **Direct:** Is (it) so?
+**Words:** [["そうですか。", "is (it) so?"]]
 **Romaji:** sou desu ka.
 **Source:** Chapter 19 · The most common responses · line 1524.
 
@@ -80,6 +81,7 @@ Oh really / I see.
 ?
 Yes, that's true / let me see…
 **Direct:** (It) is so, isn’t it?
+**Words:** [["そうですね。", "(it) is so, isn’t it?"]]
 **Romaji:** sou desu ne.
 **Source:** Chapter 19 · The most common responses · line 1525.
 
@@ -88,6 +90,7 @@ Yes, that's true / let me see…
 ?
 That's right.
 **Direct:** (It) is so.
+**Words:** [["そうです。", "(it) is so"]]
 **Romaji:** sou desu.
 **Source:** Chapter 19 · The most common responses · line 1526.
 
@@ -96,6 +99,7 @@ That's right.
 ?
 No, that's not it.
 **Direct:** (It) differs.
+**Words:** [["ちがいます。", "(it) differs", "違います。"]]
 **Romaji:** chigaimasu.
 **Source:** Chapter 19 · The most common responses · line 1527.
 
@@ -104,6 +108,7 @@ No, that's not it.
 ?
 Really?
 **Direct:** Truth?
+**Words:** [["ほんとう？", "truth?", "本当？"]]
 **Romaji:** hontou?
 **Source:** Chapter 19 · The most common responses · line 1528.
 
@@ -155,6 +160,7 @@ I see / that makes sense.
 ?
 Got it (casual).
 **Direct:** (It) became clear.
+**Words:** [["わかった。", "(it) became clear"]]
 **Romaji:** wakatta.
 **Source:** Chapter 19 · The most common responses · line 1535.
 
@@ -163,6 +169,7 @@ Got it (casual).
 ?
 Dunno / don't understand (casual).
 **Direct:** (It) is not clear (to me).
+**Words:** [["わかんない。", "(it) is not clear (to me)"]]
 **Romaji:** wakannai.
 **Source:** Chapter 19 · The most common responses · line 1536.
 
@@ -171,6 +178,7 @@ Dunno / don't understand (casual).
 ?
 I am OK / that's fine / no thanks.
 **Direct:** All right.
+**Words:** [["だいじょうぶ。", "all right", "大丈夫。"]]
 **Romaji:** daijoubu.
 **Source:** Chapter 19 · The most common responses · line 1537.
 
@@ -186,6 +194,7 @@ It's a bit… → often an implied refusal.
 ?
 It's good / that's fine; sometimes “no thanks”, depending on context.
 **Direct:** (It) is good.
+**Words:** [["いいです。", "(it) is good"]]
 **Romaji:** ii desu.
 **Source:** Chapter 19 · The most common responses · line 1539.
 
@@ -245,6 +254,7 @@ Give the full form of this spoken contraction: んです
 ?
 Have you eaten already?
 **Direct:** Already, did (you) eat?
+**Words:** [["もう", "already"], ["たべましたか。", "did (you) eat?", "食べましたか？"]]
 **Romaji:** mou tabemashita ka.
 **Source:** Chapter 19 · The subject disappears · line 1555.
 
@@ -253,6 +263,7 @@ Have you eaten already?
 ?
 Yes, I have eaten.
 **Direct:** Yes, (I) ate.
+**Words:** [["はい、", "yes,"], ["たべました。", "(I) ate", "食べました。"]]
 **Romaji:** hai, tabemashita.
 **Source:** Chapter 19 · The subject disappears · line 1558.
 
@@ -275,6 +286,7 @@ not today
 ?
 no thanks, I am fine
 **Direct:** (I) am all right.
+**Words:** [["だいじょうぶです。", "(I) am all right", "大丈夫です。"]]
 **Notes:** Context: Japanese refusals are often indirect.
 **Source:** Chapter 19 · Japanese refusals are often indirect · line 1569.
 
@@ -283,5 +295,6 @@ no thanks, I am fine
 ?
 no thanks / that's enough, depending on context
 **Direct:** (It) is sufficient.
+**Words:** [["けっこうです。", "(it) is sufficient", "結構です。"]]
 **Notes:** Context: Japanese refusals are often indirect.
 **Source:** Chapter 19 · Japanese refusals are often indirect · line 1570.
