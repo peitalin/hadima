@@ -1044,3 +1044,25 @@ ignored). It changed only the audio text of 32 cards, and changed no front and n
 review. Production has content revision 53, sync revision 5,196, 4,314 cards and 4,314
 progress rows, and all 2,294 reviews stay. All 8 end-to-end tests passed. The live
 site was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Short kana words with the right pitch — 2026-12-23
+
+Deployed `2bfe342`. Deployed the frontend Worker as version `7a83cf9f`, then
+applied migration `0037` to production D1. The API Worker did not change.
+
+- Chirp gave many short kana words the pitch of another word: よる (夜) had the flat
+  pitch of 寄る. `src/domain/spoken-words.ts` now gives the kanji that it reads for 231
+  words, on cards and in sentence parts. The learner does not see this text.
+- Six cards have an own audio text, because two words share their kana (飼う, 切る, 肩,
+  花, 篩, 来た).
+- Chirp reads 中, 上, 八, 男, 市場 and 眉毛 as another word, so these stay in kana.
+- 444 new and 59 replaced recordings. Of 1,413 measured recordings of single words,
+  265 had a wrong or doubtful pitch before, and 20 have one now. The clearest are
+  東口, 南口, 市場, バナナ, レストラン and べたべた. No new takes were made for 43 doubtful
+  sentence parts; the table fixes some of them.
+
+Migration `0037` was tested on a new export (`output/deploy/backup37.sql`,
+ignored). It changed only the audio text of 6 cards, and changed no front and no
+review. Production has content revision 56, sync revision 5,199, 4,314 cards and 4,314
+progress rows, and all 2,294 reviews stay. All 8 end-to-end tests passed. The live
+site was not checked, because the browser pane is not signed in to Cloudflare Access.
