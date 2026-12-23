@@ -415,7 +415,7 @@ readings keep their original text. Readings do not change stored answers or grad
 
 ### Direct translations
 
-A sentence card can have English that keeps the Japanese grammar:
+A sentence or phrase card can have English that keeps the Japanese grammar:
 
 ```markdown
 温泉に行ったことがあります。
@@ -459,9 +459,10 @@ the voice of the prompt and its chunks for a speaker who is a woman or a man.
 Cards without it use the card voice from the settings. `chirp-audition.ts`
 makes one recording for each chunk, and only in the fixed voice. A chunk that
 starts with っ, such as ってば, cannot be said alone, so it sounds like てば.
-The Pokémon 1997 decks use all three lines. The Genki and N5 sentence cards use
-Words, with English that keeps the grammar: 温泉に "to a hot spring", ことが "the
-experience of". Older Context lines in the baking decks stay hidden.
+The Pokémon 1997 decks use all three lines. The Genki and N5 sentences, and their
+phrases of two or more words such as 本当 + ですか, use Words, with English that keeps
+the grammar: 温泉に "to a hot spring", ことが "the experience of". Older Context lines in
+the baking decks stay hidden.
 
 ### Multiple-choice reviews
 
@@ -472,7 +473,8 @@ results use the existing recall ratings, review history, and FSRS schedule.
 
 Choices use up to four distinct answers from active cards in the same deck,
 card kind, and language direction. Their order stays stable during a review.
-Cards with too few choices or rich/long answers fall back to typing. Alternative
+Cards with too few choices or rich/long answers fall back to typing. Answers that
+differ only in their end marks, such as "Wait!" and "Wait.", count as one. Alternative
 answers separated by `/` or `;` are excluded from distractors when they overlap.
 Authors should keep deck answers unambiguous; semantic synonyms are not inferred.
 

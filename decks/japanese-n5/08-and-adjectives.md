@@ -57,6 +57,7 @@ Describe what you see, feel and think
 おいしい です
 ?
 it is tasty
+**Words:** [["おいしい", "tasty"], ["です", "(polite)"]]
 **Notes:** い adjectives: present +; pattern: 〜い です.
 **Source:** Chapter 8 · い adjectives · line 435.
 
@@ -64,6 +65,7 @@ it is tasty
 おいしく ない です
 ?
 it is not tasty
+**Words:** [["おいしく", "tasty"], ["ない", "not"], ["です", "(polite)"]]
 **Notes:** い adjectives: present −; pattern: 〜く ない です.
 **Source:** Chapter 8 · い adjectives · line 436.
 
@@ -71,6 +73,7 @@ it is not tasty
 おいしかった です
 ?
 it was tasty
+**Words:** [["おいしかった", "was tasty"], ["です", "(polite)"]]
 **Notes:** い adjectives: past +; pattern: 〜かった です.
 **Source:** Chapter 8 · い adjectives · line 437.
 
@@ -78,6 +81,7 @@ it was tasty
 おいしく なかった です
 ?
 it was not tasty
+**Words:** [["おいしく", "tasty"], ["なかった", "was not"], ["です", "(polite)"]]
 **Notes:** い adjectives: past −; pattern: 〜く なかった です.
 **Source:** Chapter 8 · い adjectives · line 438.
 
@@ -85,6 +89,7 @@ it was not tasty
 しずか です
 ?
 it is quiet
+**Words:** [["しずか", "quiet", "静か"], ["です", "(it) is"]]
 **Notes:** な adjectives: present +; pattern: 〜です.
 **Source:** Chapter 8 · な adjectives · line 444.
 
@@ -92,6 +97,7 @@ it is quiet
 しずか では ありません
 ?
 it is not quiet
+**Words:** [["しずか", "quiet", "静か"], ["ではありません", "(it) is not"]]
 **Notes:** な adjectives: present −; pattern: 〜では ありません.
 **Source:** Chapter 8 · な adjectives · line 445.
 
@@ -99,6 +105,7 @@ it is not quiet
 しずか でした
 ?
 it was quiet
+**Words:** [["しずか", "quiet", "静か"], ["でした", "(it) was"]]
 **Notes:** な adjectives: past +; pattern: 〜でした.
 **Source:** Chapter 8 · な adjectives · line 446.
 
@@ -106,6 +113,7 @@ it was quiet
 しずか では ありませんでした
 ?
 it was not quiet
+**Words:** [["しずか", "quiet", "静か"], ["ではありませんでした", "(it) was not"]]
 **Notes:** な adjectives: past −; pattern: 〜では ありませんでした.
 **Source:** Chapter 8 · な adjectives · line 447.
 
@@ -113,6 +121,7 @@ it was not quiet
 おいしい ラーメン
 ?
 tasty ramen
+**Words:** [["おいしい", "tasty"], ["ラーメン", "ramen"]]
 **Romaji:** oishii raamen
 **Source:** Chapter 8 · Before a noun · line 451.
 
@@ -120,6 +129,7 @@ tasty ramen
 しずか な まち
 ?
 a quiet town
+**Words:** [["しずかな", "quiet", "静かな"], ["まち", "town", "町"]]
 **Romaji:** shizuka na machi
 **Source:** Chapter 8 · Before a noun · line 454.
 

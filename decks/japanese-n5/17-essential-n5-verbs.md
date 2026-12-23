@@ -247,6 +247,8 @@ make / cook
 りょうりする
 ?
 cook
+**Direct:** to do cooking
+**Words:** [["りょうり", "cooking", "料理"], ["する", "to do"]]
 **Romaji:** ryouri suru
 **Notes:** Polite form: りょうりします. Full readings: ryouri suru / shimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1325.
@@ -423,6 +425,8 @@ do
 べんきょうする
 ?
 study
+**Direct:** to do study
+**Words:** [["べんきょう", "study", "勉強"], ["する", "to do"]]
 **Romaji:** benkyou suru
 **Notes:** Polite form: べんきょうします. Full readings: benkyou suru / shimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1347.
@@ -431,6 +435,8 @@ study
 しごとする
 ?
 work
+**Direct:** to do work
+**Words:** [["しごと", "work", "仕事"], ["する", "to do"]]
 **Romaji:** shigoto suru
 **Notes:** Polite form: しごとします. Full readings: shigoto suru / shimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1348.
@@ -615,6 +621,8 @@ call / invite
 でんわする
 ?
 phone
+**Direct:** to do a phone call
+**Words:** [["でんわ", "a phone call", "電話"], ["する", "to do"]]
 **Romaji:** denwa suru
 **Notes:** Polite form: でんわします. Full readings: denwa suru / shimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1371.
@@ -792,6 +800,8 @@ live / reside
 けっこんする
 ?
 get married
+**Direct:** to do marriage
+**Words:** [["けっこん", "marriage", "結婚"], ["する", "to do"]]
 **Romaji:** kekkon suru
 **Notes:** Polite form: けっこんします. Full readings: kekkon suru / shimasu.
 **Source:** Chapter 17 · Essential N5 verbs · line 1393.

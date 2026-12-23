@@ -279,6 +279,7 @@ Count quickly without thinking
 さんびゃく ごじゅうえん
 ?
 350 yen
+**Words:** [["さんびゃく", "three hundred", "三百"], ["ごじゅうえん", "fifty yen", "五十円"]]
 **Romaji:** sanbyaku gojuu en
 **Source:** Chapter 13 · Money: えん · line 686.
 
@@ -286,6 +287,7 @@ Count quickly without thinking
 せん にひゃくえん
 ?
 1 200 yen
+**Words:** [["せん", "one thousand", "せん。"], ["にひゃくえん", "two hundred yen", "二百円"]]
 **Romaji:** sen nihyaku en
 **Source:** Chapter 13 · Money: えん · line 687.
 
@@ -293,6 +295,7 @@ Count quickly without thinking
 さんぜん はっぴゃくえん
 ?
 3 800 yen
+**Words:** [["さんぜん", "three thousand", "三千"], ["はっぴゃくえん", "eight hundred yen", "八百円"]]
 **Romaji:** sanzen happyaku en
 **Source:** Chapter 13 · Money: えん · line 688.
 

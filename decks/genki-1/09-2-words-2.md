@@ -95,6 +95,8 @@ To end (something ends)
 薬を飲む
 ?
 To take medicine
+**Direct:** To drink medicine.
+**Words:** [["薬を", "medicine"], ["飲む", "to drink"]]
 **Reading:** くすりをのむ
 **Romaji:** kusuri o nomu
 **Category:** Verbs
@@ -104,6 +106,8 @@ To take medicine
 人気がある
 ?
 To be popular
+**Direct:** Popularity exists.
+**Words:** [["人気が", "popularity"], ["ある", "to exist"]]
 **Reading:** にんきがある
 **Romaji:** ninki ga aru
 **Category:** Verbs
@@ -157,6 +161,8 @@ To attend / to exit
 運動する
 ?
 To exercise
+**Direct:** To do exercise.
+**Words:** [["運動", "exercise"], ["する", "to do"]]
 **Reading:** うんどうする
 **Romaji:** undou suru
 **Category:** Verbs
@@ -166,6 +172,8 @@ To exercise
 散歩する
 ?
 To take a walk
+**Direct:** To do a walk.
+**Words:** [["散歩", "a walk"], ["する", "to do"]]
 **Reading:** さんぽする
 **Romaji:** sanpo suru
 **Category:** Verbs

@@ -124,6 +124,8 @@ Brothers and sisters / siblings
 男の人
 ?
 Man
+**Direct:** A male person.
+**Words:** [["男の", "male", "おとこの"], ["人", "person", "ひと"]]
 **Reading:** おとこのひと
 **Romaji:** otoko no hito
 **Category:** People and places
@@ -132,6 +134,8 @@ Man
 女の人
 ?
 Woman
+**Direct:** A female person.
+**Words:** [["女の", "female", "おんなの"], ["人", "person", "ひと"]]
 **Reading:** おんなのひと
 **Romaji:** onna no hito
 **Category:** People and places

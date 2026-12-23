@@ -18,6 +18,8 @@ Read each word or sentence, say it aloud, and recall the English meaning.
 しつもんがありますか
 ?
 Do you have any questions?
+**Direct:** Does a question exist?
+**Words:** [["しつもんが", "a question"], ["ありますか", "does (it) exist?", "ありますか？"]]
 **Romaji:** shitsumon ga arimasu ka
 **Category:** Classroom expressions
 **Audio:** 質問がありますか？
@@ -207,6 +209,8 @@ Anything else
 ていねいな言い方
 ?
 Polite expression
+**Direct:** A polite way of saying (it).
+**Words:** [["ていねいな", "polite"], ["言い方", "way of saying (it)", "いいかた"]]
 **Reading:** ていねいないいかた
 **Romaji:** teineina iikata
 **Category:** Ways of speaking

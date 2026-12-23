@@ -92,6 +92,8 @@ To stand up
 たばこを吸う
 ?
 To smoke
+**Direct:** To breathe in tobacco.
+**Words:** [["たばこを", "tobacco"], ["吸う", "to breathe in", "吸う。"]]
 **Reading:** たばこをすう
 **Romaji:** tabako o suu
 **Category:** Verbs
@@ -200,6 +202,8 @@ To borrow
 シャワーを浴びる
 ?
 To take a shower
+**Direct:** To pour a shower over (oneself).
+**Words:** [["シャワーを", "a shower"], ["浴びる", "to pour over (oneself)"]]
 **Reading:** シャワーをあびる
 **Romaji:** shawaa o abiru
 **Category:** Verbs
@@ -217,6 +221,8 @@ To turn on
 電話する
 ?
 To call (on the phone)
+**Direct:** To do a phone call.
+**Words:** [["電話", "a phone call"], ["する", "to do"]]
 **Reading:** でんわする
 **Romaji:** denwa suru
 **Category:** Verbs
@@ -226,6 +232,8 @@ To call (on the phone)
 連れてくる
 ?
 To bring (a person)
+**Direct:** To bring (someone) along and come.
+**Words:** [["連れて", "bring (someone) along and"], ["くる", "come", "来る"]]
 **Reading:** つれてくる
 **Romaji:** tsurete kuru
 **Category:** Verbs
@@ -235,6 +243,8 @@ To bring (a person)
 持ってくる
 ?
 To bring (a thing)
+**Direct:** To hold (it) and come.
+**Words:** [["持って", "hold (it) and"], ["くる", "come", "来る"]]
 **Reading:** もってくる
 **Romaji:** motte kuru
 **Category:** Verbs
@@ -268,6 +278,8 @@ Slowly / leisurely
 結構です
 ?
 That would be fine. / That wouldn't be necessary.
+**Direct:** (It) is fine. / (It) is enough.
+**Words:** [["結構", "fine / enough"], ["です", "(it) is"]]
 **Reading:** けっこうです
 **Romaji:** kekkou desu
 **Category:** Expressions
@@ -277,6 +289,8 @@ That would be fine. / That wouldn't be necessary.
 本当ですか
 ?
 Really?
+**Direct:** Is (it) the truth?
+**Words:** [["本当", "the truth"], ["ですか", "is (it)?", "ですか？"]]
 **Reading:** ほんとうですか
 **Romaji:** hontou desu ka
 **Category:** Expressions

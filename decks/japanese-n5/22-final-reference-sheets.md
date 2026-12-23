@@ -185,6 +185,8 @@ Please.
 ありがとうございます。
 ?
 Thank you very much.
+**Direct:** (I) am grateful.
+**Words:** [["ありがとう", "grateful"], ["ございます。", "(I) am (very polite)"]]
 **Romaji:** arigatou gozaimasu.
 **Source:** Chapter 22 · 20 essential survival phrases · line 1857.
 

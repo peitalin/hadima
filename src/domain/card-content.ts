@@ -9,10 +9,9 @@ export function answerContent(card: Card): {
   reading: string;
   notes: string;
 } {
-  const boundary =
-    /\n\*\*(?:Direct|Romaji|Reading|Audio|Voice|Words|Usage|Notes|Source|Context|Category):\*\*/i.exec(
-      card.back,
-    );
+  // Any label ends the answer, so that an open window with older code still
+  // finds the answer when the cards get a new kind of line.
+  const boundary = /\n\*\*[a-z][a-z ]*:\*\*/i.exec(card.back);
   if (!boundary)
     return {
       reference: card.back,

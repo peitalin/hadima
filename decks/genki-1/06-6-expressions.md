@@ -18,6 +18,7 @@ Read each card, say it aloud, and recall the English meaning.
 道を聞く
 ?
 To ask the way
+**Words:** [["道を", "the way"], ["聞く", "to ask", "きく"]]
 **Reading:** みちをきく
 **Romaji:** michi o kiku
 **Category:** Asking the way
@@ -26,6 +27,8 @@ To ask the way
 道を教える
 ?
 To tell someone the way
+**Direct:** To teach the way.
+**Words:** [["道を", "the way"], ["教える", "to teach"]]
 **Reading:** みちをおしえる
 **Romaji:** michi o oshieru
 **Category:** Asking the way
@@ -55,6 +58,7 @@ Thank you very much.
 まっすぐ行く
 ?
 To go straight
+**Words:** [["まっすぐ", "straight"], ["行く", "to go", "いく"]]
 **Reading:** まっすぐいく
 **Romaji:** massugu iku
 **Category:** Giving directions
@@ -63,6 +67,8 @@ To go straight
 左に曲がる
 ?
 To turn left
+**Direct:** To turn to the left.
+**Words:** [["左に", "to the left"], ["曲がる", "to turn"]]
 **Reading:** ひだりにまがる
 **Romaji:** hidari ni magaru
 **Category:** Giving directions
@@ -71,6 +77,8 @@ To turn left
 右に曲がる
 ?
 To turn right
+**Direct:** To turn to the right.
+**Words:** [["右に", "to the right"], ["曲がる", "to turn"]]
 **Reading:** みぎにまがる
 **Romaji:** migi ni magaru
 **Category:** Giving directions
@@ -79,6 +87,7 @@ To turn right
 道を渡る
 ?
 To cross the street
+**Words:** [["道を", "the street"], ["渡る", "to cross"]]
 **Reading:** みちをわたる
 **Romaji:** michi o wataru
 **Category:** Giving directions
@@ -87,6 +96,8 @@ To cross the street
 二つ目の角を左に曲がる
 ?
 To turn left at the second corner
+**Direct:** To turn the second corner to the left.
+**Words:** [["二つ目の", "the second"], ["角を", "corner", "かどを"], ["左に", "to the left"], ["曲がる", "to turn"]]
 **Reading:** ふたつめのかどをひだりにまがる
 **Romaji:** futatsume no kado o hidari ni magaru
 **Category:** Giving directions
@@ -96,6 +107,8 @@ To turn left at the second corner
 一つ目の信号を右に曲がる
 ?
 To turn right at the first traffic light
+**Direct:** To turn the first traffic light to the right.
+**Words:** [["一つ目の", "the first"], ["信号を", "traffic light"], ["右に", "to the right"], ["曲がる", "to turn"]]
 **Reading:** ひとつめのしんごうをみぎにまがる
 **Romaji:** hitotsume no shingou o migi ni magaru
 **Category:** Giving directions
@@ -104,6 +117,8 @@ To turn right at the first traffic light
 道の左側
 ?
 The left side of the street
+**Direct:** The street’s left side.
+**Words:** [["道の", "the street’s"], ["左側", "left side", "ひだりがわ"]]
 **Reading:** みちのひだりがわ
 **Romaji:** michi no hidarigawa
 **Category:** Giving directions
@@ -112,6 +127,8 @@ The left side of the street
 道の右側
 ?
 The right side of the street
+**Direct:** The street’s right side.
+**Words:** [["道の", "the street’s"], ["右側", "right side", "みぎがわ"]]
 **Reading:** みちのみぎがわ
 **Romaji:** michi no migigawa
 **Category:** Giving directions

@@ -26,22 +26,32 @@ answer_language: en
 小麦粉
 ?
 flour
+**Words:** [["小麦粉", "flour"]]
 **Reading:** こむぎこ
 
 <!-- card id="choice-sugar" kind="recognition" -->
 砂糖
 ?
 sugar
+**Words:** [["砂糖", "sugar"]]
 
 <!-- card id="choice-egg" kind="recognition" -->
 卵
 ?
-egg
+egg!
+**Words:** [["卵", "egg!"]]
 
 <!-- card id="choice-milk" kind="recognition" -->
 牛乳
 ?
 milk
+**Words:** [["牛乳", "milk"]]
+
+<!-- card id="choice-milk-again" kind="recognition" -->
+ミルク
+?
+milk.
+**Words:** [["ミルク", "milk."]]
 `;
 
 test(
@@ -96,6 +106,8 @@ async function reviewChoices(
   await wrong.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#feedback-heading")).toContainText("Incorrect");
+  // A choice also shows the Japanese part by part, as the other formats do.
+  await expect(page.locator(".word-chunk")).toHaveCount(1);
   // Enter chooses the suggested rating: Again after a wrong answer.
   await page.evaluate(blurFocus);
   await page.keyboard.press("Enter");

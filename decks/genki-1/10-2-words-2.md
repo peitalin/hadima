@@ -105,6 +105,8 @@ To decide
 ごろごろする
 ?
 To relax at home and do nothing
+**Direct:** To do lying around.
+**Words:** [["ごろごろ", "lying around"], ["する", "to do"]]
 **Romaji:** gorogoro suru
 **Category:** Verbs
 **Notes:** Irregular verb.
@@ -113,6 +115,8 @@ To relax at home and do nothing
 旅行する
 ?
 To travel
+**Direct:** To do a trip.
+**Words:** [["旅行", "a trip"], ["する", "to do"]]
 **Reading:** りょこうする
 **Romaji:** ryokou suru
 **Category:** Verbs
@@ -122,6 +126,8 @@ To travel
 練習する
 ?
 To practice
+**Direct:** To do practice.
+**Words:** [["練習", "practice"], ["する", "to do"]]
 **Reading:** れんしゅうする
 **Romaji:** renshuu suru
 **Category:** Verbs

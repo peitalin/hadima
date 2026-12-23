@@ -268,6 +268,8 @@ The menu, please.
 はい、どうぞ。
 ?
 Yes, here you are.
+**Direct:** Yes, please (take it).
+**Words:** [["はい、", "yes,"], ["どうぞ。", "please (take it)"]]
 **Romaji:** hai, douzo.
 **Notes:** Dialogue: At a restaurant. Speaker B.
 **Source:** Chapter 20 · At a restaurant · line 1600.
@@ -346,6 +348,8 @@ No, about five minutes.
 ありがとうございます。
 ?
 Thank you very much.
+**Direct:** (I) am grateful.
+**Words:** [["ありがとう", "grateful"], ["ございます。", "(I) am (very polite)"]]
 **Romaji:** arigatou gozaimasu.
 **Notes:** Dialogue: Asking for directions. Speaker A.
 **Source:** Chapter 20 · Asking for directions · line 1613.

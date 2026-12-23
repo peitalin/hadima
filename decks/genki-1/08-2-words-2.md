@@ -75,6 +75,8 @@ To need
 遅くなる
 ?
 To be late
+**Direct:** To become late.
+**Words:** [["遅く", "late"], ["なる", "to become"]]
 **Reading:** おそくなる
 **Romaji:** osoku naru
 **Category:** Verbs
@@ -84,6 +86,8 @@ To be late
 お風呂に入る
 ?
 To take a bath
+**Direct:** To enter into the bath.
+**Words:** [["お風呂に", "into the bath"], ["入る", "to enter", "はいる"]]
 **Reading:** おふろにはいる
 **Romaji:** ofuro ni hairu
 **Category:** Verbs
@@ -131,6 +135,8 @@ To fall (rain, snow)
 持っていく
 ?
 To take (a thing)
+**Direct:** To hold (it) and go.
+**Words:** [["持って", "hold (it) and"], ["いく", "go", "行く"]]
 **Reading:** もっていく
 **Romaji:** motte iku
 **Category:** Verbs
@@ -158,6 +164,8 @@ To begin (something)
 運転する
 ?
 To drive
+**Direct:** To do driving.
+**Words:** [["運転", "driving", "うんてん"], ["する", "to do"]]
 **Reading:** うんてんする
 **Romaji:** unten suru
 **Category:** Verbs
@@ -167,6 +175,7 @@ To drive
 洗濯する
 ?
 To do laundry
+**Words:** [["洗濯", "laundry"], ["する", "to do"]]
 **Reading:** せんたくする
 **Romaji:** sentaku suru
 **Category:** Verbs
@@ -176,6 +185,8 @@ To do laundry
 掃除する
 ?
 To clean
+**Direct:** To do cleaning.
+**Words:** [["掃除", "cleaning"], ["する", "to do"]]
 **Reading:** そうじする
 **Romaji:** souji suru
 **Category:** Verbs
@@ -185,6 +196,8 @@ To clean
 料理する
 ?
 To cook
+**Direct:** To do cooking.
+**Words:** [["料理", "cooking"], ["する", "to do"]]
 **Reading:** りょうりする
 **Romaji:** ryouri suru
 **Category:** Verbs
@@ -243,6 +256,8 @@ All together
 残念ですね
 ?
 That's too bad.
+**Direct:** (That) is regrettable, isn’t it?
+**Words:** [["残念", "regrettable"], ["ですね", "is (it), isn’t it?", "ですね。"]]
 **Reading:** ざんねんですね
 **Romaji:** zannen desu ne
 **Category:** Expressions

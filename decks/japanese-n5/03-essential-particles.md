@@ -281,6 +281,7 @@ I am going too.
 わたし の かばん
 ?
 my bag
+**Words:** [["わたしの", "my", "私の"], ["かばん", "bag"]]
 **Romaji:** watashi no kaban
 **Source:** Chapter 3 · Examples to make automatic · line 213.
 
@@ -306,6 +307,8 @@ It is until 5.
 パン や くだもの
 ?
 bread, fruit, etc.
+**Direct:** bread and fruit (and more)
+**Words:** [["パンや", "bread and (more)", "パンや、"], ["くだもの", "fruit"]]
 **Romaji:** pan ya kudamono
 **Source:** Chapter 3 · Examples to make automatic · line 222.
 

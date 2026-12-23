@@ -135,6 +135,7 @@ Medicine
 いい子
 ?
 Good child
+**Words:** [["いい", "good"], ["子", "child", "こ"]]
 **Reading:** いいこ
 **Romaji:** iiko
 **Category:** Everyday nouns

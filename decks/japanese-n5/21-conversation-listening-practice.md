@@ -138,6 +138,8 @@ tomorrow / 3 pm / at the station → identify time + place
 いくら ですか
 ?
 someone is asking the price
+**Direct:** how much is (it)?
+**Words:** [["いくら", "how much"], ["ですか", "is (it)?", "ですか？"]]
 **Notes:** Context: Drill 4 — Understanding chunks.
 **Source:** Chapter 21 · Drill 4 — Understanding chunks · line 1769.
 
@@ -145,6 +147,8 @@ someone is asking the price
 なんにん ですか
 ?
 someone is asking how many people
+**Direct:** how many people is (it)?
+**Words:** [["なんにん", "how many people", "何人"], ["ですか", "is (it)?", "ですか？"]]
 **Notes:** Context: Drill 4 — Understanding chunks.
 **Source:** Chapter 21 · Drill 4 — Understanding chunks · line 1770.
 

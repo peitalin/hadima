@@ -45,6 +45,8 @@ Fast
 背が高い
 ?
 Tall (person)
+**Direct:** The height is high.
+**Words:** [["背が", "the height", "せが"], ["高い", "is high"]]
 **Reading:** せがたかい
 **Romaji:** se ga takai
 **Category:** Adjectives
@@ -54,6 +56,8 @@ Tall (person)
 背が低い
 ?
 Short (person)
+**Direct:** The height is low.
+**Words:** [["背が", "the height", "せが"], ["低い", "is low"]]
 **Reading:** せがひくい
 **Romaji:** se ga hikui
 **Category:** Adjectives
@@ -63,6 +67,8 @@ Short (person)
 頭がいい
 ?
 Smart / bright
+**Direct:** The head is good.
+**Words:** [["頭が", "the head"], ["いい", "is good"]]
 **Reading:** あたまがいい
 **Romaji:** atama ga ii
 **Category:** Adjectives
@@ -161,6 +167,8 @@ To gain weight
 めがねをかける
 ?
 To put on (glasses)
+**Direct:** To hang glasses (on the face).
+**Words:** [["めがねを", "glasses"], ["かける", "to hang"]]
 **Romaji:** megane o kakeru
 **Category:** Verbs
 **Notes:** Ru-verb. めがねをかけています means “wears glasses”.
@@ -186,6 +194,8 @@ To lose weight
 結婚する
 ?
 To get married
+**Direct:** To do marriage.
+**Words:** [["結婚", "marriage"], ["する", "to do"]]
 **Reading:** けっこんする
 **Romaji:** kekkon suru
 **Category:** Verbs

@@ -18,6 +18,7 @@ Use an occupation with 〜になりたいです to talk about your dream.
 うそをつく
 ?
 To tell a lie
+**Words:** [["うそを", "a lie"], ["つく", "to tell"]]
 **Romaji:** uso o tsuku
 **Category:** Verbs
 **Notes:** U-verb.
@@ -26,6 +27,8 @@ To tell a lie
 おなかがすく
 ?
 To become hungry
+**Direct:** The stomach becomes empty.
+**Words:** [["おなかが", "the stomach"], ["すく", "to become empty"]]
 **Romaji:** onaka ga suku
 **Category:** Verbs
 **Notes:** U-verb. おなかがすきました means “I am hungry”.
@@ -104,6 +107,8 @@ To quit
 けんかする
 ?
 To have a fight / to quarrel
+**Direct:** To do a fight.
+**Words:** [["けんか", "a fight"], ["する", "to do"]]
 **Romaji:** kenka suru
 **Category:** Verbs
 **Notes:** Irregular verb.
@@ -112,6 +117,8 @@ To have a fight / to quarrel
 紹介する
 ?
 To introduce
+**Direct:** To do an introduction.
+**Words:** [["紹介", "an introduction"], ["する", "to do"]]
 **Reading:** しょうかいする
 **Romaji:** shoukai suru
 **Category:** Verbs
@@ -121,6 +128,8 @@ To introduce
 ダイエットする
 ?
 To go on a diet
+**Direct:** To do a diet.
+**Words:** [["ダイエット", "a diet"], ["する", "to do"]]
 **Romaji:** daietto suru
 **Category:** Verbs
 **Notes:** Irregular verb.
@@ -129,6 +138,8 @@ To go on a diet
 遅刻する
 ?
 To be late (for an appointment)
+**Direct:** To do a late arrival.
+**Words:** [["遅刻", "a late arrival"], ["する", "to do"]]
 **Reading:** ちこくする
 **Romaji:** chikoku suru
 **Category:** Verbs
@@ -138,6 +149,8 @@ To be late (for an appointment)
 留学する
 ?
 To study abroad
+**Direct:** To do study abroad.
+**Words:** [["留学", "study abroad"], ["する", "to do"]]
 **Reading:** りゅうがくする
 **Romaji:** ryuugaku suru
 **Category:** Verbs

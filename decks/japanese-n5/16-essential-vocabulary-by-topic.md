@@ -414,6 +414,8 @@ Core vocabulary for everyday life
 おはよう ございます
 ?
 good morning
+**Direct:** (it) is early
+**Words:** [["おはよう", "early"], ["ございます", "(it) is (very polite)"]]
 **Romaji:** ohayou gozaimasu
 **Source:** Chapter 16 · Greetings & politeness · line 912.
 
@@ -435,6 +437,8 @@ good evening
 おやすみ なさい
 ?
 good night
+**Direct:** please rest
+**Words:** [["おやすみ", "rest"], ["なさい", "please do"]]
 **Romaji:** oyasumi nasai
 **Source:** Chapter 16 · Greetings & politeness · line 915.
 
@@ -442,6 +446,8 @@ good night
 ありがとう ございます
 ?
 thank you very much
+**Direct:** (I) am grateful
+**Words:** [["ありがとう", "grateful"], ["ございます", "(I) am (very polite)"]]
 **Romaji:** arigatou gozaimasu
 **Source:** Chapter 16 · Greetings & politeness · line 916.
 
@@ -491,6 +497,8 @@ nice to meet you (first meeting)
 よろしく おねがいします
 ?
 pleased to meet you / thank you in advance
+**Direct:** (I) ask (you) for kindness
+**Words:** [["よろしく", "kindly"], ["おねがいします", "(I) ask (you)", "お願いします"]]
 **Romaji:** yoroshiku onegai shimasu
 **Source:** Chapter 16 · Greetings & politeness · line 923.
 
@@ -498,6 +506,8 @@ pleased to meet you / thank you in advance
 いってきます
 ?
 I am going out and will be back
+**Direct:** (I) go and come (back)
+**Words:** [["いって", "go and", "行って"], ["きます", "(I) come", "来ます"]]
 **Romaji:** ittekimasu
 **Source:** Chapter 16 · Greetings & politeness · line 924.
 
@@ -519,6 +529,8 @@ I am home
 おかえり なさい
 ?
 welcome back
+**Direct:** please return
+**Words:** [["おかえり", "return"], ["なさい", "please do"]]
 **Romaji:** okaeri nasai
 **Source:** Chapter 16 · Greetings & politeness · line 927.
 
@@ -533,6 +545,8 @@ expression said before eating
 ごちそうさま でした
 ?
 thank you for the meal
+**Direct:** (it) was a feast
+**Words:** [["ごちそうさま", "a feast"], ["でした", "(it) was"]]
 **Romaji:** gochisousama deshita
 **Source:** Chapter 16 · Greetings & politeness · line 929.
 
@@ -540,6 +554,8 @@ thank you for the meal
 しつれいします
 ?
 excuse me / if I may / formal goodbye
+**Direct:** (I) do a rudeness
+**Words:** [["しつれい", "a rudeness", "失礼"], ["します", "(I) do"]]
 **Romaji:** shitsurei shimasu
 **Source:** Chapter 16 · Greetings & politeness · line 930.
 
@@ -547,6 +563,8 @@ excuse me / if I may / formal goodbye
 だいじょうぶ です
 ?
 I am OK / that is fine / no thanks, depending on context
+**Direct:** (it) is all right
+**Words:** [["だいじょうぶ", "all right", "大丈夫"], ["です", "(it) is"]]
 **Romaji:** daijoubu desu
 **Source:** Chapter 16 · Greetings & politeness · line 931.
 
@@ -645,6 +663,8 @@ doctor
 みせ の ひと
 ?
 shop staff / salesperson
+**Direct:** the shop’s person
+**Words:** [["みせの", "the shop’s", "店の"], ["ひと", "person", "人"]]
 **Romaji:** mise no hito
 **Source:** Chapter 16 · People & relationships · line 950.
 

@@ -25,7 +25,10 @@ export default defineConfig({
       timeout: 60000,
     },
     {
-      command: "npx wrangler dev --config wrangler.frontend.jsonc --port 8788",
+      // Wrangler opens each file in dist to watch it. With more than 10,240
+      // open files, macOS starts no process (spawn EBADF), and dist has more
+      // recordings than that. The script polls instead, which opens none.
+      command: "npm run -s dev:frontend-worker",
       url: "http://127.0.0.1:8788",
       reuseExistingServer: false,
       timeout: 60000,

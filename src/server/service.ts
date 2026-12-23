@@ -1,6 +1,6 @@
 import { cardCategory, deckScope } from "../domain/categories";
 import type { StudyFilters } from "../domain/model";
-import { answerAttempt, answerChoices } from "../domain/answer-choices";
+import { answerAttempt } from "../domain/answer-choices";
 import { addDays, dateKey } from "../domain/dates";
 import {
   assertNever,
@@ -445,19 +445,8 @@ export async function createAttempt(
       input.expectedVersion,
       input.contentRevision,
     );
-    if (input.answerMode === "choice") {
-      const options = answerChoices(
-        card,
-        current.cards,
-        current.decks,
-        input.expectedVersion,
-      );
-      if (
-        options.kind !== "available" ||
-        !options.answers.includes(input.answer)
-      )
-        throw new Fault(400, "invalid-choice");
-    }
+    // The browser picks the choices and the answer key grades them. An open
+    // window with older code can show other choices, and its answers stay valid.
     const attempt = answerAttempt(card, input);
     if (await save(context, current, { kind: "attempt", attempt }))
       return attempt;

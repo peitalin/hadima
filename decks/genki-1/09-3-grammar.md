@@ -106,6 +106,8 @@ Short past: おもしろくないです
 Short past: 静かです
 ?
 静かだった
+**Direct:** (It) was quiet.
+**Words:** [["静か", "quiet"], ["だった", "was"]]
 **Reading:** しずかです
 **Romaji:** shizuka desu
 **Category:** Past short forms
@@ -116,6 +118,8 @@ Short past: 静かです
 Short past: 学生じゃないです
 ?
 学生じゃなかった
+**Direct:** (Someone) was not a student.
+**Words:** [["学生", "a student"], ["じゃなかった", "was not"]]
 **Reading:** がくせいじゃないです
 **Romaji:** gakusei janai desu
 **Category:** Past short forms
@@ -236,6 +240,8 @@ The person who wears glasses is my older brother.
 Make a phrase that describes 人: あそこで踊っています。
 ?
 あそこで踊っている人
+**Direct:** The “is dancing over there” person.
+**Words:** [["あそこで", "over there"], ["踊っている", "is dancing"], ["人", "person", "ひと"]]
 **Reading:** あそこでおどっています。
 **Romaji:** asoko de odotte imasu.
 **Category:** Describing a noun

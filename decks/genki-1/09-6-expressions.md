@@ -36,6 +36,7 @@ Brown (い-adjective)
 赤いかばん
 ?
 A red bag
+**Words:** [["赤い", "red"], ["かばん", "bag"]]
 **Reading:** あかいかばん
 **Romaji:** akai kaban
 **Category:** い-adjective colors
@@ -133,6 +134,7 @@ Beige
 緑のセーター
 ?
 A green sweater
+**Words:** [["緑の", "green"], ["セーター", "sweater"]]
 **Reading:** みどりのセーター
 **Romaji:** midori no seetaa
 **Category:** Noun colors
@@ -154,6 +156,7 @@ You look pale.
 白黒の写真
 ?
 A black-and-white picture
+**Words:** [["白黒の", "black-and-white"], ["写真", "photo"]]
 **Reading:** しろくろのしゃしん
 **Romaji:** shirokuro no shashin
 **Category:** Color phrases

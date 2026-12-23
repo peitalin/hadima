@@ -278,6 +278,8 @@ that would be difficult / no
 きょう は ちょっと…
 ?
 not today
+**Direct:** as for today, (it is) a little…
+**Words:** [["きょうは", "as for today,", "今日は"], ["ちょっと…", "a little…", "ちょっと。"]]
 **Notes:** Context: Japanese refusals are often indirect.
 **Source:** Chapter 19 · Japanese refusals are often indirect · line 1568.
 

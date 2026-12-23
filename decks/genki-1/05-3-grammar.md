@@ -50,6 +50,8 @@ Negative: 寒いです
 Negative: ひまです
 ?
 ひまじゃないです
+**Direct:** (Someone) is not free.
+**Words:** [["ひま", "free"], ["じゃないです", "is not"]]
 **Romaji:** hima desu
 **Category:** Present tense
 **Notes:** Answer: hima janai desu
@@ -112,6 +114,8 @@ Past: 難しくないです
 Past: 静かです
 ?
 静かでした
+**Direct:** (It) was quiet.
+**Words:** [["静か", "quiet"], ["でした", "was"]]
 **Reading:** しずかです
 **Romaji:** shizuka desu
 **Category:** Past tense
@@ -199,6 +203,8 @@ I did my homework in a quiet room.
 Add 町 after the adjective: にぎやか
 ?
 にぎやかな町
+**Direct:** A lively town.
+**Words:** [["にぎやかな", "lively"], ["町", "town"]]
 **Romaji:** nigiyaka
 **Category:** Adjective + noun
 **Notes:** Answer: にぎやかなまち · nigiyaka na machi

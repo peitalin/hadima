@@ -87,6 +87,8 @@ To walk
 風邪をひく
 ?
 To catch a cold
+**Direct:** To draw in a cold.
+**Words:** [["風邪を", "a cold"], ["ひく", "to draw in"]]
 **Reading:** かぜをひく
 **Romaji:** kaze o hiku
 **Category:** Verbs
@@ -96,6 +98,8 @@ To catch a cold
 熱がある
 ?
 To have a fever
+**Direct:** A fever exists.
+**Words:** [["熱が", "a fever", "ねつが"], ["ある", "to exist"]]
 **Reading:** ねつがある
 **Romaji:** netsu ga aru
 **Category:** Verbs
@@ -105,6 +109,8 @@ To have a fever
 のどが渇く
 ?
 To become thirsty
+**Direct:** The throat becomes dry.
+**Words:** [["のどが", "the throat"], ["渇く", "to become dry"]]
 **Reading:** のどがかわく
 **Romaji:** nodo ga kawaku
 **Category:** Verbs
@@ -131,6 +137,8 @@ To lose (a thing)
 興味がある
 ?
 To be interested (in)
+**Direct:** Interest exists.
+**Words:** [["興味が", "interest"], ["ある", "to exist"]]
 **Reading:** きょうみがある
 **Romaji:** kyoumi ga aru
 **Category:** Verbs
@@ -140,6 +148,8 @@ To be interested (in)
 せきが出る
 ?
 To cough
+**Direct:** A cough comes out.
+**Words:** [["せきが", "a cough"], ["出る", "to come out", "でる"]]
 **Reading:** せきがでる
 **Romaji:** seki ga deru
 **Category:** Verbs
@@ -158,6 +168,8 @@ To break up / to separate
 緊張する
 ?
 To get nervous
+**Direct:** To do tension.
+**Words:** [["緊張", "tension"], ["する", "to do"]]
 **Reading:** きんちょうする
 **Romaji:** kinchou suru
 **Category:** Verbs
@@ -167,6 +179,8 @@ To get nervous
 心配する
 ?
 To worry
+**Direct:** To do worry.
+**Words:** [["心配", "worry"], ["する", "to do"]]
 **Reading:** しんぱいする
 **Romaji:** shinpai suru
 **Category:** Verbs
@@ -186,6 +200,8 @@ Get well soon.
 元気がない
 ?
 To not look well
+**Direct:** Energy does not exist.
+**Words:** [["元気が", "energy"], ["ない", "to not exist"]]
 **Reading:** げんきがない
 **Romaji:** genki ga nai
 **Category:** Expressions

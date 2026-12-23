@@ -121,6 +121,8 @@ Short form: 静かです
 Short negative: 学生です
 ?
 学生じゃない
+**Direct:** (Someone) is not a student.
+**Words:** [["学生", "a student"], ["じゃない", "is not"]]
 **Reading:** がくせいです
 **Romaji:** gakusei desu
 **Category:** Short forms

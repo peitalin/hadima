@@ -6,8 +6,10 @@ export type AnswerChoices =
   | { kind: "available"; answers: string[] }
   | { kind: "unavailable" };
 
+// "Wait!" and "Wait." are the same answer, so the end marks do not count.
 function normalized(text: string): string {
-  return text.normalize("NFKC").trim().toLocaleLowerCase();
+  const plain = text.normalize("NFKC").trim().toLocaleLowerCase();
+  return plain.replace(/[\s.!?,~。、]+$/, "") || plain;
 }
 function alternatives(text: string): string[] {
   return text.split(/\s*[/;]\s*/).map(normalized);
@@ -30,15 +32,22 @@ function isNumber(text: string): boolean {
 function byNumber(left: string, right: string): number {
   return Number(left) - Number(right);
 }
+// A choice button shows plain text. A long answer, or one with more lines, an
+// image, a link or HTML, gives no choice.
+function choiceText(card: Card): string | null {
+  const answer = answerContent(card).reference.trim();
+  return answer && answer.length <= 240 && !/[\n\[\]<>]/.test(answer)
+    ? answer
+    : null;
+}
 export function answerChoices(
   card: Card,
   cards: Card[],
   decks: Deck[],
   version: number,
 ): AnswerChoices {
-  const correct = answerContent(card).reference.trim();
-  if (!correct || correct.length > 240 || /[\n!\[\]<>]/.test(correct))
-    return { kind: "unavailable" };
+  const correct = choiceText(card);
+  if (!correct) return { kind: "unavailable" };
   const answers = [correct];
   const known = new Set(alternatives(correct));
   const candidates: string[] = [];
@@ -56,11 +65,10 @@ export function answerChoices(
       normalized(candidate.front) === normalized(card.front)
     )
       continue;
-    const answer = answerContent(candidate).reference.trim();
-    if (answer && answer.length <= 240 && !/[\n!\[\]<>]/.test(answer)) {
-      if (candidate.deckId === card.deckId) candidates.push(answer);
-      else related.push(answer);
-    }
+    const answer = choiceText(candidate);
+    if (!answer) continue;
+    if (candidate.deckId === card.deckId) candidates.push(answer);
+    else related.push(answer);
   }
   const seed = `${card.id}:${version}:`;
   candidates.sort(compare.bind(null, seed));
