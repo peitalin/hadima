@@ -110,6 +110,7 @@ To think
 To cut
 **Reading:** きる
 **Romaji:** kiru
+**Audio:** 切る
 **Category:** Verbs
 **Notes:** U-verb. Takes を. Short negative: 切らない.
 

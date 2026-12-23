@@ -89,6 +89,7 @@ Neck
 Shoulder
 **Reading:** かた
 **Romaji:** kata
+**Audio:** 肩
 **Category:** Body parts
 
 <!-- card id="genki1-l07-ex-mune" kind="recognition" -->

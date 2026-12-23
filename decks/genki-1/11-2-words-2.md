@@ -39,6 +39,7 @@ To become hungry
 To own (a pet)
 **Reading:** かう
 **Romaji:** kau
+**Audio:** 飼う
 **Category:** Verbs
 **Notes:** U-verb. Takes を.
 

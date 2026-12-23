@@ -2170,6 +2170,7 @@ tree
 ?
 flower
 **Romaji:** hana
+**Audio:** 花
 **Source:** Chapter 16 · Weather & nature · line 1214.
 
 <!-- card id="n5-c16-520aa50f61dce916" kind="recognition" prompt_language="ja" answer_language="en" -->

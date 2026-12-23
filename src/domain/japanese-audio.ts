@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { Card } from "./model.ts";
 import { audioRevisions } from "./audio-revisions.ts";
 import { answerContent, type WordGloss } from "./card-content.ts";
+import { spokenWords } from "./spoken-words.ts";
 
 export const japaneseVoiceSchema = z.enum(["Aoede", "Charon"]);
 export type JapaneseVoice = z.infer<typeof japaneseVoiceSchema>;
@@ -142,11 +143,7 @@ export function japaneseAudioRequest(
   reading: string,
   voice: JapaneseVoice,
 ): string {
-  // Keep the verb intact for TTS phrasing; kana-only とかして introduces a pause.
-  const text =
-    reading === "まず、バターをとかしてください。"
-      ? "まず、バターを溶かしてください。"
-      : reading;
+  const text = spokenWords[reading] ?? reading;
   return JSON.stringify({
     input: { text },
     voice: { languageCode: "ja-JP", name: `ja-JP-Chirp3-HD-${voice}` },

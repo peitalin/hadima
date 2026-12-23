@@ -37,6 +37,7 @@ Spatula
 ?
 Sieve
 **Romaji:** Furui
+**Audio:** 篩
 **Source:** Baking lesson notes · Equipment · line 72.
 
 <!-- card id="baking-equipment-b0ddba067bbbf5d8" kind="recognition" prompt_language="ja" answer_language="en" -->

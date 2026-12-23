@@ -72,6 +72,7 @@ Short past: 来ます
 **Reading:** きます
 **Romaji:** kimasu
 **Category:** Past short forms
+**Answer audio:** 来た
 **Notes:** Answer: きた · kita
 
 <!-- card id="genki1-l09-d-nomanakatta" kind="production" prompt_language="ja" answer_language="ja" -->

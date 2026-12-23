@@ -517,6 +517,12 @@ Chirp often drops the last vowel of a short word in kana that ends in す, つ, 
 as "kes". A speech recognizer still writes the correct word, so measure whether a vowel follows the last consonant.
 Kanji without a `。` (`返す`, `消す`) gives the full vowel, and also the pitch of the correct word: `かえる` alone gets the
 flat pitch of 変える, not of 帰る. Chirp reads `五月` as さつき, so that card uses `5月`.
+Chirp also gives many short kana words the pitch of another word: `よる` (夜) got the flat pitch of 寄る. The table in
+`src/domain/spoken-words.ts` gives the kanji that Chirp reads for such a word, on every card and in every sentence part.
+If two words share one kana text, the table has one of them, and the card of the other word has an Audio line with its
+kanji, such as `飼う` for かう. Check a new kanji first: Chirp reads 中 as ちゅう, 上 as じょう and 市場 as しじょう, and a
+speech recognizer hides this, because it writes the same kanji. Those words stay in kana, with a better take.
+To check the pitch, compare the recording with the accent of the word in a dictionary, such as the `aType` field of UniDic.
 For a very short text, such as one kana, Chirp sometimes returns about 0.3 s of near silence.
 The command does not save a take shorter than 0.4 s and asks again, up to 4 times. It also lists
 saved files that are too short as `silent` and exits with an error. To fix one, give the card an
