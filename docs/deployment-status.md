@@ -1087,3 +1087,19 @@ Production has content revision 57, sync revision 5,343, 4,492 cards (4,368 acti
 and 4,492 progress rows, and all 2,365 reviews stay. All 8 end-to-end tests passed.
 The live site was not checked, because the browser pane is not signed in to
 Cloudflare Access.
+
+## Rare words and words about customs — 2026-12-24
+
+Applied migration `0039` to production D1 (`e9571b0`). No Worker was deployed,
+because no app file changed.
+
+- 59 Genki I cards are archived: 57 of Lessons 11 and 12, 歌舞伎 and 書道. They are
+  words about customs, rare kanji words and textbook terms. 労働 stays, because
+  the food hygiene test uses 労働衛生.
+- `AGENTS.md` (`774a014`) holds the rules: which cards to add, how the answer of
+  a sentence looks, and how to make and remove cards. `CLAUDE.md` points to it.
+
+Migration `0039` was tested on a new export (`output/deploy/backup39.sql`,
+ignored). Production has content revision 58, sync revision 5,344, 4,492 cards
+(4,309 active) and 4,492 progress rows, and all 2,365 reviews stay. All 8
+end-to-end tests passed.
