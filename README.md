@@ -435,6 +435,9 @@ still use the usual English. Use the same words for the same pattern:
 - A clause inside the sentence is in quotation marks: “rain falls,” (I) think.
 - あります and います are “exists”, 好き is “is liked”, ほうがいい is “the side of … is good”,
   and なければいけません is “if (I) do not …, (it) will not do”.
+- 〜てください is “please …”, てから is “after (you) …,”, and まで is “until …”.
+- について is “about …,”, として is “as …,”, and もの is “the thing”. In a test question,
+  〜ものはどれか is “as for the … thing, which is (it)?”.
 
 Leave the line out if it is the same as the usual English.
 
@@ -461,10 +464,12 @@ the voice of the prompt and its chunks for a speaker who is a woman or a man.
 Cards without it use the card voice from the settings. `chirp-audition.ts`
 makes one recording for each chunk, and only in the fixed voice. A chunk that
 starts with っ, such as ってば, cannot be said alone, so it sounds like てば.
-The Pokémon 1997 decks use all three lines. The Genki and N5 sentences, and their
-phrases of two or more words such as 本当 + ですか, use Words, with English that keeps
-the grammar: 温泉に "to a hot spring", ことが "the experience of". Older Context lines in
-the baking decks stay hidden.
+The Pokémon 1997 decks use all three lines. The Genki, N5, baking and food hygiene
+sentences, and the Genki and N5 phrases of two or more words such as 本当 + ですか, use
+Words, with English that keeps the grammar: 温泉に "to a hot spring", ことが "the
+experience of". The practice test questions have no Words or Direct line: the prompt
+lists four options, and a Direct line would take the place of the answer number. Older
+Context lines in the baking decks stay hidden.
 
 ### Multiple-choice reviews
 

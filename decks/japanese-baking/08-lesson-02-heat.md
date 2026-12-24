@@ -93,6 +93,8 @@ To wait
 溶かしてください。
 ?
 Please melt it.
+**Direct:** Please melt (it).
+**Words:** [["溶かして", "melt"], ["ください。", "please"]]
 **Reading:** とかしてください。
 **Category:** Instructor instructions
 **Notes:** 溶かす → 溶かして + ください.
@@ -101,6 +103,8 @@ Please melt it.
 温めてください。
 ?
 Please warm it.
+**Direct:** Please warm (it).
+**Words:** [["温めて", "warm"], ["ください。", "please"]]
 **Reading:** あたためてください。
 **Category:** Instructor instructions
 **Notes:** 温める → 温めて + ください.
@@ -109,6 +113,8 @@ Please warm it.
 冷ましてください。
 ?
 Please let it cool.
+**Direct:** Please let (it) cool.
+**Words:** [["冷まして", "let cool"], ["ください。", "please"]]
 **Reading:** さましてください。
 **Category:** Instructor instructions
 **Notes:** 冷ます → 冷まして + ください.
@@ -117,6 +123,8 @@ Please let it cool.
 焦がしてください。
 ?
 Please brown it.
+**Direct:** Please brown (it).
+**Words:** [["焦がして", "brown"], ["ください。", "please"]]
 **Reading:** こがしてください。
 **Category:** Instructor instructions
 **Notes:** In this butter-making context, 焦がす means to brown intentionally.
@@ -125,6 +133,8 @@ Please brown it.
 止めてください。
 ?
 Please stop.
+**Direct:** Please stop (it).
+**Words:** [["止めて", "stop", "とめて"], ["ください。", "please"]]
 **Reading:** とめてください。
 **Category:** Instructor instructions
 **Notes:** 止める → 止めて + ください.
@@ -133,6 +143,8 @@ Please stop.
 待ってください。
 ?
 Please wait.
+**Direct:** Please wait (for it).
+**Words:** [["待って", "wait"], ["ください。", "please"]]
 **Reading:** まってください。
 **Category:** Instructor instructions
 **Notes:** 待つ → 待って + ください.
@@ -141,6 +153,8 @@ Please wait.
 混ぜないでください。
 ?
 Please do not mix it.
+**Direct:** Please do not mix (it).
+**Words:** [["混ぜないで", "do not mix"], ["ください。", "please"]]
 **Reading:** まぜないでください。
 **Category:** Please do not
 **Notes:** Verb ない-form + でください means please do not do something.
@@ -149,6 +163,8 @@ Please do not mix it.
 焦がさないでください。
 ?
 Please do not burn it.
+**Direct:** Please do not burn (it).
+**Words:** [["焦がさないで", "do not burn"], ["ください。", "please"]]
 **Reading:** こがさないでください。
 **Category:** Please do not
 **Notes:** 焦がす → 焦がさない + でください.
@@ -157,6 +173,8 @@ Please do not burn it.
 まだ混ぜないでください。
 ?
 Please do not mix it yet.
+**Direct:** Still, please do not mix (it).
+**Words:** [["まだ", "still"], ["混ぜないでください。", "please do not mix"]]
 **Reading:** まだまぜないでください。
 **Category:** Please do not
 **Notes:** まだ means yet in this negative instruction.
@@ -165,6 +183,8 @@ Please do not mix it yet.
 火を強くしないでください。
 ?
 Please do not increase the heat.
+**Direct:** The heat, please do not make strong.
+**Words:** [["火を", "the heat (object)"], ["強く", "strong"], ["しないでください。", "please do not make"]]
 **Reading:** ひをつよくしないでください。
 **Category:** Please do not
 **Notes:** 強くする means to make stronger.
@@ -221,6 +241,8 @@ Fluffy
 バターを弱火で溶かしてください。
 ?
 Please melt the butter over low heat.
+**Direct:** The butter, over low heat, please melt.
+**Words:** [["バターを", "the butter (object)"], ["弱火で", "over low heat"], ["溶かしてください。", "please melt"]]
 **Reading:** バターをよわびでとかしてください。
 **Category:** Classroom practice
 **Notes:** Listen for 弱火で: over low heat.
@@ -229,6 +251,8 @@ Please melt the butter over low heat.
 バターはもう溶けましたか？
 ?
 Has the butter melted already?
+**Direct:** As for the butter, did (it) already melt?
+**Words:** [["バターは", "as for the butter,"], ["もう", "already"], ["溶けましたか？", "did (it) melt?"]]
 **Reading:** バターはもうとけましたか？
 **Category:** Classroom practice
 **Notes:** 溶ける means to melt by itself; 溶かす means to melt something.
@@ -237,6 +261,8 @@ Has the butter melted already?
 いいえ、まだです。もう少しです。
 ?
 No, not yet. Just a little more.
+**Direct:** No, (it) is still (not ready). (It) is a little more.
+**Words:** [["いいえ、", "no,"], ["まだです。", "(it) is still (not ready)"], ["もう少しです。", "(it) is a little more"]]
 **Reading:** いいえ、まだです。もうすこしです。
 **Category:** Classroom practice
 **Notes:** A response to バターはもう溶けましたか？ いいえ means no. まだ means not yet here. もう少し means a little more. です adds a polite ending. To describe the time needed more naturally, say まだです。もう少しかかります。
@@ -245,6 +271,8 @@ No, not yet. Just a little more.
 まだです。もう少しかかります。
 ?
 Not yet. It will take a little longer.
+**Direct:** (It) is still (not ready). A little more, (it) takes.
+**Words:** [["まだです。", "(it) is still (not ready)"], ["もう少し", "a little more"], ["かかります。", "(it) takes"]]
 **Reading:** まだです。もうすこしかかります。
 **Category:** Classroom practice
 **Notes:** A natural response to バターはもう溶けましたか？ Use this when waiting for butter to melt, batter to rest, or something to finish baking. かかります means to take time.

@@ -193,6 +193,8 @@ Even thickness
 台に軽く打ち粉をしてください。
 ?
 Please lightly dust the work surface with flour.
+**Direct:** On the work surface, lightly, please do flour-dusting.
+**Words:** [["台に", "on the work surface"], ["軽く", "lightly"], ["打ち粉を", "flour-dusting (object)"], ["してください。", "please do"]]
 **Reading:** だいにかるくうちこをしてください。
 **Romaji:** dai ni karuku uchiko o shite kudasai.
 **Category:** Dough handling instructions
@@ -202,6 +204,8 @@ Please lightly dust the work surface with flour.
 麺棒で生地を長方形に伸ばしてください。
 ?
 Please use a rolling pin to roll the dough into a rectangle.
+**Direct:** With a rolling pin, the dough, into a rectangle, please roll out.
+**Words:** [["麺棒で", "with a rolling pin"], ["生地を", "the dough (object)"], ["長方形に", "into a rectangle"], ["伸ばしてください。", "please roll out"]]
 **Reading:** めんぼうできじをちょうほうけいにのばしてください。
 **Romaji:** menbō de kiji o chōhōkei ni nobashite kudasai.
 **Category:** Dough handling instructions
@@ -211,6 +215,8 @@ Please use a rolling pin to roll the dough into a rectangle.
 生地を厚さ三ミリに伸ばしてください。
 ?
 Please roll the dough out to a thickness of three millimeters.
+**Direct:** The dough, to a thickness of three millimeters, please roll out.
+**Words:** [["生地を", "the dough (object)"], ["厚さ", "a thickness of"], ["三ミリに", "to three millimeters"], ["伸ばしてください。", "please roll out"]]
 **Reading:** きじをあつささんミリにのばしてください。
 **Romaji:** kiji o atsusa san miri ni nobashite kudasai.
 **Category:** Dough handling instructions
@@ -220,6 +226,8 @@ Please roll the dough out to a thickness of three millimeters.
 生地を三つ折りにしてください。
 ?
 Please fold the dough in thirds.
+**Direct:** The dough, into a three-fold, please make.
+**Words:** [["生地を", "the dough (object)"], ["三つ折りに", "into a three-fold"], ["してください。", "please make"]]
 **Reading:** きじをみつおりにしてください。
 **Romaji:** kiji o mitsuori ni shite kudasai.
 **Category:** Dough handling instructions
@@ -229,6 +237,8 @@ Please fold the dough in thirds.
 ラップで包んでから、冷蔵庫で生地を休ませてください。
 ?
 Please wrap the dough in plastic wrap, then let it rest in the refrigerator.
+**Direct:** After (you) wrap (it) with plastic wrap, in the refrigerator, the dough, please let rest.
+**Words:** [["ラップで", "with plastic wrap"], ["包んでから、", "after (you) wrap,"], ["冷蔵庫で", "in the refrigerator"], ["生地を", "the dough (object)"], ["休ませてください。", "please let rest"]]
 **Reading:** ラップでつつんでから、れいぞうこできじをやすませてください。
 **Romaji:** rappu de tsutsunde kara, reizōko de kiji o yasumasete kudasai.
 **Category:** Dough handling instructions
@@ -238,6 +248,8 @@ Please wrap the dough in plastic wrap, then let it rest in the refrigerator.
 無理に生地を伸ばさないでください。
 ?
 Please do not force the dough to stretch.
+**Direct:** By force, the dough, please do not roll out.
+**Words:** [["無理に", "by force"], ["生地を", "the dough (object)"], ["伸ばさないでください。", "please do not roll out"]]
 **Reading:** むりにきじをのばさないでください。
 **Romaji:** muri ni kiji o nobasanai de kudasai.
 **Category:** Dough handling instructions
@@ -249,6 +261,8 @@ Please do not force the dough to stretch.
 炒めた具を冷ましてから、生地にのせてください。
 ?
 Please let the stir-fried filling cool before placing it on the dough.
+**Direct:** After (you) let the stir-fried filling cool, onto the dough, please place (it).
+**Words:** [["炒めた", "stir-fried"], ["具を", "the filling (object)"], ["冷ましてから、", "after (you) let cool,"], ["生地に", "onto the dough"], ["のせてください。", "please place"]]
 **Reading:** いためたぐをさましてから、きじにのせてください。
 **Romaji:** itameta gu o samashite kara, kiji ni nosete kudasai.
 **Category:** Meat-pie practice
@@ -258,6 +272,8 @@ Please let the stir-fried filling cool before placing it on the dough.
 生地の真ん中に具をのせてください。
 ?
 Please place the filling in the center of the dough.
+**Direct:** In the center of the dough, the filling, please place.
+**Words:** [["生地の", "of the dough"], ["真ん中に", "in the center"], ["具を", "the filling (object)"], ["のせてください。", "please place"]]
 **Reading:** きじのまんなかにぐをのせてください。
 **Romaji:** kiji no mannaka ni gu o nosete kudasai.
 **Category:** Meat-pie practice
@@ -267,6 +283,8 @@ Please place the filling in the center of the dough.
 生地を半分に折って、具を包んでください。
 ?
 Please fold the dough in half to enclose the filling.
+**Direct:** Fold the dough in half, and then the filling, please wrap.
+**Words:** [["生地を", "the dough (object)"], ["半分に", "in half"], ["折って、", "fold, and then"], ["具を", "the filling (object)"], ["包んでください。", "please wrap"]]
 **Reading:** きじをはんぶんにおって、ぐをつつんでください。
 **Romaji:** kiji o hanbun ni otte, gu o tsutsunde kudasai.
 **Category:** Meat-pie practice
@@ -276,6 +294,8 @@ Please fold the dough in half to enclose the filling.
 フォークで生地の端をしっかり押さえてください。
 ?
 Please press the edges of the dough firmly with a fork.
+**Direct:** With a fork, the edges of the dough, firmly, please press.
+**Words:** [["フォークで", "with a fork"], ["生地の", "of the dough"], ["端を", "the edges (object)"], ["しっかり", "firmly"], ["押さえてください。", "please press"]]
 **Reading:** フォークできじのはしをしっかりおさえてください。
 **Romaji:** fōku de kiji no hashi o shikkari osaete kudasai.
 **Category:** Meat-pie practice
@@ -287,6 +307,8 @@ Please press the edges of the dough firmly with a fork.
 バターを生地に折り込んでください。
 ?
 Please fold the butter into the dough.
+**Direct:** The butter, into the dough, please fold in.
+**Words:** [["バターを", "the butter (object)"], ["生地に", "into the dough"], ["折り込んでください。", "please fold in"]]
 **Reading:** バターをきじにおりこんでください。
 **Romaji:** batā o kiji ni orikonde kudasai.
 **Category:** Croissant practice
@@ -296,6 +318,8 @@ Please fold the butter into the dough.
 伸ばした生地を三角形に切ってください。
 ?
 Please cut the rolled-out dough into triangles.
+**Direct:** The rolled-out dough, into triangles, please cut.
+**Words:** [["伸ばした", "rolled-out"], ["生地を", "the dough (object)"], ["三角形に", "into triangles", "さんかくけいに"], ["切ってください。", "please cut"]]
 **Reading:** のばしたきじをさんかくけいにきってください。
 **Romaji:** nobashita kiji o sankakukei ni kitte kudasai.
 **Category:** Croissant practice
@@ -305,6 +329,8 @@ Please cut the rolled-out dough into triangles.
 三角形の底辺から先端に向かって巻いてください。
 ?
 Please roll from the triangle's base toward its tip.
+**Direct:** From the base of the triangle, heading to the tip, please roll (it).
+**Words:** [["三角形の", "of the triangle", "さんかくけいの"], ["底辺から", "from the base"], ["先端に", "to the tip"], ["向かって", "heading"], ["巻いてください。", "please roll"]]
 **Reading:** さんかくけいのていへんからせんたんにむかってまいてください。
 **Romaji:** sankakukei no teihen kara sentan ni mukatte maite kudasai.
 **Category:** Croissant practice
@@ -315,6 +341,8 @@ Please roll from the triangle's base toward its tip.
 巻き終わりを下にして、天板に並べてください。
 ?
 Please place them on the baking tray with the rolled ends underneath.
+**Direct:** Make the end of the roll the bottom, and then on the baking tray, please line (them) up.
+**Words:** [["巻き終わりを", "the end of the roll (object)"], ["下に", "the bottom"], ["して、", "make, and then"], ["天板に", "on the baking tray", "てんぱんに"], ["並べてください。", "please line up"]]
 **Reading:** まきおわりをしたにして、てんぱんにならべてください。
 **Romaji:** makiowari o shita ni shite, tenpan ni narabete kudasai.
 **Category:** Croissant practice
@@ -326,6 +354,8 @@ Please place them on the baking tray with the rolled ends underneath.
 生地が台にくっつきます。
 ?
 The dough sticks to the work surface.
+**Direct:** The dough, to the work surface, sticks.
+**Words:** [["生地が", "the dough"], ["台に", "to the work surface"], ["くっつきます。", "sticks"]]
 **Reading:** きじがだいにくっつきます。
 **Romaji:** kiji ga dai ni kuttsukimasu.
 **Category:** Dough classroom practice
@@ -335,6 +365,8 @@ The dough sticks to the work surface.
 打ち粉を少し使ってもいいですか？
 ?
 May I use a little flour for dusting?
+**Direct:** Even if (I) use a little dusting flour, is (it) good?
+**Words:** [["打ち粉を", "dusting flour (object)"], ["少し", "a little"], ["使っても", "even if (I) use"], ["いいですか？", "is (it) good?"]]
 **Reading:** うちこをすこしつかってもいいですか？
 **Romaji:** uchiko o sukoshi tsukatte mo ii desu ka?
 **Category:** Dough classroom practice
@@ -344,6 +376,8 @@ May I use a little flour for dusting?
 バターがやわらかくなりました。
 ?
 The butter has become soft.
+**Direct:** The butter became soft.
+**Words:** [["バターが", "the butter"], ["やわらかく", "soft"], ["なりました。", "became"]]
 **Reading:** バターがやわらかくなりました。
 **Romaji:** batā ga yawarakaku narimashita.
 **Category:** Dough classroom practice
@@ -353,6 +387,8 @@ The butter has become soft.
 冷蔵庫で冷やしてもいいですか？
 ?
 May I chill it in the refrigerator?
+**Direct:** Even if (I) chill (it) in the refrigerator, is (it) good?
+**Words:** [["冷蔵庫で", "in the refrigerator"], ["冷やしても", "even if (I) chill"], ["いいですか？", "is (it) good?"]]
 **Reading:** れいぞうこでひやしてもいいですか？
 **Romaji:** reizōko de hiyashite mo ii desu ka?
 **Category:** Dough classroom practice
@@ -362,6 +398,8 @@ May I chill it in the refrigerator?
 もう少し生地を休ませてください。
 ?
 Please let the dough rest a little longer.
+**Direct:** A little more, the dough, please let rest.
+**Words:** [["もう少し", "a little more"], ["生地を", "the dough (object)"], ["休ませてください。", "please let rest"]]
 **Reading:** もうすこしきじをやすませてください。
 **Romaji:** mō sukoshi kiji o yasumasete kudasai.
 **Category:** Dough classroom practice
@@ -371,6 +409,8 @@ Please let the dough rest a little longer.
 この厚さでいいですか？
 ?
 Is this thickness okay?
+**Direct:** With this thickness, is (it) good?
+**Words:** [["この", "this"], ["厚さで", "with thickness"], ["いいですか？", "is (it) good?"]]
 **Reading:** このあつさでいいですか？
 **Romaji:** kono atsusa de ii desu ka?
 **Category:** Dough classroom practice

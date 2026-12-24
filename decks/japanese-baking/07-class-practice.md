@@ -15,4 +15,6 @@ Cards come from the supplied baking lesson notes. Japanese spelling is preserved
 まず、バターを溶かしてください。
 ?
 First, melt the butter.
+**Direct:** First, the butter, please melt.
+**Words:** [["まず、", "first,"], ["バターを", "the butter (object)"], ["溶かしてください。", "please melt"]]
 **Source:** Baking lesson notes · Baking class practice · line 167.

@@ -15,6 +15,8 @@ Cards come from the supplied baking lesson notes. Japanese spelling is preserved
 よく混ぜてください。
 ?
 Please mix thoroughly.
+**Direct:** Thoroughly, please mix (it).
+**Words:** [["よく", "thoroughly"], ["混ぜてください。", "please mix"]]
 **Romaji:** Yoku mazete kudasai.
 **Source:** Baking lesson notes · Instructor commands · line 94.
 
@@ -22,6 +24,8 @@ Please mix thoroughly.
 バターを溶かしてください。
 ?
 Please melt the butter.
+**Direct:** The butter, please melt.
+**Words:** [["バターを", "the butter (object)"], ["溶かしてください。", "please melt"]]
 **Romaji:** Batā o tokashite kudasai.
 **Source:** Baking lesson notes · Instructor commands · line 100.
 
@@ -29,6 +33,8 @@ Please melt the butter.
 薄力粉をふるってください。
 ?
 Please sift the cake flour.
+**Direct:** The cake flour, please sift.
+**Words:** [["薄力粉を", "the cake flour (object)"], ["ふるってください。", "please sift"]]
 **Romaji:** Hakurikiko o furutte kudasai.
 **Source:** Baking lesson notes · Instructor commands · line 106.
 **Audio:** 薄力粉をふるってください。
@@ -37,5 +43,7 @@ Please sift the cake flour.
 180度で15分焼いてください。
 ?
 Please bake at 180°C for 15 minutes.
+**Direct:** At 180 degrees, for 15 minutes, please bake (it).
+**Words:** [["180度で", "at 180 degrees"], ["15分", "15 minutes", "じゅうごふん"], ["焼いてください。", "please bake"]]
 **Romaji:** Hyaku hachijū do de jūgo fun yaite kudasai.
 **Source:** Baking lesson notes · Instructor commands · line 112.

@@ -148,6 +148,8 @@ Sticky
 よく混ぜてください。
 ?
 Please mix thoroughly.
+**Direct:** Thoroughly, please mix (it).
+**Words:** [["よく", "thoroughly"], ["混ぜてください。", "please mix"]]
 **Reading:** よくまぜてください。
 **Romaji:** yoku mazete kudasai.
 **Category:** Mixing instructions
@@ -157,6 +159,8 @@ Please mix thoroughly.
 さっくり混ぜてください。
 ?
 Please fold the mixture gently.
+**Direct:** Gently, please mix (it).
+**Words:** [["さっくり", "gently"], ["混ぜてください。", "please mix"]]
 **Reading:** さっくりまぜてください。
 **Romaji:** sakkuri mazete kudasai.
 **Category:** Mixing instructions
@@ -166,6 +170,8 @@ Please fold the mixture gently.
 卵白を泡立ててください。
 ?
 Please whip the egg whites.
+**Direct:** The egg whites, please whip.
+**Words:** [["卵白を", "the egg whites (object)"], ["泡立ててください。", "please whip"]]
 **Reading:** らんぱくをあわだててください。
 **Romaji:** ranpaku o awadatete kudasai.
 **Category:** Mixing instructions
@@ -175,6 +181,8 @@ Please whip the egg whites.
 生地を混ぜてください。
 ?
 Please mix the batter.
+**Direct:** The batter, please mix.
+**Words:** [["生地を", "the batter (object)"], ["混ぜてください。", "please mix"]]
 **Reading:** きじをまぜてください。
 **Romaji:** kiji o mazete kudasai.
 **Category:** Mixing instructions
@@ -213,6 +221,8 @@ Until it becomes golden brown
 生地がなめらかになるまで混ぜてください。
 ?
 Please mix until the batter becomes smooth.
+**Direct:** Until the batter becomes smooth, please mix (it).
+**Words:** [["生地が", "the batter"], ["なめらかに", "smooth"], ["なるまで", "until (it) becomes"], ["混ぜてください。", "please mix"]]
 **Reading:** きじがなめらかになるまでまぜてください。
 **Romaji:** kiji ga nameraka ni naru made mazete kudasai.
 **Category:** Until a condition
@@ -222,6 +232,8 @@ Please mix until the batter becomes smooth.
 ダマがなくなるまで混ぜてください。
 ?
 Please mix until there are no lumps.
+**Direct:** Until the lumps disappear, please mix (it).
+**Words:** [["ダマが", "the lumps"], ["なくなるまで", "until (they) disappear"], ["混ぜてください。", "please mix"]]
 **Reading:** ダマがなくなるまでまぜてください。
 **Romaji:** dama ga nakunaru made mazete kudasai.
 **Category:** Until a condition
@@ -231,6 +243,8 @@ Please mix until there are no lumps.
 きつね色になるまで焼いてください。
 ?
 Please bake until golden brown.
+**Direct:** Until (it) becomes golden brown, please bake (it).
+**Words:** [["きつね色に", "golden brown"], ["なるまで", "until (it) becomes"], ["焼いてください。", "please bake"]]
 **Reading:** きつねいろになるまでやいてください。
 **Romaji:** kitsuneiro ni naru made yaite kudasai.
 **Category:** Until a condition
@@ -278,6 +292,8 @@ Kitchen knife
 ゴムベラで混ぜます。
 ?
 I mix with a spatula.
+**Direct:** With a spatula, (I) mix (it).
+**Words:** [["ゴムベラで", "with a spatula"], ["混ぜます。", "(I) mix"]]
 **Reading:** ゴムベラでまぜます。
 **Romaji:** gomubera de mazemasu.
 **Category:** Using tools with で
@@ -287,6 +303,8 @@ I mix with a spatula.
 泡立て器で混ぜます。
 ?
 I mix with a whisk.
+**Direct:** With a whisk, (I) mix (it).
+**Words:** [["泡立て器で", "with a whisk"], ["混ぜます。", "(I) mix"]]
 **Reading:** あわだてきでまぜます。
 **Romaji:** awadateki de mazemasu.
 **Category:** Using tools with で
@@ -296,6 +314,8 @@ I mix with a whisk.
 オーブンで焼きます。
 ?
 I bake in the oven.
+**Direct:** In the oven, (I) bake (it).
+**Words:** [["オーブンで", "in the oven"], ["焼きます。", "(I) bake"]]
 **Reading:** オーブンでやきます。
 **Romaji:** ōbun de yakimasu.
 **Category:** Using tools with で
@@ -305,6 +325,8 @@ I bake in the oven.
 包丁で切ります。
 ?
 I cut with a kitchen knife.
+**Direct:** With a kitchen knife, (I) cut (it).
+**Words:** [["包丁で", "with a kitchen knife"], ["切ります。", "(I) cut"]]
 **Reading:** ほうちょうできります。
 **Romaji:** hōchō de kirimasu.
 **Category:** Using tools with で
@@ -316,6 +338,8 @@ I cut with a kitchen knife.
 次に、アーモンドプードルと薄力粉を加えて、ゴムベラでさっくり混ぜてください。
 ?
 Next, add the almond flour and cake flour, then fold gently with a spatula.
+**Direct:** Next, add the almond flour and the cake flour, and then with a spatula, gently, please mix (it).
+**Words:** [["次に、", "next,"], ["アーモンドプードルと", "the almond flour and"], ["薄力粉を", "the cake flour (object)"], ["加えて、", "add, and then"], ["ゴムベラで", "with a spatula"], ["さっくり", "gently"], ["混ぜてください。", "please mix"]]
 **Reading:** つぎに、アーモンドプードルとはくりきこをくわえて、ゴムベラでさっくりまぜてください。
 **Romaji:** tsugi ni, āmondo pūdoru to hakurikiko o kuwaete, gomubera de sakkuri mazete kudasai.
 **Category:** Mixing classroom practice
@@ -326,6 +350,8 @@ Next, add the almond flour and cake flour, then fold gently with a spatula.
 生地がなめらかになるまで、ゴムベラで混ぜてください。
 ?
 Please use a spatula to mix until the batter becomes smooth.
+**Direct:** Until the batter becomes smooth, with a spatula, please mix (it).
+**Words:** [["生地が", "the batter"], ["なめらかに", "smooth"], ["なるまで、", "until (it) becomes,"], ["ゴムベラで", "with a spatula"], ["混ぜてください。", "please mix"]]
 **Reading:** きじがなめらかになるまで、ゴムベラでまぜてください。
 **Romaji:** kiji ga nameraka ni naru made, gomubera de mazete kudasai.
 **Category:** Mixing classroom practice
@@ -335,6 +361,8 @@ Please use a spatula to mix until the batter becomes smooth.
 生地はもうなめらかになりましたか？
 ?
 Has the batter become smooth yet?
+**Direct:** As for the batter, did (it) already become smooth?
+**Words:** [["生地は", "as for the batter,"], ["もう", "already"], ["なめらかに", "smooth"], ["なりましたか？", "did (it) become?"]]
 **Reading:** きじはもうなめらかになりましたか？
 **Romaji:** kiji wa mō nameraka ni narimashita ka?
 **Category:** Mixing classroom practice
@@ -344,6 +372,8 @@ Has the batter become smooth yet?
 まだです。まだダマがあります。
 ?
 Not yet. There are still some lumps.
+**Direct:** (It) is still (not ready). Still, lumps exist.
+**Words:** [["まだです。", "(it) is still (not ready)"], ["まだ", "still"], ["ダマが", "lumps"], ["あります。", "exist"]]
 **Reading:** まだです。まだダマがあります。
 **Romaji:** mada desu. mada dama ga arimasu.
 **Category:** Mixing classroom practice
