@@ -9,7 +9,7 @@ tags: [japanese, genki, lesson-11]
 
 # Lesson 11: After the vacation · Words 1: nouns
 
-Places, people, and school nouns from Lesson 11.
+Places, people, and school nouns from Lesson 11, and the New Year words of its culture note.
 
 ## Places and outdoors
 
@@ -154,6 +154,24 @@ This person (polite)
 **Category:** People and plans
 **Notes:** Use こちら to introduce a person.
 
+<!-- card id="genki1-l11-otokonoko" kind="recognition" -->
+男の子
+?
+Boy
+**Reading:** おとこのこ
+**Romaji:** otoko no ko
+**Category:** People and plans
+**Audio:** 男の子
+
+<!-- card id="genki1-l11-onnanoko" kind="recognition" -->
+女の子
+?
+Girl
+**Reading:** おんなのこ
+**Romaji:** onna no ko
+**Category:** People and plans
+**Audio:** 女の子
+
 ## Events and things
 
 <!-- card id="genki1-l11-omatsuri" kind="recognition" -->
@@ -218,3 +236,111 @@ Class
 **Reading:** じゅぎょう
 **Romaji:** jugyou
 **Category:** Events and things
+
+## New Year
+
+<!-- card id="genki1-l11-oomisoka" kind="recognition" -->
+大晦日
+?
+New Year's Eve (December 31)
+**Reading:** おおみそか
+**Romaji:** oomisoka
+**Category:** New Year
+
+<!-- card id="genki1-l11-nengajou" kind="recognition" -->
+年賀状
+?
+New Year's greeting card
+**Reading:** ねんがじょう
+**Romaji:** nengajou
+**Category:** New Year
+
+<!-- card id="genki1-l11-otoshidama" kind="recognition" -->
+お年玉
+?
+Gift of money to children at New Year
+**Reading:** おとしだま
+**Romaji:** otoshidama
+**Category:** New Year
+
+<!-- card id="genki1-l11-hatsumoude" kind="recognition" -->
+初詣
+?
+First visit of the year to a shrine or temple
+**Reading:** はつもうで
+**Romaji:** hatsumoude
+**Category:** New Year
+
+<!-- card id="genki1-l11-osechi" kind="recognition" -->
+お節料理
+?
+Special dishes for New Year's Day
+**Reading:** おせちりょうり
+**Romaji:** osechi ryouri
+**Category:** New Year
+**Audio:** お節料理
+**Notes:** Each dish stands for a wish. The short name is おせち.
+
+<!-- card id="genki1-l11-toshikoshisoba" kind="recognition" -->
+年越しそば
+?
+Buckwheat noodles for New Year's Eve
+**Reading:** としこしそば
+**Romaji:** toshikoshi soba
+**Category:** New Year
+**Audio:** 年越しそば
+**Notes:** 年越し means “the crossing from one year to the next”. The long noodles stand for a long life.
+
+<!-- card id="genki1-l11-omochi" kind="recognition" -->
+おもち
+?
+Rice cake
+**Romaji:** omochi
+**Category:** New Year
+
+<!-- card id="genki1-l11-ozouni" kind="recognition" -->
+お雑煮
+?
+Soup with rice cakes
+**Reading:** おぞうに
+**Romaji:** ozouni
+**Category:** New Year
+
+<!-- card id="genki1-l11-kuromame" kind="recognition" -->
+黒豆
+?
+Black beans
+**Reading:** くろまめ
+**Romaji:** kuromame
+**Category:** New Year
+**Notes:** A New Year dish. It stands for hard work and health.
+
+<!-- card id="genki1-l11-kazunoko" kind="recognition" -->
+数の子
+?
+Herring roe
+**Reading:** かずのこ
+**Romaji:** kazunoko
+**Category:** New Year
+**Notes:** A New Year dish. It stands for many children.
+
+<!-- card id="genki1-l11-yoi-otoshi-o" kind="recognition" -->
+よいお年を。
+?
+Have a good New Year. (before New Year)
+**Direct:** A good year (object) … (= meet a good year!)
+**Words:** [["よい", "good"], ["お年を。", "year (object) …"]]
+**Reading:** よいおとしを。
+**Romaji:** yoi otoshi o.
+**Category:** New Year
+**Audio:** よいお年を。
+**Notes:** The full phrase is よいお年をお迎えください. Say it to a person that you will not see again before the new year.
+
+<!-- card id="genki1-l11-akemashite" kind="recognition" -->
+あけましておめでとうございます。
+?
+Happy New Year! (after New Year starts)
+**Direct:** (The year) opened, and congratulations.
+**Words:** [["あけまして", "(the year) opens, and"], ["おめでとうございます。", "congratulations"]]
+**Romaji:** akemashite omedetou gozaimasu.
+**Category:** New Year

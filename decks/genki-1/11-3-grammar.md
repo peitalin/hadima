@@ -12,7 +12,7 @@ tags: [japanese, genki, lesson-11]
 ## Grammar points
 
 **`verb stem + たいです`** means “I want to do”. The stem is the part before ます. The object takes を or が.
-たい changes like an い-adjective: たくない, たかった.
+たい changes like an い-adjective: たくない, たかった, たくなかった.
 For the wish of another person, use たいと言っていました or 〜たがっています.
 
 **`〜たり〜たりする`** gives example actions in no fixed order. Add り to the past short form of each verb. する at the end shows the tense.
@@ -134,6 +134,74 @@ Add たいです: 美術館に行きます。
 **Category:** 〜たい
 **Notes:** Answer: びじゅつかんにいきたいです。 · bijutsukan ni ikitai desu.
 
+<!-- card id="genki1-l11-g-piano-naraitakunakatta" kind="recognition" -->
+子供の時、ピアノを習いたくなかったです。
+?
+When I was a child, I did not want to learn the piano.
+**Direct:** At the time of a child, (I) did not want to learn piano.
+**Words:** [["子供の", "of a child"], ["時、", "at the time,", "とき、"], ["ピアノを", "piano (object)"], ["習いたくなかったです。", "(I) did not want to learn"]]
+**Reading:** こどものとき、ピアノをならいたくなかったです。
+**Romaji:** kodomo no toki, piano o naraitakunakatta desu.
+**Category:** 〜たい
+**Audio:** 子供の時、ピアノを習いたくなかったです。
+**Notes:** たい → たくない → たくなかった.
+
+<!-- card id="genki1-l11-d-yuumei-naritai" kind="production" prompt_language="ja" answer_language="ja" -->
+Add たいです: 将来、有名になります。
+?
+将来、有名になりたいです。
+**Direct:** In the future, (I) want to become famous.
+**Words:** [["将来、", "in the future,"], ["有名に", "to famous"], ["なりたいです。", "(I) want to become"]]
+**Reading:** しょうらい、ゆうめいになります。
+**Romaji:** shourai, yuumei ni narimasu.
+**Category:** 〜たい
+**Audio:** 将来、有名になります。
+**Answer audio:** 将来、有名になりたいです。
+**Notes:** Answer: しょうらい、ゆうめいになりたいです。 · shourai, yuumei ni naritai desu.
+**Notes:** Verb stem + たいです.
+
+<!-- card id="genki1-l11-d-byouin-ikitakunai" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it 〜たくないです: あした病院に行きます。
+?
+あした病院に行きたくないです。
+**Direct:** Tomorrow (I) do not want to go to the hospital.
+**Words:** [["あした", "tomorrow"], ["病院に", "to the hospital"], ["行きたくないです。", "(I) do not want to go"]]
+**Reading:** あしたびょういんにいきます。
+**Romaji:** ashita byouin ni ikimasu.
+**Category:** 〜たい
+**Audio:** あした病院に行きます。
+**Answer audio:** あした病院に行きたくないです。
+**Notes:** Answer: あしたびょういんにいきたくないです。 · ashita byouin ni ikitakunai desu.
+**Notes:** たい changes like an い-adjective: たくない.
+
+<!-- card id="genki1-l11-d-hikouki-noritakatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it 〜たかったです: 飛行機に乗ります。
+?
+飛行機に乗りたかったです。
+**Direct:** (I) wanted to ride on an airplane.
+**Words:** [["飛行機に", "on an airplane"], ["乗りたかったです。", "(I) wanted to ride"]]
+**Reading:** ひこうきにのります。
+**Romaji:** hikouki ni norimasu.
+**Category:** 〜たい
+**Audio:** 飛行機に乗ります。
+**Answer audio:** 飛行機に乗りたかったです。
+**Notes:** Answer: ひこうきにのりたかったです。 · hikouki ni noritakatta desu.
+**Notes:** たい → たかった.
+
+<!-- card id="genki1-l11-d-gakkou-yametakunakatta" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it 〜たくなかったです: 学校をやめます。
+?
+学校をやめたくなかったです。
+**Direct:** (I) did not want to quit school.
+**Words:** [["学校を", "school (object)"], ["やめたくなかったです。", "(I) did not want to quit"]]
+**Reading:** がっこうをやめます。
+**Romaji:** gakkou o yamemasu.
+**Category:** 〜たい
+**Audio:** 学校をやめます。
+**Answer audio:** 学校をやめたくなかったです。
+**Notes:** Answer: がっこうをやめたくなかったです。 · gakkou o yametakunakatta desu.
+**Notes:** たい → たくない → たくなかった.
+
 ## 〜たり〜たりする
 
 <!-- card id="genki1-l11-g-tsuri-kyanpu" kind="recognition" -->
@@ -167,6 +235,45 @@ Join with 〜たり〜たりします: 走ります・本を読みます
 **Romaji:** hashirimasu / hon o yomimasu
 **Category:** 〜たり〜たりする
 **Notes:** Answer: はしったり、ほんをよんだりします。 · hashittari, hon o yondari shimasu.
+**Notes:** Add り to the past short form of each verb.
+
+<!-- card id="genki1-l11-g-otera-mitari" kind="recognition" -->
+京都でお寺を見たり、美術館に行ったりしました。
+?
+In Kyoto, I did things like seeing temples and going to a museum.
+**Direct:** In Kyoto, (I) did things like “saw temples” and “went to a museum”.
+**Words:** [["京都で", "in Kyoto"], ["お寺を", "temples (object)"], ["見たり、", "saw, for example,"], ["美術館に", "to a museum"], ["行ったり", "went, for example,"], ["しました。", "(I) did such things"]]
+**Reading:** きょうとでおてらをみたり、びじゅつかんにいったりしました。
+**Romaji:** kyouto de otera o mitari, bijutsukan ni ittari shimashita.
+**Category:** 〜たり〜たりする
+**Audio:** 京都でお寺を見たり、美術館に行ったりしました。
+
+<!-- card id="genki1-l11-d-souji-shitari" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with 〜たり〜たりしました: 部屋を掃除します・洗濯します
+?
+部屋を掃除したり、洗濯したりしました。
+**Direct:** (I) did things like “cleaned the room” and “did laundry”.
+**Words:** [["部屋を", "the room (object)"], ["掃除したり、", "cleaned, for example,"], ["洗濯したり", "did laundry, for example,"], ["しました。", "(I) did such things"]]
+**Reading:** へやをそうじします・せんたくします
+**Romaji:** heya o souji shimasu / sentaku shimasu
+**Category:** 〜たり〜たりする
+**Audio:** 部屋を掃除します。洗濯します。
+**Answer audio:** 部屋を掃除したり、洗濯したりしました。
+**Notes:** Answer: へやをそうじしたり、せんたくしたりしました。 · heya o souji shitari, sentaku shitari shimashita.
+**Notes:** Only the last する shows the past.
+
+<!-- card id="genki1-l11-d-eiga-mitari" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with 〜たり〜たりします: 休みの日に映画を見ます・歌を歌います
+?
+休みの日に映画を見たり、歌を歌ったりします。
+**Direct:** On days of rest, (I) do things like “watched movies” and “sang songs”.
+**Words:** [["休みの", "of rest"], ["日に", "on days", "ひに"], ["映画を", "movies (object)"], ["見たり、", "watched, for example,"], ["歌を", "songs (object)", "うたを"], ["歌ったり", "sang, for example,", "うたったり"], ["します。", "(I) do such things"]]
+**Reading:** やすみのひにえいがをみます・うたをうたいます
+**Romaji:** yasumi no hi ni eiga o mimasu / uta o utaimasu
+**Category:** 〜たり〜たりする
+**Audio:** 休みの日に映画を見ます。歌を歌います。
+**Answer audio:** 休みの日に映画を見たり、歌を歌ったりします。
+**Notes:** Answer: やすみのひにえいがをみたり、うたをうたったりします。 · yasumi no hi ni eiga o mitari, uta o utattari shimasu.
 **Notes:** Add り to the past short form of each verb.
 
 ## 〜ことがある
@@ -226,6 +333,62 @@ Say that you never did it: 遅刻します。
 **Notes:** Answer: ちこくしたことがありません。 · chikoku shita koto ga arimasen.
 **Notes:** Past short form + ことがありません.
 
+<!-- card id="genki1-l11-d-fujisan-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you have done it: 富士山に登ります。
+?
+富士山に登ったことがあります。
+**Direct:** The experience of “climbed Mt. Fuji” exists.
+**Words:** [["富士山に", "to Mt. Fuji"], ["登った", "climbed"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** ふじさんにのぼります。
+**Romaji:** fujisan ni noborimasu.
+**Category:** 〜ことがある
+**Audio:** 富士山に登ります。
+**Answer audio:** 富士山に登ったことがあります。
+**Notes:** Answer: ふじさんにのぼったことがあります。 · fujisan ni nobotta koto ga arimasu.
+**Notes:** Past short form + ことがあります.
+
+<!-- card id="genki1-l11-d-resutoran-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you have done it: レストランで働きます。
+?
+レストランで働いたことがあります。
+**Direct:** The experience of “worked at a restaurant” exists.
+**Words:** [["レストランで", "at a restaurant"], ["働いた", "worked"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** レストランではたらきます。
+**Romaji:** resutoran de hatarakimasu.
+**Category:** 〜ことがある
+**Audio:** レストランで働きます。
+**Answer audio:** レストランで働いたことがあります。
+**Notes:** Answer: レストランではたらいたことがあります。 · resutoran de hataraita koto ga arimasu.
+**Notes:** Past short form + ことがあります.
+
+<!-- card id="genki1-l11-d-gaikokugo-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you never did it: 外国語を勉強します。
+?
+外国語を勉強したことがありません。
+**Direct:** The experience of “studied a foreign language” does not exist.
+**Words:** [["外国語を", "a foreign language (object)"], ["勉強した", "studied"], ["ことが", "the experience of"], ["ありません。", "does not exist"]]
+**Reading:** がいこくごをべんきょうします。
+**Romaji:** gaikokugo o benkyou shimasu.
+**Category:** 〜ことがある
+**Audio:** 外国語を勉強します。
+**Answer audio:** 外国語を勉強したことがありません。
+**Notes:** Answer: がいこくごをべんきょうしたことがありません。 · gaikokugo o benkyou shita koto ga arimasen.
+**Notes:** Past short form + ことがありません.
+
+<!-- card id="genki1-l11-d-unten-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you never did it: 日本で車を運転します。
+?
+日本で車を運転したことがありません。
+**Direct:** The experience of “drove a car in Japan” does not exist.
+**Words:** [["日本で", "in Japan"], ["車を", "a car (object)", "くるまを"], ["運転した", "drove"], ["ことが", "the experience of"], ["ありません。", "does not exist"]]
+**Reading:** にほんでくるまをうんてんします。
+**Romaji:** nihon de kuruma o unten shimasu.
+**Category:** 〜ことがある
+**Audio:** 日本で車を運転します。
+**Answer audio:** 日本で車を運転したことがありません。
+**Notes:** Answer: にほんでくるまをうんてんしたことがありません。 · nihon de kuruma o unten shita koto ga arimasen.
+**Notes:** Past short form + ことがありません.
+
 ## A や B and introductions
 
 <!-- card id="genki1-l11-g-jinja-ya" kind="recognition" -->
@@ -280,3 +443,71 @@ This is my roommate. (introduction)
 **Reading:** こちらはわたしのルームメイトです。
 **Romaji:** kochira wa watashi no ruumumeito desu.
 **Category:** A や B and introductions
+
+<!-- card id="genki1-l11-g-yakyuu-ya" kind="recognition" -->
+野球やサッカーをよく見ます。
+?
+I often watch sports like baseball and soccer.
+**Direct:** (I) often watch baseball and soccer, for example.
+**Words:** [["野球や", "baseball and (for example)"], ["サッカーを", "soccer (object)"], ["よく", "often"], ["見ます。", "(I) watch"]]
+**Reading:** やきゅうやサッカーをよくみます。
+**Romaji:** yakyuu ya sakkaa o yoku mimasu.
+**Category:** A や B and introductions
+**Audio:** 野球やサッカーをよく見ます。
+
+<!-- card id="genki1-l11-g-shokudou-ya" kind="recognition" -->
+食堂にはカレーやハンバーガーがあります。
+?
+The cafeteria has things like curry and hamburgers.
+**Direct:** As for in the cafeteria, curry and hamburgers, for example, exist.
+**Words:** [["食堂には", "as for in the cafeteria,"], ["カレーや", "curry and (for example)"], ["ハンバーガーが", "hamburgers"], ["あります。", "exist"]]
+**Reading:** しょくどうにはカレーやハンバーガーがあります。
+**Romaji:** shokudou ni wa karee ya hanbaagaa ga arimasu.
+**Category:** A や B and introductions
+**Audio:** 食堂にはカレーやハンバーガーがあります。
+
+<!-- card id="genki1-l11-g-kankoku-ya" kind="recognition" -->
+韓国や中国に行ったことがあります。
+?
+I have been to places like Korea and China.
+**Direct:** The experience of “went to Korea and China, for example” exists.
+**Words:** [["韓国や", "Korea and (for example)"], ["中国に", "to China", "ちゅうごくに"], ["行った", "went"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** かんこくやちゅうごくにいったことがあります。
+**Romaji:** kankoku ya chuugoku ni itta koto ga arimasu.
+**Category:** A や B and introductions
+**Audio:** 韓国や中国に行ったことがあります。
+
+## Sentences with the lesson's kanji
+
+<!-- card id="genki1-l11-g-kinjo" kind="recognition" -->
+私の友だちは近所に住んでいます。
+?
+My friend lives in my neighborhood.
+**Direct:** As for my friend, (they) are living in the neighborhood.
+**Words:** [["私の", "my"], ["友だちは", "as for the friend,"], ["近所に", "in the neighborhood"], ["住んでいます。", "is living"]]
+**Reading:** わたしのともだちはきんじょにすんでいます。
+**Romaji:** watashi no tomodachi wa kinjo ni sunde imasu.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 私の友だちは近所に住んでいます。
+
+<!-- card id="genki1-l11-g-iroirona-tokoro" kind="recognition" -->
+色々な所に旅行しました。
+?
+I traveled to various places.
+**Direct:** (I) traveled to various places.
+**Words:** [["色々な", "various"], ["所に", "to places", "ところに"], ["旅行しました。", "(I) traveled"]]
+**Reading:** いろいろなところにりょこうしました。
+**Romaji:** iroiro na tokoro ni ryokou shimashita.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 色々な所に旅行しました。
+
+<!-- card id="genki1-l11-g-tegami-kaite" kind="recognition" -->
+私に手紙を書いてください。
+?
+Please write a letter to me.
+**Direct:** To me, please write a letter.
+**Words:** [["私に", "to me"], ["手紙を", "a letter (object)"], ["書いて", "write"], ["ください。", "please"]]
+**Reading:** わたしにてがみをかいてください。
+**Romaji:** watashi ni tegami o kaite kudasai.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 私に手紙を書いてください。

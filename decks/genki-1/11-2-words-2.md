@@ -284,10 +284,11 @@ President of a country
 <!-- card id="genki1-l11-haiyuu" kind="recognition" -->
 俳優
 ?
-Actor / actress
+Actor
 **Reading:** はいゆう
 **Romaji:** haiyuu
 **Category:** Occupations
+**Notes:** 俳優 can also be a woman. 女優 (じょゆう) is only a woman.
 
 <!-- card id="genki1-l11-kangoshi" kind="recognition" -->
 看護師
@@ -311,3 +312,124 @@ Cartoonist
 **Reading:** まんがか
 **Romaji:** mangaka
 **Category:** Occupations
+
+<!-- card id="genki1-l11-shokugyou" kind="recognition" -->
+職業
+?
+Occupation
+**Reading:** しょくぎょう
+**Romaji:** shokugyou
+**Category:** Occupations
+
+<!-- card id="genki1-l11-jaanarisuto" kind="recognition" -->
+ジャーナリスト
+?
+Journalist
+**Romaji:** jaanarisuto
+**Category:** Occupations
+
+<!-- card id="genki1-l11-joyuu" kind="recognition" -->
+女優
+?
+Actress
+**Reading:** じょゆう
+**Romaji:** joyuu
+**Category:** Occupations
+
+<!-- card id="genki1-l11-uchuuhikoushi" kind="recognition" -->
+宇宙飛行士
+?
+Astronaut
+**Reading:** うちゅうひこうし
+**Romaji:** uchuuhikoushi
+**Category:** Occupations
+
+<!-- card id="genki1-l11-yakyuusenshu" kind="recognition" -->
+野球選手
+?
+Baseball player
+**Reading:** やきゅうせんしゅ
+**Romaji:** yakyuu senshu
+**Category:** Occupations
+**Audio:** 野球選手
+
+## Words from the reading
+
+<!-- card id="genki1-l11-senkou" kind="recognition" -->
+専攻
+?
+Major (at a university)
+**Reading:** せんこう
+**Romaji:** senkou
+**Category:** Words from the reading
+
+<!-- card id="genki1-l11-shumi" kind="recognition" -->
+趣味
+?
+Hobby
+**Reading:** しゅみ
+**Romaji:** shumi
+**Category:** Words from the reading
+
+<!-- card id="genki1-l11-boshuu" kind="recognition" -->
+〜募集
+?
+Looking for ... (in an advertisement)
+**Reading:** 〜ぼしゅう
+**Romaji:** ~boshuu
+**Category:** Words from the reading
+**Notes:** 友だち募集 is an advertisement for new friends.
+
+<!-- card id="genki1-l11-autodoa" kind="recognition" -->
+アウトドア
+?
+Outdoor activities
+**Romaji:** autodoa
+**Category:** Words from the reading
+
+<!-- card id="genki1-l11-bando" kind="recognition" -->
+バンド
+?
+Band (music)
+**Romaji:** bando
+**Category:** Words from the reading
+
+<!-- card id="genki1-l11-bunka" kind="recognition" -->
+文化
+?
+Culture
+**Reading:** ぶんか
+**Romaji:** bunka
+**Category:** Words from the reading
+
+<!-- card id="genki1-l11-henji" kind="recognition" -->
+返事
+?
+Reply
+**Reading:** へんじ
+**Romaji:** henji
+**Category:** Words from the reading
+**Notes:** お返事 is the polite form for the reply of another person.
+
+<!-- card id="genki1-l11-korekara" kind="recognition" -->
+これから
+?
+From now on
+**Romaji:** korekara
+**Category:** Words from the reading
+
+<!-- card id="genki1-l11-koto" kind="recognition" -->
+こと
+?
+Thing / matter (that you cannot touch)
+**Romaji:** koto
+**Category:** Words from the reading
+**Notes:** Use 物 (もの) for an object that you can touch.
+
+<!-- card id="genki1-l11-sama" kind="recognition" -->
+〜様
+?
+Mr. / Ms. ... (very polite, in letters)
+**Reading:** 〜さま
+**Romaji:** ~sama
+**Category:** Words from the reading

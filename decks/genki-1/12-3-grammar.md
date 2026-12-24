@@ -21,6 +21,9 @@ After a な-adjective or a noun in the present tense, use なんです.
 **`reason + ので、result`** gives a reason. It is a little more formal than から. After a な-adjective or a noun in the present tense, use なので.
 
 **`〜なければいけません / 〜なきゃいけません`** means “must”. Replace the last い of the short negative with ければ or きゃ. なきゃ is casual.
+With friends, use the short form なきゃいけない.
+
+**`〜でしょう`** means “probably”. A weather forecast often uses it. It follows a short form, and a noun or a な-adjective takes no だ.
 
 **`〜でしょうか`** makes a question soft and polite. It follows a short form. A な-adjective or a noun takes no だ.
 
@@ -89,6 +92,86 @@ Ask why, with んですか: どうして・緊張しています
 **Category:** 〜んです
 **Notes:** Answer: どうしてきんちょうしているんですか。 · doushite kinchou shite irun desu ka.
 
+<!-- card id="genki1-l12-g-moratta" kind="recognition" -->
+友だちにもらったんです。
+?
+I got it from a friend. (explanation)
+**Direct:** It is that (I) received (it) from a friend.
+**Words:** [["友だちに", "from a friend"], ["もらったんです。", "it is that (I) received"]]
+**Reading:** ともだちにもらったんです。
+**Romaji:** tomodachi ni morattan desu.
+**Category:** 〜んです
+**Audio:** 友だちにもらったんです。
+**Notes:** Use んです when a person comments on your things: きれいな花ですね。
+
+<!-- card id="genki1-l12-g-chichi-no" kind="recognition" -->
+父のなんです。
+?
+It is my father's. (explanation)
+**Direct:** It is that (it) is my father's.
+**Words:** [["父の", "my father's", "ちちの"], ["なんです。", "it is that (it) is"]]
+**Reading:** ちちのなんです。
+**Romaji:** chichi no nan desu.
+**Category:** 〜んです
+**Audio:** 父のなんです。
+**Notes:** After a noun, use なんです.
+
+<!-- card id="genki1-l12-d-yasumi-nan" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: あしたは休みです。
+?
+あしたは休みなんです。
+**Direct:** As for tomorrow, it is that (it) is a day off.
+**Words:** [["あしたは", "as for tomorrow,"], ["休みなんです。", "it is that (it) is a day off"]]
+**Reading:** あしたはやすみです。
+**Romaji:** ashita wa yasumi desu.
+**Category:** 〜んです
+**Audio:** あしたは休みです。
+**Answer audio:** あしたは休みなんです。
+**Notes:** Answer: あしたはやすみなんです。 · ashita wa yasumi nan desu.
+**Notes:** Noun in the present tense + なんです.
+
+<!-- card id="genki1-l12-d-tanjoubi-dattan" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: きのうは誕生日でした。
+?
+きのうは誕生日だったんです。
+**Direct:** As for yesterday, it is that (it) was (my) birthday.
+**Words:** [["きのうは", "as for yesterday,"], ["誕生日だったんです。", "it is that (it) was (my) birthday"]]
+**Reading:** きのうはたんじょうびでした。
+**Romaji:** kinou wa tanjoubi deshita.
+**Category:** 〜んです
+**Audio:** きのうは誕生日でした。
+**Answer audio:** きのうは誕生日だったんです。
+**Notes:** Answer: きのうはたんじょうびだったんです。 · kinou wa tanjoubi dattan desu.
+**Notes:** でした → だったんです.
+
+<!-- card id="genki1-l12-d-otearai-ikitain" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: お手洗いに行きたいです。
+?
+お手洗いに行きたいんです。
+**Direct:** It is that (I) want to go to the restroom.
+**Words:** [["お手洗いに", "to the restroom"], ["行きたいんです。", "it is that (I) want to go"]]
+**Reading:** おてあらいにいきたいです。
+**Romaji:** otearai ni ikitai desu.
+**Category:** 〜んです
+**Audio:** お手洗いに行きたいです。
+**Answer audio:** お手洗いに行きたいんです。
+**Notes:** Answer: おてあらいにいきたいんです。 · otearai ni ikitain desu.
+**Notes:** たい is a short form, so add んです.
+
+<!-- card id="genki1-l12-d-tesuto-nakattan" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: テストは難しくなかったです。
+?
+テストは難しくなかったんです。
+**Direct:** As for the test, it is that (it) was not difficult.
+**Words:** [["テストは", "as for the test,"], ["難しくなかったんです。", "it is that (it) was not difficult"]]
+**Reading:** テストはむずかしくなかったです。
+**Romaji:** tesuto wa muzukashikunakatta desu.
+**Category:** 〜んです
+**Audio:** テストは難しくなかったです。
+**Answer audio:** テストは難しくなかったんです。
+**Notes:** Answer: テストはむずかしくなかったんです。 · tesuto wa muzukashikunakattan desu.
+**Notes:** なかった is a short form, so add んです.
+
 ## 〜すぎる
 
 <!-- card id="genki1-l12-g-tabesugi" kind="recognition" -->
@@ -148,6 +231,59 @@ Add すぎます: このケーキは甘いです。
 **Notes:** Answer: このケーキはあますぎます。 · kono keeki wa amasugimasu.
 **Notes:** い-adjective: drop い.
 
+<!-- card id="genki1-l12-g-shukudai-oosugi" kind="recognition" -->
+この宿題は多すぎます。
+?
+There is too much of this homework.
+**Direct:** As for this homework, (it) is a lot past the limit.
+**Words:** [["この", "this"], ["宿題は", "as for the homework,"], ["多すぎます。", "is a lot past the limit"]]
+**Reading:** このしゅくだいはおおすぎます。
+**Romaji:** kono shukudai wa oosugimasu.
+**Category:** 〜すぎる
+**Audio:** この宿題は多すぎます。
+
+<!-- card id="genki1-l12-d-terebi-misugi" kind="production" prompt_language="ja" answer_language="ja" -->
+Add すぎました: テレビを見ます。
+?
+テレビを見すぎました。
+**Direct:** (I) watched TV past the limit.
+**Words:** [["テレビを", "TV (object)"], ["見すぎました。", "(I) watched past the limit"]]
+**Reading:** テレビをみます。
+**Romaji:** terebi o mimasu.
+**Category:** 〜すぎる
+**Audio:** テレビを見ます。
+**Answer audio:** テレビを見すぎました。
+**Notes:** Answer: テレビをみすぎました。 · terebi o misugimashita.
+**Notes:** Verb stem + すぎる.
+
+<!-- card id="genki1-l12-d-heya-semasugi" kind="production" prompt_language="ja" answer_language="ja" -->
+Add すぎます: この部屋は狭いです。
+?
+この部屋は狭すぎます。
+**Direct:** As for this room, (it) is narrow past the limit.
+**Words:** [["この", "this"], ["部屋は", "as for the room,"], ["狭すぎます。", "is narrow past the limit"]]
+**Reading:** このへやはせまいです。
+**Romaji:** kono heya wa semai desu.
+**Category:** 〜すぎる
+**Audio:** この部屋は狭いです。
+**Answer audio:** この部屋は狭すぎます。
+**Notes:** Answer: このへやはせますぎます。 · kono heya wa semasugimasu.
+**Notes:** い-adjective: drop い.
+
+<!-- card id="genki1-l12-d-inu-genkisugi" kind="production" prompt_language="ja" answer_language="ja" -->
+Add すぎます: この犬は元気です。
+?
+この犬は元気すぎます。
+**Direct:** As for this dog, (it) is energetic past the limit.
+**Words:** [["この", "this"], ["犬は", "as for the dog,", "いぬは"], ["元気すぎます。", "is energetic past the limit"]]
+**Reading:** このいぬはげんきです。
+**Romaji:** kono inu wa genki desu.
+**Category:** 〜すぎる
+**Audio:** この犬は元気です。
+**Answer audio:** この犬は元気すぎます。
+**Notes:** Answer: このいぬはげんきすぎます。 · kono inu wa genkisugimasu.
+**Notes:** な-adjective: add すぎる with no な.
+
 ## 〜ほうがいいです
 
 <!-- card id="genki1-l12-g-kusuri-hou" kind="recognition" -->
@@ -196,6 +332,48 @@ Advise against it, with ほうがいいですよ: 心配します。
 **Notes:** Answer: しんぱいしないほうがいいですよ。 · shinpai shinai hou ga ii desu yo.
 **Notes:** Negative advice uses the present short negative.
 
+<!-- card id="genki1-l12-d-byouin-hou" kind="production" prompt_language="ja" answer_language="ja" -->
+Give advice with ほうがいいですよ: 病院に行きます。
+?
+病院に行ったほうがいいですよ。
+**Direct:** The side of “went to the hospital” is good, you know.
+**Words:** [["病院に", "to the hospital"], ["行った", "went"], ["ほうが", "the side of"], ["いいですよ。", "is good, you know"]]
+**Reading:** びょういんにいきます。
+**Romaji:** byouin ni ikimasu.
+**Category:** 〜ほうがいいです
+**Audio:** 病院に行きます。
+**Answer audio:** 病院に行ったほうがいいですよ。
+**Notes:** Answer: びょういんにいったほうがいいですよ。 · byouin ni itta hou ga ii desu yo.
+**Notes:** Positive advice uses the past short form.
+
+<!-- card id="genki1-l12-d-shigoto-hou" kind="production" prompt_language="ja" answer_language="ja" -->
+Give advice with ほうがいいですよ: 仕事を休みます。
+?
+仕事を休んだほうがいいですよ。
+**Direct:** The side of “took work off” is good, you know.
+**Words:** [["仕事を", "work (object)"], ["休んだ", "took off"], ["ほうが", "the side of"], ["いいですよ。", "is good, you know"]]
+**Reading:** しごとをやすみます。
+**Romaji:** shigoto o yasumimasu.
+**Category:** 〜ほうがいいです
+**Audio:** 仕事を休みます。
+**Answer audio:** 仕事を休んだほうがいいですよ。
+**Notes:** Answer: しごとをやすんだほうがいいですよ。 · shigoto o yasunda hou ga ii desu yo.
+**Notes:** Positive advice uses the past short form.
+
+<!-- card id="genki1-l12-d-undou-hou" kind="production" prompt_language="ja" answer_language="ja" -->
+Advise against it, with ほうがいいですよ: 運動します。
+?
+運動しないほうがいいですよ。
+**Direct:** The side of “not exercise” is good, you know.
+**Words:** [["運動しない", "not exercise"], ["ほうが", "the side of"], ["いいですよ。", "is good, you know"]]
+**Reading:** うんどうします。
+**Romaji:** undou shimasu.
+**Category:** 〜ほうがいいです
+**Audio:** 運動します。
+**Answer audio:** 運動しないほうがいいですよ。
+**Notes:** Answer: うんどうしないほうがいいですよ。 · undou shinai hou ga ii desu yo.
+**Notes:** Negative advice uses the present short negative.
+
 ## 〜ので
 
 <!-- card id="genki1-l12-g-netsu-node" kind="recognition" -->
@@ -239,6 +417,82 @@ Join with ので: のどが渇きました。ジュースを買います。
 **Romaji:** nodo ga kawakimashita. juusu o kaimasu.
 **Category:** 〜ので
 **Notes:** Answer: のどがかわいたので、ジュースをかいます。 · nodo ga kawaita node, juusu o kaimasu.
+**Notes:** Use the short form before ので.
+
+<!-- card id="genki1-l12-g-shinsetsu-node" kind="recognition" -->
+彼女はいつも親切なので、人気があります。
+?
+She is always kind, so she is popular.
+**Direct:** As for her, because (she) is always kind, popularity exists.
+**Words:** [["彼女は", "as for her,"], ["いつも", "always"], ["親切なので、", "because (she) is kind,"], ["人気が", "popularity", "にんきが"], ["あります。", "exists"]]
+**Reading:** かのじょはいつもしんせつなので、にんきがあります。
+**Romaji:** kanojo wa itsumo shinsetsu na node, ninki ga arimasu.
+**Category:** 〜ので
+**Audio:** 彼女はいつも親切なので、人気があります。
+**Notes:** After a な-adjective, use なので.
+
+<!-- card id="genki1-l12-g-seiji-node" kind="recognition" -->
+政治に興味がないので、新聞を読みません。
+?
+I am not interested in politics, so I do not read newspapers.
+**Direct:** Because interest in politics does not exist, (I) do not read newspapers.
+**Words:** [["政治に", "in politics"], ["興味が", "interest"], ["ないので、", "because (it) does not exist,"], ["新聞を", "newspapers (object)"], ["読みません。", "(I) do not read"]]
+**Reading:** せいじにきょうみがないので、しんぶんをよみません。
+**Romaji:** seiji ni kyoumi ga nai node, shinbun o yomimasen.
+**Category:** 〜ので
+**Audio:** 政治に興味がないので、新聞を読みません。
+
+<!-- card id="genki1-l12-g-omoshiroku-node" kind="recognition" -->
+あの映画はおもしろくないので、見たくないです。
+?
+That movie is not interesting, so I do not want to see it.
+**Direct:** As for that movie, because (it) is not interesting, (I) do not want to see (it).
+**Words:** [["あの", "that"], ["映画は", "as for the movie,"], ["おもしろくないので、", "because (it) is not interesting,"], ["見たくないです。", "(I) do not want to see (it)"]]
+**Reading:** あのえいがはおもしろくないので、みたくないです。
+**Romaji:** ano eiga wa omoshirokunai node, mitakunai desu.
+**Category:** 〜ので
+**Audio:** あの映画はおもしろくないので、見たくないです。
+
+<!-- card id="genki1-l12-d-byouki-node" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with ので: 病気でした。授業を休みました。
+?
+病気だったので、授業を休みました。
+**Direct:** Because (I) was sick, (I) took class off.
+**Words:** [["病気だったので、", "because (I) was sick,"], ["授業を", "class (object)"], ["休みました。", "(I) took off"]]
+**Reading:** びょうきでした。じゅぎょうをやすみました。
+**Romaji:** byouki deshita. jugyou o yasumimashita.
+**Category:** 〜ので
+**Audio:** 病気でした。授業を休みました。
+**Answer audio:** 病気だったので、授業を休みました。
+**Notes:** Answer: びょうきだったので、じゅぎょうをやすみました。 · byouki datta node, jugyou o yasumimashita.
+**Notes:** でした → だったので.
+
+<!-- card id="genki1-l12-d-tenki-node" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with ので: いい天気です。散歩します。
+?
+いい天気なので、散歩します。
+**Direct:** Because (it) is good weather, (I) take a walk.
+**Words:** [["いい", "good"], ["天気なので、", "because (it) is weather,"], ["散歩します。", "(I) take a walk"]]
+**Reading:** いいてんきです。さんぽします。
+**Romaji:** ii tenki desu. sanpo shimasu.
+**Category:** 〜ので
+**Audio:** いい天気です。散歩します。
+**Answer audio:** いい天気なので、散歩します。
+**Notes:** Answer: いいてんきなので、さんぽします。 · ii tenki na node, sanpo shimasu.
+**Notes:** Noun in the present tense + なので.
+
+<!-- card id="genki1-l12-d-arukisugi-node" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with ので: 歩きすぎました。足が痛いです。
+?
+歩きすぎたので、足が痛いです。
+**Direct:** Because (I) walked past the limit, the legs are painful.
+**Words:** [["歩きすぎたので、", "because (I) walked past the limit,"], ["足が", "the legs", "あしが"], ["痛いです。", "are painful"]]
+**Reading:** あるきすぎました。あしがいたいです。
+**Romaji:** arukisugimashita. ashi ga itai desu.
+**Category:** 〜ので
+**Audio:** 歩きすぎました。足が痛いです。
+**Answer audio:** 歩きすぎたので、足が痛いです。
+**Notes:** Answer: あるきすぎたので、あしがいたいです。 · arukisugita node, ashi ga itai desu.
 **Notes:** Use the short form before ので.
 
 ## 〜なければいけません
@@ -302,6 +556,168 @@ Make it なきゃいけません: 部屋を掃除します。
 **Notes:** Answer: へやをそうじしなきゃいけません。 · heya o souji shinakya ikemasen.
 **Notes:** なきゃ is casual.
 
+<!-- card id="genki1-l12-g-shuumatsu-nakereba" kind="recognition" -->
+今週の週末、働かなければいけません。
+?
+I have to work this weekend.
+**Direct:** This week's weekend, if (I) do not work, (it) will not do.
+**Words:** [["今週の", "this week's"], ["週末、", "weekend,"], ["働かなければ", "if (I) do not work,"], ["いけません。", "(it) will not do"]]
+**Reading:** こんしゅうのしゅうまつ、はたらかなければいけません。
+**Romaji:** konshuu no shuumatsu, hatarakanakereba ikemasen.
+**Category:** 〜なければいけません
+**Audio:** 今週の週末、働かなければいけません。
+
+<!-- card id="genki1-l12-d-kaeru-nakereba" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it なければいけません: 五時にうちに帰ります。
+?
+五時にうちに帰らなければいけません。
+**Direct:** If (I) do not go home at five o'clock, (it) will not do.
+**Words:** [["五時に", "at five o'clock"], ["うちに", "to home"], ["帰らなければ", "if (I) do not return,"], ["いけません。", "(it) will not do"]]
+**Reading:** ごじにうちにかえります。
+**Romaji:** goji ni uchi ni kaerimasu.
+**Category:** 〜なければいけません
+**Audio:** 五時にうちに帰ります。
+**Answer audio:** 五時にうちに帰らなければいけません。
+**Notes:** Answer: ごじにうちにかえらなければいけません。 · goji ni uchi ni kaeranakereba ikemasen.
+**Notes:** 帰らない → 帰らなければ.
+
+<!-- card id="genki1-l12-d-kariru-nakereba" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it なければいけません: 図書館で本を借ります。
+?
+図書館で本を借りなければいけません。
+**Direct:** If (I) do not borrow a book at the library, (it) will not do.
+**Words:** [["図書館で", "at the library"], ["本を", "a book (object)", "ほんを"], ["借りなければ", "if (I) do not borrow,"], ["いけません。", "(it) will not do"]]
+**Reading:** としょかんでほんをかります。
+**Romaji:** toshokan de hon o karimasu.
+**Category:** 〜なければいけません
+**Audio:** 図書館で本を借ります。
+**Answer audio:** 図書館で本を借りなければいけません。
+**Notes:** Answer: としょかんでほんをかりなければいけません。 · toshokan de hon o karinakereba ikemasen.
+**Notes:** 借りない → 借りなければ.
+
+<!-- card id="genki1-l12-d-shukudai-nakereba" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it なければいけません: 宿題をします。
+?
+宿題をしなければいけません。
+**Direct:** If (I) do not do the homework, (it) will not do.
+**Words:** [["宿題を", "homework (object)"], ["しなければ", "if (I) do not do,"], ["いけません。", "(it) will not do"]]
+**Reading:** しゅくだいをします。
+**Romaji:** shukudai o shimasu.
+**Category:** 〜なければいけません
+**Audio:** 宿題をします。
+**Answer audio:** 宿題をしなければいけません。
+**Notes:** Answer: しゅくだいをしなければいけません。 · shukudai o shinakereba ikemasen.
+**Notes:** しない → しなければ.
+
+## 〜なきゃいけない (casual)
+
+<!-- card id="genki1-l12-g-okinakya" kind="recognition" -->
+あした七時に起きなきゃいけない。
+?
+I have to get up at seven o'clock tomorrow. (casual)
+**Direct:** Tomorrow, if (I) do not get up at seven o'clock, (it) will not do.
+**Words:** [["あした", "tomorrow"], ["七時に", "at seven o'clock", "しちじに"], ["起きなきゃ", "if (I) do not get up,"], ["いけない。", "(it) will not do"]]
+**Reading:** あしたしちじにおきなきゃいけない。
+**Romaji:** ashita shichiji ni okinakya ikenai.
+**Category:** 〜なきゃいけない (casual)
+**Audio:** あしたしちじに起きなきゃいけない。
+**Notes:** なきゃいけない is the short form. Use it with friends.
+
+<!-- card id="genki1-l12-d-nomanakya" kind="production" prompt_language="ja" answer_language="ja" -->
+Say it to a friend, with なきゃいけない: 薬を飲みます。
+?
+薬を飲まなきゃいけない。
+**Direct:** If (I) do not drink the medicine, (it) will not do.
+**Words:** [["薬を", "medicine (object)"], ["飲まなきゃ", "if (I) do not drink,"], ["いけない。", "(it) will not do"]]
+**Reading:** くすりをのみます。
+**Romaji:** kusuri o nomimasu.
+**Category:** 〜なきゃいけない (casual)
+**Audio:** 薬を飲みます。
+**Answer audio:** 薬を飲まなきゃいけない。
+**Notes:** Answer: くすりをのまなきゃいけない。 · kusuri o nomanakya ikenai.
+**Notes:** 飲まない → 飲まなきゃ.
+
+<!-- card id="genki1-l12-d-denwa-kakenakya" kind="production" prompt_language="ja" answer_language="ja" -->
+Say it to a friend, with なきゃいけない: 家族に電話をかけます。
+?
+家族に電話をかけなきゃいけない。
+**Direct:** If (I) do not make a phone call to the family, (it) will not do.
+**Words:** [["家族に", "to the family"], ["電話を", "a phone call (object)"], ["かけなきゃ", "if (I) do not make,"], ["いけない。", "(it) will not do"]]
+**Reading:** かぞくにでんわをかけます。
+**Romaji:** kazoku ni denwa o kakemasu.
+**Category:** 〜なきゃいけない (casual)
+**Audio:** 家族に電話をかけます。
+**Answer audio:** 家族に電話をかけなきゃいけない。
+**Notes:** Answer: かぞくにでんわをかけなきゃいけない。 · kazoku ni denwa o kakenakya ikenai.
+**Notes:** かけない → かけなきゃ.
+
+<!-- card id="genki1-l12-d-sensei-awanakya" kind="production" prompt_language="ja" answer_language="ja" -->
+Say it to a friend, with なきゃいけない: 一時に先生に会います。
+?
+一時に先生に会わなきゃいけない。
+**Direct:** If (I) do not meet with the teacher at one o'clock, (it) will not do.
+**Words:** [["一時に", "at one o'clock"], ["先生に", "with the teacher"], ["会わなきゃ", "if (I) do not meet,"], ["いけない。", "(it) will not do"]]
+**Reading:** いちじにせんせいにあいます。
+**Romaji:** ichiji ni sensei ni aimasu.
+**Category:** 〜なきゃいけない (casual)
+**Audio:** 一時に先生に会います。
+**Answer audio:** 一時に先生に会わなきゃいけない。
+**Notes:** Answer: いちじにせんせいにあわなきゃいけない。 · ichiji ni sensei ni awanakya ikenai.
+**Notes:** 会わない → 会わなきゃ.
+
+## 〜でしょう
+
+<!-- card id="genki1-l12-g-yuki-deshou" kind="recognition" -->
+東京はあした雪でしょう。
+?
+It will probably snow in Tokyo tomorrow.
+**Direct:** As for Tokyo, tomorrow (it) is probably snow.
+**Words:** [["東京は", "as for Tokyo,"], ["あした", "tomorrow"], ["雪でしょう。", "(it) is probably snow"]]
+**Reading:** とうきょうはあしたゆきでしょう。
+**Romaji:** toukyou wa ashita yuki deshou.
+**Category:** 〜でしょう
+**Audio:** 東京はあした雪でしょう。
+**Notes:** A weather forecast often uses でしょう.
+
+<!-- card id="genki1-l12-g-kion-deshou" kind="recognition" -->
+気温はマイナス二度ぐらいでしょう。
+?
+The temperature will probably be about minus two degrees.
+**Direct:** As for the temperature, (it) is probably about minus two degrees.
+**Words:** [["気温は", "as for the temperature,"], ["マイナス", "minus"], ["二度ぐらい", "about two degrees"], ["でしょう。", "(it) is probably"]]
+**Reading:** きおんはマイナスにどぐらいでしょう。
+**Romaji:** kion wa mainasu nido gurai deshou.
+**Category:** 〜でしょう
+**Audio:** 気温はマイナス二度ぐらいでしょう。
+
+<!-- card id="genki1-l12-d-hare-deshou" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it 〜でしょう: あしたは晴れです。
+?
+あしたは晴れでしょう。
+**Direct:** As for tomorrow, (it) is probably sunny weather.
+**Words:** [["あしたは", "as for tomorrow,"], ["晴れでしょう。", "(it) is probably sunny weather"]]
+**Reading:** あしたははれです。
+**Romaji:** ashita wa hare desu.
+**Category:** 〜でしょう
+**Audio:** あしたは晴れです。
+**Answer audio:** あしたは晴れでしょう。
+**Notes:** Answer: あしたははれでしょう。 · ashita wa hare deshou.
+**Notes:** A noun takes no だ before でしょう.
+
+<!-- card id="genki1-l12-d-samui-deshou" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it 〜でしょう: あしたは寒いです。
+?
+あしたは寒いでしょう。
+**Direct:** As for tomorrow, (it) is probably cold.
+**Words:** [["あしたは", "as for tomorrow,"], ["寒いでしょう。", "(it) is probably cold"]]
+**Reading:** あしたはさむいです。
+**Romaji:** ashita wa samui desu.
+**Category:** 〜でしょう
+**Audio:** あしたは寒いです。
+**Answer audio:** あしたは寒いでしょう。
+**Notes:** Answer: あしたはさむいでしょう。 · ashita wa samui deshou.
+**Notes:** Short form + でしょう.
+
 ## 〜でしょうか and get well
 
 <!-- card id="genki1-l12-g-ame-deshouka" kind="recognition" -->
@@ -335,3 +751,60 @@ You had better rest for two to three days.
 **Romaji:** nisannichi yasunda hou ga ii desu yo.
 **Category:** 〜でしょうか and get well
 **Audio:** にさんにち休んだほうがいいですよ。
+
+## Sentences with the lesson's kanji
+
+<!-- card id="genki1-l12-g-aka-ao" kind="recognition" -->
+赤と青が好きです。
+?
+I like red and blue.
+**Direct:** Red and blue are liked.
+**Words:** [["赤と", "red and", "あかと"], ["青が", "blue", "あおが"], ["好きです。", "are liked"]]
+**Reading:** あかとあおがすきです。
+**Romaji:** aka to ao ga suki desu.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 赤と青が好きです。
+
+<!-- card id="genki1-l12-g-kondo-eiga" kind="recognition" -->
+今度、映画に行きましょう。
+?
+Let's go to see a movie sometime soon.
+**Direct:** Next time, let's go to a movie.
+**Words:** [["今度、", "next time,"], ["映画に", "to a movie"], ["行きましょう。", "let's go"]]
+**Reading:** こんど、えいがにいきましょう。
+**Romaji:** kondo, eiga ni ikimashou.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 今度、映画に行きましょう。
+
+<!-- card id="genki1-l12-g-hayaoki" kind="recognition" -->
+朝早く起きるのが好きじゃないです。
+?
+I do not like to get up early in the morning.
+**Direct:** Getting up early in the morning is not liked.
+**Words:** [["朝", "morning", "あさ"], ["早く", "early"], ["起きるのが", "the act of “get up”"], ["好きじゃないです。", "is not liked"]]
+**Reading:** あさはやくおきるのがすきじゃないです。
+**Romaji:** asa hayaku okiru no ga suki ja nai desu.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 朝早く起きるのが好きじゃないです。
+
+<!-- card id="genki1-l12-g-wakaretakunai" kind="recognition" -->
+あなたと別れたくないです。
+?
+I do not want to separate from you.
+**Direct:** (I) do not want to separate with you.
+**Words:** [["あなたと", "with you"], ["別れたくないです。", "(I) do not want to separate"]]
+**Reading:** あなたとわかれたくないです。
+**Romaji:** anata to wakaretakunai desu.
+**Category:** Sentences with the lesson's kanji
+**Audio:** あなたと別れたくないです。
+
+<!-- card id="genki1-l12-g-denwa-tsukatte" kind="recognition" -->
+電話を使ってもいいですか。
+?
+May I use the telephone?
+**Direct:** Even if (I) use the telephone, is (it) good?
+**Words:** [["電話を", "the telephone (object)"], ["使っても", "even if (I) use"], ["いいですか。", "is (it) good?"]]
+**Reading:** でんわをつかってもいいですか。
+**Romaji:** denwa o tsukatte mo ii desu ka.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 電話を使ってもいいですか？

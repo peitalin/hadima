@@ -172,3 +172,92 @@ This is my roommate. (introduction)
 **Reading:** こちらはわたしのルームメイトです。
 **Romaji:** kochira wa watashi no ruumumeito desu.
 **Category:** A や B and introductions
+
+<!-- card id="genki1-l11-listen-piano-naraitakunakatta" kind="listening" audio_language="ja" -->
+子供の時、ピアノを習いたくなかったです。
+?
+When I was a child, I did not want to learn the piano.
+**Direct:** At the time of a child, (I) did not want to learn piano.
+**Words:** [["子供の", "of a child"], ["時、", "at the time,", "とき、"], ["ピアノを", "piano (object)"], ["習いたくなかったです。", "(I) did not want to learn"]]
+**Reading:** こどものとき、ピアノをならいたくなかったです。
+**Romaji:** kodomo no toki, piano o naraitakunakatta desu.
+**Category:** 〜たい
+**Audio:** 子供の時、ピアノを習いたくなかったです。
+**Notes:** たい → たくない → たくなかった.
+
+<!-- card id="genki1-l11-listen-otera-mitari" kind="listening" audio_language="ja" -->
+京都でお寺を見たり、美術館に行ったりしました。
+?
+In Kyoto, I did things like seeing temples and going to a museum.
+**Direct:** In Kyoto, (I) did things like “saw temples” and “went to a museum”.
+**Words:** [["京都で", "in Kyoto"], ["お寺を", "temples (object)"], ["見たり、", "saw, for example,"], ["美術館に", "to a museum"], ["行ったり", "went, for example,"], ["しました。", "(I) did such things"]]
+**Reading:** きょうとでおてらをみたり、びじゅつかんにいったりしました。
+**Romaji:** kyouto de otera o mitari, bijutsukan ni ittari shimashita.
+**Category:** 〜たり〜たりする
+**Audio:** 京都でお寺を見たり、美術館に行ったりしました。
+
+<!-- card id="genki1-l11-listen-yakyuu-ya" kind="listening" audio_language="ja" -->
+野球やサッカーをよく見ます。
+?
+I often watch sports like baseball and soccer.
+**Direct:** (I) often watch baseball and soccer, for example.
+**Words:** [["野球や", "baseball and (for example)"], ["サッカーを", "soccer (object)"], ["よく", "often"], ["見ます。", "(I) watch"]]
+**Reading:** やきゅうやサッカーをよくみます。
+**Romaji:** yakyuu ya sakkaa o yoku mimasu.
+**Category:** A や B and introductions
+**Audio:** 野球やサッカーをよく見ます。
+
+<!-- card id="genki1-l11-listen-shokudou-ya" kind="listening" audio_language="ja" -->
+食堂にはカレーやハンバーガーがあります。
+?
+The cafeteria has things like curry and hamburgers.
+**Direct:** As for in the cafeteria, curry and hamburgers, for example, exist.
+**Words:** [["食堂には", "as for in the cafeteria,"], ["カレーや", "curry and (for example)"], ["ハンバーガーが", "hamburgers"], ["あります。", "exist"]]
+**Reading:** しょくどうにはカレーやハンバーガーがあります。
+**Romaji:** shokudou ni wa karee ya hanbaagaa ga arimasu.
+**Category:** A や B and introductions
+**Audio:** 食堂にはカレーやハンバーガーがあります。
+
+<!-- card id="genki1-l11-listen-kankoku-ya" kind="listening" audio_language="ja" -->
+韓国や中国に行ったことがあります。
+?
+I have been to places like Korea and China.
+**Direct:** The experience of “went to Korea and China, for example” exists.
+**Words:** [["韓国や", "Korea and (for example)"], ["中国に", "to China", "ちゅうごくに"], ["行った", "went"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** かんこくやちゅうごくにいったことがあります。
+**Romaji:** kankoku ya chuugoku ni itta koto ga arimasu.
+**Category:** A や B and introductions
+**Audio:** 韓国や中国に行ったことがあります。
+
+<!-- card id="genki1-l11-listen-kinjo" kind="listening" audio_language="ja" -->
+私の友だちは近所に住んでいます。
+?
+My friend lives in my neighborhood.
+**Direct:** As for my friend, (they) are living in the neighborhood.
+**Words:** [["私の", "my"], ["友だちは", "as for the friend,"], ["近所に", "in the neighborhood"], ["住んでいます。", "is living"]]
+**Reading:** わたしのともだちはきんじょにすんでいます。
+**Romaji:** watashi no tomodachi wa kinjo ni sunde imasu.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 私の友だちは近所に住んでいます。
+
+<!-- card id="genki1-l11-listen-iroirona-tokoro" kind="listening" audio_language="ja" -->
+色々な所に旅行しました。
+?
+I traveled to various places.
+**Direct:** (I) traveled to various places.
+**Words:** [["色々な", "various"], ["所に", "to places", "ところに"], ["旅行しました。", "(I) traveled"]]
+**Reading:** いろいろなところにりょこうしました。
+**Romaji:** iroiro na tokoro ni ryokou shimashita.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 色々な所に旅行しました。
+
+<!-- card id="genki1-l11-listen-tegami-kaite" kind="listening" audio_language="ja" -->
+私に手紙を書いてください。
+?
+Please write a letter to me.
+**Direct:** To me, please write a letter.
+**Words:** [["私に", "to me"], ["手紙を", "a letter (object)"], ["書いて", "write"], ["ください。", "please"]]
+**Reading:** わたしにてがみをかいてください。
+**Romaji:** watashi ni tegami o kaite kudasai.
+**Category:** Sentences with the lesson's kanji
+**Audio:** 私に手紙を書いてください。

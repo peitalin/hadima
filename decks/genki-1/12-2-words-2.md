@@ -72,6 +72,17 @@ Nice
 **Category:** Adjectives
 **Notes:** な-adjective.
 
+<!-- card id="genki1-l12-tsugou-ga-warui" kind="recognition" -->
+都合が悪い
+?
+Inconvenient / to have a scheduling conflict
+**Direct:** The circumstances are bad.
+**Words:** [["都合が", "the circumstances"], ["悪い", "are bad"]]
+**Reading:** つごうがわるい
+**Romaji:** tsugou ga warui
+**Category:** Adjectives
+**Audio:** 都合が悪い
+
 ## Verbs
 
 <!-- card id="genki1-l12-aruku" kind="recognition" -->
@@ -258,3 +269,191 @@ Same
 **Reading:** おなじ
 **Romaji:** onaji
 **Category:** Expressions
+
+<!-- card id="genki1-l12-deshou" kind="recognition" -->
+〜でしょう
+?
+Probably ... / ..., right?
+**Romaji:** ~deshou
+**Category:** Expressions
+**Notes:** It follows a short form. A な-adjective or a noun takes no だ.
+
+<!-- card id="genki1-l12-node" kind="recognition" -->
+〜ので
+?
+Because ...
+**Romaji:** ~node
+**Category:** Expressions
+**Notes:** It is a little more formal than から. After a な-adjective or a noun, use なので.
+
+## Words from the reading
+
+<!-- card id="genki1-l12-tanabata" kind="recognition" -->
+七夕
+?
+Star Festival (July 7)
+**Reading:** たなばた
+**Romaji:** tanabata
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-amanogawa" kind="recognition" -->
+天の川
+?
+The Milky Way
+**Reading:** あまのがわ
+**Romaji:** amanogawa
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-musume" kind="recognition" -->
+娘
+?
+Daughter
+**Reading:** むすめ
+**Romaji:** musume
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-otona" kind="recognition" -->
+大人
+?
+Adult
+**Reading:** おとな
+**Romaji:** otona
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-majime" kind="recognition" -->
+まじめ
+?
+Serious / diligent
+**Romaji:** majime
+**Category:** Words from the reading
+**Notes:** な-adjective.
+
+<!-- card id="genki1-l12-kawaisou" kind="recognition" -->
+かわいそう
+?
+Pitiful / poor thing
+**Romaji:** kawaisou
+**Category:** Words from the reading
+**Notes:** な-adjective.
+
+<!-- card id="genki1-l12-aru-hi" kind="recognition" -->
+ある日
+?
+One day (in a story)
+**Direct:** A certain day.
+**Words:** [["ある", "a certain"], ["日", "day", "ひ"]]
+**Reading:** あるひ
+**Romaji:** aru hi
+**Category:** Words from the reading
+**Audio:** ある日
+
+<!-- card id="genki1-l12-ichinen-ni-ichido" kind="recognition" -->
+一年に一度
+?
+Once a year
+**Direct:** One time in one year.
+**Words:** [["一年に", "in one year"], ["一度", "one time"]]
+**Reading:** いちねんにいちど
+**Romaji:** ichinen ni ichido
+**Category:** Words from the reading
+**Audio:** 一年に一度
+
+<!-- card id="genki1-l12-made-ni" kind="recognition" -->
+〜までに
+?
+By ... (a deadline)
+**Romaji:** ~made ni
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-nado" kind="recognition" -->
+〜など
+?
+And so on
+**Romaji:** ~nado
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-watashitachi" kind="recognition" -->
+私たち
+?
+We
+**Reading:** わたしたち
+**Romaji:** watashitachi
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-mukou" kind="recognition" -->
+向こう
+?
+The other side / over there
+**Reading:** むこう
+**Romaji:** mukou
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-hatake" kind="recognition" -->
+畑
+?
+Field (for crops)
+**Reading:** はたけ
+**Romaji:** hatake
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-negai" kind="recognition" -->
+願い
+?
+Wish
+**Reading:** ねがい
+**Romaji:** negai
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-tanzaku" kind="recognition" -->
+たんざく
+?
+Strip of paper for a wish
+**Romaji:** tanzaku
+**Category:** Words from the reading
+
+<!-- card id="genki1-l12-mitsukeru" kind="recognition" -->
+見つける
+?
+To find
+**Reading:** みつける
+**Romaji:** mitsukeru
+**Category:** Words from the reading
+**Notes:** Ru-verb. Takes を.
+
+<!-- card id="genki1-l12-okoru" kind="recognition" -->
+怒る
+?
+To get angry
+**Reading:** おこる
+**Romaji:** okoru
+**Category:** Words from the reading
+**Notes:** U-verb.
+
+<!-- card id="genki1-l12-naku" kind="recognition" -->
+泣く
+?
+To cry
+**Reading:** なく
+**Romaji:** naku
+**Category:** Words from the reading
+**Notes:** U-verb.
+
+<!-- card id="genki1-l12-kanau" kind="recognition" -->
+かなう
+?
+To come true
+**Romaji:** kanau
+**Category:** Words from the reading
+**Notes:** U-verb. 願いがかなう: a wish comes true.
+
+<!-- card id="genki1-l12-hata-o-oru" kind="recognition" -->
+はたを織る
+?
+To weave cloth
+**Direct:** To weave on a loom.
+**Words:** [["はたを", "a loom (object)"], ["織る", "to weave"]]
+**Reading:** はたをおる
+**Romaji:** hata o oru
+**Category:** Words from the reading
+**Audio:** はたを織る
+**Notes:** U-verb.

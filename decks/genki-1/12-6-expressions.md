@@ -228,6 +228,17 @@ I hurt myself.
 **Category:** Injuries
 **Notes:** けが means “injury”.
 
+<!-- card id="genki1-l12-ex-ashi-no-hone-o-orimashita" kind="recognition" -->
+足の骨を折りました。
+?
+I broke a bone in my leg.
+**Direct:** (I) broke the leg's bone.
+**Words:** [["足の", "the leg's"], ["骨を", "bone (object)", "ほねを"], ["折りました。", "(I) broke"]]
+**Reading:** あしのほねをおりました。
+**Romaji:** ashi no hone o orimashita.
+**Category:** Injuries
+**Audio:** 足の骨を折りました。
+
 ## Doctor's office
 
 <!-- card id="genki1-l12-ex-naika" kind="recognition" -->
@@ -280,6 +291,22 @@ ENT doctor (ear, nose, and throat)
 **Romaji:** jibika
 **Category:** Doctor's office
 
+<!-- card id="genki1-l12-ex-geka" kind="recognition" -->
+外科
+?
+Surgeon
+**Reading:** げか
+**Romaji:** geka
+**Category:** Doctor's office
+
+<!-- card id="genki1-l12-ex-sanfujinka" kind="recognition" -->
+産婦人科
+?
+Obstetrician and gynecologist
+**Reading:** さんふじんか
+**Romaji:** sanfujinka
+**Category:** Doctor's office
+
 ## Medical care
 
 <!-- card id="genki1-l12-ex-kouseibusshitsu" kind="recognition" -->
@@ -319,4 +346,12 @@ Injection
 Thermometer
 **Reading:** たいおんけい
 **Romaji:** taionkei
+**Category:** Medical care
+
+<!-- card id="genki1-l12-ex-tenteki" kind="recognition" -->
+点滴
+?
+IV drip (intravenous feeding)
+**Reading:** てんてき
+**Romaji:** tenteki
 **Category:** Medical care

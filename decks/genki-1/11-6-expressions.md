@@ -102,6 +102,72 @@ That's it for today.
 **Category:** Classroom expressions
 **Audio:** 今日はこれで終わります。
 
+<!-- card id="genki1-l11-ex-te-o-agete-kudasai" kind="recognition" -->
+手をあげてください。
+?
+Raise your hand.
+**Direct:** Please raise (your) hand.
+**Words:** [["手を", "hand (object)"], ["あげて", "raise"], ["ください。", "please"]]
+**Reading:** てをあげてください。
+**Romaji:** te o agete kudasai.
+**Category:** Classroom expressions
+**Audio:** 手をあげてください。
+
+<!-- card id="genki1-l11-ex-yonde-kite-kudasai" kind="recognition" -->
+読んできてください。
+?
+Read it before you come to class.
+**Direct:** Please read (it) and come.
+**Words:** [["読んで", "read, and"], ["きて", "come"], ["ください。", "please"]]
+**Reading:** よんできてください。
+**Romaji:** yonde kite kudasai.
+**Category:** Classroom expressions
+**Audio:** 読んできてください。
+
+<!-- card id="genki1-l11-ex-shukudai-o-dashite-kudasai" kind="recognition" -->
+宿題を出してください。
+?
+Hand in the homework.
+**Direct:** Please put out the homework.
+**Words:** [["宿題を", "homework (object)"], ["出して", "put out"], ["ください。", "please"]]
+**Reading:** しゅくだいをだしてください。
+**Romaji:** shukudai o dashite kudasai.
+**Category:** Classroom expressions
+**Audio:** 宿題を出してください。
+
+<!-- card id="genki1-l11-ex-juppeeji-o-hiraite-kudasai" kind="recognition" -->
+10ページを開いてください。
+?
+Open the book to page 10.
+**Direct:** Please open page 10.
+**Words:** [["10ページを", "page 10 (object)", "十ページを"], ["開いて", "open", "ひらいて"], ["ください。", "please"]]
+**Reading:** じゅっページをひらいてください。
+**Romaji:** juppeeji o hiraite kudasai.
+**Category:** Classroom expressions
+**Audio:** 十ページを開いてください。
+
+<!-- card id="genki1-l11-ex-kyoukasho-o-tojite-kudasai" kind="recognition" -->
+教科書を閉じてください。
+?
+Close the textbook.
+**Direct:** Please close the textbook.
+**Words:** [["教科書を", "the textbook (object)"], ["閉じて", "close"], ["ください。", "please"]]
+**Reading:** きょうかしょをとじてください。
+**Romaji:** kyoukasho o tojite kudasai.
+**Category:** Classroom expressions
+**Audio:** 教科書を閉じてください。
+
+<!-- card id="genki1-l11-ex-tonari-no-hito-ni-kiite-kudasai" kind="recognition" -->
+となりの人に聞いてください。
+?
+Ask the person next to you.
+**Direct:** Please ask to the person of next door.
+**Words:** [["となりの", "next door's"], ["人に", "to the person", "ひとに"], ["聞いて", "ask"], ["ください。", "please"]]
+**Reading:** となりのひとにきいてください。
+**Romaji:** tonari no hito ni kiite kudasai.
+**Category:** Classroom expressions
+**Audio:** となりの人に聞いてください。
+
 ## Study words
 
 <!-- card id="genki1-l11-ex-shimekiri" kind="recognition" -->
@@ -203,6 +269,30 @@ Anything else
 **Category:** Study words
 **Notes:** ほかに質問がありますか means “Do you have any other questions?”
 
+<!-- card id="genki1-l11-ex-renshuu" kind="recognition" -->
+練習
+?
+Exercise (in a textbook)
+**Reading:** れんしゅう
+**Romaji:** renshuu
+**Category:** Study words
+
+<!-- card id="genki1-l11-ex-kakko" kind="recognition" -->
+かっこ
+?
+Parentheses ( )
+**Romaji:** kakko
+**Category:** Study words
+
+<!-- card id="genki1-l11-ex-gyoume" kind="recognition" -->
+〜行目
+?
+Line number ...
+**Reading:** 〜ぎょうめ
+**Romaji:** ~gyoume
+**Category:** Study words
+**Notes:** 五行目 means “line number five”.
+
 ## Ways of speaking
 
 <!-- card id="genki1-l11-ex-teineina-iikata" kind="recognition" -->
@@ -222,3 +312,32 @@ Dialect
 **Reading:** ほうげん
 **Romaji:** hougen
 **Category:** Ways of speaking
+
+<!-- card id="genki1-l11-ex-kudaketa-iikata" kind="recognition" -->
+くだけた言い方
+?
+Colloquial expression
+**Words:** [["くだけた", "casual"], ["言い方", "way of saying (it)", "いいかた"]]
+**Reading:** くだけたいいかた
+**Romaji:** kudaketa iikata
+**Category:** Ways of speaking
+**Audio:** くだけた言い方
+
+<!-- card id="genki1-l11-ex-katai-iikata" kind="recognition" -->
+かたい言い方
+?
+Bookish expression
+**Words:** [["かたい", "stiff"], ["言い方", "way of saying (it)", "いいかた"]]
+**Reading:** かたいいいかた
+**Romaji:** katai iikata
+**Category:** Ways of speaking
+**Audio:** かたい言い方
+
+<!-- card id="genki1-l11-ex-hyoujungo" kind="recognition" -->
+標準語
+?
+Standard Japanese
+**Reading:** ひょうじゅんご
+**Romaji:** hyoujungo
+**Category:** Ways of speaking
+**Notes:** Another word is 共通語 (きょうつうご), “common language”.

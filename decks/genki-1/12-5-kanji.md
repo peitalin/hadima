@@ -9,7 +9,7 @@ tags: [japanese, genki, lesson-12]
 
 # Lesson 12 · Kanji (Tanabata Festival)
 
-The kanji of the Lesson 12 reading section, with the words that the textbook marks for study and the useful words of the Kanji Practice exercises.
+The kanji of the Lesson 12 reading section, with the words that the textbook marks for study and the words of the Kanji Practice exercises. The less common words come last.
 
 - **Kanji** cards show one kanji. Give its meaning and its readings: on (Chinese) reading, then kun (Japanese) reading.
 - **Read the word** cards show a word with no furigana. Give its reading in kana.
@@ -385,6 +385,86 @@ Color · しき、しょく · いろ
 **Notes:** Scenery / view. Romaji: keshiki.
 **Notes:** 景 (け) view + 色 (しき) color.
 
+<!-- card id="genki1-l12-kw-souchou" kind="recognition" prompt_language="ja" answer_language="ja" -->
+早朝
+?
+そうちょう
+**Category:** Read the word
+**Audio:** そうちょう
+**Notes:** Early morning. Romaji: souchou.
+**Notes:** 早 (そう) early + 朝 (ちょう) morning.
+
+<!-- card id="genki1-l12-kw-koushi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+子牛
+?
+こうし
+**Category:** Read the word
+**Audio:** こうし
+**Notes:** Calf. Romaji: koushi.
+**Notes:** 子 (こ) child + 牛 (うし) cow.
+
+<!-- card id="genki1-l12-kw-otsukai" kind="recognition" prompt_language="ja" answer_language="ja" -->
+お使い
+?
+おつかい
+**Category:** Read the word
+**Audio:** おつかい
+**Notes:** Errand. Romaji: otsukai.
+
+<!-- card id="genki1-l12-kw-roudou" kind="recognition" prompt_language="ja" answer_language="ja" -->
+労働
+?
+ろうどう
+**Category:** Read the word
+**Audio:** ろうどう
+**Notes:** Labor. Romaji: roudou.
+**Notes:** 労 (ろう) labor + 働 (どう) to work.
+
+<!-- card id="genki1-l12-kw-sabetsu" kind="recognition" prompt_language="ja" answer_language="ja" -->
+差別
+?
+さべつ
+**Category:** Read the word
+**Audio:** さべつ
+**Notes:** Discrimination. Romaji: sabetsu.
+**Notes:** 差 (さ) difference + 別 (べつ) to separate.
+
+<!-- card id="genki1-l12-kw-sanjuudo" kind="recognition" prompt_language="ja" answer_language="ja" -->
+三十度
+?
+さんじゅうど
+**Category:** Read the word
+**Audio:** さんじゅうど
+**Notes:** 30 degrees. Romaji: sanjuudo.
+**Notes:** 三十 (さんじゅう) thirty + 度 (ど) degrees.
+
+<!-- card id="genki1-l12-kw-taido" kind="recognition" prompt_language="ja" answer_language="ja" -->
+態度
+?
+たいど
+**Category:** Read the word
+**Audio:** たいど
+**Notes:** Attitude. Romaji: taido.
+**Notes:** 態 (たい) condition + 度 (ど) degree.
+
+<!-- card id="genki1-l12-kw-seinen" kind="recognition" prompt_language="ja" answer_language="ja" -->
+青年
+?
+せいねん
+**Category:** Read the word
+**Audio:** せいねん
+**Notes:** Young person. Romaji: seinen.
+**Notes:** 青 (せい) blue + 年 (ねん) year.
+
+<!-- card id="genki1-l12-kw-aozora" kind="recognition" prompt_language="ja" answer_language="ja" -->
+青空
+?
+あおぞら
+**Category:** Read the word
+**Audio:** あおぞら
+**Notes:** Blue sky. Romaji: aozora.
+**Notes:** 青 (あお) blue + 空 (ぞら) sky.
+
 ## Write in kanji
 
 <!-- card id="genki1-l12-kwrite-mukashi" kind="production" prompt_language="ja" answer_language="ja" -->
@@ -513,3 +593,86 @@ Write in kanji: いろ
 色
 **Category:** Write in kanji
 **Notes:** Color.
+
+## Read the word: less common words
+
+<!-- card id="genki1-l12-kw-oomukashi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+大昔
+?
+おおむかし
+**Category:** Read the word
+**Audio:** おおむかし
+**Notes:** Ancient times. Romaji: oomukashi.
+**Notes:** 大 (おお) big + 昔 (むかし) ancient times.
+
+<!-- card id="genki1-l12-kw-shintou" kind="recognition" prompt_language="ja" answer_language="ja" -->
+神道
+?
+しんとう
+**Category:** Read the word
+**Audio:** しんとう
+**Notes:** Shinto religion. Romaji: shintou.
+**Notes:** 神 (しん) god + 道 (とう) way.
+
+<!-- card id="genki1-l12-kw-kiritsusuru" kind="recognition" prompt_language="ja" answer_language="ja" -->
+起立する
+?
+きりつする
+**Category:** Read the word
+**Audio:** きりつする
+**Notes:** To stand up (a command in class). Romaji: kiritsusuru.
+**Notes:** 起 (き) to get up + 立 (りつ) to stand.
+
+<!-- card id="genki1-l12-kw-taishi" kind="recognition" prompt_language="ja" answer_language="ja" -->
+大使
+?
+たいし
+**Category:** Read the word
+**Audio:** たいし
+**Notes:** Ambassador. Romaji: taishi.
+**Notes:** 大 (たい) big + 使 (し) messenger.
+
+<!-- card id="genki1-l12-kw-tomobataraki" kind="recognition" prompt_language="ja" answer_language="ja" -->
+共働き
+?
+ともばたらき
+**Category:** Read the word
+**Audio:** ともばたらき
+**Notes:** Both husband and wife work. Romaji: tomobataraki.
+**Notes:** 共 (とも) together + 働き (ばたらき) work.
+
+<!-- card id="genki1-l12-kw-kokuren" kind="recognition" prompt_language="ja" answer_language="ja" -->
+国連
+?
+こくれん
+**Category:** Read the word
+**Audio:** こくれん
+**Notes:** United Nations. Romaji: kokuren.
+**Notes:** 国 (こく) country + 連 (れん) to link.
+
+<!-- card id="genki1-l12-kw-sekidou" kind="recognition" prompt_language="ja" answer_language="ja" -->
+赤道
+?
+せきどう
+**Category:** Read the word
+**Audio:** せきどう
+**Notes:** The equator. Romaji: sekidou.
+**Notes:** 赤 (せき) red + 道 (どう) way.
+
+<!-- card id="genki1-l12-kw-sekijuuji" kind="recognition" prompt_language="ja" answer_language="ja" -->
+赤十字
+?
+せきじゅうじ
+**Category:** Read the word
+**Audio:** せきじゅうじ
+**Notes:** The Red Cross. Romaji: sekijuuji.
+**Notes:** 赤 (せき) red + 十字 (じゅうじ) cross.
+
+<!-- card id="genki1-l12-kw-tokushoku" kind="recognition" prompt_language="ja" answer_language="ja" -->
+特色
+?
+とくしょく
+**Category:** Read the word
+**Audio:** とくしょく
+**Notes:** Characteristic. Romaji: tokushoku.
+**Notes:** 特 (とく) special + 色 (しょく) color.
