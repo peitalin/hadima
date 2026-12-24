@@ -412,6 +412,7 @@ For mixed text, supply the full reading, including kana and punctuation:
 `混ぜてください。` uses `**Reading:** まぜてください。` and annotates only `混`.
 Katakana in readings is converted to hiragana. Cards with missing or unaligned
 readings keep their original text. Readings do not change stored answers or grading.
+The reading cannot be selected, so a copy of `短い` holds only the main text.
 
 ### Direct translations
 

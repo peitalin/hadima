@@ -222,6 +222,12 @@ rt {
   letter-spacing: 0.06em;
   color: var(--muted);
 }
+/* A selection holds only the main text, so a copy of 短い is not 短みじかい. */
+rt,
+rp {
+  -webkit-user-select: none;
+  user-select: none;
+}
 .sr-only {
   position: absolute;
   width: 1px;

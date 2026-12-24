@@ -211,6 +211,10 @@ async function reviewInterface(
   await page.keyboard.press("Enter");
   await expect(page.locator("#answer")).toBeFocused();
   await expect(page.locator(".prompt rt")).toHaveText(["すこ", "はな"]);
+  // A learner copies the prompt into a translator, so the reading stays out.
+  expect(await page.locator(".prompt").evaluate(selectedText)).toBe(
+    "もう少しゆっくり話していただけますか。",
+  );
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "1");
   await expect
     .poll(completedReviews.bind(null, request))
@@ -440,6 +444,13 @@ function setLtr(): void {
 }
 function removeStyle(element: HTMLElement): void {
   element.remove();
+}
+function selectedText(element: HTMLElement): string {
+  const selection = getSelection();
+  selection?.selectAllChildren(element);
+  const text = selection?.toString().trim() ?? "";
+  selection?.removeAllRanges();
+  return text;
 }
 function focusIndicator(element: HTMLElement): {
   style: string;
