@@ -1066,3 +1066,24 @@ ignored). It changed only the audio text of 6 cards, and changed no front and no
 review. Production has content revision 56, sync revision 5,199, 4,314 cards and 4,314
 progress rows, and all 2,294 reviews stay. All 8 end-to-end tests passed. The live
 site was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Genki I Lessons 11 and 12 complete — 2026-12-24
+
+Deployed `4e2ad02`. Deployed the frontend Worker as version `ce5135c3`, then
+applied migration `0038` to production D1. The API Worker did not change.
+
+- Every word, phrase, kanji word and grammar form of the exercise pages of Lessons 11
+  and 12 now has a card: 178 new cards, and 16 cards that the sweep of `c46d6ad` had
+  archived. New forms include 〜たくなかった, なきゃいけない and 〜でしょう.
+- Left out: the city names 川口市 and 神戸市, a second card for a word of an earlier
+  Genki lesson, and a copy of each exercise sentence. Rare kanji words come last.
+- 627 new recordings. Chirp reads 七時 as ななじ, 畑 as はた and 子牛 as こぎゅう, so
+  these stay in kana. 30 more words are read from their kanji.
+- Furigana cannot be selected, so a copy of 短い holds only the main text.
+
+Migration `0038` was tested on a new export (`output/deploy/backup38.sql`,
+ignored). It changed one present answer (俳優 is now "Actor") and no review.
+Production has content revision 57, sync revision 5,343, 4,492 cards (4,368 active)
+and 4,492 progress rows, and all 2,365 reviews stay. All 8 end-to-end tests passed.
+The live site was not checked, because the browser pane is not signed in to
+Cloudflare Access.
