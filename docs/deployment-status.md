@@ -1163,3 +1163,23 @@ active) and 4,612 progress rows, and all 2,365 reviews stay. A later export is
 identical to the tested copy. All 8 end-to-end tests passed. Speech recognition
 checked the recordings, but no person has listened to them. The live site was not
 checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Coloured parts for baking phrases — 2026-12-25
+
+Deployed `69d51b7`. Deployed the frontend Worker as version `696a9602` with 30 new
+recordings, then applied migration `0043` to production D1. The API Worker did not
+change.
+
+- 13 baking phrases without a full sentence, such as なめらかになるまで and 生地を休ませる, now
+  show their parts in colours. They are on 14 cards, because さっくり混ぜる has two.
+- 12 of the cards also have a direct translation. ダマがなくなるまで and 均一な厚さ have none,
+  because it would be the same as the usual English.
+
+Migration `0043` was tested on a new export (`output/deploy/backup43.sql`,
+ignored). It changed only the answers of the 14 cards and the line numbers of 50
+cards. Production has content revision 62, sync revision 5,348, 4,612 cards (4,429
+active) and 4,612 progress rows, and all 2,365 reviews stay. A later export is
+identical to the tested copy. All 8 end-to-end tests passed. Speech recognition and
+pitch checks passed for the 30 recordings, but no person has listened to them. The
+live site was not checked, because the browser pane is not signed in to Cloudflare
+Access.
