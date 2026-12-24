@@ -5,6 +5,7 @@ import {
   useState,
   type CSSProperties,
   type Dispatch,
+  type ReactNode,
   type RefObject,
   type SetStateAction,
 } from "react";
@@ -13,9 +14,12 @@ import {
   Check,
   ChevronLeft,
   CircleHelp,
+  Layers,
+  ListChecks,
   LoaderCircle,
   Minus,
   Pause,
+  PencilLine,
   Play,
   Plus,
   Star,
@@ -105,9 +109,19 @@ function StudyBar(props: { state: store.AppState }) {
           role="group"
           aria-label={t("answerFormat")}
         >
-          {formatButton(state, "reveal", "formatCards")}
-          {formatButton(state, "typed", "formatWriting")}
-          {formatButton(state, "choice", "formatChoice")}
+          {formatButton(state, "reveal", "formatCards", <Layers size={17} />)}
+          {formatButton(
+            state,
+            "typed",
+            "formatWriting",
+            <PencilLine size={17} />,
+          )}
+          {formatButton(
+            state,
+            "choice",
+            "formatChoice",
+            <ListChecks size={18} />,
+          )}
         </div>
         <span className="session-count">
           <strong>{state.completed}</strong>/{state.sessionTotal}
@@ -126,14 +140,17 @@ function formatButton(
   state: store.AppState,
   mode: store.AppState["answerMode"],
   label: CopyKey,
+  icon: ReactNode,
 ) {
   return (
     <Button
       action="answer-mode"
       value={mode}
       pressed={state.answerMode === mode}
+      title={t(label)}
     >
-      {t(label)}
+      {icon}
+      <span>{t(label)}</span>
     </Button>
   );
 }
@@ -290,9 +307,10 @@ function animateCardChange(
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   )
     return;
-  // Fade content only. Keep the card surface and companion stationary.
+  // Fade content only. Keep the card surface and companion stationary. The two
+  // rows of the prompt have no box on phones, so fade the parts in them.
   const content = panel.current.querySelectorAll(
-    ".prompt-area > *, .answer-area > *, .feedback > *",
+    ".card-toolbar > *, .prompt-row > *, .reading, .answer-area > *, .feedback > *",
   );
   const animations = Array.from(content, fadeCardContent);
   return cancelCardAnimations.bind(null, animations);

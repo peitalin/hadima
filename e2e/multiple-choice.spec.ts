@@ -54,6 +54,9 @@ milk.
 **Words:** [["ミルク", "milk."]]
 `;
 
+function hiddenHeight(): number {
+  return document.documentElement.scrollHeight - window.innerHeight;
+}
 test(
   "Multiple choice: wrong and correct answers, persisted evaluation, FSRS, keyboard and narrow layout",
   reviewChoices,
@@ -115,6 +118,20 @@ async function reviewChoices(
   const secondPrompt = await page.locator(".prompt").innerText();
   const secondCard = before.cards.find(matchesPrompt.bind(null, secondPrompt));
   if (!secondCard) throw new Error("Second card missing");
+  // On a phone the whole question fits: the bar has one row, and the page does
+  // not scroll. The sizes are the screen without the bars of the browser.
+  for (const [width, height] of [
+    [390, 664],
+    [375, 548],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await expect(page.locator(".answer-choice").last()).toBeInViewport({
+      ratio: 1,
+    });
+    await expect.poll(page.evaluate.bind(page, hiddenHeight)).toBe(0);
+    const bar = await page.locator(".study-bar").boundingBox();
+    expect(bar?.height).toBeLessThanOrEqual(60);
+  }
   await page.setViewportSize({ width: 390, height: 844 });
   const audit = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa"])
