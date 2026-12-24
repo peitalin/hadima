@@ -1103,3 +1103,18 @@ Migration `0039` was tested on a new export (`output/deploy/backup39.sql`,
 ignored). Production has content revision 58, sync revision 5,344, 4,492 cards
 (4,309 active) and 4,492 progress rows, and all 2,365 reviews stay. All 8
 end-to-end tests passed.
+
+## Phone layout — 2026-12-24
+
+Deployed `2931c57`. Deployed the frontend Worker as version `70dd1b65`. The API
+Worker and production D1 did not change.
+
+- On a phone, a question and all its answer choices fit the screen without a scroll.
+  The study bar has one row, and the format buttons show icons.
+- On a phone on its side, the answer choices are in two columns. A long food hygiene
+  question can still scroll there, but its choices stay in view.
+- An end-to-end test checks this at 390×664 and 375×548.
+
+All 8 end-to-end tests passed. The layout was measured in Chromium and WebKit, not on
+a real phone. The live site was not checked, because the browser pane is not signed in
+to Cloudflare Access.
