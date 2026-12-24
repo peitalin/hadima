@@ -9,7 +9,7 @@ tags: [japanese, genki, lesson-11]
 
 # Lesson 11 · Kanji (Looking for Friends/Members)
 
-The kanji of the Lesson 11 reading section, with the words that the textbook marks for study and the words of the Kanji Practice exercises. The less common words come last.
+The kanji of the Lesson 11 reading section, with the words that the textbook marks for study and the useful words of the Kanji Practice exercises.
 
 - **Kanji** cards show one kanji. Give its meaning and its readings: on (Chinese) reading, then kun (Japanese) reading.
 - **Read the word** cards show a word with no furigana. Give its reading in kana.
@@ -425,15 +425,6 @@ Travel · りょ · たび
 **Notes:** Traveling alone. Romaji: hitoritabi.
 **Notes:** 一人 (ひとり) one person + 旅 (たび) trip.
 
-<!-- card id="genki1-l11-kw-shuwa" kind="recognition" prompt_language="ja" answer_language="ja" -->
-手話
-?
-しゅわ
-**Category:** Read the word
-**Audio:** しゅわ
-**Notes:** Sign language. Romaji: shuwa.
-**Notes:** 手 (しゅ) hand + 話 (わ) talk.
-
 <!-- card id="genki1-l11-kw-hyoushi" kind="recognition" prompt_language="ja" answer_language="ja" -->
 表紙
 ?
@@ -442,15 +433,6 @@ Travel · りょ · たび
 **Audio:** ひょうし
 **Notes:** Front cover (of a book). Romaji: hyoushi.
 **Notes:** 表 (ひょう) front + 紙 (し) paper.
-
-<!-- card id="genki1-l11-kw-koubutsu" kind="recognition" prompt_language="ja" answer_language="ja" -->
-好物
-?
-こうぶつ
-**Category:** Read the word
-**Audio:** こうぶつ
-**Notes:** Favorite food. Romaji: koubutsu.
-**Notes:** 好 (こう) to like + 物 (ぶつ) thing.
 
 <!-- card id="genki1-l11-kw-jouzuna" kind="recognition" prompt_language="ja" answer_language="ja" -->
 上手な
@@ -469,15 +451,6 @@ Travel · りょ · たび
 **Audio:** はつめい
 **Notes:** Invention. Romaji: hatsumei.
 **Notes:** 発 (はつ) to start + 明 (めい) bright.
-
-<!-- card id="genki1-l11-kw-kyuubyou" kind="recognition" prompt_language="ja" answer_language="ja" -->
-急病
-?
-きゅうびょう
-**Category:** Read the word
-**Audio:** きゅうびょう
-**Notes:** Sudden illness. Romaji: kyuubyou.
-**Notes:** 急 (きゅう) sudden + 病 (びょう) ill.
 
 <!-- card id="genki1-l11-kw-utsuru" kind="recognition" prompt_language="ja" answer_language="ja" -->
 映る
@@ -630,139 +603,3 @@ Write in kanji: りょこう
 旅行
 **Category:** Write in kanji
 **Notes:** Travel.
-
-## Read the word: less common words
-
-<!-- card id="genki1-l11-kw-washi" kind="recognition" prompt_language="ja" answer_language="ja" -->
-和紙
-?
-わし
-**Category:** Read the word
-**Audio:** わし
-**Notes:** Japanese paper. Romaji: washi.
-**Notes:** 和 (わ) Japanese style + 紙 (し) paper.
-
-<!-- card id="genki1-l11-kw-koui" kind="recognition" prompt_language="ja" answer_language="ja" -->
-好意
-?
-こうい
-**Category:** Read the word
-**Audio:** こうい
-**Notes:** Good will. Romaji: koui.
-**Notes:** 好 (こう) to like + 意 (い) mind.
-
-<!-- card id="genki1-l11-kw-chuukintou" kind="recognition" prompt_language="ja" answer_language="ja" -->
-中近東
-?
-ちゅうきんとう
-**Category:** Read the word
-**Audio:** ちゅうきんとう
-**Notes:** The Middle and Near East. Romaji: chuukintou.
-**Notes:** 中 (ちゅう) middle + 近 (きん) near + 東 (とう) east.
-
-<!-- card id="genki1-l11-kw-bunmei" kind="recognition" prompt_language="ja" answer_language="ja" -->
-文明
-?
-ぶんめい
-**Category:** Read the word
-**Audio:** ぶんめい
-**Notes:** Civilization. Romaji: bunmei.
-**Notes:** 文 (ぶん) writing + 明 (めい) bright.
-
-<!-- card id="genki1-l11-kw-juubyou" kind="recognition" prompt_language="ja" answer_language="ja" -->
-重病
-?
-じゅうびょう
-**Category:** Read the word
-**Audio:** じゅうびょう
-**Notes:** Serious illness. Romaji: juubyou.
-**Notes:** 重 (じゅう) heavy + 病 (びょう) ill.
-
-<!-- card id="genki1-l11-kw-kokka" kind="recognition" prompt_language="ja" answer_language="ja" -->
-国歌
-?
-こっか
-**Category:** Read the word
-**Audio:** こっか
-**Notes:** National anthem. Romaji: kokka.
-**Notes:** 国 (こっ) country + 歌 (か) song.
-
-<!-- card id="genki1-l11-kw-kokka-state" kind="recognition" prompt_language="ja" answer_language="ja" -->
-国家
-?
-こっか
-**Category:** Read the word
-**Audio:** こっか
-**Notes:** Nation / state. Romaji: kokka.
-**Notes:** 国 (こっ) country + 家 (か) house.
-
-<!-- card id="genki1-l11-kw-tsutomeru" kind="recognition" prompt_language="ja" answer_language="ja" -->
-勉める
-?
-つとめる
-**Category:** Read the word
-**Audio:** つとめる
-**Notes:** To try hard. Romaji: tsutomeru.
-
-<!-- card id="genki1-l11-kw-kinbenna" kind="recognition" prompt_language="ja" answer_language="ja" -->
-勤勉な
-?
-きんべんな
-**Category:** Read the word
-**Audio:** きんべんな
-**Notes:** Diligent. Romaji: kinbenna.
-**Notes:** 勤 (きん) to work + 勉 (べん) to make efforts.
-
-<!-- card id="genki1-l11-kw-goujouna" kind="recognition" prompt_language="ja" answer_language="ja" -->
-強情な
-?
-ごうじょうな
-**Category:** Read the word
-**Audio:** ごうじょうな
-**Notes:** Obstinate. Romaji: goujouna.
-**Notes:** 強 (ごう) strong + 情 (じょう) feeling.
-
-<!-- card id="genki1-l11-kw-goutou" kind="recognition" prompt_language="ja" answer_language="ja" -->
-強盗
-?
-ごうとう
-**Category:** Read the word
-**Audio:** ごうとう
-**Notes:** Robbery. Romaji: goutou.
-**Notes:** 強 (ごう) strong + 盗 (とう) to steal.
-
-<!-- card id="genki1-l11-kw-kyouryokuna" kind="recognition" prompt_language="ja" answer_language="ja" -->
-強力な
-?
-きょうりょくな
-**Category:** Read the word
-**Audio:** きょうりょくな
-**Notes:** Powerful. Romaji: kyouryokuna.
-**Notes:** 強 (きょう) strong + 力 (りょく) power.
-
-<!-- card id="genki1-l11-kw-aru" kind="recognition" prompt_language="ja" answer_language="ja" -->
-有る
-?
-ある
-**Category:** Read the word
-**Audio:** ある
-**Notes:** To exist. Romaji: aru.
-**Notes:** Usually written in kana: ある.
-
-<!-- card id="genki1-l11-kw-yuunouna" kind="recognition" prompt_language="ja" answer_language="ja" -->
-有能な
-?
-ゆうのうな
-**Category:** Read the word
-**Audio:** ゆうのうな
-**Notes:** Talented. Romaji: yuunouna.
-**Notes:** 有 (ゆう) to have + 能 (のう) ability.
-
-<!-- card id="genki1-l11-kw-ryoken" kind="recognition" prompt_language="ja" answer_language="ja" -->
-旅券
-?
-りょけん
-**Category:** Read the word
-**Audio:** りょけん
-**Notes:** Passport (official word). Romaji: ryoken.
-**Notes:** 旅 (りょ) travel + 券 (けん) ticket. In conversation, use パスポート.

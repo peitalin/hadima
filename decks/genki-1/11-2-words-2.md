@@ -336,14 +336,6 @@ Actress
 **Romaji:** joyuu
 **Category:** Occupations
 
-<!-- card id="genki1-l11-uchuuhikoushi" kind="recognition" -->
-宇宙飛行士
-?
-Astronaut
-**Reading:** うちゅうひこうし
-**Romaji:** uchuuhikoushi
-**Category:** Occupations
-
 <!-- card id="genki1-l11-yakyuusenshu" kind="recognition" -->
 野球選手
 ?
@@ -369,22 +361,6 @@ Major (at a university)
 Hobby
 **Reading:** しゅみ
 **Romaji:** shumi
-**Category:** Words from the reading
-
-<!-- card id="genki1-l11-boshuu" kind="recognition" -->
-〜募集
-?
-Looking for ... (in an advertisement)
-**Reading:** 〜ぼしゅう
-**Romaji:** ~boshuu
-**Category:** Words from the reading
-**Notes:** 友だち募集 is an advertisement for new friends.
-
-<!-- card id="genki1-l11-autodoa" kind="recognition" -->
-アウトドア
-?
-Outdoor activities
-**Romaji:** autodoa
 **Category:** Words from the reading
 
 <!-- card id="genki1-l11-bando" kind="recognition" -->

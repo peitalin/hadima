@@ -277,22 +277,6 @@ Exercise (in a textbook)
 **Romaji:** renshuu
 **Category:** Study words
 
-<!-- card id="genki1-l11-ex-kakko" kind="recognition" -->
-かっこ
-?
-Parentheses ( )
-**Romaji:** kakko
-**Category:** Study words
-
-<!-- card id="genki1-l11-ex-gyoume" kind="recognition" -->
-〜行目
-?
-Line number ...
-**Reading:** 〜ぎょうめ
-**Romaji:** ~gyoume
-**Category:** Study words
-**Notes:** 五行目 means “line number five”.
-
 ## Ways of speaking
 
 <!-- card id="genki1-l11-ex-teineina-iikata" kind="recognition" -->
@@ -312,26 +296,6 @@ Dialect
 **Reading:** ほうげん
 **Romaji:** hougen
 **Category:** Ways of speaking
-
-<!-- card id="genki1-l11-ex-kudaketa-iikata" kind="recognition" -->
-くだけた言い方
-?
-Colloquial expression
-**Words:** [["くだけた", "casual"], ["言い方", "way of saying (it)", "いいかた"]]
-**Reading:** くだけたいいかた
-**Romaji:** kudaketa iikata
-**Category:** Ways of speaking
-**Audio:** くだけた言い方
-
-<!-- card id="genki1-l11-ex-katai-iikata" kind="recognition" -->
-かたい言い方
-?
-Bookish expression
-**Words:** [["かたい", "stiff"], ["言い方", "way of saying (it)", "いいかた"]]
-**Reading:** かたいいいかた
-**Romaji:** katai iikata
-**Category:** Ways of speaking
-**Audio:** かたい言い方
 
 <!-- card id="genki1-l11-ex-hyoujungo" kind="recognition" -->
 標準語

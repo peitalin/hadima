@@ -288,22 +288,6 @@ Because ...
 
 ## Words from the reading
 
-<!-- card id="genki1-l12-tanabata" kind="recognition" -->
-七夕
-?
-Star Festival (July 7)
-**Reading:** たなばた
-**Romaji:** tanabata
-**Category:** Words from the reading
-
-<!-- card id="genki1-l12-amanogawa" kind="recognition" -->
-天の川
-?
-The Milky Way
-**Reading:** あまのがわ
-**Romaji:** amanogawa
-**Category:** Words from the reading
-
 <!-- card id="genki1-l12-musume" kind="recognition" -->
 娘
 ?
@@ -404,13 +388,6 @@ Wish
 **Romaji:** negai
 **Category:** Words from the reading
 
-<!-- card id="genki1-l12-tanzaku" kind="recognition" -->
-たんざく
-?
-Strip of paper for a wish
-**Romaji:** tanzaku
-**Category:** Words from the reading
-
 <!-- card id="genki1-l12-mitsukeru" kind="recognition" -->
 見つける
 ?
@@ -445,15 +422,3 @@ To come true
 **Romaji:** kanau
 **Category:** Words from the reading
 **Notes:** U-verb. 願いがかなう: a wish comes true.
-
-<!-- card id="genki1-l12-hata-o-oru" kind="recognition" -->
-はたを織る
-?
-To weave cloth
-**Direct:** To weave on a loom.
-**Words:** [["はたを", "a loom (object)"], ["織る", "to weave"]]
-**Reading:** はたをおる
-**Romaji:** hata o oru
-**Category:** Words from the reading
-**Audio:** はたを織る
-**Notes:** U-verb.

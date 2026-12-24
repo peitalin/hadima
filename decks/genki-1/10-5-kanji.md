@@ -310,16 +310,6 @@ To hold · じ · も(つ)
 **Notes:** Eldest son. Romaji: chounan.
 **Notes:** 長 (ちょう) eldest + 男 (なん) man.
 
-<!-- card id="genki1-l10-kw-shodou" kind="recognition" prompt_language="ja" answer_language="ja" -->
-書道
-?
-しょどう
-**Category:** Read the word
-**Audio:** 書道
-**Answer audio:** 書道
-**Notes:** Calligraphy. Romaji: shodou.
-**Notes:** 書 (しょ) write + 道 (どう) way.
-
 <!-- card id="genki1-l10-kw-juudou" kind="recognition" prompt_language="ja" answer_language="ja" -->
 柔道
 ?

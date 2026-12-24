@@ -146,6 +146,14 @@ Minus
 **Romaji:** mainasu
 **Category:** Things
 
+<!-- card id="genki1-l12-tsuyu" kind="recognition" -->
+梅雨
+?
+Rainy season
+**Reading:** つゆ
+**Romaji:** tsuyu
+**Category:** Things
+
 ## People and life
 
 <!-- card id="genki1-l12-youji" kind="recognition" -->
@@ -212,29 +220,3 @@ Meaning
 **Reading:** いみ
 **Romaji:** imi
 **Category:** People and life
-
-## Climate
-
-<!-- card id="genki1-l12-tsuyu" kind="recognition" -->
-梅雨
-?
-Rainy season
-**Reading:** つゆ
-**Romaji:** tsuyu
-**Category:** Climate
-
-<!-- card id="genki1-l12-nihonkai" kind="recognition" -->
-日本海
-?
-The Sea of Japan
-**Reading:** にほんかい
-**Romaji:** nihonkai
-**Category:** Climate
-
-<!-- card id="genki1-l12-taiheiyou" kind="recognition" -->
-太平洋
-?
-The Pacific Ocean
-**Reading:** たいへいよう
-**Romaji:** taiheiyou
-**Category:** Climate

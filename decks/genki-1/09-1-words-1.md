@@ -82,15 +82,6 @@ Ticket
 **Romaji:** chiketto
 **Category:** Study and music
 
-<!-- card id="genki1-l09-kabuki" kind="recognition" -->
-歌舞伎
-?
-Kabuki
-**Reading:** かぶき
-**Romaji:** kabuki
-**Category:** Study and music
-**Notes:** A traditional Japanese theatre art.
-
 ## Everyday nouns
 
 <!-- card id="genki1-l09-sukii" kind="recognition" -->

@@ -299,14 +299,6 @@ Surgeon
 **Romaji:** geka
 **Category:** Doctor's office
 
-<!-- card id="genki1-l12-ex-sanfujinka" kind="recognition" -->
-産婦人科
-?
-Obstetrician and gynecologist
-**Reading:** さんふじんか
-**Romaji:** sanfujinka
-**Category:** Doctor's office
-
 ## Medical care
 
 <!-- card id="genki1-l12-ex-kouseibusshitsu" kind="recognition" -->
@@ -346,12 +338,4 @@ Injection
 Thermometer
 **Reading:** たいおんけい
 **Romaji:** taionkei
-**Category:** Medical care
-
-<!-- card id="genki1-l12-ex-tenteki" kind="recognition" -->
-点滴
-?
-IV drip (intravenous feeding)
-**Reading:** てんてき
-**Romaji:** tenteki
 **Category:** Medical care
