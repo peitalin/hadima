@@ -1150,7 +1150,7 @@ Worker did not change.
   colours, and a direct translation that keeps the Japanese grammar.
 - The 114 practice test questions have no parts. Their answer is a number, and a
   direct translation would take its place.
-- 14 baking phrases without a full sentence, such as なめらかになるまで, have no parts yet.
+- 13 baking phrases without a full sentence, such as なめらかになるまで, have no parts yet.
 - Chirp read 天板に, 三角形に, 三角形の and 調理場の with a different reading from the card, so
   these parts are read from kana.
 - One statement of `0042` has 92,485 bytes, and D1 allows 100,000. Split
