@@ -1118,3 +1118,24 @@ Worker and production D1 did not change.
 All 8 end-to-end tests passed. The layout was measured in Chromium and WebKit, not on
 a real phone. The live site was not checked, because the browser pane is not signed in
 to Cloudflare Access.
+
+## Bakery cafe deck group — 2026-12-24
+
+Deployed `b6536a7`. Deployed the frontend Worker as version `daaa86b3` with 554 new
+recordings, then applied migration `0040` to production D1. The API Worker did not
+change.
+
+- `decks/bakery-cafe/` has 120 cards in 10 lessons: greetings, products, orders,
+  slices and counters, the register, product questions, shifts, colleagues, the
+  kitchen, and allergies.
+- Words that the baking and food hygiene decks have are left out. おはようございます
+  is also an N5 card, and has here its meaning at the start of a shift.
+- Some audio texts are different from the card, because Chirp read the kanji wrong:
+  何時ごろ as いつごろ, 全粒粉 as ぜんりゅうこ, and 番号札 as ばんごうさつ.
+
+Migration `0040` was tested on a new export (`output/deploy/backup40.sql`,
+ignored). Production has content revision 59, sync revision 5,345, 4,612 cards
+(4,429 active) and 4,612 progress rows, and all 2,365 reviews stay. All 8
+end-to-end tests passed. Speech recognition and pitch checks passed for the
+recordings, but no person has listened to them. The live site was not checked,
+because the browser pane is not signed in to Cloudflare Access.
