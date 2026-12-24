@@ -1139,3 +1139,27 @@ ignored). Production has content revision 59, sync revision 5,345, 4,612 cards
 end-to-end tests passed. Speech recognition and pitch checks passed for the
 recordings, but no person has listened to them. The live site was not checked,
 because the browser pane is not signed in to Cloudflare Access.
+
+## Coloured parts for baking and food hygiene sentences — 2026-12-24
+
+Deployed `5ec5dba`. Deployed the frontend Worker as version `bd4fe7b0` with 679 new
+recordings, then applied migrations `0041` and `0042` to production D1. The API
+Worker did not change.
+
+- 64 baking sentences and 113 food hygiene question sentences now show their parts in
+  colours, and a direct translation that keeps the Japanese grammar.
+- The 114 practice test questions have no parts. Their answer is a number, and a
+  direct translation would take its place.
+- 14 baking phrases without a full sentence, such as なめらかになるまで, have no parts yet.
+- Chirp read 天板に, 三角形に, 三角形の and 調理場の with a different reading from the card, so
+  these parts are read from kana.
+- One statement of `0042` has 92,485 bytes, and D1 allows 100,000. Split
+  `02-reading-the-question.md` before a larger edit of that deck.
+
+Both migrations were tested on a new export (`output/deploy/backup41.sql`,
+ignored). They changed only the answers of the 177 cards and the line numbers of 14
+cards. Production has content revision 61, sync revision 5,347, 4,612 cards (4,429
+active) and 4,612 progress rows, and all 2,365 reviews stay. A later export is
+identical to the tested copy. All 8 end-to-end tests passed. Speech recognition
+checked the recordings, but no person has listened to them. The live site was not
+checked, because the browser pane is not signed in to Cloudflare Access.
