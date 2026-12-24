@@ -118,6 +118,8 @@ To pipe / squeeze
 型に流す
 ?
 To pour into a mold
+**Direct:** To pour (it) into a mold
+**Words:** [["型に", "into a mold"], ["流す", "to pour"]]
 **Romaji:** kata ni nagasu
 **Reading:** かたにながす
 **Source:** Baking lesson notes · Baking actions · line 47.

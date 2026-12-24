@@ -45,6 +45,8 @@ To mix
 さっくり混ぜる
 ?
 To fold gently
+**Direct:** To mix gently
+**Words:** [["さっくり", "gently"], ["混ぜる", "to mix"]]
 **Reading:** さっくりまぜる
 **Romaji:** sakkuri mazeru
 **Category:** Mixing techniques
@@ -194,6 +196,8 @@ Please mix the batter.
 なめらかになるまで
 ?
 Until it becomes smooth
+**Direct:** Until (it) becomes smooth
+**Words:** [["なめらかに", "smooth"], ["なるまで", "until (it) becomes"]]
 **Reading:** なめらかになるまで
 **Romaji:** nameraka ni naru made
 **Category:** Until a condition
@@ -203,6 +207,7 @@ Until it becomes smooth
 ダマがなくなるまで
 ?
 Until the lumps disappear
+**Words:** [["ダマが", "the lumps"], ["なくなるまで", "until (they) disappear"]]
 **Reading:** ダマがなくなるまで
 **Romaji:** dama ga nakunaru made
 **Category:** Until a condition
@@ -212,6 +217,8 @@ Until the lumps disappear
 きつね色になるまで
 ?
 Until it becomes golden brown
+**Direct:** Until (it) becomes golden brown
+**Words:** [["きつね色に", "golden brown"], ["なるまで", "until (it) becomes"]]
 **Reading:** きつねいろになるまで
 **Romaji:** kitsuneiro ni naru made
 **Category:** Until a condition

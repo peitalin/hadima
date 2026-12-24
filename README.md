@@ -438,6 +438,7 @@ still use the usual English. Use the same words for the same pattern:
 - 〜てください is “please …”, てから is “after (you) …,”, and まで is “until …”.
 - について is “about …,”, として is “as …,”, and もの is “the thing”. In a test question,
   〜ものはどれか is “as for the … thing, which is (it)?”.
+- 〜ないように is “so that (it) does not …”, and 切るように is “as if (you) cut”.
 
 Leave the line out if it is the same as the usual English.
 
@@ -465,7 +466,7 @@ Cards without it use the card voice from the settings. `chirp-audition.ts`
 makes one recording for each chunk, and only in the fixed voice. A chunk that
 starts with っ, such as ってば, cannot be said alone, so it sounds like てば.
 The Pokémon 1997 decks use all three lines. The Genki, N5, baking and food hygiene
-sentences, and the Genki and N5 phrases of two or more words such as 本当 + ですか, use
+sentences, and the Genki, N5 and baking phrases of two or more words such as 本当 + ですか, use
 Words, with English that keeps the grammar: 温泉に "to a hot spring", ことが "the
 experience of". The practice test questions have no Words or Direct line: the prompt
 lists four options, and a Direct line would take the place of the answer number. Older

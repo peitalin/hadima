@@ -182,6 +182,7 @@ A fold in thirds
 均一な厚さ
 ?
 Even thickness
+**Words:** [["均一な", "even"], ["厚さ", "thickness"]]
 **Reading:** きんいつなあつさ
 **Romaji:** kin'itsu na atsusa
 **Category:** Shapes and folds
