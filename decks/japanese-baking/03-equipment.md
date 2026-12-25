@@ -22,14 +22,17 @@ Mixing bowl
 泡立て器
 ?
 Whisk
-**Romaji:** Awadateki
+**Romaji:** awadateki
+**Reading:** あわだてき
+**Notes:** The tool noun 泡立て器 differs from the verb 泡立てる（to whip）.
 **Source:** Baking lesson notes · Equipment · line 60.
 
 <!-- card id="baking-equipment-241803f9d5b12aa4" kind="recognition" prompt_language="ja" answer_language="en" -->
 ゴムベラ
 ?
-Spatula
+Rubber spatula
 **Romaji:** Gomubera
+**Notes:** ゴムベラで means with a spatula.
 **Source:** Baking lesson notes · Equipment · line 66.
 
 <!-- card id="baking-equipment-1baa8bd9eb2bf36d" kind="recognition" prompt_language="ja" answer_language="en" -->

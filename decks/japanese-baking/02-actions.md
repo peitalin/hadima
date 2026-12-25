@@ -17,6 +17,7 @@ Cards come from the supplied baking lesson notes. Japanese spelling is preserved
 To mix
 **Romaji:** mazeru
 **Reading:** まぜる
+**Notes:** A general mixing verb. て-form: 混ぜて（まぜて）.
 **Source:** Baking lesson notes · Baking actions · line 34.
 
 <!-- card id="baking-actions-5824a0d1d73cf91b" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -41,6 +42,7 @@ To put in
 To melt / dissolve
 **Romaji:** tokasu
 **Reading:** とかす
+**Notes:** て-form: 溶かして（とかして）. Used for melting butter.
 **Source:** Baking lesson notes · Baking actions · line 37.
 
 <!-- card id="baking-actions-a22381dc18e7af2f" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -49,6 +51,7 @@ To melt / dissolve
 To warm
 **Romaji:** atatameru
 **Reading:** あたためる
+**Notes:** て-form: 温めて（あたためて）. Used for warming milk.
 **Source:** Baking lesson notes · Baking actions · line 38.
 
 <!-- card id="baking-actions-0bd85b9efdf4cca3" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -57,6 +60,7 @@ To warm
 To let cool
 **Romaji:** samasu
 **Reading:** さます
+**Notes:** て-form: 冷まして（さまして）.
 **Source:** Baking lesson notes · Baking actions · line 39.
 
 <!-- card id="baking-actions-456b60b5c1ff6785" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -88,6 +92,7 @@ To sift
 To whip / whisk
 **Romaji:** awadateru
 **Reading:** あわだてる
+**Notes:** This verb means to beat air into a mixture. て-form: 泡立てて（あわだてて）.
 **Source:** Baking lesson notes · Baking actions · line 43.
 
 <!-- card id="baking-actions-91d0a5894774ad82" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -103,6 +108,7 @@ To knead
 To roll out / stretch
 **Romaji:** nobasu
 **Reading:** のばす
+**Notes:** Use a rolling pin to make dough flatter and larger. て-form: 伸ばして（のばして）.
 **Source:** Baking lesson notes · Baking actions · line 45.
 **Audio:** 伸ばす
 

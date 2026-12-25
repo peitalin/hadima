@@ -32,35 +32,6 @@ Read each Japanese prompt and listen to its pronunciation. In Choice mode, choos
 
 ## Mixing techniques
 
-<!-- card id="baking-lesson3-mix" kind="recognition" -->
-混ぜる
-?
-To mix
-**Reading:** まぜる
-**Romaji:** mazeru
-**Category:** Mixing techniques
-**Notes:** A general mixing verb. て-form: 混ぜて（まぜて）.
-
-<!-- card id="baking-lesson3-fold" kind="recognition" -->
-さっくり混ぜる
-?
-To fold gently
-**Direct:** To mix gently
-**Words:** [["さっくり", "gently"], ["混ぜる", "to mix"]]
-**Reading:** さっくりまぜる
-**Romaji:** sakkuri mazeru
-**Category:** Mixing techniques
-**Notes:** Fold lightly and avoid overmixing.
-
-<!-- card id="baking-lesson3-whip" kind="recognition" -->
-泡立てる
-?
-To whip / whisk until foamy
-**Reading:** あわだてる
-**Romaji:** awadateru
-**Category:** Mixing techniques
-**Notes:** This verb means to beat air into a mixture. て-form: 泡立てて（あわだてて）.
-
 <!-- card id="baking-lesson3-batter" kind="recognition" -->
 生地
 ?
@@ -68,18 +39,9 @@ Batter / dough
 **Reading:** きじ
 **Romaji:** kiji
 **Category:** Mixing techniques
-**Notes:** The meaning depends on the recipe. Here, 生地 refers to financier batter.
+**Notes:** The meaning depends on the recipe: batter for financiers, or pastry dough that you roll and shape.
 
 ## Batter consistency
-
-<!-- card id="baking-lesson3-smooth" kind="recognition" -->
-なめらか
-?
-Smooth
-**Reading:** なめらか
-**Romaji:** nameraka
-**Category:** Batter consistency
-**Notes:** なめらかになる means to become smooth.
 
 <!-- card id="baking-lesson3-thick-flowing" kind="recognition" -->
 とろとろ
@@ -145,17 +107,6 @@ Sticky
 **Notes:** Describes a sticky texture.
 
 ## Instructor instructions
-
-<!-- card id="baking-lesson3-mix-thoroughly" kind="recognition" -->
-よく混ぜてください。
-?
-Please mix thoroughly.
-**Direct:** Thoroughly, please mix (it).
-**Words:** [["よく", "thoroughly"], ["混ぜてください。", "please mix"]]
-**Reading:** よくまぜてください。
-**Romaji:** yoku mazete kudasai.
-**Category:** Mixing instructions
-**Notes:** よく means thoroughly here. 〜てください makes a polite request.
 
 <!-- card id="baking-lesson3-fold-request" kind="recognition" -->
 さっくり混ぜてください。
@@ -258,24 +209,6 @@ Please bake until golden brown.
 **Notes:** 焼く（やく）means to bake. Its て-form is 焼いて（やいて）.
 
 ## Grammar: で — tools
-
-<!-- card id="baking-lesson3-spatula" kind="recognition" -->
-ゴムベラ
-?
-Rubber spatula
-**Reading:** ゴムベラ
-**Romaji:** gomubera
-**Category:** Mixing tools
-**Notes:** ゴムベラで means with a spatula.
-
-<!-- card id="baking-lesson3-whisk" kind="recognition" -->
-泡立て器
-?
-Whisk
-**Reading:** あわだてき
-**Romaji:** awadateki
-**Category:** Mixing tools
-**Notes:** The tool noun 泡立て器 differs from the verb 泡立てる（to whip）.
 
 <!-- card id="baking-lesson3-oven" kind="recognition" -->
 オーブン

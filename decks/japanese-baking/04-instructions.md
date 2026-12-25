@@ -18,6 +18,8 @@ Please mix thoroughly.
 **Direct:** Thoroughly, please mix (it).
 **Words:** [["よく", "thoroughly"], ["混ぜてください。", "please mix"]]
 **Romaji:** Yoku mazete kudasai.
+**Reading:** よくまぜてください。
+**Notes:** よく means thoroughly here. 〜てください makes a polite request.
 **Source:** Baking lesson notes · Instructor commands · line 94.
 
 <!-- card id="baking-instructions-c98c8442ad6cd68c" kind="recognition" prompt_language="ja" answer_language="en" -->

@@ -36,15 +36,6 @@ Read each Japanese prompt and listen to its pronunciation. In Choice mode, choos
 
 ## Dough vocabulary and tools
 
-<!-- card id="baking-lesson4-dough" kind="recognition" -->
-生地
-?
-Dough
-**Reading:** きじ
-**Romaji:** kiji
-**Category:** Dough vocabulary
-**Notes:** 生地 can also mean batter. Here, it refers to pastry dough that you roll and shape.
-
 <!-- card id="baking-lesson4-rolling-pin" kind="recognition" -->
 麺棒
 ?
@@ -92,16 +83,6 @@ Filling
 **Audio:** ぐ。
 
 ## Dough actions
-
-<!-- card id="baking-lesson4-roll-out" kind="recognition" -->
-伸ばす
-?
-To roll out / stretch
-**Reading:** のばす
-**Romaji:** nobasu
-**Category:** Dough actions
-**Notes:** In this lesson, use a rolling pin to make dough flatter and larger. て-form: 伸ばして（のばして）.
-**Audio:** 伸ばす
 
 <!-- card id="baking-lesson4-fold" kind="recognition" -->
 折りたたむ

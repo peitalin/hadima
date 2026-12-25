@@ -41,30 +41,6 @@ High heat
 **Category:** Heat levels
 **Notes:** 強い（つよい） means strong.
 
-<!-- card id="baking-lesson2-melt" kind="recognition" -->
-溶かす
-?
-To melt
-**Reading:** とかす
-**Category:** Baking verbs
-**Notes:** て-form: 溶かして（とかして）. Used for melting butter.
-
-<!-- card id="baking-lesson2-warm" kind="recognition" -->
-温める
-?
-To warm
-**Reading:** あたためる
-**Category:** Baking verbs
-**Notes:** て-form: 温めて（あたためて）. Used for warming milk.
-
-<!-- card id="baking-lesson2-cool" kind="recognition" -->
-冷ます
-?
-To let cool
-**Reading:** さます
-**Category:** Baking verbs
-**Notes:** て-form: 冷まして（さまして）.
-
 <!-- card id="baking-lesson2-brown" kind="recognition" -->
 焦がす
 ?
@@ -211,7 +187,7 @@ Brown
 Smooth
 **Reading:** なめらか
 **Category:** Color and texture
-**Notes:** Describes a smooth texture.
+**Notes:** Describes a smooth texture. なめらかになる means to become smooth.
 
 <!-- card id="baking-lesson2-crispy" kind="recognition" -->
 サクサク

@@ -18,6 +18,7 @@ Fold lightly, without overmixing
 **Direct:** To mix gently
 **Words:** [["さっくり", "gently"], ["混ぜる", "to mix"]]
 **Romaji:** sakkuri mazeru
+**Reading:** さっくりまぜる
 **Source:** Baking lesson notes · Pastry techniques · line 130.
 
 <!-- card id="baking-techniques-226fa8cef71b6a51" kind="recognition" prompt_language="ja" answer_language="en" -->
