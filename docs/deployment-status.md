@@ -1183,3 +1183,17 @@ identical to the tested copy. All 8 end-to-end tests passed. Speech recognition 
 pitch checks passed for the 30 recordings, but no person has listened to them. The
 live site was not checked, because the browser pane is not signed in to Cloudflare
 Access.
+
+## Repeated baking cards — 2026-12-25
+
+Applied migration `0044` to production D1 (`c0d09ba`). No Worker was deployed,
+because no app file and no recording changed.
+
+- 12 baking words and phrases, such as 混ぜる and ゴムベラ, were on two cards each. The
+  second card is archived. The card with more reviews stays, and it now has the notes
+  of the other card. For 生地, the card with both meanings (batter and dough) stays.
+
+Migration `0044` was tested on a new export (`output/deploy/backup44.sql`,
+ignored). Production has content revision 63, sync revision 5,349, 4,612 cards
+(4,417 active) and 4,612 progress rows, and all 2,365 reviews stay. A later export is
+identical to the tested copy. All 8 end-to-end tests passed.
