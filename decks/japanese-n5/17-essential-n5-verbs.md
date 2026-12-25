@@ -131,14 +131,6 @@ there is (person/animal)
 **Source:** Chapter 17 · Essential N5 verbs · line 1310.
 **Audio:** いる。
 
-<!-- card id="n5-c17-3995b807b40340f8" kind="recognition" prompt_language="ja" answer_language="en" -->
-いく
-?
-go
-**Romaji:** iku
-**Notes:** Polite form: いきます. Full readings: iku / ikimasu.
-**Source:** Chapter 17 · Essential N5 verbs · line 1311.
-
 <!-- card id="n5-c17-ad40e8988f17f49d" kind="recognition" prompt_language="ja" answer_language="en" -->
 くる
 ?

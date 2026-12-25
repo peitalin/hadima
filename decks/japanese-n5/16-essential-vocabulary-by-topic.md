@@ -794,13 +794,6 @@ grandfather / elderly man
 **Romaji:** ojiisan
 **Source:** Chapter 16 · Family · line 973.
 
-<!-- card id="n5-c16-39717df3ce9f33d0" kind="recognition" prompt_language="ja" answer_language="en" -->
-おばあさん
-?
-grandmother / elderly woman
-**Romaji:** obaasan
-**Source:** Chapter 16 · Family · line 974.
-
 <!-- card id="n5-c16-3de8f12d9dcf2e55" kind="recognition" prompt_language="ja" answer_language="en" -->
 うち
 ?
@@ -2058,6 +2051,7 @@ medicine
 ?
 well / healthy
 **Romaji:** genki
+**Notes:** な adjective.
 **Source:** Chapter 16 · Body & basic health · line 1193.
 
 <!-- card id="n5-c16-30c030f616d49e91" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -2072,6 +2066,7 @@ painful / it hurts
 ?
 OK / no problem
 **Romaji:** daijoubu
+**Notes:** な adjective.
 **Source:** Chapter 16 · Body & basic health · line 1195.
 
 <!-- card id="n5-c16-da9ddde6c34a59ff" kind="recognition" prompt_language="ja" answer_language="en" -->
@@ -2094,13 +2089,6 @@ fine weather
 rain
 **Romaji:** ame
 **Source:** Chapter 16 · Weather & nature · line 1203.
-
-<!-- card id="n5-c16-33e8f55d87494f30" kind="recognition" prompt_language="ja" answer_language="en" -->
-ゆき
-?
-snow
-**Romaji:** yuki
-**Source:** Chapter 16 · Weather & nature · line 1204.
 
 <!-- card id="n5-c16-1737fdba54a61ca8" kind="recognition" prompt_language="ja" answer_language="en" -->
 くもり
@@ -2176,7 +2164,7 @@ flower
 <!-- card id="n5-c16-520aa50f61dce916" kind="recognition" prompt_language="ja" answer_language="en" -->
 あつい
 ?
-hot (weather)
+hot (weather / object, depending on spelling)
 **Romaji:** atsui
 **Source:** Chapter 16 · Weather & nature · line 1215.
 
@@ -2292,27 +2280,6 @@ before
 **Romaji:** mae
 **Source:** Chapter 16 · Time & frequency · line 1241.
 
-<!-- card id="n5-c16-813d517a08ea099d" kind="recognition" prompt_language="ja" answer_language="en" -->
-きょう
-?
-today
-**Romaji:** kyou
-**Source:** Chapter 16 · Time & frequency · line 1242.
-
-<!-- card id="n5-c16-772a1e578651a9e3" kind="recognition" prompt_language="ja" answer_language="en" -->
-あした
-?
-tomorrow
-**Romaji:** ashita
-**Source:** Chapter 16 · Time & frequency · line 1243.
-
-<!-- card id="n5-c16-2229307aa8cbe28e" kind="recognition" prompt_language="ja" answer_language="en" -->
-きのう
-?
-yesterday
-**Romaji:** kinou
-**Source:** Chapter 16 · Time & frequency · line 1244.
-
 <!-- card id="n5-c16-9faa312f863fcc54" kind="recognition" prompt_language="ja" answer_language="en" -->
 まいにち
 ?
@@ -2411,96 +2378,12 @@ later
 **Romaji:** ato de
 **Source:** Chapter 16 · Time & frequency · line 1258.
 
-<!-- card id="n5-c16-b7223ff968a1fbf5" kind="recognition" prompt_language="ja" answer_language="en" -->
-うえ
-?
-on / above
-**Romaji:** ue
-**Source:** Chapter 16 · Directions & position · line 1264.
-
-<!-- card id="n5-c16-5b83bd646456bc8d" kind="recognition" prompt_language="ja" answer_language="en" -->
-した
-?
-under
-**Romaji:** shita
-**Source:** Chapter 16 · Directions & position · line 1265.
-
-<!-- card id="n5-c16-9ac584cdff752be0" kind="recognition" prompt_language="ja" answer_language="en" -->
-まえ
-?
-in front of
-**Romaji:** mae
-**Source:** Chapter 16 · Directions & position · line 1266.
-
-<!-- card id="n5-c16-4c0c0d1b589a43df" kind="recognition" prompt_language="ja" answer_language="en" -->
-うしろ
-?
-behind
-**Romaji:** ushiro
-**Source:** Chapter 16 · Directions & position · line 1267.
-
-<!-- card id="n5-c16-447cbe5e282ae7cc" kind="recognition" prompt_language="ja" answer_language="en" -->
-なか
-?
-inside
-**Romaji:** naka
-**Source:** Chapter 16 · Directions & position · line 1268.
-
-<!-- card id="n5-c16-a29fd126aa361dea" kind="recognition" prompt_language="ja" answer_language="en" -->
-そと
-?
-outside
-**Romaji:** soto
-**Source:** Chapter 16 · Directions & position · line 1269.
-
-<!-- card id="n5-c16-fcabe8483bf821ee" kind="recognition" prompt_language="ja" answer_language="en" -->
-となり
-?
-right next to
-**Romaji:** tonari
-**Source:** Chapter 16 · Directions & position · line 1270.
-
-<!-- card id="n5-c16-9637d3bbde6eb8d6" kind="recognition" prompt_language="ja" answer_language="en" -->
-よこ
-?
-to the side
-**Romaji:** yoko
-**Source:** Chapter 16 · Directions & position · line 1271.
-
-<!-- card id="n5-c16-ed2a4715e49935f2" kind="recognition" prompt_language="ja" answer_language="en" -->
-ちかく
-?
-near
-**Romaji:** chikaku
-**Source:** Chapter 16 · Directions & position · line 1272.
-
-<!-- card id="n5-c16-36e38c51fb918477" kind="recognition" prompt_language="ja" answer_language="en" -->
-あいだ
-?
-between
-**Romaji:** aida
-**Source:** Chapter 16 · Directions & position · line 1273.
-
 <!-- card id="n5-c16-f155f6e7251ed9e1" kind="recognition" prompt_language="ja" answer_language="en" -->
 むこう
 ?
 on the other side / over there
 **Romaji:** mukou
 **Source:** Chapter 16 · Directions & position · line 1277.
-
-<!-- card id="n5-c16-a1f2b2db2d5a91fe" kind="recognition" prompt_language="ja" answer_language="en" -->
-こちら
-?
-this way / this (polite)
-**Romaji:** kochira
-**Source:** Chapter 16 · Directions & position · line 1278.
-
-<!-- card id="n5-c16-db91040ecf3aae2e" kind="recognition" prompt_language="ja" answer_language="en" -->
-あちら
-?
-over there (polite)
-**Romaji:** achira
-**Source:** Chapter 16 · Directions & position · line 1279.
 
 <!-- card id="n5-c16-499b3caede1502d0" kind="recognition" prompt_language="ja" answer_language="en" -->
 えいが

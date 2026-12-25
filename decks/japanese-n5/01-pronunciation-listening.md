@@ -119,7 +119,7 @@ aunt
 <!-- card id="n5-c01-12b3376d62e8004e" kind="recognition" prompt_language="ja" answer_language="en" -->
 おばあさん
 ?
-grandmother
+grandmother / elderly woman
 **Romaji:** obaasan
 **Notes:** Vowel-length contrast: おばさん · obasan / おばあさん · obaasan.
 **Source:** Chapter 1 · Long vowels: length changes the word · line 83.

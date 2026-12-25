@@ -55,13 +55,6 @@ that thing over there
 **Romaji:** are
 **Source:** Chapter 5 · Demonstratives: this, that, here, there · line 309.
 
-<!-- card id="n5-c05-ac5e2c33cde17923" kind="recognition" prompt_language="ja" answer_language="en" -->
-どれ
-?
-which one?
-**Romaji:** dore
-**Source:** Chapter 5 · Demonstratives: this, that, here, there · line 309.
-
 <!-- card id="n5-c05-eea9a6cc8a85e537" kind="recognition" prompt_language="ja" answer_language="en" -->
 この
 ?
@@ -90,13 +83,6 @@ which …? (before a noun)
 **Romaji:** dono
 **Source:** Chapter 5 · Demonstratives: this, that, here, there · line 310.
 
-<!-- card id="n5-c05-44bacae93fc0974e" kind="recognition" prompt_language="ja" answer_language="en" -->
-ここ
-?
-here
-**Romaji:** koko
-**Source:** Chapter 5 · Demonstratives: this, that, here, there · line 311.
-
 <!-- card id="n5-c05-b7add7ef89e56392" kind="recognition" prompt_language="ja" answer_language="en" -->
 そこ
 ?
@@ -109,13 +95,6 @@ there (near you / already mentioned)
 ?
 over there
 **Romaji:** asoko
-**Source:** Chapter 5 · Demonstratives: this, that, here, there · line 311.
-
-<!-- card id="n5-c05-80da6736f7aa6dde" kind="recognition" prompt_language="ja" answer_language="en" -->
-どこ
-?
-where?
-**Romaji:** doko
 **Source:** Chapter 5 · Demonstratives: this, that, here, there · line 311.
 
 <!-- card id="n5-c05-4833521082fdc2fd" kind="recognition" prompt_language="ja" answer_language="en" -->

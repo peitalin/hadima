@@ -101,13 +101,6 @@ The most useful everyday counters
 **Romaji:** hatachi
 **Source:** Chapter 15 · Age: 〜さい · line 853.
 
-<!-- card id="n5-c15-460a7112b0d7fe59" kind="recognition" prompt_language="ja" answer_language="en" -->
-なんさい
-?
-How old?
-**Romaji:** nansai
-**Source:** Chapter 15 · Age: 〜さい · line 854.
-
 <!-- card id="n5-c15-2f6f0df01dad4bee" kind="recognition" prompt_language="ja" answer_language="en" -->
 なんさい ですか。
 ?
@@ -151,13 +144,6 @@ How old are you?
 5 person / people
 **Romaji:** gonin
 **Source:** Chapter 15 · People: 〜にん · line 867.
-
-<!-- card id="n5-c15-2a6f2de34a3a4f7c" kind="recognition" prompt_language="ja" answer_language="en" -->
-なんにん
-?
-How many people?
-**Romaji:** nannin
-**Source:** Chapter 15 · People: 〜にん · line 868.
 
 <!-- card id="n5-c15-32d0ff0302fd2982" kind="recognition" prompt_language="ja" answer_language="en" -->
 ひとつ
@@ -229,13 +215,6 @@ How many people?
 10 item(s)
 **Romaji:** too
 **Source:** Chapter 15 · General counter: 〜つ · line 883.
-
-<!-- card id="n5-c15-c16ff1e8cb53cc0a" kind="recognition" prompt_language="ja" answer_language="en" -->
-いくつ
-?
-How many items?
-**Romaji:** ikutsu
-**Source:** Chapter 15 · General counter: 〜つ · line 884.
 
 <!-- card id="n5-c15-07fdebf7b8c6606a" kind="recognition" prompt_language="ja" answer_language="en" -->
 〜まい

@@ -219,40 +219,12 @@ light
 **Romaji:** karui
 **Source:** Chapter 18 · い adjectives · line 1427.
 
-<!-- card id="n5-c18-03fe56a5ce15bcc6" kind="recognition" prompt_language="ja" answer_language="en" -->
-あつい
-?
-hot (weather / object, depending on spelling)
-**Romaji:** atsui
-**Source:** Chapter 18 · い adjectives · line 1428.
-
-<!-- card id="n5-c18-5391e079aa659b0d" kind="recognition" prompt_language="ja" answer_language="en" -->
-さむい
-?
-cold (weather)
-**Romaji:** samui
-**Source:** Chapter 18 · い adjectives · line 1429.
-
 <!-- card id="n5-c18-8e3ed9f2fa77a109" kind="recognition" prompt_language="ja" answer_language="en" -->
 つめたい
 ?
 cold to the touch
 **Romaji:** tsumetai
 **Source:** Chapter 18 · い adjectives · line 1430.
-
-<!-- card id="n5-c18-72b28ac670a8785e" kind="recognition" prompt_language="ja" answer_language="en" -->
-あたたかい
-?
-warm / mild
-**Romaji:** atatakai
-**Source:** Chapter 18 · い adjectives · line 1431.
-
-<!-- card id="n5-c18-6b546263f32f3e22" kind="recognition" prompt_language="ja" answer_language="en" -->
-すずしい
-?
-pleasantly cool
-**Romaji:** suzushii
-**Source:** Chapter 18 · い adjectives · line 1432.
 
 <!-- card id="n5-c18-0dd25afc2710da45" kind="recognition" prompt_language="ja" answer_language="en" -->
 おいしい
@@ -373,13 +345,6 @@ sad
 **Romaji:** kanashii
 **Source:** Chapter 18 · い adjectives · line 1449.
 
-<!-- card id="n5-c18-40f6b0dea17c0dd1" kind="recognition" prompt_language="ja" answer_language="en" -->
-いたい
-?
-painful
-**Romaji:** itai
-**Source:** Chapter 18 · い adjectives · line 1450.
-
 <!-- card id="n5-c18-266be26011b3c315" kind="recognition" prompt_language="ja" answer_language="en" -->
 ねむい
 ?
@@ -400,20 +365,6 @@ strong
 weak
 **Romaji:** yowai
 **Source:** Chapter 18 · い adjectives · line 1453.
-
-<!-- card id="n5-c18-a45e9e40c232d0d8" kind="recognition" prompt_language="ja" answer_language="en" -->
-ちかい
-?
-nearby
-**Romaji:** chikai
-**Source:** Chapter 18 · い adjectives · line 1454.
-
-<!-- card id="n5-c18-29233b8525039dcd" kind="recognition" prompt_language="ja" answer_language="en" -->
-とおい
-?
-far
-**Romaji:** tooi
-**Source:** Chapter 18 · い adjectives · line 1455.
 
 <!-- card id="n5-c18-182b27628f236825" kind="recognition" prompt_language="ja" answer_language="en" -->
 あかるい
@@ -456,13 +407,6 @@ quiet
 lively
 **Romaji:** nigiyaka
 **Source:** Chapter 18 · な adjectives · line 1466.
-
-<!-- card id="n5-c18-40b54b05ad64fd49" kind="recognition" prompt_language="ja" answer_language="en" -->
-げんき
-?
-well / healthy
-**Romaji:** genki
-**Source:** Chapter 18 · な adjectives · line 1467.
 
 <!-- card id="n5-c18-3f2bad4f36ebf3da" kind="recognition" prompt_language="ja" answer_language="en" -->
 ひま
@@ -521,13 +465,6 @@ famous
 **Romaji:** yuumei
 **Source:** Chapter 18 · な adjectives · line 1475.
 
-<!-- card id="n5-c18-3e020086eb994964" kind="recognition" prompt_language="ja" answer_language="en" -->
-だいじょうぶ
-?
-OK / no problem
-**Romaji:** daijoubu
-**Source:** Chapter 18 · な adjectives · line 1476.
-
 <!-- card id="n5-c18-a3d41e350872fa54" kind="recognition" prompt_language="ja" answer_language="en" -->
 たいへん
 ?
@@ -584,20 +521,6 @@ a little / a moment / softens a refusal
 **Romaji:** chotto
 **Source:** Chapter 18 · Adverbs & intensity · line 1489.
 
-<!-- card id="n5-c18-a1c9f05cd3cf3f5f" kind="recognition" prompt_language="ja" answer_language="en" -->
-すこし
-?
-a little
-**Romaji:** sukoshi
-**Source:** Chapter 18 · Adverbs & intensity · line 1490.
-
-<!-- card id="n5-c18-2f2aee848719943c" kind="recognition" prompt_language="ja" answer_language="en" -->
-たくさん
-?
-a lot
-**Romaji:** takusan
-**Source:** Chapter 18 · Adverbs & intensity · line 1491.
-
 <!-- card id="n5-c18-b5339b4aaeb2fefa" kind="recognition" prompt_language="ja" answer_language="en" -->
 もっと
 ?
@@ -618,13 +541,6 @@ the most
 roughly / about
 **Romaji:** daitai
 **Source:** Chapter 18 · Adverbs & intensity · line 1494.
-
-<!-- card id="n5-c18-d68d09ff08593279" kind="recognition" prompt_language="ja" answer_language="en" -->
-たぶん
-?
-probably
-**Romaji:** tabun
-**Source:** Chapter 18 · Adverbs & intensity · line 1495.
 
 <!-- card id="n5-c18-75bc5d6937e7c15e" kind="recognition" prompt_language="ja" answer_language="en" -->
 もちろん
@@ -668,68 +584,12 @@ quickly / early
 **Romaji:** hayaku
 **Source:** Chapter 18 · Adverbs & intensity · line 1501.
 
-<!-- card id="n5-c18-67456238a467c0cf" kind="recognition" prompt_language="ja" answer_language="en" -->
-すぐ
-?
-right away
-**Romaji:** sugu
-**Source:** Chapter 18 · Adverbs & intensity · line 1502.
-
-<!-- card id="n5-c18-deea370414b75324" kind="recognition" prompt_language="ja" answer_language="en" -->
-もう
-?
-already / again
-**Romaji:** mou
-**Source:** Chapter 18 · Adverbs & intensity · line 1503.
-
-<!-- card id="n5-c18-6f34482232a31eda" kind="recognition" prompt_language="ja" answer_language="en" -->
-まだ
-?
-still / not yet
-**Romaji:** mada
-**Source:** Chapter 18 · Adverbs & intensity · line 1504.
-
 <!-- card id="n5-c18-a58efec552e0f9c7" kind="recognition" prompt_language="ja" answer_language="en" -->
 また
 ?
 again / once more
 **Romaji:** mata
 **Source:** Chapter 18 · Adverbs & intensity · line 1505.
-
-<!-- card id="n5-c18-504fcb73c3e90ace" kind="recognition" prompt_language="ja" answer_language="en" -->
-よく
-?
-often / well
-**Romaji:** yoku
-**Source:** Chapter 18 · Adverbs & intensity · line 1506.
-
-<!-- card id="n5-c18-c053f7313585f3fe" kind="recognition" prompt_language="ja" answer_language="en" -->
-いつも
-?
-always
-**Romaji:** itsumo
-**Source:** Chapter 18 · Adverbs & intensity · line 1507.
-
-<!-- card id="n5-c18-e1927b04bdb8ddf4" kind="recognition" prompt_language="ja" answer_language="en" -->
-ときどき
-?
-sometimes
-**Romaji:** tokidoki
-**Source:** Chapter 18 · Adverbs & intensity · line 1508.
-
-<!-- card id="n5-c18-2190b70e25571ed0" kind="recognition" prompt_language="ja" answer_language="en" -->
-あまり
-?
-not much + negative
-**Romaji:** amari
-**Source:** Chapter 18 · Adverbs & intensity · line 1509.
-
-<!-- card id="n5-c18-0a1507d71ad4cf3c" kind="recognition" prompt_language="ja" answer_language="en" -->
-ぜんぜん
-?
-not at all + negative
-**Romaji:** zenzen
-**Source:** Chapter 18 · Adverbs & intensity · line 1510.
 
 <!-- card id="n5-c18-9fac83efd5ab4261" kind="recognition" prompt_language="ja" answer_language="en" -->
 たいてい

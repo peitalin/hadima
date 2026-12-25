@@ -29,7 +29,9 @@ normal week at work or in the city? If the answer is no, leave the word out.
   textbook often lists these only as examples of a reading.
 - Terms about grammar or textbooks, such as かたい言い方 and 〜行目.
 - Names of people and places, and loanwords that need no study, such as アウトドア.
-- A second card for a word that a card in the same deck group has.
+- A second card for a single word, if a card in the same deck group has the same
+  meaning. A repeat of a common, useful phrase is good practice, so keep it: やめろ！,
+  すみません and おねがいします can have two cards.
 
 A textbook list is not a reason to add a word. If a rare word is in the work or the
 food hygiene test, it is useful: 労働 stays because of 労働衛生.
@@ -79,7 +81,8 @@ parts. Obey these rules:
 
 1. List the words, the phrases and the grammar forms of the source. Remove those that
    the rules above leave out.
-2. Search `decks/` for each word. Do not add a word that the same deck group has.
+2. Search `decks/` for each word. Do not add a word that the same deck group has. A
+   common phrase can come again.
 3. Write one or more short sentences for each grammar form. Use words that the learner
    knows from this lesson or the lessons before it. Do not copy long passages of a
    book, because this repository is public.

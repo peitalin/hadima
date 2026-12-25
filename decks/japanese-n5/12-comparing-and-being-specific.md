@@ -106,6 +106,7 @@ only
 たくさん
 ?
 a lot
+**Romaji:** takusan
 **Notes:** Example: ひと が たくさん います · there are a lot of people.
 **Source:** Chapter 12 · Approximate quantities · line 628.
 
@@ -113,6 +114,7 @@ a lot
 すこし
 ?
 a little
+**Romaji:** sukoshi
 **Notes:** Example: すこし わかります · I understand a little.
 **Source:** Chapter 12 · Approximate quantities · line 629.
 
