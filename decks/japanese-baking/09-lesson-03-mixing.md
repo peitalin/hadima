@@ -129,6 +129,7 @@ Please whip the egg whites.
 **Romaji:** ranpaku o awadatete kudasai.
 **Category:** Mixing instructions
 **Notes:** 卵白 means egg white. This card teaches the instruction. For financiers, follow the recipe's required degree of aeration.
+**Audio:** 卵白を泡立ててください。
 
 <!-- card id="baking-lesson3-mix-batter" kind="recognition" -->
 生地を混ぜてください。
@@ -140,6 +141,7 @@ Please mix the batter.
 **Romaji:** kiji o mazete kudasai.
 **Category:** Mixing instructions
 **Notes:** を marks 生地 as the thing you mix.
+**Audio:** 生地を混ぜてください。
 
 ## Grammar: 〜まで — until
 
@@ -244,11 +246,12 @@ I mix with a spatula.
 ?
 I mix with a whisk.
 **Direct:** With a whisk, (I) mix (it).
-**Words:** [["泡立て器で", "with a whisk"], ["混ぜます。", "(I) mix"]]
+**Words:** [["泡立て器で", "with a whisk", "あわだてきで"], ["混ぜます。", "(I) mix"]]
 **Reading:** あわだてきでまぜます。
 **Romaji:** awadateki de mazemasu.
 **Category:** Using tools with で
 **Notes:** A whisk can mix ingredients. The verb 混ぜる alone does not specify whipping them into foam.
+**Audio:** あわだてきで混ぜます。
 
 <!-- card id="baking-lesson3-in-oven" kind="recognition" -->
 オーブンで焼きます。
@@ -271,6 +274,7 @@ I cut with a kitchen knife.
 **Romaji:** hōchō de kirimasu.
 **Category:** Using tools with で
 **Notes:** 切る（きる）means to cut. で marks the tool.
+**Audio:** 包丁で切ります。
 
 ## Classroom and speaking practice
 
@@ -307,6 +311,7 @@ Has the batter become smooth yet?
 **Romaji:** kiji wa mō nameraka ni narimashita ka?
 **Category:** Mixing classroom practice
 **Notes:** もう asks whether the change is complete. なりました is the polite past form of なる（to become）.
+**Audio:** 生地はもうなめらかになりましたか？
 
 <!-- card id="baking-lesson3-still-lumps" kind="recognition" -->
 まだです。まだダマがあります。

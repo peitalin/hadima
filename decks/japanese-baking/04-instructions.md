@@ -30,6 +30,7 @@ Please melt the butter.
 **Words:** [["バターを", "the butter (object)"], ["溶かしてください。", "please melt"]]
 **Romaji:** Batā o tokashite kudasai.
 **Source:** Baking lesson notes · Instructor commands · line 100.
+**Audio:** バターを溶かしてください。
 
 <!-- card id="baking-instructions-3109ae5de3817da1" kind="recognition" prompt_language="ja" answer_language="en" -->
 薄力粉をふるってください。
@@ -49,3 +50,4 @@ Please bake at 180°C for 15 minutes.
 **Words:** [["180度で", "at 180 degrees"], ["15分", "15 minutes", "じゅうごふん"], ["焼いてください。", "please bake"]]
 **Romaji:** Hyaku hachijū do de jūgo fun yaite kudasai.
 **Source:** Baking lesson notes · Instructor commands · line 112.
+**Audio:** 180度で15分焼いてください。

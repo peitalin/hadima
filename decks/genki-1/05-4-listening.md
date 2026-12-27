@@ -98,6 +98,7 @@ I saw an old temple in Kyoto.
 **Reading:** きょうとでふるいおてらをみました。
 **Romaji:** kyouto de furui otera o mimashita.
 **Category:** Adjective + noun
+**Audio:** 京都で古いお寺を見ました。
 
 <!-- card id="genki1-l05-listen-shizuka-na-heya" kind="listening" audio_language="ja" -->
 静かな部屋で宿題をしました。
@@ -109,6 +110,7 @@ I did my homework in a quiet room.
 **Romaji:** shizuka na heya de shukudai o shimashita.
 **Category:** Adjective + noun
 **Notes:** A な-adjective takes な before a noun.
+**Audio:** 静かな部屋で宿題をしました。
 
 <!-- card id="genki1-l05-listen-donna-kudamono" kind="listening" audio_language="ja" -->
 どんな果物が好きですか。
@@ -142,6 +144,7 @@ I dislike homework.
 **Romaji:** watashi wa shukudai ga kirai desu.
 **Category:** 好き and きらい
 **Notes:** きらい is a な-adjective, although it ends in い.
+**Audio:** 私は宿題がきらいです。
 
 <!-- card id="genki1-l05-listen-tenisu-sukidemo" kind="listening" audio_language="ja" -->
 テニスは好きでもきらいでもないです。
@@ -195,6 +198,7 @@ I took six pictures of the sea.
 **Romaji:** umi no shashin o rokumai torimashita.
 **Category:** Counting
 **Notes:** The number word 六枚 comes after を.
+**Audio:** 海の写真を六枚撮りました。
 
 <!-- card id="genki1-l05-listen-nanmai" kind="listening" audio_language="ja" -->
 写真を何枚撮りましたか。
@@ -206,3 +210,4 @@ How many pictures did you take?
 **Romaji:** shashin o nanmai torimashita ka.
 **Category:** Counting
 **Notes:** 何枚 asks “how many” flat things.
+**Audio:** 写真を何枚撮りましたか？

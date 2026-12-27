@@ -34,6 +34,7 @@ I don't want to eat anything today.
 **Romaji:** kyou wa nanimo tabetakunai desu.
 **Category:** 〜たい
 **Notes:** たい changes like an い-adjective.
+**Audio:** 今日は何も食べたくないです。
 
 <!-- card id="genki1-l11-listen-kashu-naritakatta" kind="listening" audio_language="ja" -->
 子供の時、歌手になりたかったです。
@@ -62,7 +63,7 @@ I have wanted to study abroad in Japan.
 ?
 Mary said that she wants to climb a mountain.
 **Direct:** As for Mary, “(I) want to climb a mountain,” (she) was saying.
-**Words:** [["メアリーさんは", "as for Mary,"], ["山に", "a mountain"], ["登りたいと", "“(I) want to climb”"], ["言っていました。", "(she) was saying", "いっていました。"]]
+**Words:** [["メアリーさんは", "as for Mary,"], ["山に", "a mountain"], ["登りたいと", "“(I) want to climb”"], ["言っていました。", "(she) was saying"]]
 **Reading:** メアリーさんはやまにのぼりたいといっていました。
 **Romaji:** meariisan wa yama ni noboritai to itte imashita.
 **Category:** 〜たい
@@ -152,6 +153,7 @@ I bought things like sweets and toys at the festival.
 **Reading:** おまつりでおかしやおもちゃをかいました。
 **Romaji:** omatsuri de okashi ya omocha o kaimashita.
 **Category:** A や B and introductions
+**Audio:** お祭りでお菓子やおもちゃを買いました。
 
 <!-- card id="genki1-l11-listen-shusshin" kind="listening" audio_language="ja" -->
 私は大阪の出身です。

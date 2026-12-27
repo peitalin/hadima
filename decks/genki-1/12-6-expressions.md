@@ -127,6 +127,7 @@ I have a bad tooth.
 **Romaji:** mushiba ga arimasu.
 **Category:** Symptoms
 **Notes:** 虫歯 is a tooth with a cavity.
+**Audio:** 虫歯があります。
 
 <!-- card id="genki1-l12-ex-kushami-ga-demasu" kind="recognition" -->
 くしゃみが出ます。
@@ -157,6 +158,7 @@ My back itches.
 **Reading:** せなかがかゆいです。
 **Romaji:** senaka ga kayui desu.
 **Category:** Symptoms
+**Audio:** 背中がかゆいです。
 
 <!-- card id="genki1-l12-ex-hasshin-ga-arimasu" kind="recognition" -->
 発疹があります。
@@ -196,6 +198,7 @@ I am not feeling well.
 **Reading:** きぶんがわるいです。
 **Romaji:** kibun ga warui desu.
 **Category:** Symptoms
+**Audio:** 気分が悪いです。
 
 ## Injuries
 

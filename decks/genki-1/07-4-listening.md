@@ -78,6 +78,7 @@ I don't know that person's name.
 **Romaji:** sono hito no namae wa shirimasen.
 **Category:** 〜ている: result of a change
 **Notes:** The negative of 知っています is 知りません.
+**Audio:** その人の名前は知りません。
 
 <!-- card id="genki1-l07-listen-futotte-yasete" kind="listening" audio_language="ja" -->
 私の猫は太っていますが、犬はやせています。
@@ -189,6 +190,7 @@ My father went home to eat lunch.
 **Romaji:** chichi wa uchi ni hirugohan o tabe ni kaerimashita.
 **Category:** Verb stem + に行く
 **Notes:** The stem also goes with 来る and 帰る.
+**Audio:** 父はうちに昼ご飯を食べに帰りました。
 
 <!-- card id="genki1-l07-listen-ryuugakusei-yonin" kind="listening" audio_language="ja" -->
 このサークルには留学生が四人います。
@@ -200,6 +202,7 @@ There are four international students in this club.
 **Romaji:** kono saakuru ni wa ryuugakusei ga yonin imasu.
 **Category:** Counting people
 **Notes:** Person + が + number + います. The place often takes には.
+**Audio:** このサークルには留学生が四人います。
 
 <!-- card id="genki1-l07-listen-ane-futari" kind="listening" audio_language="ja" -->
 姉が二人と、弟が一人います。

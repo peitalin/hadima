@@ -164,6 +164,7 @@ Please get a good rest.
 **Romaji:** yukkuri yasunde kudasai.
 **Category:** 〜てください
 **Notes:** Here ゆっくり means “without hurry”.
+**Audio:** ゆっくり休んでください。
 
 <!-- card id="genki1-l06-d-denki-keshite" kind="production" prompt_language="ja" answer_language="ja" -->
 Make a request: 電気を消します。
@@ -200,6 +201,7 @@ I got off the train and went to a cafe.
 **Romaji:** densha o orite, kissaten ni ikimashita.
 **Category:** Describing two activities
 **Notes:** The last verb gives the tense of the whole sentence.
+**Audio:** 電車を降りて、喫茶店に行きました。
 
 <!-- card id="genki1-l06-g-jitensha-notte" kind="recognition" -->
 自転車に乗って、公園に行きます。
@@ -211,6 +213,7 @@ I go to the park by bicycle.
 **Romaji:** jitensha ni notte, kouen ni ikimasu.
 **Category:** Describing two activities
 **Notes:** Here the て-form tells how you go.
+**Audio:** 自転車に乗って、公園に行きます。
 
 <!-- card id="genki1-l06-d-depaato-itte" kind="production" prompt_language="ja" answer_language="ja" -->
 Join with the て-form: デパートに行きました。かばんを買いました。
@@ -259,6 +262,7 @@ Ask for permission: 傘を借ります。
 **Category:** 〜てもいいです
 **Notes:** Answer: かさをかりてもいいですか。 · kasa o karite mo ii desu ka.
 **Notes:** 借りる is a ru-verb: 借りて.
+**Answer audio:** 傘を借りてもいいですか？
 
 ## 〜てはいけません
 

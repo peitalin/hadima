@@ -52,6 +52,7 @@ I have something to take care of today. (explanation)
 **Reading:** きょうはようじがあるんです。
 **Romaji:** kyou wa youji ga arun desu.
 **Category:** 〜んです
+**Audio:** 今日は用事があるんです。
 
 <!-- card id="genki1-l12-listen-tabesugi" kind="listening" audio_language="ja" -->
 きのうは食べすぎました。
@@ -85,6 +86,7 @@ This town is too quiet.
 **Romaji:** kono machi wa shizukasugimasu.
 **Category:** 〜すぎる
 **Notes:** な-adjective: drop な.
+**Audio:** この町は静かすぎます。
 
 <!-- card id="genki1-l12-listen-kusuri-hou" kind="listening" audio_language="ja" -->
 薬を飲んだほうがいいですよ。
@@ -96,6 +98,7 @@ You had better take medicine.
 **Romaji:** kusuri o nonda hou ga ii desu yo.
 **Category:** 〜ほうがいいです
 **Notes:** Positive advice uses the past short form.
+**Audio:** 薬を飲んだほうがいいですよ。
 
 <!-- card id="genki1-l12-listen-dekakenai-hou" kind="listening" audio_language="ja" -->
 今日は出かけないほうがいいですよ。
@@ -138,6 +141,7 @@ The bank is closed, because today is Sunday.
 **Romaji:** kyou wa nichiyoubi na node, ginkou wa yasumi desu.
 **Category:** 〜ので
 **Notes:** A noun takes な before ので.
+**Audio:** 今日は日曜日なので、銀行は休みです。
 
 <!-- card id="genki1-l12-listen-benkyou-nakereba" kind="listening" audio_language="ja" -->
 あした試験があるから、勉強しなければいけません。
@@ -184,6 +188,7 @@ Do you think that it will rain tomorrow?
 **Romaji:** ashita wa ame ga furu deshou ka.
 **Category:** 〜でしょうか and get well
 **Notes:** でしょうか is softer than ますか.
+**Audio:** あしたは雨が降るでしょうか？
 
 <!-- card id="genki1-l12-listen-imi-deshouka" kind="listening" audio_language="ja" -->
 この単語の意味は何でしょうか。

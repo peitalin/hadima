@@ -187,6 +187,7 @@ I saw an old temple in Kyoto.
 **Reading:** きょうとでふるいおてらをみました。
 **Romaji:** kyouto de furui otera o mimashita.
 **Category:** Adjective + noun
+**Audio:** 京都で古いお寺を見ました。
 
 <!-- card id="genki1-l05-g-shizuka-na-heya" kind="recognition" -->
 静かな部屋で宿題をしました。
@@ -198,6 +199,7 @@ I did my homework in a quiet room.
 **Romaji:** shizuka na heya de shukudai o shimashita.
 **Category:** Adjective + noun
 **Notes:** A な-adjective takes な before a noun.
+**Audio:** 静かな部屋で宿題をしました。
 
 <!-- card id="genki1-l05-d-nigiyaka-na-machi" kind="production" prompt_language="ja" answer_language="ja" -->
 Add 町 after the adjective: にぎやか
@@ -244,6 +246,7 @@ I dislike homework.
 **Romaji:** watashi wa shukudai ga kirai desu.
 **Category:** 好き and きらい
 **Notes:** きらい is a な-adjective, although it ends in い.
+**Audio:** 私は宿題がきらいです。
 
 <!-- card id="genki1-l05-g-tenisu-sukidemo" kind="recognition" -->
 テニスは好きでもきらいでもないです。
@@ -277,6 +280,7 @@ Make it stronger: 日本の音楽が好きです。
 **Category:** 好き and きらい
 **Notes:** Answer: にほんのおんがくがだいすきです。 · nihon no ongaku ga daisuki desu.
 **Notes:** 大好き means “like very much”.
+**Answer audio:** 日本の音楽が大好きです。
 
 ## 〜ましょう／〜ましょうか
 
@@ -290,6 +294,7 @@ Let's take the bus.
 **Romaji:** basu ni norimashou.
 **Category:** 〜ましょう／〜ましょうか
 **Notes:** 乗る takes に.
+**Audio:** バスに乗りましょう。
 
 <!-- card id="genki1-l05-g-dekakemashouka" kind="recognition" -->
 週末、一緒に出かけましょうか。
@@ -347,6 +352,7 @@ I took six pictures of the sea.
 **Romaji:** umi no shashin o rokumai torimashita.
 **Category:** Counting
 **Notes:** The number word 六枚 comes after を.
+**Audio:** 海の写真を六枚撮りました。
 
 <!-- card id="genki1-l05-g-nanmai" kind="recognition" -->
 写真を何枚撮りましたか。
@@ -358,6 +364,7 @@ How many pictures did you take?
 **Romaji:** shashin o nanmai torimashita ka.
 **Category:** Counting
 **Notes:** 何枚 asks “how many” flat things.
+**Audio:** 写真を何枚撮りましたか？
 
 <!-- card id="genki1-l05-d-ichimai" kind="production" prompt_language="ja" answer_language="ja" -->
 Add 一枚 after the particle: Tシャツをください。

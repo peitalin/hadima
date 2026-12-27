@@ -84,6 +84,7 @@ Please warm it.
 **Reading:** あたためてください。
 **Category:** Instructor instructions
 **Notes:** 温める → 温めて + ください.
+**Audio:** 温めてください。
 
 <!-- card id="baking-lesson2-cool-request" kind="recognition" -->
 冷ましてください。
@@ -154,6 +155,7 @@ Please do not mix it yet.
 **Reading:** まだまぜないでください。
 **Category:** Please do not
 **Notes:** まだ means yet in this negative instruction.
+**Audio:** まだ混ぜないでください。
 
 <!-- card id="baking-lesson2-dont-increase-heat" kind="recognition" -->
 火を強くしないでください。
@@ -222,6 +224,7 @@ Please melt the butter over low heat.
 **Reading:** バターをよわびでとかしてください。
 **Category:** Classroom practice
 **Notes:** Listen for 弱火で: over low heat.
+**Audio:** バターを弱火で溶かしてください。
 
 <!-- card id="baking-lesson2-butter-melted" kind="recognition" -->
 バターはもう溶けましたか？

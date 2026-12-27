@@ -50,6 +50,7 @@ I like red the best.
 **Reading:** あかがいちばんすきです。
 **Romaji:** aka ga ichiban suki desu.
 **Category:** い-adjective colors
+**Audio:** 赤がいちばん好きです。
 
 ## Colors: nouns
 
@@ -151,6 +152,7 @@ You look pale.
 **Reading:** かおがあおいですね。
 **Romaji:** kao ga aoi desu ne.
 **Category:** Color phrases
+**Audio:** 顔が青いですね。
 
 <!-- card id="genki1-l09-ex-shirokuro-no-shashin" kind="recognition" -->
 白黒の写真

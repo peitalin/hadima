@@ -52,6 +52,7 @@ It is more or less the same.
 **Reading:** だいたいおなじです。
 **Romaji:** daitai onaji desu.
 **Category:** Classroom expressions
+**Audio:** だいたい同じです。
 
 <!-- card id="genki1-l11-ex-chotto-chigaimasu" kind="recognition" -->
 ちょっと違います。
@@ -62,6 +63,7 @@ It is a little different.
 **Reading:** ちょっとちがいます。
 **Romaji:** chotto chigaimasu.
 **Category:** Classroom expressions
+**Audio:** ちょっと違います。
 
 <!-- card id="genki1-l11-ex-tsukaemasen" kind="recognition" -->
 使えません。

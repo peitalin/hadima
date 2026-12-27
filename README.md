@@ -517,6 +517,10 @@ A kana-only sentence can also have the wrong word boundaries, pitch accent, or p
 Chirp read `にさんにちやすんだ` as にさん + にちやすんだ, and the particle は in `きのうはろくじに`
 as ha, so it said きのう + はろくじに. An Audio line with kanji for the word after the fault, such as
 `にさんにち休んだほうがいいですよ。` or `きのうは六時に起きなければいけませんでした。`, fixes most cases.
+Give each new sentence with kanji such an Audio line. A comparison of 272 sentences found a wrong pitch or pause
+in 81 of the kana recordings: `きじ` got the pitch of another word, not of 生地, and `もっていくといっていました` stopped
+before いって. Chirp reads some kanji wrongly in a sentence: 来ない as きない, 泡立て器 as あわたてき and 何分 as なんふん.
+Write only that word in kana, as in `たけしさんはこないと思います。`.
 Keep kana for a number that Chirp misreads: it reads `二三日` as にさんか or にじゅうさんにち.
 Chirp gives a different take for each request, so you can also make several takes and keep the best one.
 To check a doubtful sound, cut the recording just before it and transcribe the rest with a speech

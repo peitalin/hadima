@@ -52,6 +52,7 @@ I think the concert has already started.
 **Reading:** コンサートはもうはじまったとおもいます。
 **Romaji:** konsaato wa mou hajimatta to omoimasu.
 **Category:** Past + と思います／と言っていました
+**Audio:** コンサートはもう始まったと思います。
 
 <!-- card id="genki1-l09-listen-samukunakatta-omou" kind="listening" audio_language="ja" -->
 去年の冬は寒くなかったと思います。
@@ -68,7 +69,7 @@ I don't think last winter was cold.
 ?
 My friend said that they took medicine.
 **Direct:** As for (my) friend, “(I) drank medicine,” (the friend) was saying.
-**Words:** [["友だちは", "as for (my) friend,"], ["薬を", "medicine (object)"], ["飲んだと", "“(I) drank”"], ["言っていました。", "(the friend) was saying", "いっていました。"]]
+**Words:** [["友だちは", "as for (my) friend,"], ["薬を", "medicine (object)"], ["飲んだと", "“(I) drank”"], ["言っていました。", "(the friend) was saying"]]
 **Reading:** ともだちはくすりをのんだといっていました。
 **Romaji:** tomodachi wa kusuri o nonda to itte imashita.
 **Category:** Past + と思います／と言っていました
@@ -78,7 +79,7 @@ My friend said that they took medicine.
 ?
 The teacher said that the exam was not difficult.
 **Direct:** As for the teacher, “as for the exam, (it) was not difficult,” (the teacher) was saying.
-**Words:** [["先生は", "as for the teacher,"], ["試験は", "“as for the exam,"], ["難しくなかったと", "(it) was not difficult”"], ["言っていました。", "(the teacher) was saying", "いっていました。"]]
+**Words:** [["先生は", "as for the teacher,"], ["試験は", "“as for the exam,"], ["難しくなかったと", "(it) was not difficult”"], ["言っていました。", "(the teacher) was saying"]]
 **Reading:** せんせいはしけんはむずかしくなかったといっていました。
 **Romaji:** sensei wa shiken wa muzukashikunakatta to itte imashita.
 **Category:** Past + と思います／と言っていました

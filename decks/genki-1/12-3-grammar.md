@@ -68,6 +68,7 @@ I have something to take care of today. (explanation)
 **Reading:** きょうはようじがあるんです。
 **Romaji:** kyou wa youji ga arun desu.
 **Category:** 〜んです
+**Audio:** 今日は用事があるんです。
 
 <!-- card id="genki1-l12-d-kippu-nakushita" kind="production" prompt_language="ja" answer_language="ja" -->
 Explain with んです: 切符をなくしました。
@@ -206,6 +207,7 @@ This town is too quiet.
 **Romaji:** kono machi wa shizukasugimasu.
 **Category:** 〜すぎる
 **Notes:** な-adjective: drop な.
+**Audio:** この町は静かすぎます。
 
 <!-- card id="genki1-l12-d-nomisugi" kind="production" prompt_language="ja" answer_language="ja" -->
 Add すぎました: 飲みます
@@ -296,6 +298,7 @@ You had better take medicine.
 **Romaji:** kusuri o nonda hou ga ii desu yo.
 **Category:** 〜ほうがいいです
 **Notes:** Positive advice uses the past short form.
+**Audio:** 薬を飲んだほうがいいですよ。
 
 <!-- card id="genki1-l12-g-dekakenai-hou" kind="recognition" -->
 今日は出かけないほうがいいですよ。
@@ -319,6 +322,7 @@ Give advice with ほうがいいですよ: 早く寝ます。
 **Category:** 〜ほうがいいです
 **Notes:** Answer: はやくねたほうがいいですよ。 · hayaku neta hou ga ii desu yo.
 **Notes:** Positive advice uses the past short form.
+**Answer audio:** 早く寝たほうがいいですよ。
 
 <!-- card id="genki1-l12-d-shinpai-hou" kind="production" prompt_language="ja" answer_language="ja" -->
 Advise against it, with ほうがいいですよ: 心配します。
@@ -406,6 +410,7 @@ The bank is closed, because today is Sunday.
 **Romaji:** kyou wa nichiyoubi na node, ginkou wa yasumi desu.
 **Category:** 〜ので
 **Notes:** A noun takes な before ので.
+**Audio:** 今日は日曜日なので、銀行は休みです。
 
 <!-- card id="genki1-l12-d-nodo-node" kind="production" prompt_language="ja" answer_language="ja" -->
 Join with ので: のどが渇きました。ジュースを買います。
@@ -730,6 +735,7 @@ Do you think that it will rain tomorrow?
 **Romaji:** ashita wa ame ga furu deshou ka.
 **Category:** 〜でしょうか and get well
 **Notes:** でしょうか is softer than ますか.
+**Audio:** あしたは雨が降るでしょうか？
 
 <!-- card id="genki1-l12-g-imi-deshouka" kind="recognition" -->
 この単語の意味は何でしょうか。

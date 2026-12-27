@@ -44,6 +44,7 @@ I don't want to eat anything today.
 **Romaji:** kyou wa nanimo tabetakunai desu.
 **Category:** 〜たい
 **Notes:** たい changes like an い-adjective.
+**Audio:** 今日は何も食べたくないです。
 
 <!-- card id="genki1-l11-g-kashu-naritakatta" kind="recognition" -->
 子供の時、歌手になりたかったです。
@@ -72,7 +73,7 @@ I have wanted to study abroad in Japan.
 ?
 Mary said that she wants to climb a mountain.
 **Direct:** As for Mary, “(I) want to climb a mountain,” (she) was saying.
-**Words:** [["メアリーさんは", "as for Mary,"], ["山に", "a mountain"], ["登りたいと", "“(I) want to climb”"], ["言っていました。", "(she) was saying", "いっていました。"]]
+**Words:** [["メアリーさんは", "as for Mary,"], ["山に", "a mountain"], ["登りたいと", "“(I) want to climb”"], ["言っていました。", "(she) was saying"]]
 **Reading:** メアリーさんはやまにのぼりたいといっていました。
 **Romaji:** meariisan wa yama ni noboritai to itte imashita.
 **Category:** 〜たい
@@ -100,6 +101,7 @@ Add たいです: ギターを習います。
 **Category:** 〜たい
 **Notes:** Answer: ギターをならいたいです。 · gitaa o naraitai desu.
 **Notes:** Verb stem + たいです.
+**Audio:** ギターを習います。
 
 <!-- card id="genki1-l11-d-kenka-shitakunai" kind="production" prompt_language="ja" answer_language="ja" -->
 Make it 〜たくないです: けんかします。
@@ -389,6 +391,158 @@ Say that you never did it: 日本で車を運転します。
 **Notes:** Answer: にほんでくるまをうんてんしたことがありません。 · nihon de kuruma o unten shita koto ga arimasen.
 **Notes:** Past short form + ことがありません.
 
+<!-- card id="genki1-l11-d-nihonryouri-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you have done it: 日本料理を作ります。
+?
+日本料理を作ったことがあります。
+**Direct:** The experience of “made Japanese food” exists.
+**Words:** [["日本料理を", "Japanese food (object)"], ["作った", "made"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** にほんりょうりをつくります。
+**Romaji:** nihon ryouri o tsukurimasu.
+**Category:** 〜ことがある
+**Audio:** 日本料理を作ります。
+**Answer audio:** 日本料理を作ったことがあります。
+**Notes:** Answer: にほんりょうりをつくったことがあります。 · nihon ryouri o tsukutta koto ga arimasu.
+**Notes:** Past short form + ことがあります.
+
+<!-- card id="genki1-l11-d-neko-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you have done it: 猫を飼います。
+?
+猫を飼ったことがあります。
+**Direct:** The experience of “kept a cat” exists.
+**Words:** [["猫を", "a cat (object)"], ["飼った", "kept"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** ねこをかいます。
+**Romaji:** neko o kaimasu.
+**Category:** 〜ことがある
+**Audio:** 猫を飼います。
+**Answer audio:** 猫を飼ったことがあります。
+**Notes:** Answer: ねこをかったことがあります。 · neko o katta koto ga arimasu.
+**Notes:** Past short form + ことがあります.
+
+<!-- card id="genki1-l11-d-chikatetsu-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you have done it: 地下鉄に乗ります。
+?
+地下鉄に乗ったことがあります。
+**Direct:** The experience of “rode on the subway” exists.
+**Words:** [["地下鉄に", "on the subway"], ["乗った", "rode"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** ちかてつにのります。
+**Romaji:** chikatetsu ni norimasu.
+**Category:** 〜ことがある
+**Audio:** 地下鉄に乗ります。
+**Answer audio:** 地下鉄に乗ったことがあります。
+**Notes:** Answer: ちかてつにのったことがあります。 · chikatetsu ni notta koto ga arimasu.
+**Notes:** Past short form + ことがあります.
+
+<!-- card id="genki1-l11-d-eigo-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you never did it: 英語を教えます。
+?
+英語を教えたことがありません。
+**Direct:** The experience of “taught English” does not exist.
+**Words:** [["英語を", "English (object)"], ["教えた", "taught"], ["ことが", "the experience of"], ["ありません。", "does not exist"]]
+**Reading:** えいごをおしえます。
+**Romaji:** eigo o oshiemasu.
+**Category:** 〜ことがある
+**Audio:** 英語を教えます。
+**Answer audio:** 英語を教えたことがありません。
+**Notes:** Answer: えいごをおしえたことがありません。 · eigo o oshieta koto ga arimasen.
+**Notes:** Past short form + ことがありません.
+
+<!-- card id="genki1-l11-d-kenka-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you never did it: 友だちとけんかします。
+?
+友だちとけんかしたことがありません。
+**Direct:** The experience of “fought with a friend” does not exist.
+**Words:** [["友だちと", "with a friend"], ["けんかした", "fought"], ["ことが", "the experience of"], ["ありません。", "does not exist"]]
+**Reading:** ともだちとけんかします。
+**Romaji:** tomodachi to kenka shimasu.
+**Category:** 〜ことがある
+**Audio:** 友だちとけんかします。
+**Answer audio:** 友だちとけんかしたことがありません。
+**Notes:** Answer: ともだちとけんかしたことがありません。 · tomodachi to kenka shita koto ga arimasen.
+**Notes:** Past short form + ことがありません.
+
+<!-- card id="genki1-l11-d-gaikoku-sumu-koto" kind="production" prompt_language="ja" answer_language="ja" -->
+Say that you never did it: 外国に住みます。
+?
+外国に住んだことがありません。
+**Direct:** The experience of “lived in a foreign country” does not exist.
+**Words:** [["外国に", "in a foreign country"], ["住んだ", "lived"], ["ことが", "the experience of"], ["ありません。", "does not exist"]]
+**Reading:** がいこくにすみます。
+**Romaji:** gaikoku ni sumimasu.
+**Category:** 〜ことがある
+**Audio:** 外国に住みます。
+**Answer audio:** 外国に住んだことがありません。
+**Notes:** Answer: がいこくにすんだことがありません。 · gaikoku ni sunda koto ga arimasen.
+**Notes:** Past short form + ことがありません.
+
+<!-- card id="genki1-l11-g-hai-arimasu" kind="recognition" -->
+はい、あります。
+?
+Yes, I have.
+**Direct:** Yes, (it) exists.
+**Words:** [["はい、", "yes,"], ["あります。", "(it) exists"]]
+**Reading:** はい、あります。
+**Romaji:** hai, arimasu.
+**Category:** 〜ことがある
+**Notes:** The short answer to 〜ことがありますか. “It” is the experience.
+
+<!-- card id="genki1-l11-g-iie-arimasen" kind="recognition" -->
+いいえ、ありません。
+?
+No, I have not.
+**Direct:** No, (it) does not exist.
+**Words:** [["いいえ、", "no,"], ["ありません。", "(it) does not exist"]]
+**Reading:** いいえ、ありません。
+**Romaji:** iie, arimasen.
+**Category:** 〜ことがある
+**Notes:** The short answer to 〜ことがありますか. “It” is the experience.
+
+<!-- card id="genki1-l11-g-kafe-koto" kind="recognition" -->
+カフェで働いたことがありますか。
+?
+Have you ever worked at a cafe?
+**Direct:** Does the experience of “worked at a cafe” exist?
+**Words:** [["カフェで", "at a cafe"], ["働いた", "worked"], ["ことが", "the experience of"], ["ありますか。", "does (it) exist?"]]
+**Reading:** カフェではたらいたことがありますか。
+**Romaji:** kafe de hataraita koto ga arimasu ka.
+**Category:** 〜ことがある
+**Audio:** カフェで働いたことがありますか？
+**Notes:** A question at a job interview.
+
+<!-- card id="genki1-l11-g-sekkyaku-koto" kind="recognition" -->
+接客をしたことがありますか。
+?
+Have you ever done customer service?
+**Direct:** Does the experience of “did customer service” exist?
+**Words:** [["接客を", "customer service (object)"], ["した", "did"], ["ことが", "the experience of"], ["ありますか。", "does (it) exist?"]]
+**Reading:** せっきゃくをしたことがありますか。
+**Romaji:** sekkyaku o shita koto ga arimasu ka.
+**Category:** 〜ことがある
+**Audio:** 接客をしたことがありますか？
+**Notes:** 接客（せっきゃく） means customer service. A question at a job interview.
+
+<!-- card id="genki1-l11-g-pan-koto" kind="recognition" -->
+パンを焼いたことがあります。
+?
+I have baked bread.
+**Direct:** The experience of “baked bread” exists.
+**Words:** [["パンを", "bread (object)"], ["焼いた", "baked"], ["ことが", "the experience of"], ["あります。", "exists"]]
+**Reading:** パンをやいたことがあります。
+**Romaji:** pan o yaita koto ga arimasu.
+**Category:** 〜ことがある
+**Audio:** パンを焼いたことがあります。
+
+<!-- card id="genki1-l11-g-reji-koto" kind="recognition" -->
+レジを使ったことがありません。
+?
+I have never used a register.
+**Direct:** The experience of “used a register” does not exist.
+**Words:** [["レジを", "a register (object)"], ["使った", "used"], ["ことが", "the experience of"], ["ありません。", "does not exist"]]
+**Reading:** レジをつかったことがありません。
+**Romaji:** reji o tsukatta koto ga arimasen.
+**Category:** 〜ことがある
+**Audio:** レジを使ったことがありません。
+
 ## A や B and introductions
 
 <!-- card id="genki1-l11-g-jinja-ya" kind="recognition" -->
@@ -411,6 +565,7 @@ I bought things like sweets and toys at the festival.
 **Reading:** おまつりでおかしやおもちゃをかいました。
 **Romaji:** omatsuri de okashi ya omocha o kaimashita.
 **Category:** A や B and introductions
+**Audio:** お祭りでお菓子やおもちゃを買いました。
 
 <!-- card id="genki1-l11-d-sushi-ya" kind="production" prompt_language="ja" answer_language="ja" -->
 Join with や: すし・天ぷら・食べました

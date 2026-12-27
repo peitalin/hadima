@@ -23,6 +23,7 @@ Are you going to school today? (casual)
 **Romaji:** kyou, gakkou ni iku?
 **Category:** Casual speech
 **Notes:** The question has no か. The voice rises at the end.
+**Audio:** 今日、学校に行く？
 
 <!-- card id="genki1-l08-listen-uun-ikanai" kind="listening" audio_language="ja" -->
 ううん、行かない。
@@ -78,13 +79,14 @@ I don't think Takeshi will come.
 **Romaji:** takeshisan wa konai to omoimasu.
 **Category:** 〜と思います
 **Notes:** Japanese puts the negative inside the quote.
+**Audio:** たけしさんはこないと思います。
 
 <!-- card id="genki1-l08-listen-yuki-itte" kind="listening" audio_language="ja" -->
 天気予報はあした雪が降ると言っていました。
 ?
 The weather forecast said that it will snow tomorrow.
 **Direct:** As for the weather forecast, “tomorrow snow falls,” (it) was saying.
-**Words:** [["天気予報は", "as for the weather forecast,"], ["あした", "tomorrow"], ["雪が", "snow"], ["降ると", "“falls”"], ["言っていました。", "(it) was saying", "いっていました。"]]
+**Words:** [["天気予報は", "as for the weather forecast,"], ["あした", "tomorrow"], ["雪が", "snow"], ["降ると", "“falls”"], ["言っていました。", "(it) was saying"]]
 **Reading:** てんきよほうはあしたゆきがふるといっていました。
 **Romaji:** tenkiyohou wa ashita yuki ga furu to itte imashita.
 **Category:** 〜と言っていました
@@ -95,7 +97,7 @@ The weather forecast said that it will snow tomorrow.
 ?
 My friend said that they are busy this month.
 **Direct:** As for (my) friend, “this month (I) am busy,” (the friend) was saying.
-**Words:** [["友だちは", "as for (my) friend,"], ["今月", "this month", "こんげつ"], ["忙しいと", "“(I) am busy”"], ["言っていました。", "(the friend) was saying", "いっていました。"]]
+**Words:** [["友だちは", "as for (my) friend,"], ["今月", "this month", "こんげつ"], ["忙しいと", "“(I) am busy”"], ["言っていました。", "(the friend) was saying"]]
 **Reading:** ともだちはこんげついそがしいといっていました。
 **Romaji:** tomodachi wa kongetsu isogashii to itte imashita.
 **Category:** 〜と言っていました
@@ -141,6 +143,7 @@ My father is poor at driving.
 **Reading:** ちちはうんてんするのがへたです。
 **Romaji:** chichi wa unten suru no ga heta desu.
 **Category:** Verb + のが好きです
+**Audio:** 父は運転するのが下手です。
 
 <!-- card id="genki1-l08-listen-dare-ga" kind="listening" audio_language="ja" -->
 だれがトマトを切りましたか。
@@ -172,3 +175,4 @@ No, I didn't eat anything.
 **Romaji:** iie, nanimo tabemasen deshita.
 **Category:** が and 何か／何も
 **Notes:** 何も + negative. Do not add を.
+**Audio:** いいえ、何も食べませんでした。

@@ -38,6 +38,7 @@ The Shinkansen is faster than the bus.
 **Romaji:** shinkansen no hou ga basu yori hayai desu.
 **Category:** Comparing two items
 **Notes:** A のほうが B より.
+**Audio:** 新幹線のほうがバスより速いです。
 
 <!-- card id="genki1-l10-g-dochira-yasui" kind="recognition" -->
 電車とバスとどちらのほうが安いですか。
@@ -84,6 +85,7 @@ Of the seasons, I like spring the best.
 **Reading:** きせつのなかではるがいちばんすきです。
 **Romaji:** kisetsu no naka de haru ga ichiban suki desu.
 **Category:** Comparing three or more items
+**Audio:** 季節の中で春がいちばん好きです。
 
 <!-- card id="genki1-l10-g-dore-ichiban" kind="recognition" -->
 この中でどれがいちばんおいしいですか。
@@ -141,6 +143,7 @@ I intend to travel in Hokkaido during the winter break.
 **Reading:** ふゆやすみにほっかいどうをりょこうするつもりです。
 **Romaji:** fuyuyasumi ni hokkaidou o ryokou suru tsumori desu.
 **Category:** 〜つもりです
+**Audio:** 冬休みに北海道を旅行するつもりです。
 
 <!-- card id="genki1-l10-g-dekakenai-tsumori" kind="recognition" -->
 今日は出かけないつもりです。
@@ -151,6 +154,7 @@ I intend not to go out today.
 **Reading:** きょうはでかけないつもりです。
 **Romaji:** kyou wa dekakenai tsumori desu.
 **Category:** 〜つもりです
+**Audio:** 今日は出かけないつもりです。
 
 <!-- card id="genki1-l10-d-renshuu-tsumori" kind="production" prompt_language="ja" answer_language="ja" -->
 Add つもりです: 毎日練習します。
@@ -163,6 +167,8 @@ Add つもりです: 毎日練習します。
 **Category:** 〜つもりです
 **Notes:** Answer: まいにちれんしゅうするつもりです。 · mainichi renshuu suru tsumori desu.
 **Notes:** Use the dictionary form before つもり.
+**Answer audio:** 毎日練習するつもりです。
+**Audio:** 毎日練習します。
 
 ## Adjective or noun + なる
 
@@ -235,6 +241,7 @@ Did you go anywhere on the weekend?
 **Reading:** しゅうまつ、どこかにいきましたか。
 **Romaji:** shuumatsu, dokoka ni ikimashita ka.
 **Category:** どこかに and どこにも
+**Audio:** 週末、どこかに行きましたか？
 
 <!-- card id="genki1-l10-g-dokonimo" kind="recognition" -->
 いいえ、どこにも行きませんでした。
@@ -268,6 +275,7 @@ Answer in the negative: 何かしましたか。
 **Category:** どこかに and どこにも
 **Notes:** Answer: いいえ、なにもしませんでした。 · iie, nanimo shimasen deshita.
 **Notes:** 何も + negative.
+**Audio:** 何かしましたか？
 
 ## で and time needed
 
@@ -280,6 +288,7 @@ I go to the station by subway.
 **Reading:** えきまでちかてつでいきます。
 **Romaji:** eki made chikatetsu de ikimasu.
 **Category:** で and time needed
+**Audio:** 駅まで地下鉄で行きます。
 
 <!-- card id="genki1-l10-g-aruite" kind="recognition" -->
 うちから大学まで歩いて十五分かかります。
@@ -311,3 +320,4 @@ Say the tool with で: はし・食べます
 **Romaji:** hashi / tabemasu
 **Category:** で and time needed
 **Notes:** Answer: はしでたべます。 · hashi de tabemasu.
+**Answer audio:** 箸で食べます。

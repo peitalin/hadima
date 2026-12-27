@@ -317,6 +317,7 @@ One reserved ticket to Tokyo, please.
 **Reading:** とうきょうまでのしていせきをいちまいおねがいします。
 **Romaji:** toukyou made no shiteiseki o ichimai onegaishimasu.
 **Category:** Asking at the station
+**Audio:** 東京までの指定席を一枚お願いします。
 
 <!-- card id="genki1-l10-ex-kamakura-iki-wa-dore" kind="recognition" -->
 鎌倉行きの電車はどれですか。

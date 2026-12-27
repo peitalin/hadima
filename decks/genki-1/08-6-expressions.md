@@ -39,6 +39,7 @@ Is there alcohol in this?
 **Reading:** このなかにおさけがはいっていますか。
 **Romaji:** kono naka ni osake ga haitte imasu ka.
 **Category:** Shopping
+**Audio:** この中にお酒が入っていますか？
 
 <!-- card id="genki1-l08-ex-hararu-fuudo" kind="recognition" -->
 これはハラルフードですか。

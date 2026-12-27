@@ -76,6 +76,7 @@ Make the ている form: 本を読みます。
 **Category:** 〜ている: action in progress
 **Notes:** Answer: ほんをよんでいます。 · hon o yonde imasu.
 **Notes:** て-form + います.
+**Answer audio:** 本を読んでいます。
 
 <!-- card id="genki1-l07-d-benkyou-shite-imasen" kind="production" prompt_language="ja" answer_language="ja" -->
 Negative: 弟は勉強しています。
@@ -135,6 +136,7 @@ I don't know that person's name.
 **Romaji:** sono hito no namae wa shirimasen.
 **Category:** 〜ている: result of a change
 **Notes:** The negative of 知っています is 知りません.
+**Audio:** その人の名前は知りません。
 
 <!-- card id="genki1-l07-g-igirisu-kaette" kind="recognition" -->
 ロバートさんは今イギリスに帰っています。
@@ -180,6 +182,8 @@ Describe the state now: 姉は結婚しました。
 **Category:** 〜ている: result of a change
 **Notes:** Answer: あねはけっこんしています。 · ane wa kekkon shite imasu.
 **Notes:** 〜ている describes the state after a change.
+**Answer audio:** 姉は結婚しています。
+**Audio:** 姉は結婚しました。
 
 <!-- card id="genki1-l07-d-shirimasen" kind="production" prompt_language="ja" answer_language="ja" -->
 Answer with いいえ: たけしさんのお姉さんを知っていますか。
@@ -276,6 +280,7 @@ Join with the て-form: 兄は頭がいいです。やさしいです。
 **Category:** Adjective and noun て-forms
 **Notes:** Answer: あにはあたまがよくて、やさしいです。 · ani wa atama ga yokute, yasashii desu.
 **Notes:** いい becomes よくて.
+**Audio:** 兄は頭がいいです。やさしいです。
 
 <!-- card id="genki1-l07-d-shinsetsu-de" kind="production" prompt_language="ja" answer_language="ja" -->
 Join with the て-form: 山下先生は親切です。おもしろいです。
@@ -288,6 +293,7 @@ Join with the て-form: 山下先生は親切です。おもしろいです。
 **Category:** Adjective and noun て-forms
 **Notes:** Answer: やましたせんせいはしんせつで、おもしろいです。 · yamashita sensei wa shinsetsu de, omoshiroi desu.
 **Notes:** A な-adjective takes で.
+**Answer audio:** 山下先生は親切で、おもしろいです。
 
 <!-- card id="genki1-l07-d-kankokujin-de" kind="production" prompt_language="ja" answer_language="ja" -->
 Join with the て-form: ソラさんは韓国人です。三年生です。
@@ -300,6 +306,8 @@ Join with the て-form: ソラさんは韓国人です。三年生です。
 **Category:** Adjective and noun て-forms
 **Notes:** Answer: ソラさんはかんこくじんで、さんねんせいです。 · sorasan wa kankokujin de, sannensei desu.
 **Notes:** Noun + です becomes noun + で.
+**Answer audio:** ソラさんは韓国人で、三年生です。
+**Audio:** ソラさんは韓国人です。三年生です。
 
 ## Verb stem + に行く
 
@@ -335,6 +343,7 @@ My father went home to eat lunch.
 **Romaji:** chichi wa uchi ni hirugohan o tabe ni kaerimashita.
 **Category:** Verb stem + に行く
 **Notes:** The stem also goes with 来る and 帰る.
+**Audio:** 父はうちに昼ご飯を食べに帰りました。
 
 <!-- card id="genki1-l07-d-benkyou-shi-ni" kind="production" prompt_language="ja" answer_language="ja" -->
 Join with に行きます: 友だちのうちに行きます。勉強します。
@@ -360,6 +369,7 @@ There are four international students in this club.
 **Romaji:** kono saakuru ni wa ryuugakusei ga yonin imasu.
 **Category:** Counting people
 **Notes:** Person + が + number + います. The place often takes には.
+**Audio:** このサークルには留学生が四人います。
 
 <!-- card id="genki1-l07-g-ane-futari" kind="recognition" -->
 姉が二人と、弟が一人います。

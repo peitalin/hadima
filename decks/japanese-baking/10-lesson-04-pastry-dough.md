@@ -192,6 +192,7 @@ Please use a rolling pin to roll the dough into a rectangle.
 **Romaji:** menbō de kiji o chōhōkei ni nobashite kudasai.
 **Category:** Dough handling instructions
 **Notes:** で marks the tool. に marks the resulting shape.
+**Audio:** 麺棒で生地を長方形に伸ばしてください。
 
 <!-- card id="baking-lesson4-three-millimeters" kind="recognition" -->
 生地を厚さ三ミリに伸ばしてください。
@@ -203,6 +204,7 @@ Please roll the dough out to a thickness of three millimeters.
 **Romaji:** kiji o atsusa san miri ni nobashite kudasai.
 **Category:** Dough handling instructions
 **Notes:** ミリ is short for millimeter. This is a measurement example. Follow the thickness specified in your recipe.
+**Audio:** 生地を厚さ三ミリに伸ばしてください。
 
 <!-- card id="baking-lesson4-fold-thirds" kind="recognition" -->
 生地を三つ折りにしてください。
@@ -214,6 +216,7 @@ Please fold the dough in thirds.
 **Romaji:** kiji o mitsuori ni shite kudasai.
 **Category:** Dough handling instructions
 **Notes:** 三つ折り names the fold. This instruction asks for one fold in thirds, not three separate folding rounds.
+**Audio:** 生地を三つ折りにしてください。
 
 <!-- card id="baking-lesson4-wrap-then-rest" kind="recognition" -->
 ラップで包んでから、冷蔵庫で生地を休ませてください。
@@ -249,6 +252,7 @@ Please let the stir-fried filling cool before placing it on the dough.
 **Romaji:** itameta gu o samashite kara, kiji ni nosete kudasai.
 **Category:** Meat-pie practice
 **Notes:** 炒めた means stir-fried. 冷ましてから means after letting it cool. Hot filling can soften the pastry.
+**Audio:** 炒めた具を冷ましてから、生地にのせてください。
 
 <!-- card id="baking-lesson4-filling-center" kind="recognition" -->
 生地の真ん中に具をのせてください。
@@ -260,6 +264,7 @@ Please place the filling in the center of the dough.
 **Romaji:** kiji no mannaka ni gu o nosete kudasai.
 **Category:** Meat-pie practice
 **Notes:** 真ん中（まんなか）means center. のせる means to place something on a surface.
+**Audio:** 生地の真ん中に具をのせてください。
 
 <!-- card id="baking-lesson4-fold-half" kind="recognition" -->
 生地を半分に折って、具を包んでください。
@@ -271,6 +276,7 @@ Please fold the dough in half to enclose the filling.
 **Romaji:** kiji o hanbun ni otte, gu o tsutsunde kudasai.
 **Category:** Meat-pie practice
 **Notes:** 半分（はんぶん）means half. 折って is the て-form of 折る（to fold）. This example uses a folded individual pie.
+**Audio:** 生地を半分に折って、具を包んでください。
 
 <!-- card id="baking-lesson4-seal-edges" kind="recognition" -->
 フォークで生地の端をしっかり押さえてください。
@@ -282,6 +288,7 @@ Please press the edges of the dough firmly with a fork.
 **Romaji:** fōku de kiji no hashi o shikkari osaete kudasai.
 **Category:** Meat-pie practice
 **Notes:** 端（はし）means edge. しっかり means firmly here. Press the joined edges to seal the pie.
+**Audio:** フォークで生地の端をしっかり押さえてください。
 
 ## Croissant practice
 
@@ -342,6 +349,7 @@ The dough sticks to the work surface.
 **Romaji:** kiji ga dai ni kuttsukimasu.
 **Category:** Dough classroom practice
 **Notes:** Use this to report a problem while rolling. くっつく means to stick to something.
+**Audio:** 生地が台にくっつきます。
 
 <!-- card id="baking-lesson4-may-use-flour" kind="recognition" -->
 打ち粉を少し使ってもいいですか？
@@ -353,6 +361,7 @@ May I use a little flour for dusting?
 **Romaji:** uchiko o sukoshi tsukatte mo ii desu ka?
 **Category:** Dough classroom practice
 **Notes:** 使って is the て-form of 使う（to use）. 〜てもいいですか asks permission. 少し means a little.
+**Audio:** 打ち粉を少し使ってもいいですか？
 
 <!-- card id="baking-lesson4-butter-softened" kind="recognition" -->
 バターがやわらかくなりました。
@@ -397,6 +406,7 @@ Is this thickness okay?
 **Romaji:** kono atsusa de ii desu ka?
 **Category:** Dough classroom practice
 **Notes:** Show the instructor your rolled dough as you ask. This checks the result before you continue.
+**Audio:** この厚さでいいですか？
 
 ## Instructor simulation
 

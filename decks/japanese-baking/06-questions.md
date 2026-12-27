@@ -20,6 +20,7 @@ One more time, please.
 **Direct:** One more time, (I) request.
 **Words:** [["もう一度", "one more time"], ["お願いします。", "(I) request"]]
 **Source:** Baking lesson notes · Questions for your instructor · line 147.
+**Audio:** もう一度お願いします。
 
 <!-- card id="baking-questions-56da7227085c62e9" kind="recognition" prompt_language="ja" answer_language="en" -->
 もう少しゆっくりお願いします。
@@ -28,6 +29,7 @@ A little slower, please.
 **Direct:** A little more, slowly, (I) request.
 **Words:** [["もう少し", "a little more"], ["ゆっくり", "slowly"], ["お願いします。", "(I) request"]]
 **Source:** Baking lesson notes · Questions for your instructor · line 148.
+**Audio:** もう少しゆっくりお願いします。
 
 <!-- card id="baking-questions-fd452a4367b0cbe9" kind="recognition" prompt_language="ja" answer_language="en" -->
 これは何ですか？
@@ -36,6 +38,7 @@ What is this?
 **Direct:** As for this, what is (it)?
 **Words:** [["これは", "as for this,"], ["何ですか？", "what is (it)?"]]
 **Source:** Baking lesson notes · Questions for your instructor · line 149.
+**Audio:** これは何ですか？
 
 <!-- card id="baking-questions-f443b762614ce08f" kind="recognition" prompt_language="ja" answer_language="en" -->
 どうやって作りますか？
@@ -68,6 +71,7 @@ At what temperature do we bake?
 **Direct:** At how many degrees do (we) bake (it)?
 **Words:** [["何度で", "at how many degrees"], ["焼きますか？", "do (we) bake?"]]
 **Source:** Baking lesson notes · Questions for your instructor · line 153.
+**Audio:** 何度で焼きますか？
 
 <!-- card id="baking-questions-5513a5540f80cb72" kind="recognition" prompt_language="ja" answer_language="en" -->
 何分焼きますか？
@@ -76,6 +80,7 @@ How many minutes do we bake?
 **Direct:** How many minutes do (we) bake (it)?
 **Words:** [["何分", "how many minutes", "なんぷん"], ["焼きますか？", "do (we) bake?"]]
 **Source:** Baking lesson notes · Questions for your instructor · line 154.
+**Audio:** なんぷん焼きますか？
 
 <!-- card id="baking-questions-5966428f838e35a8" kind="recognition" prompt_language="ja" answer_language="en" -->
 これで大丈夫ですか？
@@ -84,6 +89,7 @@ Is this okay?
 **Direct:** With this, is (it) all right?
 **Words:** [["これで", "with this"], ["大丈夫ですか？", "is (it) all right?"]]
 **Source:** Baking lesson notes · Questions for your instructor · line 155.
+**Audio:** これで大丈夫ですか？
 
 <!-- card id="baking-questions-5f65d5fa3796277e" kind="recognition" prompt_language="ja" answer_language="en" -->
 このくらいですか？

@@ -44,6 +44,7 @@ Please get a good rest.
 **Romaji:** yukkuri yasunde kudasai.
 **Category:** 〜てください
 **Notes:** Here ゆっくり means “without hurry”.
+**Audio:** ゆっくり休んでください。
 
 <!-- card id="genki1-l06-listen-shawaa-nemasu" kind="listening" audio_language="ja" -->
 夜、シャワーを浴びて、寝ます。
@@ -66,6 +67,7 @@ I got off the train and went to a cafe.
 **Romaji:** densha o orite, kissaten ni ikimashita.
 **Category:** Describing two activities
 **Notes:** The last verb gives the tense of the whole sentence.
+**Audio:** 電車を降りて、喫茶店に行きました。
 
 <!-- card id="genki1-l06-listen-jitensha-notte" kind="listening" audio_language="ja" -->
 自転車に乗って、公園に行きます。
@@ -77,6 +79,7 @@ I go to the park by bicycle.
 **Romaji:** jitensha ni notte, kouen ni ikimasu.
 **Category:** Describing two activities
 **Notes:** Here the て-form tells how you go.
+**Audio:** 自転車に乗って、公園に行きます。
 
 <!-- card id="genki1-l06-listen-yasunde-ii" kind="listening" audio_language="ja" -->
 あしたクラスを休んでもいいですか。
