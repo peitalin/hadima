@@ -1214,3 +1214,23 @@ Migration `0045` was tested on a new export (`output/deploy/backup45.sql`,
 ignored). Production has content revision 64, sync revision 5,350, 4,612 cards
 (4,373 active) and 4,612 progress rows, and all 2,365 reviews stay. A later export is
 identical to the tested copy. All 8 end-to-end tests passed.
+
+## Sentence audio and new ことがある cards — 2026-12-27
+
+Deployed the frontend Worker (`9e1f618`, version `8bf480b8`), and applied migrations
+`0046`, `0047` and `0048` to production D1. The API Worker did not change.
+
+- カメラを持っていくと言っていました。 had a long pause and a wrong pitch, because the
+  voice read it from kana. This sentence and 80 more Genki and baking sentences have new
+  recordings that read the kanji. The README has the rule for new sentences.
+- Genki Lesson 11 has 12 new cards with 〜ことがある. Six build a sentence of the
+  workbook. Two are the short answers, and four are about work in a cafe.
+
+The migrations were tested on a new export (`output/deploy/backup47.sql`, ignored).
+Production has content revision 67, sync revision 5,850, 4,624 cards (4,385 active)
+and 4,624 progress rows, and all 2,613 reviews stay. A later export is identical to the
+tested copy. All 8 end-to-end tests passed, with the Playwright browser build 1247,
+because build 1248 is not installed. Speech recognition and pitch checks passed for the
+228 recordings, but no person has listened to them. The 93 food hygiene sentences that
+are read from kana were not compared. The live site was not checked, because the
+browser pane is not signed in to Cloudflare Access.
