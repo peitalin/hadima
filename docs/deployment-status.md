@@ -1234,3 +1234,19 @@ because build 1248 is not installed. Speech recognition and pitch checks passed 
 228 recordings, but no person has listened to them. The 93 food hygiene sentences that
 are read from kana were not compared. The live site was not checked, because the
 browser pane is not signed in to Cloudflare Access.
+
+## Home Screen icon — 2026-12-28
+
+Deployed the frontend Worker (`cb0e931`, version `c8047e66`). The API Worker and the
+database did not change.
+
+- An iPhone shortcut to the app showed a grey “H”. iOS asks for the icon file without
+  the sign-in cookie, so Cloudflare Access answered with its login page. The build now
+  puts the icon inside `index.html`.
+- iOS suggests the name “Hadimar” for the shortcut.
+- A shortcut that exists keeps its old icon. Remove it and add it again from Safari.
+
+On an iPhone simulator (iOS 26.2) behind a stand-in sign-in page, the old page gave the
+“H” and the new page gave the icon. All 8 end-to-end tests passed, with the Playwright
+browser build 1247. The live site was not checked, because the browser pane is not
+signed in to Cloudflare Access.
