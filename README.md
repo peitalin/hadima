@@ -344,6 +344,10 @@ An empty or invalid configuration fails closed with HTTP 503.
 
 The protected API hostname also serves the app through a service binding to the frontend Worker.
 The browser uses same-origin API requests, so Cloudflare Access needs no cross-origin preflight configuration.
+
+iOS asks for a Home Screen icon without the sign-in cookie, so Access answers with its login page.
+The build therefore puts `public/apple-touch-icon.png` inside `index.html` (see `vite.config.ts`).
+
 Set `ALLOWED_ORIGINS` to the protected API origin.
 Open https://hadimar-api.n6378056.workers.dev and sign in.
 The frontend hostname redirects to this address.
