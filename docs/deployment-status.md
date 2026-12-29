@@ -1250,3 +1250,21 @@ On an iPhone simulator (iOS 26.2) behind a stand-in sign-in page, the old page g
 “H” and the new page gave the icon. All 8 end-to-end tests passed, with the Playwright
 browser build 1247. The live site was not checked, because the browser pane is not
 signed in to Cloudflare Access.
+
+## 15 Lesson 11 sentences — 2026-12-29
+
+Deployed the frontend Worker (`11c0315`, version `466ce5d3`), and applied migration
+`0049` to production D1. The API Worker did not change.
+
+- Genki Lesson 11 has 15 new sentence cards: seven with 〜たい, three with 〜たり, four
+  with や and one with 〜て. Four of them ask the learner to build the sentence.
+- The parts 何が and サラダを have their own audio text (何が、 and サラダを。), because
+  the voices gave them a wrong pitch without the end mark.
+
+The migration was tested on a new export (`output/deploy/backup49.sql`, ignored).
+Production has content revision 68, sync revision 6,446, 4,639 cards (4,400 active) and
+4,639 progress rows, and all 2,911 reviews stay. A later export is identical to the
+tested copy. All 8 end-to-end tests passed, with the Playwright browser build 1247.
+Speech recognition and pitch checks were made on the 111 recordings, but no person has
+listened to them. The male recording of 何が can still be too high on に. The live site
+was not checked, because the browser pane is not signed in to Cloudflare Access.
