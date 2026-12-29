@@ -16,10 +16,13 @@ tags: [japanese, genki, lesson-11]
 For the wish of another person, use たいと言っていました or 〜たがっています.
 
 **`〜たり〜たりする`** gives example actions in no fixed order. Add り to the past short form of each verb. する at the end shows the tense.
+The last する can take another ending: 〜たり〜たりしたいです, 〜たり〜たりしてはいけません.
 
 **`past short form + ことがある`** means “have the experience of doing”. A short answer is あります or ありません.
 
 **`A や B`** means “A and B, for example”. と gives a complete list. や gives examples.
+
+**`〜て、…`** joins two facts. The last word shows the tense: 人がたくさんいて、にぎやかでした.
 
 ## 〜たい
 
@@ -204,6 +207,94 @@ Make it 〜たくなかったです: 学校をやめます。
 **Notes:** Answer: がっこうをやめたくなかったです。 · gakkou o yametakunakatta desu.
 **Notes:** たい → たくない → たくなかった.
 
+<!-- card id="genki1-l11-d-nihon-hatarakitai" kind="production" prompt_language="ja" answer_language="ja" -->
+Add たいです: 日本で働きます。
+?
+日本で働きたいです。
+**Direct:** In Japan, (I) want to work.
+**Words:** [["日本で", "in Japan"], ["働きたいです。", "(I) want to work"]]
+**Reading:** にほんではたらきます。
+**Romaji:** nihon de hatarakimasu.
+**Category:** 〜たい
+**Audio:** 日本で働きます。
+**Answer audio:** 日本で働きたいです。
+**Notes:** Answer: にほんではたらきたいです。 · nihon de hatarakitai desu.
+**Notes:** Verb stem + たいです.
+
+<!-- card id="genki1-l11-d-yukkuri-yasumitai" kind="production" prompt_language="ja" answer_language="ja" -->
+Add たいです: ゆっくり休みます。
+?
+ゆっくり休みたいです。
+**Direct:** (I) want to rest slowly and fully.
+**Words:** [["ゆっくり", "slowly, fully"], ["休みたいです。", "(I) want to rest"]]
+**Reading:** ゆっくりやすみます。
+**Romaji:** yukkuri yasumimasu.
+**Category:** 〜たい
+**Audio:** ゆっくり休みます。
+**Answer audio:** ゆっくり休みたいです。
+**Notes:** Answer: ゆっくりやすみたいです。 · yukkuri yasumitai desu.
+**Notes:** Verb stem + たいです.
+
+<!-- card id="genki1-l11-g-nani-shitai" kind="recognition" -->
+今度の週末、何がしたいですか。
+?
+What do you want to do this weekend?
+**Direct:** The coming weekend, what do (you) want to do?
+**Words:** [["今度の", "the coming"], ["週末、", "weekend,"], ["何が", "what", "何が、"], ["したいですか。", "do (you) want to do?"]]
+**Reading:** こんどのしゅうまつ、なにがしたいですか。
+**Romaji:** kondo no shuumatsu, nani ga shitai desu ka.
+**Category:** 〜たい
+**Audio:** 今度の週末、何がしたいですか？
+**Notes:** With たい, the object can take が: 何が.
+
+<!-- card id="genki1-l11-g-tokei-kaitai" kind="recognition" -->
+時計や新しいシャツが買いたいです。
+?
+I want to buy things like a watch and a new shirt.
+**Direct:** (I) want to buy a watch and a new shirt, for example.
+**Words:** [["時計や", "a watch and (for example)"], ["新しい", "a new"], ["シャツが", "shirt"], ["買いたいです。", "(I) want to buy"]]
+**Reading:** とけいやあたらしいシャツがかいたいです。
+**Romaji:** tokei ya atarashii shatsu ga kaitai desu.
+**Category:** 〜たい
+**Audio:** 時計や新しいシャツが買いたいです。
+**Notes:** With たい, the object can take が or を.
+
+<!-- card id="genki1-l11-g-mata-ikitai" kind="recognition" -->
+はい、また行きたいです。楽しかったですから。
+?
+Yes, I want to go again, because it was fun.
+**Direct:** Yes, (I) want to go again. Because (it) was fun.
+**Words:** [["はい、", "yes,"], ["また", "again"], ["行きたいです。", "(I) want to go"], ["楽しかったですから。", "because (it) was fun"]]
+**Reading:** はい、またいきたいです。たのしかったですから。
+**Romaji:** hai, mata ikitai desu. tanoshikatta desu kara.
+**Category:** 〜たい
+**Audio:** はい、また行きたいです。楽しかったですから。
+**Notes:** から after a sentence gives the reason.
+
+<!-- card id="genki1-l11-g-sensei-naritai" kind="recognition" -->
+今は先生になりたいです。教えるのが好きですから。
+?
+Now I want to be a teacher, because I like teaching.
+**Direct:** As for now, (I) want to become a teacher. Because the act of teaching is liked (by me).
+**Words:** [["今は", "as for now,"], ["先生に", "to a teacher"], ["なりたいです。", "(I) want to become"], ["教えるのが", "the act of “teach”"], ["好きですから。", "because (it) is liked"]]
+**Reading:** いまはせんせいになりたいです。おしえるのがすきですから。
+**Romaji:** ima wa sensei ni naritai desu. oshieru no ga suki desu kara.
+**Category:** 〜たい
+**Audio:** 今は先生になりたいです。教えるのが好きですから。
+**Notes:** の makes the verb 教える a thing. が marks the thing that is liked.
+
+<!-- card id="genki1-l11-g-panya-hatarakitai" kind="recognition" -->
+パン屋で働きたいです。パンを焼くのが好きですから。
+?
+I want to work at a bakery, because I like baking bread.
+**Direct:** At a bakery, (I) want to work. Because the act of baking bread is liked (by me).
+**Words:** [["パン屋で", "at a bakery"], ["働きたいです。", "(I) want to work"], ["パンを", "bread (object)"], ["焼くのが", "the act of “bake”"], ["好きですから。", "because (it) is liked"]]
+**Reading:** パンやではたらきたいです。パンをやくのがすきですから。
+**Romaji:** pan’ya de hatarakitai desu. pan o yaku no ga suki desu kara.
+**Category:** 〜たい
+**Audio:** パン屋で働きたいです。パンを焼くのが好きですから。
+**Notes:** An answer to “Why do you want to work here?” at a job interview.
+
 ## 〜たり〜たりする
 
 <!-- card id="genki1-l11-g-tsuri-kyanpu" kind="recognition" -->
@@ -277,6 +368,44 @@ Join with 〜たり〜たりします: 休みの日に映画を見ます・歌�
 **Answer audio:** 休みの日に映画を見たり、歌を歌ったりします。
 **Notes:** Answer: やすみのひにえいがをみたり、うたをうたったりします。 · yasumi no hi ni eiga o mitari, uta o utattari shimasu.
 **Notes:** Add り to the past short form of each verb.
+
+<!-- card id="genki1-l11-d-ryokou-tari" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with 〜たり〜たりしました: 休みに旅行します・アルバイトをします
+?
+休みに旅行したり、アルバイトをしたりしました。
+**Direct:** On the holiday, (I) did things like “traveled” and “did a part-time job”.
+**Words:** [["休みに", "on the holiday,"], ["旅行したり、", "traveled, for example,"], ["アルバイトを", "a part-time job (object)"], ["したり", "did, for example,"], ["しました。", "(I) did such things"]]
+**Reading:** やすみにりょこうします・アルバイトをします
+**Romaji:** yasumi ni ryokou shimasu / arubaito o shimasu
+**Category:** 〜たり〜たりする
+**Audio:** 休みに旅行します。アルバイトをします。
+**Answer audio:** 休みに旅行したり、アルバイトをしたりしました。
+**Notes:** Answer: やすみにりょこうしたり、アルバイトをしたりしました。 · yasumi ni ryokou shitari, arubaito o shitari shimashita.
+**Notes:** Only the last する shows the past.
+
+<!-- card id="genki1-l11-g-tenisu-tari-tai" kind="recognition" -->
+今度の週末、テニスをしたり、友だちの家に行ったりしたいです。
+?
+This weekend, I want to do things like playing tennis and going to a friend’s house.
+**Direct:** The coming weekend, (I) want to do things like “played tennis” and “went to a friend’s house”.
+**Words:** [["今度の", "the coming"], ["週末、", "weekend,"], ["テニスを", "tennis (object)"], ["したり、", "did, for example,"], ["友だちの", "a friend’s"], ["家に", "to the house"], ["行ったり", "went, for example,"], ["したいです。", "(I) want to do such things"]]
+**Reading:** こんどのしゅうまつ、テニスをしたり、ともだちのいえにいったりしたいです。
+**Romaji:** kondo no shuumatsu, tenisu o shitari, tomodachi no ie ni ittari shitai desu.
+**Category:** 〜たり〜たりする
+**Audio:** 今度の週末、テニスをしたり、友だちの家に行ったりしたいです。
+**Notes:** The last する takes たい: 〜たり〜たりしたいです.
+
+<!-- card id="genki1-l11-g-ryou-tari-ikemasen" kind="recognition" -->
+寮でたばこを吸ったり、ビールを飲んだりしてはいけません。
+?
+You must not do things like smoking or drinking beer in the dormitory.
+**Direct:** In the dormitory, as for things like “smoked” and “drank beer”, (it) will not do.
+**Words:** [["寮で", "in the dormitory"], ["たばこを", "tobacco (object)"], ["吸ったり、", "smoked, for example,"], ["ビールを", "beer (object)"], ["飲んだり", "drank, for example,"], ["しては", "as for doing such things,"], ["いけません。", "(it) will not do"]]
+**Reading:** りょうでたばこをすったり、ビールをのんだりしてはいけません。
+**Romaji:** ryou de tabako o suttari, biiru o nondari shite wa ikemasen.
+**Category:** 〜たり〜たりする
+**Audio:** 寮でたばこを吸ったり、ビールを飲んだりしてはいけません。
+**Notes:** 寮（りょう） means dormitory. The last する takes てはいけません.
 
 ## 〜ことがある
 
@@ -631,6 +760,69 @@ I have been to places like Korea and China.
 **Romaji:** kankoku ya chuugoku ni itta koto ga arimasu.
 **Category:** A や B and introductions
 **Audio:** 韓国や中国に行ったことがあります。
+
+<!-- card id="genki1-l11-g-kissaten-ya" kind="recognition" -->
+大学の近くに郵便局や喫茶店があります。
+?
+Near the university, there are places like a post office and a coffee shop.
+**Direct:** In the area near the university, a post office and a coffee shop, for example, exist.
+**Words:** [["大学の", "the university’s"], ["近くに", "in the near area"], ["郵便局や", "a post office and (for example)"], ["喫茶店が", "a coffee shop"], ["あります。", "exist"]]
+**Reading:** だいがくのちかくにゆうびんきょくやきっさてんがあります。
+**Romaji:** daigaku no chikaku ni yuubinkyoku ya kissaten ga arimasu.
+**Category:** A や B and introductions
+**Audio:** 大学の近くに郵便局や喫茶店があります。
+**Notes:** や gives examples. Other places are there too.
+
+<!-- card id="genki1-l11-g-keeki-ya" kind="recognition" -->
+誕生日にケーキや花をもらいました。
+?
+I got things like a cake and flowers for my birthday.
+**Direct:** On (my) birthday, (I) received a cake and flowers, for example.
+**Words:** [["誕生日に", "on (my) birthday"], ["ケーキや", "a cake and (for example)"], ["花を", "flowers (object)"], ["もらいました。", "(I) received"]]
+**Reading:** たんじょうびにケーキやはなをもらいました。
+**Romaji:** tanjoubi ni keeki ya hana o moraimashita.
+**Category:** A や B and introductions
+**Audio:** 誕生日にケーキや花をもらいました。
+
+<!-- card id="genki1-l11-g-depaato-ya" kind="recognition" -->
+休みの日によくデパートや公園に行きます。
+?
+On my days off, I often go to places like department stores and parks.
+**Direct:** On days of rest, (I) often go to department stores and parks, for example.
+**Words:** [["休みの", "of rest"], ["日に", "on days", "ひに"], ["よく", "often"], ["デパートや", "department stores and (for example)"], ["公園に", "to parks"], ["行きます。", "(I) go"]]
+**Reading:** やすみのひによくデパートやこうえんにいきます。
+**Romaji:** yasumi no hi ni yoku depaato ya kouen ni ikimasu.
+**Category:** A や B and introductions
+**Audio:** 休みの日によくデパートや公園に行きます。
+**Notes:** 休みの日 means a day off.
+
+<!-- card id="genki1-l11-d-sandoicchi-ya" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with や: サンドイッチ・サラダ・よく作ります
+?
+サンドイッチやサラダをよく作ります。
+**Direct:** (I) often make sandwiches and salads, for example.
+**Words:** [["サンドイッチや", "sandwiches and (for example)"], ["サラダを", "salads (object)", "サラダを。"], ["よく", "often"], ["作ります。", "(I) make"]]
+**Reading:** サンドイッチ・サラダ・よくつくります
+**Romaji:** sandoicchi / sarada / yoku tsukurimasu
+**Category:** A や B and introductions
+**Audio:** サンドイッチ。サラダ。よく作ります。
+**Answer audio:** サンドイッチやサラダをよく作ります。
+**Notes:** Answer: サンドイッチやサラダをよくつくります。 · sandoicchi ya sarada o yoku tsukurimasu.
+**Notes:** や gives examples, not a complete list.
+
+## 〜て: join two facts
+
+<!-- card id="genki1-l11-g-hito-takusan" kind="recognition" -->
+人がたくさんいて、にぎやかでした。
+?
+There were a lot of people, and it was lively.
+**Direct:** People existed in large number, and (it) was lively.
+**Words:** [["人が", "people", "ひとが"], ["たくさん", "a lot"], ["いて、", "existed, and"], ["にぎやかでした。", "(it) was lively"]]
+**Reading:** ひとがたくさんいて、にぎやかでした。
+**Romaji:** hito ga takusan ite, nigiyaka deshita.
+**Category:** 〜て: join two facts
+**Audio:** 人がたくさんいて、にぎやかでした。
+**Notes:** います becomes いて to join the next fact. The last word gives the tense.
 
 ## Sentences with the lesson's kanji
 
