@@ -329,3 +329,26 @@ Which one is the train bound for Kamakura?
 **Romaji:** kamakura iki no densha wa dore desu ka.
 **Category:** Asking at the station
 **Audio:** 鎌倉いきの電車はどれですか？
+
+<!-- card id="genki1-l10-ex-nibansen-desu" kind="recognition" -->
+二番線です。
+?
+It is track number two.
+**Direct:** (It) is track number two.
+**Words:** [["二番線です。", "(it) is track number two"]]
+**Reading:** にばんせんです。
+**Romaji:** nibansen desu.
+**Category:** Asking at the station
+**Notes:** An answer to どれですか。 or 何番線ですか。
+
+<!-- card id="genki1-l10-ex-gakuwari-ga-tsukaemasu-ka" kind="recognition" -->
+学割が使えますか。
+?
+Can I get a student discount?
+**Direct:** Is the student discount usable?
+**Words:** [["学割が", "the student discount"], ["使えますか。", "is (it) usable?"]]
+**Reading:** がくわりがつかえますか。
+**Romaji:** gakuwari ga tsukaemasu ka.
+**Category:** Asking at the station
+**Audio:** 学割が使えますか？
+**Notes:** 使えます means “can use”. Customers also ask カードが使えますか。
