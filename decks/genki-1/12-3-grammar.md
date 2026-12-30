@@ -173,6 +173,98 @@ Explain with んです: テストは難しくなかったです。
 **Notes:** Answer: テストはむずかしくなかったんです。 · tesuto wa muzukashikunakattan desu.
 **Notes:** なかった is a short form, so add んです.
 
+<!-- card id="genki1-l12-d-atama-itain" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: 頭が痛いです。
+?
+頭が痛いんです。
+**Direct:** It is that the head is painful.
+**Words:** [["頭が", "the head"], ["痛いんです。", "it is that (it) is painful"]]
+**Reading:** あたまがいたいです。
+**Romaji:** atama ga itai desu.
+**Category:** 〜んです
+**Audio:** 頭が痛いです。
+**Answer audio:** 頭が痛いんです。
+**Notes:** Answer: あたまがいたいんです。 · atama ga itain desu.
+**Notes:** い-adjective + んです.
+
+<!-- card id="genki1-l12-d-seki-derun" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: せきが出ます。
+?
+せきが出るんです。
+**Direct:** It is that a cough comes out.
+**Words:** [["せきが", "a cough"], ["出るんです。", "it is that (it) comes out"]]
+**Reading:** せきがでます。
+**Romaji:** seki ga demasu.
+**Category:** 〜んです
+**Audio:** せきが出ます。
+**Answer audio:** せきが出るんです。
+**Notes:** Answer: せきがでるんです。 · seki ga derun desu.
+**Notes:** 出ます → 出る, then んです.
+
+<!-- card id="genki1-l12-g-kare-denwa" kind="recognition" -->
+彼から電話があったんです。
+?
+I got a phone call from him. (explanation)
+**Direct:** It is that a phone call from him existed.
+**Words:** [["彼から", "from him"], ["電話が", "a phone call"], ["あったんです。", "it is that (it) existed", "有ったんです。"]]
+**Reading:** かれからでんわがあったんです。
+**Romaji:** kare kara denwa ga attan desu.
+**Category:** 〜んです
+**Audio:** 彼から電話があったんです。
+**Notes:** 電話がある means “to get a phone call”.
+
+<!-- card id="genki1-l12-g-watashi-tsukutta" kind="recognition" -->
+私が作ったんです。
+?
+I made it. (explanation)
+**Direct:** It is that I made (it).
+**Words:** [["私が", "I"], ["作ったんです。", "it is that (I) made (it)"]]
+**Reading:** わたしがつくったんです。
+**Romaji:** watashi ga tsukuttan desu.
+**Category:** 〜んです
+**Audio:** 私が作ったんです。
+**Notes:** Use it when a person comments on a thing that you made. が shows who made it.
+
+<!-- card id="genki1-l12-g-yasukattan" kind="recognition" -->
+安かったんです。
+?
+It was cheap. (explanation)
+**Direct:** It is that (it) was cheap.
+**Words:** [["安かったんです。", "it is that (it) was cheap"]]
+**Reading:** やすかったんです。
+**Romaji:** yasukattan desu.
+**Category:** 〜んです
+**Audio:** 安かったんです。
+**Notes:** い-adjective in the past: 安かった + んです.
+
+<!-- card id="genki1-l12-d-shinsetsu-nan" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: 親切です。
+?
+親切なんです。
+**Direct:** It is that (he) is kind.
+**Words:** [["親切なんです。", "it is that (he) is kind"]]
+**Reading:** しんせつです。
+**Romaji:** shinsetsu desu.
+**Category:** 〜んです
+**Audio:** 親切です。
+**Answer audio:** 親切なんです。
+**Notes:** Answer: しんせつなんです。 · shinsetsu nan desu.
+**Notes:** な-adjective in the present tense + なんです.
+
+<!-- card id="genki1-l12-d-okane-nain" kind="production" prompt_language="ja" answer_language="ja" -->
+Explain with んです: お金がありません。
+?
+お金がないんです。
+**Direct:** It is that money does not exist.
+**Words:** [["お金が", "money"], ["ないんです。", "it is that (it) does not exist"]]
+**Reading:** おかねがありません。
+**Romaji:** okane ga arimasen.
+**Category:** 〜んです
+**Audio:** お金がありません。
+**Answer audio:** お金がないんです。
+**Notes:** Answer: おかねがないんです。 · okane ga nain desu.
+**Notes:** ありません → ない, then んです.
+
 ## 〜すぎる
 
 <!-- card id="genki1-l12-g-tabesugi" kind="recognition" -->
@@ -286,6 +378,55 @@ Add すぎます: この犬は元気です。
 **Notes:** Answer: このいぬはげんきすぎます。 · kono inu wa genkisugimasu.
 **Notes:** な-adjective: add すぎる with no な.
 
+<!-- card id="genki1-l12-g-tsukurisugi" kind="recognition" -->
+作りすぎました。
+?
+I made too much.
+**Direct:** (I) made past the limit.
+**Words:** [["作りすぎました。", "(I) made past the limit"]]
+**Reading:** つくりすぎました。
+**Romaji:** tsukurisugimashita.
+**Category:** 〜すぎる
+**Audio:** 作りすぎました。
+**Notes:** Verb stem + すぎる.
+
+<!-- card id="genki1-l12-d-fuku-ookisugi" kind="production" prompt_language="ja" answer_language="ja" -->
+Add すぎます: この服は大きいです。
+?
+この服は大きすぎます。
+**Direct:** As for these clothes, (they) are big past the limit.
+**Words:** [["この", "these"], ["服は", "as for the clothes,"], ["大きすぎます。", "are big past the limit"]]
+**Reading:** このふくはおおきいです。
+**Romaji:** kono fuku wa ookii desu.
+**Category:** 〜すぎる
+**Audio:** この服は大きいです。
+**Answer audio:** この服は大きすぎます。
+**Notes:** Answer: このふくはおおきすぎます。 · kono fuku wa ookisugimasu.
+**Notes:** い-adjective: drop い.
+
+<!-- card id="genki1-l12-g-ofuro-atsusugi" kind="recognition" -->
+このお風呂は熱すぎます。
+?
+This bath is too hot.
+**Direct:** As for this bath, (it) is hot past the limit.
+**Words:** [["この", "this"], ["お風呂は", "as for the bath,"], ["熱すぎます。", "is hot past the limit"]]
+**Reading:** このおふろはあつすぎます。
+**Romaji:** kono ofuro wa atsusugimasu.
+**Category:** 〜すぎる
+**Audio:** このお風呂は熱すぎます。
+**Notes:** 熱い is for things. 暑い is for the weather.
+
+<!-- card id="genki1-l12-g-hatarakisugi" kind="recognition" -->
+先週、働きすぎました。
+?
+I worked too much last week.
+**Direct:** Last week, (I) worked past the limit.
+**Words:** [["先週、", "last week,"], ["働きすぎました。", "(I) worked past the limit"]]
+**Reading:** せんしゅう、はたらきすぎました。
+**Romaji:** senshuu, hatarakisugimashita.
+**Category:** 〜すぎる
+**Audio:** 先週、働きすぎました。
+
 ## 〜ほうがいいです
 
 <!-- card id="genki1-l12-g-kusuri-hou" kind="recognition" -->
@@ -377,6 +518,44 @@ Advise against it, with ほうがいいですよ: 運動します。
 **Answer audio:** 運動しないほうがいいですよ。
 **Notes:** Answer: うんどうしないほうがいいですよ。 · undou shinai hou ga ii desu yo.
 **Notes:** Negative advice uses the present short negative.
+
+<!-- card id="genki1-l12-d-uchi-hou" kind="production" prompt_language="ja" answer_language="ja" -->
+Give advice with ほうがいいですよ: うちに帰ります。
+?
+うちに帰ったほうがいいですよ。
+**Direct:** The side of “returned home” is good, you know.
+**Words:** [["うちに", "to home"], ["帰った", "returned"], ["ほうが", "the side of"], ["いいですよ。", "is good, you know"]]
+**Reading:** うちにかえります。
+**Romaji:** uchi ni kaerimasu.
+**Category:** 〜ほうがいいです
+**Audio:** うちに帰ります。
+**Answer audio:** うちに帰ったほうがいいですよ。
+**Notes:** Answer: うちにかえったほうがいいですよ。 · uchi ni kaetta hou ga ii desu yo.
+**Notes:** Positive advice uses the past short form.
+
+<!-- card id="genki1-l12-g-nanika-hou" kind="recognition" -->
+何か食べたほうがいいですよ。
+?
+You had better eat something.
+**Direct:** The side of “ate something” is good, you know.
+**Words:** [["何か", "something", "なにか"], ["食べた", "ate"], ["ほうが", "the side of"], ["いいですよ。", "is good, you know"]]
+**Reading:** なにかたべたほうがいいですよ。
+**Romaji:** nanika tabeta hou ga ii desu yo.
+**Category:** 〜ほうがいいです
+**Audio:** 何か食べたほうがいいですよ。
+**Notes:** 何か means “something”. It takes no を here.
+
+<!-- card id="genki1-l12-g-tabesuginai-hou" kind="recognition" -->
+あまり食べすぎないほうがいいですよ。
+?
+You had better not eat too much.
+**Direct:** The side of “not eat very far past the limit” is good, you know.
+**Words:** [["あまり", "(not) very"], ["食べすぎない", "not eat past the limit"], ["ほうが", "the side of"], ["いいですよ。", "is good, you know"]]
+**Reading:** あまりたべすぎないほうがいいですよ。
+**Romaji:** amari tabesuginai hou ga ii desu yo.
+**Category:** 〜ほうがいいです
+**Audio:** あまり食べすぎないほうがいいですよ。
+**Notes:** すぎる is a ru-verb, so its short negative is すぎない.
 
 ## 〜ので
 
@@ -500,6 +679,56 @@ Join with ので: 歩きすぎました。足が痛いです。
 **Notes:** Answer: あるきすぎたので、あしがいたいです。 · arukisugita node, ashi ga itai desu.
 **Notes:** Use the short form before ので.
 
+<!-- card id="genki1-l12-d-yasui-node" kind="production" prompt_language="ja" answer_language="ja" -->
+Join with ので: 安いです。買います。
+?
+安いので、買います。
+**Direct:** Because (it) is cheap, (I) buy (it).
+**Words:** [["安いので、", "because (it) is cheap,"], ["買います。", "(I) buy (it)"]]
+**Reading:** やすいです。かいます。
+**Romaji:** yasui desu. kaimasu.
+**Category:** 〜ので
+**Audio:** 安いです。買います。
+**Answer audio:** 安いので、買います。
+**Notes:** Answer: やすいので、かいます。 · yasui node, kaimasu.
+**Notes:** い-adjective + ので.
+
+<!-- card id="genki1-l12-g-isogashikatta-node" kind="recognition" -->
+今週は忙しかったので、疲れています。
+?
+I am tired, because I was busy this week.
+**Direct:** As for this week, because (I) was busy, (I) am tired.
+**Words:** [["今週は", "as for this week,"], ["忙しかったので、", "because (I) was busy,", "いそがしかったので、"], ["疲れています。", "(I) am tired"]]
+**Reading:** こんしゅうはいそがしかったので、つかれています。
+**Romaji:** konshuu wa isogashikatta node, tsukarete imasu.
+**Category:** 〜ので
+**Audio:** 今週は忙しかったので、疲れています。
+**Notes:** い-adjective in the past: 忙しかった + ので.
+
+<!-- card id="genki1-l12-g-benkyoushitakatta-node" kind="recognition" -->
+日本語を勉強したかったので、日本に来ました。
+?
+I came to Japan, because I wanted to study Japanese.
+**Direct:** Because (I) wanted to study Japanese, (I) came to Japan.
+**Words:** [["日本語を", "Japanese (object)"], ["勉強したかったので、", "because (I) wanted to study,"], ["日本に", "to Japan"], ["来ました。", "(I) came"]]
+**Reading:** にほんごをべんきょうしたかったので、にほんにきました。
+**Romaji:** nihongo o benkyou shitakatta node, nihon ni kimashita.
+**Category:** 〜ので
+**Audio:** 日本語を勉強したかったので、日本に来ました。
+**Notes:** An answer to どうして日本に来ましたか。 The past of したい is したかった.
+
+<!-- card id="genki1-l12-g-tsugou-node" kind="recognition" -->
+都合が悪いので、あしたパーティーに行きません。
+?
+I will not go to the party tomorrow, because I have a scheduling conflict.
+**Direct:** Because the circumstances are bad, (I) do not go to the party tomorrow.
+**Words:** [["都合が", "the circumstances"], ["悪いので、", "because (they) are bad,"], ["あした", "tomorrow"], ["パーティーに", "to the party"], ["行きません。", "(I) do not go"]]
+**Reading:** つごうがわるいので、あしたパーティーにいきません。
+**Romaji:** tsugou ga warui node, ashita paatii ni ikimasen.
+**Category:** 〜ので
+**Audio:** 都合が悪いので、あしたパーティーに行きません。
+**Notes:** 都合が悪い is a polite reason to say no.
+
 ## 〜なければいけません
 
 <!-- card id="genki1-l12-g-benkyou-nakereba" kind="recognition" -->
@@ -613,6 +842,44 @@ Make it なければいけません: 宿題をします。
 **Answer audio:** 宿題をしなければいけません。
 **Notes:** Answer: しゅくだいをしなければいけません。 · shukudai o shinakereba ikemasen.
 **Notes:** しない → しなければ.
+
+<!-- card id="genki1-l12-d-uchi-deru-nakereba" kind="production" prompt_language="ja" answer_language="ja" -->
+Make it なければいけません: 八時にうちを出ます。
+?
+八時にうちを出なければいけません。
+**Direct:** If (I) do not leave home at eight o’clock, (it) will not do.
+**Words:** [["八時に", "at eight o’clock"], ["うちを", "home (the place left)"], ["出なければ", "if (I) do not leave,"], ["いけません。", "(it) will not do"]]
+**Reading:** はちじにうちをでます。
+**Romaji:** hachiji ni uchi o demasu.
+**Category:** 〜なければいけません
+**Audio:** 八時にうちを出ます。
+**Answer audio:** 八時にうちを出なければいけません。
+**Notes:** Answer: はちじにうちをでなければいけません。 · hachiji ni uchi o denakereba ikemasen.
+**Notes:** 出ない → 出なければ. を marks the place that you leave.
+
+<!-- card id="genki1-l12-g-baito-nakya" kind="recognition" -->
+きのうアルバイトをしなきゃいけませんでした。
+?
+I had to work part-time yesterday.
+**Direct:** Yesterday, if (I) did not do the part-time job, (it) would not do.
+**Words:** [["きのう", "yesterday"], ["アルバイトを", "the part-time job (object)"], ["しなきゃ", "if (I) did not do,"], ["いけませんでした。", "(it) would not do"]]
+**Reading:** きのうアルバイトをしなきゃいけませんでした。
+**Romaji:** kinou arubaito o shinakya ikemasen deshita.
+**Category:** 〜なければいけません
+**Audio:** きのうアルバイトをしなきゃいけませんでした。
+**Notes:** いけませんでした makes “had to”.
+
+<!-- card id="genki1-l12-g-kodomo-nakereba" kind="recognition" -->
+子供の誕生日なので、早く帰らなければいけません。
+?
+I have to go home early, because it is my child’s birthday.
+**Direct:** Because (it) is (my) child’s birthday, if (I) do not go home early, (it) will not do.
+**Words:** [["子供の", "(my) child’s"], ["誕生日なので、", "because (it) is the birthday,"], ["早く", "early"], ["帰らなければ", "if (I) do not return,"], ["いけません。", "(it) will not do"]]
+**Reading:** こどものたんじょうびなので、はやくかえらなければいけません。
+**Romaji:** kodomo no tanjoubi na node, hayaku kaeranakereba ikemasen.
+**Category:** 〜なければいけません
+**Audio:** 子供の誕生日なので、早く帰らなければいけません。
+**Notes:** You can say it at work to refuse an invitation politely.
 
 ## 〜なきゃいけない (casual)
 
