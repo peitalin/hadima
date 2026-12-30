@@ -1288,3 +1288,24 @@ tested copy. All 8 end-to-end tests passed, with the Playwright browser build 12
 Speech recognition and pitch checks were made on the 110 recordings, but no person has
 listened to them. The male recording of ないんです。 can be too high on い. The live site
 was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## 16 useful expressions — 2026-12-30
+
+Deployed the frontend Worker (`1e91b3d`, version `6003d1e2`), and applied migration
+`0051` to production D1. The API Worker did not change.
+
+- Lessons 1, 2 and 4 of Genki I have a new deck each, with 14 cards from their Useful
+  Expressions pages. They hold only the useful words that the N5 decks do not have.
+- 学割が使えますか。 and 二番線です。 of Lesson 10 are active again, with their old
+  history.
+- The card counts in `00-genki-1.md` are correct again.
+- 再来週 and 再来年 are read from kanji, because the kana gave a worse pitch.
+
+The migration was tested on a new export (`output/deploy/backup51.sql`, ignored).
+Production has content revision 70, sync revision 6,644, 196 decks, 4,674 cards (4,437
+active) and 4,674 progress rows, and all 3,009 reviews stay. A later export is identical
+to the tested copy. All 8 end-to-end tests passed, with the Playwright browser build
+1247 and a longer time limit, because other work kept the computer busy. Speech
+recognition and pitch checks were made on the 41 recordings, but no person has listened
+to them. The live site was not checked, because the browser pane is not signed in to
+Cloudflare Access.
