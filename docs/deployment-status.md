@@ -1268,3 +1268,23 @@ tested copy. All 8 end-to-end tests passed, with the Playwright browser build 12
 Speech recognition and pitch checks were made on the 111 recordings, but no person has
 listened to them. The male recording of 何が can still be too high on に. The live site
 was not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## 21 Lesson 12 sentences — 2026-12-30
+
+Deployed the frontend Worker (`99c330d`, version `094bd37a`), and applied migration
+`0050` to production D1. The API Worker did not change.
+
+- Genki Lesson 12 has 21 new sentence cards: seven with 〜んです, four with 〜すぎる,
+  three with 〜ほうがいいです, four with 〜ので and three with 〜なければいけません. Eight
+  of them ask the learner to change a sentence.
+- The part 忙しかったので、 is read from kana (いそがしかったので、), because the voices
+  said the kanji unclearly. The part あったんです。 is read from 有ったんです。, which
+  gives the correct pitch.
+
+The migration was tested on a new export (`output/deploy/backup50.sql`, ignored).
+Production has content revision 69, sync revision 6,643, 4,660 cards (4,421 active) and
+4,660 progress rows, and all 3,009 reviews stay. A later export is identical to the
+tested copy. All 8 end-to-end tests passed, with the Playwright browser build 1247.
+Speech recognition and pitch checks were made on the 110 recordings, but no person has
+listened to them. The male recording of ないんです。 can be too high on い. The live site
+was not checked, because the browser pane is not signed in to Cloudflare Access.
