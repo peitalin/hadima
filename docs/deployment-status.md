@@ -1309,3 +1309,22 @@ to the tested copy. All 8 end-to-end tests passed, with the Playwright browser b
 recognition and pitch checks were made on the 41 recordings, but no person has listened
 to them. The live site was not checked, because the browser pane is not signed in to
 Cloudflare Access.
+
+## Grammar page and five Lesson 12 sentences — 2026-12-31
+
+Deployed the frontend Worker (`1473348`, version `8fd6a967`), and applied migration
+`0052` to production D1. The API Worker did not change.
+
+- The app shows the grammar points of a lesson, with tables, example sentences and
+  audio. The Grammar button of a deck or of the Continue card opens the page. The
+  category of a card opens the page at its own point.
+- The grammar decks of Genki Lessons 5 to 12 have a title for each point. The text of
+  Lesson 12 is new, and it explains ので, なので and んで in detail.
+- Genki Lesson 12 has five new sentence cards: two with 〜すぎる and three with 〜ので.
+
+The migration was tested on a new export (`output/deploy/backup52.sql`, ignored).
+Production has content revision 71, sync revision 6,711, 196 decks, 4,679 cards (4,442
+active) and 4,679 progress rows, and all 3,042 reviews stay. A later export is identical
+to the tested copy. All 9 end-to-end tests passed. Speech recognition and pitch checks
+were made on the 39 recordings, but no person has listened to them. The live site was
+not checked, because the browser pane is not signed in to Cloudflare Access.
