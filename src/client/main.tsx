@@ -7,6 +7,7 @@ import { apiUrl } from "./api";
 import { DeckSearch } from "./deck-search";
 import { handleAuxClick, handleClick, handleKeyDown } from "./events";
 import { t } from "./i18n";
+import { GrammarSheet } from "./grammar-sheet";
 import { ImportModal } from "./import-modal";
 import { Library } from "./library";
 import { Notice } from "./notice";
@@ -46,6 +47,7 @@ function App() {
       <SidebarResizer sidebar={state.sidebar} />
       <DeckSearch state={state} />
       <ImportModal state={state} />
+      <GrammarSheet state={state} />
       <Toasts />
       <div className="main-column">
         <TabStrip state={state} />

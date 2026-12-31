@@ -1,11 +1,4 @@
-import {
-  useEffect,
-  useRef,
-  type MouseEvent,
-  type RefObject,
-  type SyntheticEvent,
-} from "react";
-import { ArrowRight, FolderOpen, LoaderCircle, Upload, X } from "lucide-react";
+import { ArrowRight, FolderOpen, LoaderCircle, Upload } from "lucide-react";
 import type { CopyKey } from "./copy";
 import { handleChange } from "./events";
 import { t } from "./i18n";
@@ -13,64 +6,23 @@ import { MajikajaGuide } from "./majikaja-guide";
 import { Notice } from "./notice";
 import * as store from "./store";
 import { Button } from "./ui/button";
+import { Modal } from "./ui/modal";
 
-function syncImportModal(
-  ref: RefObject<HTMLDialogElement | null>,
-  open: boolean,
-): void {
-  const dialog = ref.current;
-  if (!dialog) return;
-  if (open && !dialog.open) dialog.showModal();
-  if (!open && dialog.open) dialog.close();
-}
-function dismissImport(event: MouseEvent<HTMLDialogElement>): void {
-  if (event.target !== event.currentTarget) return;
-  const bounds = event.currentTarget.getBoundingClientRect();
-  if (
-    event.clientX < bounds.left ||
-    event.clientX > bounds.right ||
-    event.clientY < bounds.top ||
-    event.clientY > bounds.bottom
-  )
-    void store.action("close-import", "");
-}
-function cancelImportModal(event: SyntheticEvent<HTMLDialogElement>): void {
-  event.preventDefault();
-  void store.action("close-import", "");
-}
 export function ImportModal({ state }: { state: store.AppState }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(syncImportModal.bind(null, ref, state.importOpen), [
-    state.importOpen,
-  ]);
-  const busy =
-    state.import.kind === "reading" || state.import.kind === "applying";
   return (
-    <dialog
-      ref={ref}
+    <Modal
+      id="import"
+      open={state.importOpen}
+      title={t("importTitle")}
+      closeAction="close-import"
+      closeDisabled={
+        state.import.kind === "reading" || state.import.kind === "applying"
+      }
       className="import-modal"
-      aria-labelledby="import-title"
-      onClick={dismissImport}
-      onCancel={cancelImportModal}
     >
-      <div className="deck-search-heading">
-        <h2 id="import-title">{t("importTitle")}</h2>
-        <Button
-          action="close-import"
-          className="icon-button"
-          label={t("close")}
-          disabled={busy}
-        >
-          <X size={18} />
-        </Button>
-      </div>
-      {state.importOpen && (
-        <>
-          <Notice state={state} />
-          <ImportPage state={state} />
-        </>
-      )}
-    </dialog>
+      <Notice state={state} />
+      <ImportPage state={state} />
+    </Modal>
   );
 }
 function ImportPage(props: { state: store.AppState }) {

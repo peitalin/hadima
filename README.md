@@ -446,6 +446,26 @@ still use the usual English. Use the same words for the same pattern:
 
 Leave the line out if it is the same as the usual English.
 
+### Grammar points
+
+A deck can explain its own grammar. Write a `## Grammar points` part before the
+first card. In it, give each point a `###` title that is the same as the
+`**Category:**` of the cards that practice it:
+
+```markdown
+## Grammar points
+
+### 〜ので
+
+**`reason + ので、result`** means “because (reason), (result)”.
+```
+
+The page of the deck then has a **Grammar** button, and the category of a card
+opens the point of that card. The decks of one lesson share the points, if they have
+the same parent and the same `lesson-…` tag. The app adds up to four examples to each
+point: the first cards of that category that have a `**Words:**` line and an English
+answer. The text can use tables, bold text and strikethrough.
+
 ### Word glosses, usage notes and speaker voices
 
 After the answer is revealed, a card can show its Japanese line word by word: the

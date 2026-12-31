@@ -3,7 +3,7 @@ import type { Card } from "../domain/model";
 import { japaneseReadingText, promptText } from "../domain/japanese-audio";
 import { answerContent } from "../domain/card-content";
 
-type RubySegment = { base: string; reading: string };
+export type RubySegment = { base: string; reading: string };
 type Annotation =
   | { kind: "none" }
   | { kind: "ruby"; text: string; segments: RubySegment[] };
@@ -48,6 +48,38 @@ export function cardAnnotation(card: Card): Annotation {
     } else segments.push({ base: piece, reading: "" });
   }
   return { kind: "ruby", text, segments };
+}
+
+// The parts of a sentence, each with the readings of its own kanji. A part
+// that cuts a group of kanji in two has no reading of its own, so then the
+// parts show without readings.
+export function annotatedParts(card: Card, parts: string[]): RubySegment[][] {
+  const plain = parts.map((base) => [{ base, reading: "" }]);
+  const annotation = cardAnnotation(card);
+  if (annotation.kind === "none" || annotation.text !== parts.join(""))
+    return plain;
+  const segments = annotation.segments.map((segment) => ({ ...segment }));
+  const result: RubySegment[][] = [];
+  for (const part of parts) {
+    const own: RubySegment[] = [];
+    let left = part.length;
+    while (left > 0) {
+      const segment = segments[0];
+      if (!segment) return plain;
+      if (segment.base.length <= left) {
+        own.push(segment);
+        left -= segment.base.length;
+        segments.shift();
+        continue;
+      }
+      if (segment.reading) return plain;
+      own.push({ base: segment.base.slice(0, left), reading: "" });
+      segment.base = segment.base.slice(left);
+      left = 0;
+    }
+    result.push(own);
+  }
+  return result;
 }
 
 export function rehypeFurigana(annotation: Annotation) {

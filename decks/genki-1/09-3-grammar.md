@@ -11,17 +11,29 @@ tags: [japanese, genki, lesson-09]
 
 ## Grammar points
 
+### Past short forms
+
 **Past short forms.** For a verb, take the て-form and change て to た, or で to だ (食べて → 食べた, 読んで → 読んだ).
 For an い-adjective, replace い with かった. For a な-adjective or a noun, use だった.
 For each negative, replace the last い of ない with かった (食べない → 食べなかった).
 
+### Casual speech in the past
+
 **Casual speech in the past.** Use the past short form at the end of the sentence. The past だった does not drop.
+
+### Past + と思います／と言っていました
 
 **`past short form + と思います / と言っていました`** gives an opinion or a report about a past event.
 
+### Describing a noun
+
 **A verb or an adjective before a noun.** A short form before a noun describes the noun: 本を読んでいる人 is “the person who is reading a book”.
 
+### もう and まだ
+
 **もう and まだ.** `もう + 〜ました` means “have already done”. `まだ + 〜ていません` means “have not done yet”.
+
+### 〜から and counting
 
 **`reason + から、result`** The reason comes first. English usually puts the reason last.
 

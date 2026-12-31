@@ -11,21 +11,35 @@ tags: [japanese, genki, lesson-06]
 
 ## Grammar points
 
+### Te-form
+
 **The て-form.** The て-form joins a verb to other words. Its shape depends on the verb group and on the last sound of the dictionary form.
 For a ru-verb, replace る with て (開ける → 開けて). For a u-verb, う, つ and る become って (使う → 使って). む, ぶ and ぬ become んで (休む → 休んで).
 く becomes いて (書く → 書いて), but 行く becomes 行って. ぐ becomes いで (急ぐ → 急いで). す becomes して (消す → 消して).
 する → して, 来る（くる）→ 来て（きて）.
 
+### 〜てください
+
 **`て-form + ください`** asks a person politely to do something.
+
+### Describing two activities
 
 **Two activities.** The て-form joins two actions in order: “I did this, and then I did that”. The last verb gives the tense of the whole sentence. Do not join two verbs with と.
 The て-form can also tell how you do the next action: 自転車に乗って行きます.
 
+### 〜てもいいです
+
 **`て-form + もいいです`** gives permission. Add か to ask for permission. To say yes, use いいですよ or どうぞ.
+
+### 〜てはいけません
 
 **`て-form + はいけません`** says that a thing is not allowed. It sounds strong, as in rules.
 
+### 〜から
+
 **`situation。reason + から。`** A sentence that ends in から gives the reason for the sentence before it.
+
+### 〜ましょうか (offering help)
 
 **`〜ましょうか`** offers help: “Shall I ...?” In Lesson 5, ましょうか meant “Shall we ...?”.
 

@@ -11,16 +11,26 @@ tags: [japanese, genki, lesson-11]
 
 ## Grammar points
 
+### 〜たい
+
 **`verb stem + たいです`** means “I want to do”. The stem is the part before ます. The object takes を or が.
 たい changes like an い-adjective: たくない, たかった, たくなかった.
 For the wish of another person, use たいと言っていました or 〜たがっています.
 
+### 〜たり〜たりする
+
 **`〜たり〜たりする`** gives example actions in no fixed order. Add り to the past short form of each verb. する at the end shows the tense.
 The last する can take another ending: 〜たり〜たりしたいです, 〜たり〜たりしてはいけません.
 
+### 〜ことがある
+
 **`past short form + ことがある`** means “have the experience of doing”. A short answer is あります or ありません.
 
+### A や B and introductions
+
 **`A や B`** means “A and B, for example”. と gives a complete list. や gives examples.
+
+### 〜て: join two facts
 
 **`〜て、…`** joins two facts. The last word shows the tense: 人がたくさんいて、にぎやかでした.
 

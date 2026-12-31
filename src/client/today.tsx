@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import {
   ArrowRight,
+  BookOpen,
   CheckCheck,
   ChevronRight,
   Clock,
@@ -15,6 +16,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { addDays, dateKey } from "../domain/dates";
+import { deckGrammar } from "../domain/grammar";
 import type { Snapshot } from "../domain/model";
 import { DayChart, type ChartDay } from "./day-chart";
 import { shortDeckTitle } from "./decks";
@@ -200,7 +202,9 @@ function LessonSections(props: { state: store.AppState; snapshot: Snapshot }) {
   const plan = lessonPlan(all);
   return (
     <>
-      {plan.current && <ContinueCard lesson={plan.current} />}
+      {plan.current && (
+        <ContinueCard lesson={plan.current} snapshot={snapshot} />
+      )}
       {plan.suggestions.length > 0 && (
         <section className="today-section" aria-labelledby="suggested-lessons">
           <header className="today-section-head">
@@ -219,8 +223,13 @@ function LessonSections(props: { state: store.AppState; snapshot: Snapshot }) {
     </>
   );
 }
-function ContinueCard(props: { lesson: Lesson }) {
+function ContinueCard(props: { lesson: Lesson; snapshot: Snapshot }) {
   const lesson = props.lesson;
+  const snapshot = props.snapshot;
+  const grammar = useMemo(
+    () => deckGrammar(snapshot.decks, snapshot.cards, lesson.deck.id),
+    [snapshot, lesson.deck.id],
+  );
   const number = new Intl.NumberFormat(store.locale());
   return (
     <section className="today-section" aria-labelledby="continue-lesson">
@@ -255,14 +264,26 @@ function ContinueCard(props: { lesson: Lesson }) {
             )}
           </p>
         </div>
-        <Button
-          action="study-lesson"
-          value={lesson.deck.id}
-          className="secondary continue-action"
-        >
-          {t("continueLesson")}
-          <ArrowRight size={16} aria-hidden="true" />
-        </Button>
+        <div className="continue-action">
+          {grammar && (
+            <Button
+              action="grammar"
+              value={lesson.deck.id}
+              className="secondary"
+            >
+              <BookOpen size={16} aria-hidden="true" />
+              {t("grammar")}
+            </Button>
+          )}
+          <Button
+            action="study-lesson"
+            value={lesson.deck.id}
+            className="secondary"
+          >
+            {t("continueLesson")}
+            <ArrowRight size={16} aria-hidden="true" />
+          </Button>
+        </div>
       </div>
     </section>
   );

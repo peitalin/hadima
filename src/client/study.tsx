@@ -11,6 +11,7 @@ import {
 } from "react";
 import {
   ArrowRight,
+  BookOpen,
   Check,
   ChevronLeft,
   CircleHelp,
@@ -35,6 +36,7 @@ import {
   type WordGloss,
 } from "../domain/card-content";
 import { cardCategory } from "../domain/categories";
+import { cardGrammar } from "../domain/grammar";
 import {
   assertNever,
   ratings,
@@ -190,7 +192,7 @@ function ReviewCard(props: { state: store.AppState }) {
           <div className="card-body">
             <div className="prompt-area">
               <div className="card-toolbar">
-                <span className="card-category">{cardCategory(card)}</span>
+                <CardCategory card={card} />
                 <CardTools state={state} card={card} />
               </div>
               <div className="prompt-row">
@@ -223,6 +225,23 @@ function ReviewCard(props: { state: store.AppState }) {
         </div>
       </div>
     </article>
+  );
+}
+// The category opens the grammar point that explains the card.
+function CardCategory(props: { card: Card }) {
+  const category = cardCategory(props.card);
+  if (!cardGrammar(store.snapshot().decks, props.card))
+    return <span className="card-category">{category}</span>;
+  return (
+    <Button
+      action="card-grammar"
+      className="card-category card-grammar"
+      label={`${t("grammar")}: ${category}`}
+      title={t("showGrammar")}
+    >
+      <BookOpen size={15} aria-hidden="true" />
+      <span>{category}</span>
+    </Button>
   );
 }
 function AnswerArea(props: {

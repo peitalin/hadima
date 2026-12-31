@@ -11,19 +11,33 @@ tags: [japanese, genki, lesson-08]
 
 ## Grammar points
 
+### Short forms
+
 **Short forms.** Each verb, adjective, and noun + です has a short form. The dictionary form is the short present of a verb.
 For the short negative of a ru-verb, replace る with ない. For a u-verb, change the last sound to the あ-row and add ない (書く → 書かない). A final う becomes わ (買う → 買わない).
 する → しない, 来る → 来ない, ある → ない. い-adjectives drop です. な-adjectives and nouns use だ and じゃない.
 
+### Casual speech
+
 **Casual speech.** Friends and family use short forms. Drop か in a question and raise your voice. Drop だ at the end of a sentence. うん and ううん replace はい and いいえ.
+
+### 〜と思います
 
 **`short form + と思います`** gives your opinion. For “I don't think”, put the negative before と: 来ないと思います.
 
+### 〜と言っていました
+
 **`short form + と言っていました`** reports the words of a person. Keep the tense that the person used.
+
+### 〜ないでください
 
 **`short negative + でください`** asks a person not to do something.
 
+### Verb + のが好きです
+
 **`verb + のが好きです`** A dictionary form + の makes “doing something” a noun. Use it with 好き, きらい, 上手, and 下手.
+
+### が and 何か／何も
 
 **が** marks new information as the subject. A question word that is the subject always takes が.
 

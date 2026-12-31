@@ -11,21 +11,33 @@ tags: [japanese, genki, lesson-07]
 
 ## Grammar points
 
+### 〜ている: action in progress
+
 **〜ている: an action in progress.** Use the て-form + いる with a verb of action, such as 食べる, 読む, or 勉強する. It describes an action now: 本を読んでいます.
 〜ている can also describe a job or a habit: 毎日テニスをしています.
 いる changes like a ru-verb: 〜ています, 〜ていません, 〜ていました, 〜ていませんでした.
+
+### 〜ている: result of a change
 
 **〜ている: the result of a change.** Some verbs describe a change, such as 結婚する, 住む, 知る, 太る, やせる, 着る, 行く, 来る, and 帰る.
 With these verbs, 〜ている describes the state after the change. 結婚しています means “is married”, not “is getting married”.
 行っています means “has gone there and is there now”.
 “I know” is 知っています. “I don't know” is 知りません, not 知っていません.
 
+### Describing people
+
 **`person は + body part が + adjective`** describes how a person looks: 父は目が小さいです. 背が高い, 背が低い, and 頭がいい use the same pattern.
+
+### Adjective and noun て-forms
 
 **て-forms of adjectives and nouns.** For an い-adjective, replace い with くて (安い → 安くて). いい becomes よくて.
 For a な-adjective or a noun, add で (親切で, 学生で). The て-form joins two descriptions. The last part gives the tense of the sentence.
 
+### Verb stem + に行く
+
 **`verb stem + に行く／来る／帰る`** gives the purpose of a movement. The stem is the ます-form without ます (買います → 買い). Mark the place with に or へ.
+
+### Counting people
 
 **Counting people.** Add 人 (にん) to a number: 三人 (さんにん), 五人 (ごにん). 一人 (ひとり), 二人 (ふたり), and 四人 (よにん) are irregular.
 Ask with 何人 (なんにん). Use person + が + number + います: 学生が三人います.

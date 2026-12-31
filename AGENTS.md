@@ -76,6 +76,8 @@ parts. Obey these rules:
 - If the answer is Japanese, the parts and the direct translation are those of the answer.
   The app then shows the direct translation below the Japanese answer.
 - Explain a grammar form in one short `**Notes:**` line, if the form is new.
+- In a grammar deck, also explain each new form under `## Grammar points`, with a table
+  of the forms that go before it. The `###` title is the category of its cards.
 
 ## How to make cards from a book or other content
 

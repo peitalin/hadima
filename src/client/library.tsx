@@ -24,6 +24,7 @@ import {
   type Snapshot,
 } from "../domain/model";
 import { answerLines } from "../domain/card-content";
+import { deckGrammar } from "../domain/grammar";
 import {
   CardMarkdown,
   SecondAnswerLine,
@@ -73,6 +74,13 @@ function DeckPage(props: {
     ),
     [snapshot],
   );
+  const grammar = useMemo(
+    () =>
+      deck && !trash
+        ? deckGrammar(snapshot.decks, snapshot.cards, deck.id)
+        : null,
+    [snapshot, deck, trash],
+  );
   const children = trash ? [] : childDecks(snapshot.decks, deck?.id ?? null);
   const [allLessons, setAllLessons] = useState(false);
   const longList = deck !== null && children.length > shortLessons;
@@ -105,15 +113,27 @@ function DeckPage(props: {
         <div className="deck-title-row">
           <h1>{trash ? t("trash") : (deck?.title ?? t("libraryNav"))}</h1>
           {!trash && (
-            <Button
-              action="study-deck"
-              value={deck?.id ?? ""}
-              className="primary review-deck"
-            >
-              <Layers size={16} aria-hidden="true" />
-              {t("review")}
-              {due > 0 && <span className="button-count">{due}</span>}
-            </Button>
+            <div className="deck-actions">
+              {deck && grammar && (
+                <Button
+                  action="grammar"
+                  value={deck.id}
+                  className="secondary review-deck"
+                >
+                  <BookOpen size={16} aria-hidden="true" />
+                  {t("grammar")}
+                </Button>
+              )}
+              <Button
+                action="study-deck"
+                value={deck?.id ?? ""}
+                className="primary review-deck"
+              >
+                <Layers size={16} aria-hidden="true" />
+                {t("review")}
+                {due > 0 && <span className="button-count">{due}</span>}
+              </Button>
+            </div>
           )}
         </div>
         {children.length > 0 && (

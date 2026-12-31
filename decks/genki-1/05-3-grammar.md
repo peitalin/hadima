@@ -11,25 +11,37 @@ tags: [japanese, genki, lesson-05]
 
 ## Grammar points
 
+### Present tense
+
 **Two types of adjectives.** Japanese has い-adjectives and な-adjectives. Both types change for the tense and for the negative.
 
 **Present tense.** Add です to an adjective: 寒いです, 元気です.
 For the negative of an い-adjective, replace the last い with くないです (寒くないです). For a な-adjective, replace です with じゃないです (元気じゃないです).
 The forms with ありません are more formal: 寒くありません, 元気じゃありません.
 
+**Degree words.** Put すごく, とても, or ちょっと before an adjective. あまり (not very) and ぜんぜん (not at all) take a negative.
+
+### Past tense
+
 **Past tense.** For an い-adjective, replace the last い with かったです (寒かったです). For the negative, use くなかったです.
 A な-adjective uses でした and じゃなかったです, like a noun. Do not say 寒いでした.
 
 **いい is irregular.** The first い changes to よ in all the other forms: よくないです, よかったです, よくなかったです. かっこいい changes in the same way.
 
-**Degree words.** Put すごく, とても, or ちょっと before an adjective. あまり (not very) and ぜんぜん (not at all) take a negative.
+### Adjective + noun
 
 **Adjective + noun.** Put an い-adjective directly before a noun: 古いお寺. A な-adjective takes な before a noun: 静かな部屋.
+
+### 好き and きらい
 
 **`X は Y が好きです`** Mark the thing that you like or dislike with が. 大好き and 大きらい are stronger. 好きな + noun means “favorite”.
 To say that you neither like nor dislike a thing, use 好きでもきらいでもないです.
 
+### 〜ましょう／〜ましょうか
+
 **`〜ましょう / 〜ましょうか`** Replace ます with ましょう for “let's”. ましょうか asks “shall we?”.
+
+### Counting
 
 **Counting.** A number word is a number + a counter. 枚 counts flat things, such as paper, photos, and T-shirts.
 The number word usually comes after the item and its particle, and before the verb.

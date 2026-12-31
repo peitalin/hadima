@@ -11,19 +11,86 @@ tags: [japanese, genki, lesson-12]
 
 ## Grammar points
 
-**`short form + んです`** explains a situation or asks for an explanation. Compare 頭が痛いです (a report) with 頭が痛いんです (the reason for something).
-After a な-adjective or a noun in the present tense, use なんです.
+### 〜んです
 
-**`verb stem + すぎる`** means “do too much”. For an adjective, drop い or な and add すぎる: 高すぎる, 静かすぎる. すぎる is a ru-verb.
+**`short form + んです`** explains a situation or asks for an explanation. The direct meaning is “it is that …”.
+頭が痛いです is only a report. 頭が痛い**んです** is the reason for something, such as why you want to go home.
 
-**`〜ほうがいいです`** gives advice. Use the past short form for “you had better do”. Use the present short negative for “you had better not do”.
+| Before んです | Example |
+| --- | --- |
+| verb | せきが出る**んです** |
+| い-adjective | 頭が痛い**んです** |
+| な-adjective | 静か**なんです** |
+| noun | 学生**なんです** |
 
-**`reason + ので、result`** gives a reason. It is a little more formal than から. After a な-adjective or a noun in the present tense, use なので.
+After a な-adjective or a noun in the present tense, add な.
 
-**`〜なければいけません / 〜なきゃいけません`** means “must”. Replace the last い of the short negative with ければ or きゃ. なきゃ is casual.
-With friends, use the short form なきゃいけない.
+### 〜すぎる
+
+**`verb stem + すぎる`** means “past the limit”: more than is good. For an adjective, drop い or な and add すぎる.
+
+| Word | With すぎる |
+| --- | --- |
+| 食べ~~ます~~ | 食べ**すぎる** |
+| 高~~い~~ | 高**すぎる** |
+| 静か~~な~~ | 静か**すぎる** |
+
+すぎる is a ru-verb: 食べすぎました, 食べすぎない, 食べすぎて**は**いけません.
+すぎる is a complaint. For a simple “very”, use とても or すごく.
+
+### 〜ほうがいいです
+
+**`〜ほうがいいです`** gives advice. ほう is “the side”, so the direct meaning is “the side of … is good”.
+
+| Advice | Form | Example |
+| --- | --- | --- |
+| Do it | past short form | 休ん**だ**ほうがいいです |
+| Do not do it | present short negative | 休ま**ない**ほうがいいです |
+
+The past form does not mean the past here. It only shows the better choice.
+
+### 〜ので
+
+**`reason + ので、result`** means “because (reason), (result)”. The reason comes first.
+から has the same meaning, but ので is softer and more polite. At work, ので is the safe choice.
+
+| Before ので | Example | Direct meaning |
+| --- | --- | --- |
+| verb | 熱がある**ので** | because a fever exists |
+| い-adjective | 安い**ので** | because it is cheap |
+| な-adjective | 親切**なので** | because (he) is kind |
+| noun | 日曜日**なので** | because it is Sunday |
+| past | 病気だった**ので** | because (I) was ill |
+
+**なので** is not a different word. It is な + ので. A noun or a な-adjective in the present tense needs な before ので.
+Before から, the same words take だ: 日曜日**だから**, 日曜日**なので**.
+
+**んで** is ので in casual speech: 熱がある**んで**, 日曜日な**んで**. You hear it often, but do not write it.
+
+Three forms look almost the same:
+
+| Form | Where | Meaning |
+| --- | --- | --- |
+| ある**んで**、… | after a short form | because … |
+| ある**んです**。 | at the end of a sentence | it is that … |
+| 飲**んで**、… | the て-form of 飲む | drink, and … |
+
+### 〜なければいけません
+
+**`〜なければいけません`** means “must”. Replace the last い of the short negative with ければ: 食べな~~い~~ → 食べな**ければ**.
+It has two negatives. The direct meaning is “if (I) do not do it, (it) will not do”.
+**〜なきゃいけません** has the same meaning. なきゃ is なければ in casual speech.
+For “had to”, change the end: いけません**でした**.
+
+### 〜なきゃいけない (casual)
+
+With friends, use the short form **なきゃいけない**: 薬を飲ま**なきゃいけない**.
+
+### 〜でしょう
 
 **`〜でしょう`** means “probably”. A weather forecast often uses it. It follows a short form, and a noun or a な-adjective takes no だ.
+
+### 〜でしょうか and get well
 
 **`〜でしょうか`** makes a question soft and polite. It follows a short form. A な-adjective or a noun takes no だ.
 
@@ -427,6 +494,30 @@ I worked too much last week.
 **Category:** 〜すぎる
 **Audio:** 先週、働きすぎました。
 
+<!-- card id="genki1-l12-g-shio-iresugi" kind="recognition" -->
+塩を入れすぎてはいけません。
+?
+You must not put in too much salt.
+**Direct:** As for putting in salt past the limit, (it) will not do.
+**Words:** [["塩を", "salt (object)"], ["入れすぎては", "as for putting in past the limit,"], ["いけません。", "(it) will not do"]]
+**Reading:** しおをいれすぎてはいけません。
+**Romaji:** shio o iresugite wa ikemasen.
+**Category:** 〜すぎる
+**Audio:** 塩を入れすぎてはいけません。
+**Notes:** すぎる is a ru-verb, so its て-form is すぎて.
+
+<!-- card id="genki1-l12-g-totemo-amai" kind="recognition" -->
+このパンはとても甘いです。でも、甘すぎません。
+?
+This bread is very sweet. But it is not too sweet.
+**Direct:** As for this bread, (it) is very sweet. But (it) is not sweet past the limit.
+**Words:** [["このパンは", "as for this bread,"], ["とても", "very"], ["甘いです。", "(it) is sweet"], ["でも、", "but"], ["甘すぎません。", "(it) is not sweet past the limit"]]
+**Reading:** このパンはとてもあまいです。でも、あますぎません。
+**Romaji:** kono pan wa totemo amai desu. demo, amasugimasen.
+**Category:** 〜すぎる
+**Audio:** このパンはとても甘いです。でも、甘すぎません。
+**Notes:** とても means “very”. すぎる means “more than is good”.
+
 ## 〜ほうがいいです
 
 <!-- card id="genki1-l12-g-kusuri-hou" kind="recognition" -->
@@ -591,6 +682,18 @@ The bank is closed, because today is Sunday.
 **Notes:** A noun takes な before ので.
 **Audio:** 今日は日曜日なので、銀行は休みです。
 
+<!-- card id="genki1-l12-g-baito-nde" kind="recognition" -->
+アルバイトがあるんで、先に帰ります。
+?
+I have work, so I will leave before you.
+**Direct:** Because a part-time job exists, (I) go home first.
+**Words:** [["アルバイトが", "a part-time job"], ["あるんで、", "because (it) exists,"], ["先に", "first"], ["帰ります。", "(I) go home"]]
+**Reading:** アルバイトがあるんで、さきにかえります。
+**Romaji:** arubaito ga aru nde, saki ni kaerimasu.
+**Category:** 〜ので
+**Audio:** アルバイトがあるんで、先に帰ります。
+**Notes:** んで is ので in casual speech. The んで of 飲んで is different: it is the て-form of a verb.
+
 <!-- card id="genki1-l12-d-nodo-node" kind="production" prompt_language="ja" answer_language="ja" -->
 Join with ので: のどが渇きました。ジュースを買います。
 ?
@@ -728,6 +831,32 @@ I will not go to the party tomorrow, because I have a scheduling conflict.
 **Category:** 〜ので
 **Audio:** 都合が悪いので、あしたパーティーに行きません。
 **Notes:** 都合が悪い is a polite reason to say no.
+
+<!-- card id="genki1-l12-d-shuumatsu-nanode" kind="production" prompt_language="ja" answer_language="ja" -->
+Change から to ので: 週末だから、店は忙しいです。
+?
+週末なので、店は忙しいです。
+**Direct:** Because (it) is the weekend, as for the shop, (it) is busy.
+**Words:** [["週末なので、", "because (it) is the weekend,"], ["店は", "as for the shop,"], ["忙しいです。", "(it) is busy"]]
+**Reading:** しゅうまつだから、みせはいそがしいです。
+**Romaji:** shuumatsu da kara, mise wa isogashii desu.
+**Category:** 〜ので
+**Audio:** 週末だから、店は忙しいです。
+**Answer audio:** 週末なので、店は忙しいです。
+**Notes:** Answer: しゅうまつなので、みせはいそがしいです。 · shuumatsu na node, mise wa isogashii desu.
+**Notes:** A noun takes だ before から, but な before ので.
+
+<!-- card id="genki1-l12-g-renshuu-node" kind="recognition" -->
+毎日練習したので、上手になりました。
+?
+I got good at it, because I practiced every day.
+**Direct:** Because (I) practiced every day, (I) became skillful.
+**Words:** [["毎日", "every day"], ["練習したので、", "because (I) practiced,"], ["上手に", "skillful"], ["なりました。", "(I) became"]]
+**Reading:** まいにちれんしゅうしたので、じょうずになりました。
+**Romaji:** mainichi renshuu shita node, jouzu ni narimashita.
+**Category:** 〜ので
+**Audio:** 毎日練習したので、上手になりました。
+**Notes:** Verb in the past short form + ので.
 
 ## 〜なければいけません
 

@@ -1268,7 +1268,13 @@ rp {
   color: var(--muted);
 }
 .continue-action {
+  display: flex;
   flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.continue-action > button {
+  flex: 1 0 auto;
 }
 .suggestion-list {
   margin: 0;
@@ -1910,6 +1916,21 @@ rp {
 .card-category {
   font-size: 0.8125rem;
   color: var(--muted);
+}
+.card-grammar {
+  gap: 6px;
+  min-width: 32px;
+  min-height: 36px;
+  margin-inline-start: -8px;
+  padding: 2px 8px;
+  font-weight: 500;
+}
+.card-grammar svg {
+  flex-shrink: 0;
+}
+.card-grammar span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .card-tools {
   display: flex;
@@ -2664,6 +2685,11 @@ blockquote.submitted {
   min-width: 0;
   font-size: 1.5rem;
   overflow-wrap: anywhere;
+}
+.deck-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .review-deck {
   min-height: 38px;
@@ -3995,7 +4021,7 @@ blockquote.submitted {
 /* ---------- Dialogs: search and import ---------- */
 
 .deck-search,
-.import-modal {
+.modal {
   max-height: calc(100dvh - 48px);
   padding: 20px;
   border: 0;
@@ -4016,8 +4042,105 @@ blockquote.submitted {
   width: min(680px, calc(100vw - 32px));
   padding: 24px;
 }
+.grammar-sheet {
+  width: min(720px, calc(100vw - 32px));
+  padding: 0 24px 24px;
+}
+.grammar-sheet .deck-search-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 -24px 4px;
+  padding: 14px 16px 10px 24px;
+  background: var(--surface);
+}
+.grammar-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.grammar-point {
+  padding-top: 24px;
+  scroll-margin-top: 44px;
+}
+.grammar-point h3 {
+  font-family: var(--font-japanese);
+  font-size: 1.25rem;
+}
+.grammar-point h3:focus {
+  outline: none;
+}
+.grammar-point h4 {
+  margin: 16px 0 4px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.grammar-text {
+  overflow-wrap: anywhere;
+}
+.grammar-text p {
+  margin: 10px 0 0;
+}
+.grammar-text strong {
+  color: var(--gloss1);
+}
+.grammar-text td strong {
+  white-space: nowrap;
+}
+.grammar-text strong code {
+  padding: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+}
+.grammar-text del {
+  color: var(--muted);
+}
+.grammar-text table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+}
+.grammar-text th,
+.grammar-text td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.grammar-text th {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.grammar-examples {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* The parts with and without readings share one line. */
+.grammar-examples .word-glosses {
+  align-items: baseline;
+}
+.grammar-examples .word-chunk {
+  min-height: 0;
+  cursor: auto;
+}
+.grammar-examples .word-chunk:hover {
+  background: none;
+}
+.grammar-examples .word-chunk [lang="ja"] {
+  font-size: 1.1875rem;
+}
+.grammar-direct {
+  margin: 2px 6px 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
 .deck-search::backdrop,
-.import-modal::backdrop {
+.modal::backdrop {
   background: color-mix(in srgb, black 40%, transparent);
   backdrop-filter: blur(2px);
 }

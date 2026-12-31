@@ -11,6 +11,7 @@ import {
 import { answerAttempt, answerChoices } from "../domain/answer-choices";
 import { answerContent, wordGlosses } from "../domain/card-content";
 import { categories, deckCollection } from "../domain/categories";
+import { cardGrammar } from "../domain/grammar";
 import { z } from "zod";
 import {
   assertNever,
@@ -167,6 +168,8 @@ export interface AppState extends StudyPreferences {
   study: StudyState;
   import: ImportState;
   importOpen: boolean;
+  // The lesson whose grammar shows, and the point that it opens at.
+  grammar: { deckId: DeckId; title: string | null } | null;
   notice: Notice;
   connection: "synced" | "syncing" | "offline";
   search: string;
@@ -220,6 +223,7 @@ let state: AppState = {
   study: { kind: "loading" },
   import: { kind: "choose" },
   importOpen: false,
+  grammar: null,
   notice: { kind: "none" },
   connection: "syncing",
   search: "",
@@ -1675,6 +1679,16 @@ export async function action(name: string, value: string): Promise<void> {
         return;
       update({ importOpen: false, import: { kind: "choose" } });
       return;
+    case "grammar":
+      update({ grammar: { deckId: deckIdSchema.parse(value), title: null } });
+      return;
+    case "card-grammar":
+      openCardGrammar();
+      return;
+    case "close-grammar":
+      stopAudio();
+      update({ grammar: null });
+      return;
     case "study-stats":
       await loadStats();
       return;
@@ -1709,6 +1723,9 @@ export async function action(name: string, value: string): Promise<void> {
       return;
     case "speak-answer":
       await speakAnswer();
+      return;
+    case "speak-example":
+      await speakExample(value);
       return;
     case "speak-word":
       await speakWord(Number(value));
@@ -1831,6 +1848,7 @@ export function pageFromLocation(): void {
   update({
     ...route,
     importOpen: requestedPath === "/decks/import",
+    grammar: null,
     history: { kind: "closed" },
     notice: { kind: "none" },
   });
@@ -1927,8 +1945,20 @@ async function testVoice(voice: JapaneseVoice): Promise<void> {
 }
 async function speakPrompt(automatic = false): Promise<void> {
   const question = currentQuestion(state.study);
-  if (!question) return;
-  const card = question.item.card;
+  if (question) await speakCardPrompt(question.item.card, automatic);
+}
+// An example on the grammar sheet is the prompt of another card.
+async function speakExample(cardId: string): Promise<void> {
+  const card = snapshot().cards.find((item) => item.id === cardId);
+  if (card) await speakCardPrompt(card, false);
+}
+function openCardGrammar(): void {
+  const card = currentQuestion(state.study)?.item.card;
+  const point = card ? cardGrammar(snapshot().decks, card) : null;
+  if (card && point)
+    update({ grammar: { deckId: card.deckId, title: point.title } });
+}
+async function speakCardPrompt(card: Card, automatic: boolean): Promise<void> {
   if (await playCardRecording(card, card.promptLanguage, automatic)) return;
   const id = promptSpeechId(card);
   if (card.promptLanguage !== "ja") {

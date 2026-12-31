@@ -11,18 +11,32 @@ tags: [japanese, genki, lesson-10]
 
 ## Grammar points
 
+### Comparing two items
+
 **Two items: `A のほうが B より (property)`** means “A is more (property) than B”. The adjective does not change.
 Ask with `A と B とどちらのほうが (property) ですか`.
 
+### Comparing three or more items
+
 **Three or more items: `(group) の中で A がいちばん (property)`** means “A is the most (property) in the group”.
+
+### Adjective or noun + の
 
 **Adjective or noun + の.** の replaces a noun that is clear from the context: 赤いの is “the red one”, 私の is “mine”.
 
+### 〜つもりです
+
 **`short present form + つもりです`** tells what you intend to do. Use the short negative for what you intend not to do.
+
+### Adjective or noun + なる
 
 **Adjective or noun + なる** shows a change. い-adjective: 〜く + なる. な-adjective and noun: 〜に + なる.
 
+### どこかに and どこにも
+
 **どこかに and どこにも.** Question word + か means “some-”. Question word + も + negative means “not any-”. Particles such as に and へ come between: どこにも.
+
+### で and time needed
 
 **で** marks a means of transport or a tool. 歩いて, “on foot”, takes no で.
 
