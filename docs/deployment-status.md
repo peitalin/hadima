@@ -1328,3 +1328,21 @@ active) and 4,679 progress rows, and all 3,042 reviews stay. A later export is i
 to the tested copy. All 9 end-to-end tests passed. Speech recognition and pitch checks
 were made on the 39 recordings, but no person has listened to them. The live site was
 not checked, because the browser pane is not signed in to Cloudflare Access.
+
+## Sign-in message and device voice — 2026-12-31
+
+Deployed the frontend Worker (`35b81d6`, version `d61e9ce9`). There was no migration, and
+the API Worker did not change.
+
+- If the sign-in expires, the app shows a message with a **Sign in** button. Before, it
+  continued without a message and read the cards with the device voice.
+- The device voice reads only a text that has no recording. If the app cannot reach the
+  server, it shows a message.
+- A missing file under `/audio/` returns 404 and is not cached. Before, the server sent
+  the app page with a cache time of one year.
+- Messages show at the top during a study session, so they do not cover the ratings.
+
+All 10 end-to-end tests passed. After a last change to the style of the close button, the
+two tests with messages passed again. `https://hadima.app/` redirects to the sign-in page
+as expected. The live app and the new 404 response were not checked there, because the
+browser pane is not signed in to Cloudflare Access.
