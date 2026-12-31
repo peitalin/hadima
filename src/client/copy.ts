@@ -80,6 +80,12 @@ const en = {
   synced: "Synced",
   syncing: "Syncing…",
   offline: "Connection interrupted",
+  signedOut: "Signed out",
+  signIn: "Sign in",
+  signInExpired:
+    "Your sign-in expired. Your new answers are safe on this device. Sign in again to save them and to play audio.",
+  recordingUnreachable:
+    "The recording could not load, because the server could not be reached. Your answers are safe on this device.",
   loading: "Opening your study desk…",
   retry: "Try again",
   welcome: "Your study desk is ready.",
@@ -448,6 +454,12 @@ const fr: Record<CopyKey, string> = {
   synced: "Synchronisé",
   syncing: "Synchronisation…",
   offline: "Connexion interrompue",
+  signedOut: "Déconnecté",
+  signIn: "Se connecter",
+  signInExpired:
+    "Votre session a expiré. Vos nouvelles réponses restent sur cet appareil. Reconnectez-vous pour les enregistrer et écouter l’audio.",
+  recordingUnreachable:
+    "L’enregistrement n’a pas pu être chargé, car le serveur est inaccessible. Vos réponses restent sur cet appareil.",
   loading: "Ouverture de votre espace…",
   retry: "Réessayer",
   welcome: "Votre espace est prêt.",
@@ -795,6 +807,10 @@ const errors: Record<string, [string, string]> = {
   "request-too-large": [
     "This import is too large. Import fewer files at a time.",
     "Cet import est trop volumineux. Importez moins de fichiers à la fois.",
+  ],
+  "recording-missing": [
+    "This recording does not exist on the server.",
+    "Cet enregistrement n’existe pas sur le serveur.",
   ],
   "audio-failed": [
     "The recording could not be played. Try again.",

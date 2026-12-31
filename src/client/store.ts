@@ -171,7 +171,7 @@ export interface AppState extends StudyPreferences {
   // The lesson whose grammar shows, and the point that it opens at.
   grammar: { deckId: DeckId; title: string | null } | null;
   notice: Notice;
-  connection: "synced" | "syncing" | "offline";
+  connection: "synced" | "syncing" | "offline" | "signedOut";
   search: string;
   visibleCards: number;
   history:
@@ -447,7 +447,36 @@ function acceptSnapshot(value: Snapshot): void {
   };
   applyDisplayPreferences(display);
   writeStorage("hadimar-display-v1", display);
-  update({ collection: { kind: "ready", value }, connection: "synced" });
+  update({ collection: { kind: "ready", value } });
+  connected();
+}
+// An expired sign-in and a lost network look the same to a request, but only
+// the learner can repair the first one.
+const signInToast = "sign-in";
+function connected(): void {
+  toast.dismiss(signInToast);
+  if (state.connection !== "synced") update({ connection: "synced" });
+}
+async function connectionLost(): Promise<void> {
+  if (state.connection !== "signedOut") update({ connection: "offline" });
+  if (await api.signInExpired()) {
+    // A toast that the learner closed does not come back at each retry.
+    if (state.connection !== "signedOut") askToSignIn();
+    update({ connection: "signedOut" });
+  } else if (state.connection === "signedOut") {
+    toast.dismiss(signInToast);
+    update({ connection: "offline" });
+  }
+}
+// The page load goes through the login page and comes back. The outbox stays on
+// this device, so no answer is lost.
+function askToSignIn(): void {
+  toast(copy(displayLocale, "signInExpired"), {
+    id: signInToast,
+    duration: Infinity,
+    closeButton: true,
+    action: { label: copy(displayLocale, "signIn"), onClick: reloadApp },
+  });
 }
 
 const draftSchema = z.strictObject({
@@ -720,8 +749,9 @@ export async function initialize(): Promise<void> {
     await loadStudy();
     if (state.page === "stats") await navigate("stats");
   } catch (error) {
-    update({ collection: { kind: "failed" }, connection: "offline" });
+    update({ collection: { kind: "failed" } });
     report(error);
+    await connectionLost();
   }
 }
 export async function refresh(): Promise<void> {
@@ -733,12 +763,12 @@ export async function refresh(): Promise<void> {
   try {
     const next = await api.syncSnapshot(state.collection.value.revision);
     if (next) acceptSnapshot(next);
-    else if (state.connection !== "synced") update({ connection: "synced" });
+    else connected();
     if (state.page === "study" || state.page === "stats") await loadStats();
     // The report is larger. It reloads only when the collection changed.
     if (next && state.page === "stats") await loadProgress();
   } catch {
-    update({ connection: "offline" });
+    await connectionLost();
   } finally {
     refreshing = false;
   }
@@ -754,6 +784,7 @@ async function offerNewVersion(): Promise<void> {
   toast(copy(displayLocale, "newVersion"), {
     id: "new-version",
     duration: Infinity,
+    closeButton: true,
     action: {
       label: copy(displayLocale, "reload"),
       onClick: reloadApp,
@@ -1077,9 +1108,9 @@ async function sendOutbox(): Promise<void> {
     } catch (error) {
       if (!rejected(error)) {
         // The network or the sign-in failed. Keep the outbox and try later.
-        update({ connection: "offline" });
         retryTimer = setTimeout(retryOutbox, retryDelay);
         retryDelay = Math.min(retryDelay * 2, 30_000);
+        await connectionLost();
         return;
       }
       // The server refused it, for example because the card changed on
@@ -1092,7 +1123,7 @@ async function sendOutbox(): Promise<void> {
   }
   retryDelay = 1000;
   if (sent) await refresh();
-  else if (state.connection === "syncing") update({ connection: "synced" });
+  else if (state.connection === "syncing") connected();
 }
 function retryOutbox(): void {
   retryTimer = null;
@@ -1574,15 +1605,7 @@ async function playRecording(
   try {
     const resolvedUrl = await url;
     if (generation !== audioGeneration) return;
-    const response = await fetch(resolvedUrl, {
-      credentials: "include",
-    });
-    if (
-      !response.ok ||
-      !response.headers.get("content-type")?.startsWith("audio/")
-    )
-      throw new Error("Audio unavailable");
-    const blob = await response.blob();
+    const blob = await api.loadRecording(resolvedUrl);
     if (generation !== audioGeneration) return;
     audioUrl = URL.createObjectURL(blob);
     audioElement = new Audio(audioUrl);
@@ -1601,9 +1624,21 @@ async function playRecording(
         error.name === "NotAllowedError"
       )
         return;
-      throw new api.ApiFailure("audio-failed", [], 0);
+      if (!(error instanceof api.ApiFailure))
+        throw new api.ApiFailure("audio-failed", [], 0);
+      if (error.code !== "connection-failed") throw error;
+      await recordingUnreachable();
     }
   }
+}
+// The recording exists, so the device voice does not replace it.
+async function recordingUnreachable(): Promise<void> {
+  await connectionLost();
+  if (state.connection === "signedOut") askToSignIn();
+  else
+    toast(copy(displayLocale, "recordingUnreachable"), {
+      id: "recording-unreachable",
+    });
 }
 export function setPlaybackSpeed(speed: PlaybackSpeed): void {
   if (audioElement) audioElement.playbackRate = speed;
@@ -2002,8 +2037,8 @@ function promptVoice(card: Card): JapaneseVoice {
 export function promptSpeechId(card: Card): string {
   return `japanese-${card.id}-${promptVoice(card)}`;
 }
-// Japanese text plays its cached Chirp recording. Without one, the device's
-// Japanese voice reads the fallback text.
+// Japanese text plays its cached Chirp recording. If none exists, the device's
+// Japanese voice reads the fallback text. No other fault uses that voice.
 async function speakJapanese(
   id: string,
   reading: string,
@@ -2013,7 +2048,12 @@ async function speakJapanese(
 ): Promise<void> {
   try {
     await playRecording(id, japaneseAudioPath(reading, voice), automatic);
-  } catch {
+  } catch (error) {
+    if (
+      !(error instanceof api.ApiFailure) ||
+      error.code !== "recording-missing"
+    )
+      throw error;
     speakText(id, fallback, "ja-JP");
   }
 }
@@ -2021,8 +2061,8 @@ async function speakJapanese(
 export function answerSpeechId(card: Card): string {
   return `answer-${card.id}`;
 }
-// A Japanese answer plays its own recording, then its cached Chirp
-// recording, then the device's Japanese voice.
+// A Japanese answer plays its own recording, or else its cached Chirp
+// recording.
 async function speakAnswer(automatic = false): Promise<void> {
   if (state.study.kind !== "feedback") return;
   const card = state.study.feedback.item.card;

@@ -48,7 +48,7 @@ function App() {
       <DeckSearch state={state} />
       <ImportModal state={state} />
       <GrammarSheet state={state} />
-      <Toasts />
+      <Toasts session={session} />
       <div className="main-column">
         <TabStrip state={state} />
         <main

@@ -2,6 +2,7 @@ import {
   test,
   expect,
   type APIRequestContext,
+  type ConsoleMessage,
   type Page,
   type Route,
   type TestInfo,
@@ -79,10 +80,12 @@ async function loseFirstReview(
 function sentReviews(state: { ids: string[] }): number {
   return state.ids.length;
 }
+// Some cards of this test have no recording, so the server answers 404.
 async function recordConsole(
   errors: string[],
-  message: { type(): string; text(): string },
+  message: ConsoleMessage,
 ): Promise<void> {
+  if (message.location().url.includes("/audio/japanese/")) return;
   if (message.type() === "error" && !message.text().includes("ERR_FAILED"))
     errors.push(message.text());
 }

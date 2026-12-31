@@ -168,7 +168,7 @@ Japanese and English recordings play on request. The speed control beside the pl
 A listening card shows its text beside its audio, so you hear and read it.
 A Japanese listening card can leave out the prompt recording. It then plays the cached Chirp recording of its Reading or Audio line.
 Every Japanese prompt plays by itself when it shows, also a kanji card.
-A Japanese answer plays by itself once when it shows. It uses the card's Japanese recording, then its cached Chirp recording, then the device's Japanese voice. The button beside the answer plays or stops it.
+A Japanese answer plays by itself once when it shows. It uses the card's Japanese recording, or else its cached Chirp recording. The button beside the answer plays or stops it.
 The **Pronounce cards and Japanese answers automatically** setting controls both automatic plays.
 The interface supports English and French. Each card declares its own prompt and answer languages.
 
@@ -188,8 +188,9 @@ ETags avoid downloading unchanged snapshots.
 Reviews carry a unique request ID, card content hash, and expected progress version.
 D1 applies each change with a guarded transaction.
 An identical retry returns its saved result. A stale review returns HTTP 409.
-The browser keeps typed drafts and pending review requests for retry.
-This release requires a connection to save reviews. It does not provide an offline review queue.
+The browser keeps typed drafts and unsent answers and ratings, and sends them in order when the server answers.
+An open window can stay in use after the Cloudflare Access sign-in expires. The app then shows **Sign in**.
+That button loads the page again, so the learner signs in and the app sends the unsent answers.
 
 ## Define themes
 
@@ -518,6 +519,8 @@ The choices stay in this browser after reload. A browser saved before the answer
 Uploaded prompt recordings take precedence. Other languages use browser speech.
 An answer with kanji is read from its kana: the `**Notes:** Answer: <kana> · <romaji>` line, or a kana-only prompt such as `Write in kanji: かいしゃいん`.
 A Japanese prompt without a cached recording, or with kanji and no `**Reading:**`, also uses browser speech.
+The browser voice is only for text without a recording. If the network or the sign-in fails, the app says so and does not use that voice.
+A missing file under `/audio/` returns 404 with `no-store`, so no browser keeps a wrong response for a year.
 
 To generate audio after changing the syllabus, save the authenticated `/api/sync`
 response to a local file, then run:

@@ -76,6 +76,48 @@ function invalidJson(): null {
   return null;
 }
 
+// Cloudflare Access answers an expired sign-in with a redirect to its login
+// page. A normal request cannot follow it, so it fails like a lost connection.
+export async function signInExpired(): Promise<boolean> {
+  try {
+    const response = await fetch(`${apiUrl}/api/health`, {
+      credentials: "include",
+      cache: "no-store",
+      redirect: "manual",
+    });
+    return response.type === "opaqueredirect" || response.status === 401;
+  } catch {
+    return false;
+  }
+}
+// A recording that does not exist has its own code, because only then may the
+// device voice read the text.
+export async function loadRecording(url: string): Promise<Blob> {
+  let response: Response;
+  try {
+    response = await fetch(url, { credentials: "include" });
+    // The app page came instead of the recording, and the browser can keep it
+    // for a year. Ask the server again.
+    if (response.ok && !isAudio(response))
+      response = await fetch(url, { credentials: "include", cache: "reload" });
+  } catch {
+    throw new ApiFailure("connection-failed", [], 0);
+  }
+  if (response.ok && isAudio(response)) return response.blob();
+  if (response.status === 401)
+    throw new ApiFailure("connection-failed", [], 401);
+  throw new ApiFailure(
+    response.ok || response.status === 404
+      ? "recording-missing"
+      : "audio-failed",
+    [],
+    response.status,
+  );
+}
+function isAudio(response: Response): boolean {
+  return response.headers.get("content-type")?.startsWith("audio/") ?? false;
+}
+
 export async function syncSnapshot(revision: number | null) {
   const headers = new Headers();
   if (revision !== null)

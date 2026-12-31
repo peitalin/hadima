@@ -840,7 +840,8 @@ rp {
 .sync-syncing .sync-dot {
   background: var(--hardSolid);
 }
-.sync-offline .sync-dot {
+.sync-offline .sync-dot,
+.sync-signedOut .sync-dot {
   background: var(--againSolid);
 }
 
@@ -1364,6 +1365,15 @@ rp {
   --normal-border: var(--line);
   --border-radius: 14px;
   font-family: var(--font-sans);
+}
+
+/* The general button size would stretch the round close button. */
+.app-toast[data-sonner-toast] [data-close-button] {
+  width: 24px;
+  height: 24px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
 }
 [data-sonner-toast].app-toast {
   gap: 10px;
