@@ -60,15 +60,15 @@ Listening cards play a sentence and ask for its meaning. Kanji cards come from t
 | Lesson 10 · Kanji | 58 |
 | Lesson 10 · Useful expressions: at the station | 36 |
 | Lesson 11 · Words 1: nouns | 28 |
-| Lesson 11 · Words 2: verbs, expressions, and jobs | 46 |
+| Lesson 11 · Words 2: verbs, expressions, and jobs | 45 |
 | Lesson 11 · Grammar | 68 |
 | Lesson 11 · Listening | 23 |
 | Lesson 11 · Kanji | 68 |
 | Lesson 11 · Useful expressions: in Japanese class | 31 |
-| Lesson 12 · Words 1: nouns | 26 |
+| Lesson 12 · Words 1: nouns | 24 |
 | Lesson 12 · Words 2: verbs and expressions | 46 |
 | Lesson 12 · Grammar | 84 |
 | Lesson 12 · Listening | 33 |
 | Lesson 12 · Kanji | 65 |
-| Lesson 12 · Useful expressions: health and illness | 34 |
+| Lesson 12 · Useful expressions: health and illness | 7 |
 | Total | 1,551 |

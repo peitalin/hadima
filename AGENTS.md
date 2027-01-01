@@ -27,6 +27,10 @@ normal week at work or in the city? If the answer is no, leave the word out.
   calligraphy. Keep the few that people use all the time: お正月, お祭り, 神社.
 - Rare or formal words, such as 中近東, 勤勉な, 旅券 and 赤十字. A kanji page of a
   textbook often lists these only as examples of a reading.
+- Medical words. The learner needs only 医者 and the most common health problems: a
+  headache, a runny nose, a sore throat, a cold, a cough, a fever, 吐きました and 下痢です.
+  Leave out types of doctors, treatments, injuries and other symptoms. The words of the
+  food hygiene test stay.
 - Terms about grammar or textbooks, such as かたい言い方 and 〜行目.
 - Names of people and places, and loanwords that need no study, such as アウトドア.
 - A second card for a single word, if a card in the same deck group has the same

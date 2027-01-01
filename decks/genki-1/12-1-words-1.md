@@ -35,21 +35,6 @@ Cold (illness)
 **Romaji:** kaze
 **Category:** Body and health
 
-<!-- card id="genki1-l12-seki" kind="recognition" -->
-せき
-?
-Cough
-**Romaji:** seki
-**Category:** Body and health
-
-<!-- card id="genki1-l12-futsukayoi" kind="recognition" -->
-二日酔い
-?
-Hangover
-**Reading:** ふつかよい
-**Romaji:** futsukayoi
-**Category:** Body and health
-
 <!-- card id="genki1-l12-hoomushikku" kind="recognition" -->
 ホームシック
 ?

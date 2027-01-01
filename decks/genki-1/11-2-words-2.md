@@ -290,14 +290,6 @@ Actor
 **Category:** Occupations
 **Notes:** 俳優 can also be a woman. 女優 (じょゆう) is only a woman.
 
-<!-- card id="genki1-l11-kangoshi" kind="recognition" -->
-看護師
-?
-Nurse
-**Reading:** かんごし
-**Romaji:** kangoshi
-**Category:** Occupations
-
 <!-- card id="genki1-l11-shefu" kind="recognition" -->
 シェフ
 ?
