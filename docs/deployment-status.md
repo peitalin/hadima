@@ -1382,3 +1382,19 @@ reviews stay. Later exports are identical to the tested copies. All 11 end-to-en
 passed. Speech recognition and pitch checks were made on the two new recordings, but no
 person has listened to them. The live site was not checked, because the browser pane is
 not signed in to Cloudflare Access.
+
+## Specific Genki words removed — 2027-01-01
+
+Applied migrations `0055` (`a48e448`) and `0056` (`cb833fd`) to production D1. No Worker
+changed.
+
+- `0055` archived two symptoms: the bad tooth and the itchy back.
+- `0056` archived 45 cards of Genki I: jobs of famous people and specialists, story words,
+  rare colours and rare kanji words, such as 大統領, 女優, 昔々, 銀色 and 発明.
+- AGENTS.md has the rules for these words.
+
+Each migration was tested on an export of the live data (`output/deploy/backup55.sql` and
+`output/deploy/backup56.sql`, ignored). Production has content revision 75, sync revision
+7,726, 4,681 cards (4,371 active), and all 3,551 reviews stay. The export after `0056` is
+identical to the tested copy. All 11 end-to-end tests passed before each migration, and
+each active Genki card has four answer choices.
