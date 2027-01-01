@@ -1362,3 +1362,23 @@ All 11 end-to-end tests passed, with the installed Playwright browser build 1259
 `https://hadima.app/lessons` and the lesson addresses redirect to the sign-in page as
 expected. The live pages were not checked there, because the browser pane is not signed in
 to Cloudflare Access.
+
+## Basic health words only — 2027-01-01
+
+Deployed the frontend Worker (`60d09c7`, version `518d9954`), and applied migrations
+`0053` and `0054` to production D1. The API Worker did not change.
+
+- Genki I has 26 fewer medical cards: types of doctors, treatments, clinic phrases, rare
+  symptoms and two cards for a broken leg. They are archived.
+- Genki Lesson 12 has two new cards: a headache and a sore throat.
+- Migration `0053` archived 32 cards, and `0054` brought back six basic phrases, such as
+  気分が悪いです, やけどをしました and けがをしました.
+- AGENTS.md has the rule: keep the medical words that a child of 5 or 6 years knows.
+
+Each migration was tested on a new export (`output/deploy/backup53.sql` and
+`output/deploy/backup54.sql`, ignored). Production has content revision 73, sync revision
+7,716, 196 decks, 4,681 cards (4,418 active) and 4,681 progress rows, and all 3,548
+reviews stay. Later exports are identical to the tested copies. All 11 end-to-end tests
+passed. Speech recognition and pitch checks were made on the two new recordings, but no
+person has listened to them. The live site was not checked, because the browser pane is
+not signed in to Cloudflare Access.
