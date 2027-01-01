@@ -86,3 +86,68 @@ I threw up.
 **Reading:** はきました。
 **Romaji:** hakimashita.
 **Category:** Symptoms
+
+<!-- card id="genki1-l12-ex-kibun-ga-warui-desu" kind="recognition" -->
+気分が悪いです。
+?
+I am not feeling well.
+**Direct:** The feeling is bad.
+**Words:** [["気分が", "the feeling"], ["悪いです。", "is bad"]]
+**Reading:** きぶんがわるいです。
+**Romaji:** kibun ga warui desu.
+**Category:** Symptoms
+**Audio:** 気分が悪いです。
+
+<!-- card id="genki1-l12-ex-kushami-ga-demasu" kind="recognition" -->
+くしゃみが出ます。
+?
+I sneeze.
+**Direct:** A sneeze comes out.
+**Words:** [["くしゃみが", "a sneeze"], ["出ます。", "comes out", "でます。"]]
+**Reading:** くしゃみがでます。
+**Romaji:** kushami ga demasu.
+**Category:** Symptoms
+
+<!-- card id="genki1-l12-ex-mushiba-ga-arimasu" kind="recognition" -->
+虫歯があります。
+?
+I have a bad tooth.
+**Direct:** A bad tooth exists.
+**Words:** [["虫歯が", "a bad tooth"], ["あります。", "exists"]]
+**Reading:** むしばがあります。
+**Romaji:** mushiba ga arimasu.
+**Category:** Symptoms
+**Notes:** 虫歯 is a tooth with a cavity.
+**Audio:** 虫歯があります。
+
+<!-- card id="genki1-l12-ex-senaka-ga-kayui-desu" kind="recognition" -->
+背中がかゆいです。
+?
+My back itches.
+**Direct:** The back is itchy.
+**Words:** [["背中が", "the back"], ["かゆいです。", "is itchy"]]
+**Reading:** せなかがかゆいです。
+**Romaji:** senaka ga kayui desu.
+**Category:** Symptoms
+**Audio:** 背中がかゆいです。
+
+## Injuries
+
+<!-- card id="genki1-l12-ex-yakedo-o-shimashita" kind="recognition" -->
+やけどをしました。
+?
+I burned myself.
+**Direct:** (I) did a burn.
+**Words:** [["やけどを", "a burn (object)"], ["しました。", "(I) did"]]
+**Romaji:** yakedo o shimashita.
+**Category:** Injuries
+
+<!-- card id="genki1-l12-ex-kega-o-shimashita" kind="recognition" -->
+けがをしました。
+?
+I hurt myself.
+**Direct:** (I) did an injury.
+**Words:** [["けがを", "an injury (object)"], ["しました。", "(I) did"]]
+**Romaji:** kega o shimashita.
+**Category:** Injuries
+**Notes:** けが means “injury”.
