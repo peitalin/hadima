@@ -1346,3 +1346,19 @@ All 10 end-to-end tests passed. After a last change to the style of the close bu
 two tests with messages passed again. `https://hadima.app/` redirects to the sign-in page
 as expected. The live app and the new 404 response were not checked there, because the
 browser pane is not signed in to Cloudflare Access.
+
+## Lesson pages — 2027-01-01
+
+Deployed the frontend Worker (`93bd7c0`, version `fb4ba937`). There was no migration, and
+the API Worker did not change.
+
+- The app has a **Lessons** page at `/lessons`. It lists the seven study pages of the Tokyo
+  food hygiene supervisor course. Each page is a static file under
+  `/lessons/food-hygiene/`, with links to the other lessons and back to the app.
+- The answers of a lesson page stay in the browser. They do not sync.
+- An address under `/lessons/` with no page opens the list.
+
+All 11 end-to-end tests passed, with the installed Playwright browser build 1259.
+`https://hadima.app/lessons` and the lesson addresses redirect to the sign-in page as
+expected. The live pages were not checked there, because the browser pane is not signed in
+to Cloudflare Access.
