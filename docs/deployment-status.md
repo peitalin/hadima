@@ -1398,3 +1398,21 @@ Each migration was tested on an export of the live data (`output/deploy/backup55
 7,726, 4,681 cards (4,371 active), and all 3,551 reviews stay. The export after `0056` is
 identical to the tested copy. All 11 end-to-end tests passed before each migration, and
 each active Genki card has four answer choices.
+
+## Speak mode — 2027-01-02
+
+Deployed the frontend Worker (`26e2f48`, version `bb5ade88`), applied migrations `0057` and
+`0058` to production D1, and then deployed the API Worker (`26e2f48`, version `4b766f6a`).
+The API Worker reads the new `speaking` table, so it must come after `0057`.
+
+- **Speak** on Today starts a session of up to 20 items: conversation cards, and sentences
+  that the learner reads well. The README has the rules, under “Speak mode”.
+- `0057` adds the `speaking` table, for the separate speaking schedule of a known sentence.
+- `0058` adds Lesson 11 of the bakery cafe deck: 30 conversation cards. They have 167 new
+  recordings, which speech recognition checked.
+- The recorder of the learner's voice was tested with a fake microphone only.
+
+The migrations were tested on an export of the live data (`output/deploy/backup57.sql`,
+ignored). Production has content revision 76, sync revision 7,827, 4,711 cards (4,401
+active), and all 3,601 reviews stay. The export after the deployment is identical to the
+tested copy. All 12 end-to-end tests passed.
