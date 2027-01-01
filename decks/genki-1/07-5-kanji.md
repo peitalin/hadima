@@ -260,14 +260,6 @@ To enter · にゅう · はい(る)、い(れる)、いり
 **Audio:** にほんご
 **Notes:** Japanese language. Romaji: nihongo.
 
-<!-- card id="genki1-l07-kw-bungaku" kind="recognition" prompt_language="ja" answer_language="ja" -->
-文学
-?
-ぶんがく
-**Category:** Read the word
-**Audio:** ぶんがく
-**Notes:** Literature. Romaji: bungaku.
-
 <!-- card id="genki1-l07-kw-kaeru" kind="recognition" prompt_language="ja" answer_language="ja" -->
 帰る
 ?
@@ -384,13 +376,6 @@ Write in kanji: にほんご
 日本語
 **Category:** Write in kanji
 **Notes:** Japanese language.
-
-<!-- card id="genki1-l07-kwrite-bungaku" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: ぶんがく
-?
-文学
-**Category:** Write in kanji
-**Notes:** Literature.
 
 <!-- card id="genki1-l07-kwrite-kaeru" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: かえる

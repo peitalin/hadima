@@ -70,22 +70,6 @@ Navy blue
 **Romaji:** kon'iro
 **Category:** Noun colors
 
-<!-- card id="genki1-l09-ex-mizuiro" kind="recognition" -->
-水色
-?
-Light blue
-**Reading:** みずいろ
-**Romaji:** mizuiro
-**Category:** Noun colors
-
-<!-- card id="genki1-l09-ex-gin-iro" kind="recognition" -->
-銀色
-?
-Silver (color)
-**Reading:** ぎんいろ
-**Romaji:** gin'iro
-**Category:** Noun colors
-
 <!-- card id="genki1-l09-ex-orenji" kind="recognition" -->
 オレンジ
 ?
@@ -99,22 +83,6 @@ Orange (color)
 Purple
 **Reading:** むらさき
 **Romaji:** murasaki
-**Category:** Noun colors
-
-<!-- card id="genki1-l09-ex-haiiro" kind="recognition" -->
-灰色
-?
-Gray
-**Reading:** はいいろ
-**Romaji:** haiiro
-**Category:** Noun colors
-
-<!-- card id="genki1-l09-ex-kin-iro" kind="recognition" -->
-金色
-?
-Gold (color)
-**Reading:** きんいろ
-**Romaji:** kin'iro
 **Category:** Noun colors
 
 <!-- card id="genki1-l09-ex-pinku" kind="recognition" -->
@@ -153,15 +121,6 @@ You look pale.
 **Romaji:** kao ga aoi desu ne.
 **Category:** Color phrases
 **Audio:** 顔が青いですね。
-
-<!-- card id="genki1-l09-ex-shirokuro-no-shashin" kind="recognition" -->
-白黒の写真
-?
-A black-and-white picture
-**Words:** [["白黒の", "black-and-white"], ["写真", "photo"]]
-**Reading:** しろくろのしゃしん
-**Romaji:** shirokuro no shashin
-**Category:** Color phrases
 
 <!-- card id="genki1-l09-ex-aoshingou" kind="recognition" -->
 青信号

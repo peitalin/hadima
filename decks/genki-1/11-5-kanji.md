@@ -327,15 +327,6 @@ Travel · りょ · たび
 **Notes:** Explanation. Romaji: setsumei.
 **Notes:** 説 (せつ) explain + 明 (めい) clear.
 
-<!-- card id="genki1-l11-kw-daigakuin" kind="recognition" prompt_language="ja" answer_language="ja" -->
-大学院
-?
-だいがくいん
-**Category:** Read the word
-**Audio:** だいがくいん
-**Notes:** Graduate school. Romaji: daigakuin.
-**Notes:** 大学 (だいがく) university + 院 (いん) institution.
-
 <!-- card id="genki1-l11-kw-eigakan" kind="recognition" prompt_language="ja" answer_language="ja" -->
 映画館
 ?
@@ -353,15 +344,6 @@ Travel · りょ · たび
 **Audio:** けいかく
 **Notes:** Plan. Romaji: keikaku.
 **Notes:** 計 (けい) measure + 画 (かく) draw up.
-
-<!-- card id="genki1-l11-kw-kashi" kind="recognition" prompt_language="ja" answer_language="ja" -->
-歌詞
-?
-かし
-**Category:** Read the word
-**Audio:** かし
-**Notes:** Lyrics. Romaji: kashi.
-**Notes:** 歌 (か) song + 詞 (し) words.
 
 <!-- card id="genki1-l11-kw-shiyakusho" kind="recognition" prompt_language="ja" answer_language="ja" -->
 市役所
@@ -416,24 +398,6 @@ Travel · りょ · たび
 **Notes:** Japanese inn. Romaji: ryokan.
 **Notes:** 旅 (りょ) travel + 館 (かん) large building.
 
-<!-- card id="genki1-l11-kw-hitoritabi" kind="recognition" prompt_language="ja" answer_language="ja" -->
-一人旅
-?
-ひとりたび
-**Category:** Read the word
-**Audio:** ひとりたび
-**Notes:** Traveling alone. Romaji: hitoritabi.
-**Notes:** 一人 (ひとり) one person + 旅 (たび) trip.
-
-<!-- card id="genki1-l11-kw-hyoushi" kind="recognition" prompt_language="ja" answer_language="ja" -->
-表紙
-?
-ひょうし
-**Category:** Read the word
-**Audio:** ひょうし
-**Notes:** Front cover (of a book). Romaji: hyoushi.
-**Notes:** 表 (ひょう) front + 紙 (し) paper.
-
 <!-- card id="genki1-l11-kw-jouzuna" kind="recognition" prompt_language="ja" answer_language="ja" -->
 上手な
 ?
@@ -443,32 +407,6 @@ Travel · りょ · たび
 **Notes:** Good at. Romaji: jouzuna.
 **Notes:** 上 (じょう) above + 手 (ず) hand.
 
-<!-- card id="genki1-l11-kw-hatsumei" kind="recognition" prompt_language="ja" answer_language="ja" -->
-発明
-?
-はつめい
-**Category:** Read the word
-**Audio:** はつめい
-**Notes:** Invention. Romaji: hatsumei.
-**Notes:** 発 (はつ) to start + 明 (めい) bright.
-
-<!-- card id="genki1-l11-kw-utsuru" kind="recognition" prompt_language="ja" answer_language="ja" -->
-映る
-?
-うつる
-**Category:** Read the word
-**Audio:** うつる
-**Notes:** To be reflected. Romaji: utsuru.
-
-<!-- card id="genki1-l11-kw-gaka" kind="recognition" prompt_language="ja" answer_language="ja" -->
-画家
-?
-がか
-**Category:** Read the word
-**Audio:** がか
-**Notes:** Painter. Romaji: gaka.
-**Notes:** 画 (が) picture + 家 (か) person of a profession.
-
 <!-- card id="genki1-l11-kw-manga" kind="recognition" prompt_language="ja" answer_language="ja" -->
 漫画
 ?
@@ -477,15 +415,6 @@ Travel · りょ · たび
 **Audio:** まんが
 **Notes:** Comic. Romaji: manga.
 **Notes:** 漫 (まん) free + 画 (が) picture.
-
-<!-- card id="genki1-l11-kw-shichou" kind="recognition" prompt_language="ja" answer_language="ja" -->
-市長
-?
-しちょう
-**Category:** Read the word
-**Audio:** しちょう
-**Notes:** Mayor. Romaji: shichou.
-**Notes:** 市 (し) city + 長 (ちょう) head.
 
 <!-- card id="genki1-l11-kw-iroironatokoro" kind="recognition" prompt_language="ja" answer_language="ja" -->
 いろいろな所

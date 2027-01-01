@@ -290,20 +290,3 @@ Polite expression
 **Reading:** ていねいないいかた
 **Romaji:** teineina iikata
 **Category:** Ways of speaking
-
-<!-- card id="genki1-l11-ex-hougen" kind="recognition" -->
-方言
-?
-Dialect
-**Reading:** ほうげん
-**Romaji:** hougen
-**Category:** Ways of speaking
-
-<!-- card id="genki1-l11-ex-hyoujungo" kind="recognition" -->
-標準語
-?
-Standard Japanese
-**Reading:** ひょうじゅんご
-**Romaji:** hyoujungo
-**Category:** Ways of speaking
-**Notes:** Another word is 共通語 (きょうつうご), “common language”.

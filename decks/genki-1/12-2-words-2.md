@@ -320,17 +320,6 @@ Pitiful / poor thing
 **Category:** Words from the reading
 **Notes:** な-adjective.
 
-<!-- card id="genki1-l12-aru-hi" kind="recognition" -->
-ある日
-?
-One day (in a story)
-**Direct:** A certain day.
-**Words:** [["ある", "a certain"], ["日", "day", "ひ"]]
-**Reading:** あるひ
-**Romaji:** aru hi
-**Category:** Words from the reading
-**Audio:** ある日
-
 <!-- card id="genki1-l12-ichinen-ni-ichido" kind="recognition" -->
 一年に一度
 ?
@@ -372,22 +361,6 @@ The other side / over there
 **Romaji:** mukou
 **Category:** Words from the reading
 
-<!-- card id="genki1-l12-hatake" kind="recognition" -->
-畑
-?
-Field (for crops)
-**Reading:** はたけ
-**Romaji:** hatake
-**Category:** Words from the reading
-
-<!-- card id="genki1-l12-negai" kind="recognition" -->
-願い
-?
-Wish
-**Reading:** ねがい
-**Romaji:** negai
-**Category:** Words from the reading
-
 <!-- card id="genki1-l12-mitsukeru" kind="recognition" -->
 見つける
 ?
@@ -414,11 +387,3 @@ To cry
 **Romaji:** naku
 **Category:** Words from the reading
 **Notes:** U-verb.
-
-<!-- card id="genki1-l12-kanau" kind="recognition" -->
-かなう
-?
-To come true
-**Romaji:** kanau
-**Category:** Words from the reading
-**Notes:** U-verb. 願いがかなう: a wish comes true.

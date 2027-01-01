@@ -158,30 +158,6 @@ Color · しき、しょく · いろ
 
 ## Read the word
 
-<!-- card id="genki1-l12-kw-mukashimukashi" kind="recognition" prompt_language="ja" answer_language="ja" -->
-昔々
-?
-むかしむかし
-**Category:** Read the word
-**Audio:** むかしむかし
-**Notes:** Once upon a time. Romaji: mukashimukashi.
-
-<!-- card id="genki1-l12-kw-hitobito" kind="recognition" prompt_language="ja" answer_language="ja" -->
-人々
-?
-ひとびと
-**Category:** Read the word
-**Audio:** ひとびと
-**Notes:** People. Romaji: hitobito.
-
-<!-- card id="genki1-l12-kw-kamisama" kind="recognition" prompt_language="ja" answer_language="ja" -->
-神さま
-?
-かみさま
-**Category:** Read the word
-**Audio:** かみさま
-**Notes:** God. Romaji: kamisama.
-
 <!-- card id="genki1-l12-kw-jinja" kind="recognition" prompt_language="ja" answer_language="ja" -->
 神社
 ?
@@ -277,15 +253,6 @@ Color · しき、しょく · いろ
 **Category:** Read the word
 **Audio:** あおい
 **Notes:** Blue. Romaji: aoi.
-
-<!-- card id="genki1-l12-kw-mukashibanashi" kind="recognition" prompt_language="ja" answer_language="ja" -->
-昔話
-?
-むかしばなし
-**Category:** Read the word
-**Audio:** むかしばなし
-**Notes:** Old tale / folktale. Romaji: mukashibanashi.
-**Notes:** 昔 (むかし) old times + 話 (ばなし) story.
 
 <!-- card id="genki1-l12-kw-tokidoki" kind="recognition" prompt_language="ja" answer_language="ja" -->
 時々
@@ -402,15 +369,6 @@ Color · しき、しょく · いろ
 **Notes:** Labor. Romaji: roudou.
 **Notes:** 労 (ろう) labor + 働 (どう) to work.
 
-<!-- card id="genki1-l12-kw-sabetsu" kind="recognition" prompt_language="ja" answer_language="ja" -->
-差別
-?
-さべつ
-**Category:** Read the word
-**Audio:** さべつ
-**Notes:** Discrimination. Romaji: sabetsu.
-**Notes:** 差 (さ) difference + 別 (べつ) to separate.
-
 <!-- card id="genki1-l12-kw-sanjuudo" kind="recognition" prompt_language="ja" answer_language="ja" -->
 三十度
 ?
@@ -446,27 +404,6 @@ Write in kanji: むかし
 昔
 **Category:** Write in kanji
 **Notes:** Old times.
-
-<!-- card id="genki1-l12-kwrite-mukashimukashi" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: むかしむかし
-?
-昔々
-**Category:** Write in kanji
-**Notes:** Once upon a time.
-
-<!-- card id="genki1-l12-kwrite-hitobito" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: ひとびと
-?
-人々
-**Category:** Write in kanji
-**Notes:** People.
-
-<!-- card id="genki1-l12-kwrite-kamisama" kind="production" prompt_language="ja" answer_language="ja" -->
-Write in kanji: かみさま
-?
-神さま
-**Category:** Write in kanji
-**Notes:** God.
 
 <!-- card id="genki1-l12-kwrite-jinja" kind="production" prompt_language="ja" answer_language="ja" -->
 Write in kanji: じんじゃ

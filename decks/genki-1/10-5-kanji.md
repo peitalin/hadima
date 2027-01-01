@@ -301,24 +301,6 @@ To hold · じ · も(つ)
 **Notes:** Vending machine. Romaji: jidouhanbaiki.
 **Notes:** 自動 (じどう) automatic + 販売 (はんばい) sale + 機 (き) machine.
 
-<!-- card id="genki1-l10-kw-chounan" kind="recognition" prompt_language="ja" answer_language="ja" -->
-長男
-?
-ちょうなん
-**Category:** Read the word
-**Audio:** ちょうなん
-**Notes:** Eldest son. Romaji: chounan.
-**Notes:** 長 (ちょう) eldest + 男 (なん) man.
-
-<!-- card id="genki1-l10-kw-juudou" kind="recognition" prompt_language="ja" answer_language="ja" -->
-柔道
-?
-じゅうどう
-**Category:** Read the word
-**Audio:** じゅうどう
-**Notes:** Judo. Romaji: juudou.
-**Notes:** 柔 (じゅう) soft + 道 (どう) way.
-
 <!-- card id="genki1-l10-kw-jidousha" kind="recognition" prompt_language="ja" answer_language="ja" -->
 自動車
 ?

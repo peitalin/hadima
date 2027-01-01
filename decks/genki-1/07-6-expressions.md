@@ -30,14 +30,6 @@ Face
 **Romaji:** kao
 **Category:** Head and face
 
-<!-- card id="genki1-l07-ex-mayuge" kind="recognition" -->
-眉毛
-?
-Eyebrow
-**Reading:** まゆげ
-**Romaji:** mayuge
-**Category:** Head and face
-
 <!-- card id="genki1-l07-ex-mimi" kind="recognition" -->
 耳
 ?
@@ -113,13 +105,6 @@ Back (of the body)
 ?
 Stomach / belly
 **Romaji:** onaka
-**Category:** Body parts
-
-<!-- card id="genki1-l07-ex-oshiri" kind="recognition" -->
-おしり
-?
-Buttocks / bottom
-**Romaji:** oshiri
 **Category:** Body parts
 
 <!-- card id="genki1-l07-ex-te" kind="recognition" -->

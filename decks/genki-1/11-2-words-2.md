@@ -223,15 +223,6 @@ Just / only
 
 ## Occupations
 
-<!-- card id="genki1-l11-sakka" kind="recognition" -->
-作家
-?
-Writer
-**Reading:** さっか
-**Romaji:** sakka
-**Category:** Occupations
-**Audio:** 作家
-
 <!-- card id="genki1-l11-keisatsukan" kind="recognition" -->
 警察官
 ?
@@ -240,69 +231,11 @@ Police officer
 **Romaji:** keisatsukan
 **Category:** Occupations
 
-<!-- card id="genki1-l11-shouboushi" kind="recognition" -->
-消防士
-?
-Firefighter
-**Reading:** しょうぼうし
-**Romaji:** shouboushi
-**Category:** Occupations
-
-<!-- card id="genki1-l11-kyoushi" kind="recognition" -->
-教師
-?
-Schoolteacher
-**Reading:** きょうし
-**Romaji:** kyoushi
-**Category:** Occupations
-**Audio:** 教師
-
-<!-- card id="genki1-l11-kenkyuusha" kind="recognition" -->
-研究者
-?
-Researcher
-**Reading:** けんきゅうしゃ
-**Romaji:** kenkyuusha
-**Category:** Occupations
-
-<!-- card id="genki1-l11-supootsusenshu" kind="recognition" -->
-スポーツ選手
-?
-Athlete
-**Reading:** スポーツせんしゅ
-**Romaji:** supootsusenshu
-**Category:** Occupations
-
-<!-- card id="genki1-l11-daitouryou" kind="recognition" -->
-大統領
-?
-President of a country
-**Reading:** だいとうりょう
-**Romaji:** daitouryou
-**Category:** Occupations
-
-<!-- card id="genki1-l11-haiyuu" kind="recognition" -->
-俳優
-?
-Actor
-**Reading:** はいゆう
-**Romaji:** haiyuu
-**Category:** Occupations
-**Notes:** 俳優 can also be a woman. 女優 (じょゆう) is only a woman.
-
 <!-- card id="genki1-l11-shefu" kind="recognition" -->
 シェフ
 ?
 Chef
 **Romaji:** shefu
-**Category:** Occupations
-
-<!-- card id="genki1-l11-mangaka" kind="recognition" -->
-漫画家
-?
-Cartoonist
-**Reading:** まんがか
-**Romaji:** mangaka
 **Category:** Occupations
 
 <!-- card id="genki1-l11-shokugyou" kind="recognition" -->
@@ -313,39 +246,7 @@ Occupation
 **Romaji:** shokugyou
 **Category:** Occupations
 
-<!-- card id="genki1-l11-jaanarisuto" kind="recognition" -->
-ジャーナリスト
-?
-Journalist
-**Romaji:** jaanarisuto
-**Category:** Occupations
-
-<!-- card id="genki1-l11-joyuu" kind="recognition" -->
-女優
-?
-Actress
-**Reading:** じょゆう
-**Romaji:** joyuu
-**Category:** Occupations
-
-<!-- card id="genki1-l11-yakyuusenshu" kind="recognition" -->
-野球選手
-?
-Baseball player
-**Reading:** やきゅうせんしゅ
-**Romaji:** yakyuu senshu
-**Category:** Occupations
-**Audio:** 野球選手
-
 ## Words from the reading
-
-<!-- card id="genki1-l11-senkou" kind="recognition" -->
-専攻
-?
-Major (at a university)
-**Reading:** せんこう
-**Romaji:** senkou
-**Category:** Words from the reading
 
 <!-- card id="genki1-l11-shumi" kind="recognition" -->
 趣味

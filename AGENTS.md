@@ -32,6 +32,8 @@ normal week at work or in the city? If the answer is no, leave the word out.
   you are ill or hurt at work, such as 頭が痛い, 気分が悪い, 下痢, けが and やけど. The
   words must also be so basic that a child of 5 or 6 years knows them. The words of the
   food hygiene test stay.
+- Jobs of famous people and specialists, words from the stories of a textbook, and rare
+  colours, such as 大統領, 女優, 昔々, 願い and 銀色.
 - Terms about grammar or textbooks, such as かたい言い方 and 〜行目.
 - Names of people and places, and loanwords that need no study, such as アウトドア.
 - A second card for a single word, if a card in the same deck group has the same
