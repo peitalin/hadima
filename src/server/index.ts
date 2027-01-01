@@ -9,6 +9,7 @@ import {
   restoreInputSchema,
   reviewInputSchema,
   settingsSchema,
+  speakingInputSchema,
   studyModeSchema,
   studyFiltersSchema,
   type DeckId,
@@ -17,6 +18,7 @@ import { themes } from "../domain/themes";
 import { authenticate, allowedOrigins, type Env } from "./auth";
 import { ownerFor, readCollection } from "./database";
 import { progressReport } from "./progress";
+import { speakingSession } from "./speaking";
 import {
   applyImport,
   createAttempt,
@@ -30,6 +32,7 @@ import {
   studyCard,
   resetProgress,
   submitReview,
+  submitSpeaking,
   toSnapshot,
   updateSettings,
   type Context,
@@ -187,6 +190,13 @@ async function route(context: Context, request: Request): Promise<Response> {
         await requestJson(request, reviewInputSchema),
       ),
     );
+  if (request.method === "POST" && path === "/api/speaking")
+    return response(
+      await submitSpeaking(
+        context,
+        await requestJson(request, speakingInputSchema),
+      ),
+    );
   if (request.method === "POST" && path === "/api/answer-attempts")
     return response(
       await createAttempt(
@@ -257,6 +267,8 @@ async function route(context: Context, request: Request): Promise<Response> {
       url.searchParams.get("mode") ?? "scheduled",
     );
     if (!mode.success) throw new Fault(400, "invalid-request");
+    if (mode.data === "speak")
+      return response(speakingSession(collection, Date.now()));
     return response(
       study(
         collection,

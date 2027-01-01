@@ -164,6 +164,41 @@ Settings includes a pronunciation test and a confirmed progress reset. A reset k
 cards, decks, and favorites, clears review history, and makes all cards new again.
 Export a backup before resetting if you need to retain history.
 
+## Speak mode
+
+**Speak** on Today starts a session of up to 20 items from every deck. The learner speaks before any Japanese shows:
+
+- **Conversation card:** somebody says a line in Japanese, and a cue in English tells the learner what to answer. The text of the line shows on request.
+- **Known sentence:** the card shows the direct translation, and the learner says the Japanese. The app takes sentences of up to 32 characters that have a Direct and a Words line and an interval of a week or more.
+
+Due items come first. New conversation cards and new sentences then take turns.
+An item rated Terrible comes back at the end of the session, and the session ends after its last item.
+
+A known sentence has a separate speaking schedule in the `speaking` table, so a mistake in speech does not change when the learner reads it.
+`POST /api/speaking` saves its rating. A conversation card uses its normal schedule, and it asks the learner to speak in every study mode.
+The reviews on the Progress page do not include the ratings of known sentences.
+
+**Record** keeps the learner's voice for one item, to compare it with the natural voice. The recording stays in the browser and never goes to the server.
+The R key starts and stops it. In a conversation, the other person has the other Japanese voice.
+
+A `**Speak:**` line makes a conversation card. Its prompt and its answer are both Japanese:
+
+```markdown
+<!-- card id="bakery-cafe-speak-itsu" kind="production" prompt_language="ja" answer_language="ja" -->
+
+このパン、いつ焼きましたか。
+?
+今朝焼きました。
+**Speak:** Say that you baked it this morning.
+**Direct:** This morning (I) baked (it).
+**Words:** [["今朝", "this morning"], ["焼きました。", "(I) baked (it)"]]
+**Reading:** このパン、いつやきましたか。
+**Audio:** このパン、いつ焼きましたか？
+**Answer audio:** 今朝焼きました。
+**Notes:** Answer: けさやきました。 · kesa yakimashita.
+**Notes:** The customer asks: (As for) this bread, when did (you) bake (it)?
+```
+
 ## Study and sync
 
 The study queue includes due learning cards, due review cards, and new cards within your daily limit.

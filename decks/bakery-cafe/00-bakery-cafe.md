@@ -40,4 +40,5 @@ Words for hygiene, allergens and labels are in the food hygiene decks. This grou
 | Lesson 8: Talk with colleagues | 13 |
 | Lesson 9: The kitchen and instructions | 12 |
 | Lesson 10: Allergies and food safety | 12 |
-| Total | 120 |
+| Lesson 11: Speak with customers and colleagues | 30 |
+| Total | 150 |

@@ -15,6 +15,13 @@ export default defineConfig({
     trace: "on",
     screenshot: "only-on-failure",
     ...devices["Desktop Chrome"],
+    // A tone replaces the microphone, for the Speak mode.
+    launchOptions: {
+      args: [
+        "--use-fake-device-for-media-stream",
+        "--use-fake-ui-for-media-stream",
+      ],
+    },
   },
   webServer: [
     {

@@ -27,6 +27,7 @@ import {
   studyModeSchema,
   studyItemSchema,
   reviewInputSchema,
+  speakingInputSchema,
   themeIdSchema,
   chartAccentIdSchema,
   type AnswerAttempt,
@@ -50,11 +51,14 @@ import {
   type StudyMode,
   type StudyResponse,
 } from "../domain/model";
+import { previewProgress } from "../domain/scheduler";
+import { speakingCue } from "../domain/speaking";
 import { toast } from "sonner";
 import { newVersionReady } from "./app-version";
 import { copy } from "./copy";
 import { chartColorsFor, themeFor } from "../domain/themes";
 import * as api from "./api";
+import { startRecorder, type VoiceRecorder } from "./recorder";
 
 const answerFormatSchema = z.enum(["reveal", "typed", "choice"]);
 const studyOptionsSchema = z.object({
@@ -137,6 +141,11 @@ type ImportState =
   | { kind: "reading" }
   | { kind: "preview"; input: ImportInput; preview: ImportPreview }
   | { kind: "applying"; input: ImportInput; preview: ImportPreview };
+// The learner's voice belongs to one question. It is gone with the question.
+type Voice =
+  | { kind: "idle" }
+  | { kind: "starting" | "recording"; item: StudyItem }
+  | { kind: "ready"; item: StudyItem; url: string };
 type Notice =
   | { kind: "none" }
   | { kind: "error"; code: string; details: string[] }
@@ -193,6 +202,7 @@ export interface AppState extends StudyPreferences {
     | { kind: "idle" }
     | { kind: "loading"; id: string }
     | { kind: "playing"; id: string };
+  voice: Voice;
   sidebar: Sidebar;
 }
 // The sidebar width and its collapsed state belong to this device.
@@ -235,6 +245,7 @@ let state: AppState = {
   backup: { kind: "none" },
   operation: "idle",
   audio: { kind: "idle" },
+  voice: { kind: "idle" },
   sidebar: { width: sidebarWidths.initial, collapsed: false },
   speed: 1,
   japaneseVoice: "Aoede",
@@ -247,6 +258,8 @@ let audioUrl: string | null = null;
 // Chrome can drop the end event of an utterance that nothing references.
 let speech: SpeechSynthesisUtterance | null = null;
 let audioGeneration = 0;
+let recorder: VoiceRecorder | null = null;
+let voiceGeneration = 0;
 let refreshing = false;
 let studyGeneration = 0;
 // Cards skipped in this session stay out of the batches that continue it.
@@ -321,8 +334,12 @@ function matchesTab(id: string, tab: Tab): boolean {
 function otherTab(id: string, tab: Tab): boolean {
   return tab.id !== id;
 }
+// A speaking session does not wait for the learner. It starts from Today.
 function restingTab(tab: Tab): Tab {
-  return { ...tab, studying: false };
+  return { ...tab, studying: false, studyMode: restingMode(tab.studyMode) };
+}
+function restingMode(mode: StudyMode): StudyMode {
+  return mode === "speak" ? "scheduled" : mode;
 }
 // Reopen this device's tabs. The address bar decides the active tab's page.
 export function restoreSidebar(): void {
@@ -512,7 +529,7 @@ function persistStudyPreferences(): void {
   const preferences: StudyPreferences = {
     selectedDeck: state.selectedDeck,
     category: state.category,
-    studyMode: state.studyMode,
+    studyMode: restingMode(state.studyMode),
     shuffle: state.shuffle,
     answerMode: state.answerMode,
     speed: state.speed,
@@ -818,6 +835,14 @@ export function currentQuestion(study: StudyState): Question | null {
       return assertNever(study);
   }
 }
+// How the card asks. A conversation card always asks the learner to speak.
+export type AnswerFormat = AppState["answerMode"] | "speak";
+export function answerFormat(value: AppState): AnswerFormat {
+  const card = currentQuestion(value.study)?.item.card;
+  return card && (value.studyMode === "speak" || speakingCue(card))
+    ? "speak"
+    : value.answerMode;
+}
 export function isStale(question: Question): boolean {
   if (state.collection.kind !== "ready") return false;
   const collection = state.collection.value;
@@ -831,8 +856,9 @@ export function isStale(question: Question): boolean {
     !card ||
     card.status !== "active" ||
     card.contentRevision !== question.item.card.contentRevision ||
-    !progress ||
-    progress.version !== question.item.progress.version
+    // The collection does not hold the speaking schedules.
+    (!question.item.speaking &&
+      progress?.version !== question.item.progress.version)
   );
 }
 function matchesCard(id: string, card: Snapshot["cards"][number]): boolean {
@@ -945,27 +971,27 @@ export function chooseRating(value: string): boolean {
   });
   return true;
 }
+function reviewFields(feedback: Feedback, rating: RecallRating) {
+  return {
+    id: feedback.reviewId,
+    cardId: feedback.item.card.id,
+    rating,
+    expectedVersion: feedback.item.progress.version,
+    contentRevision: feedback.item.card.contentRevision,
+  };
+}
 function buildReview(feedback: Feedback, rating: RecallRating): ReviewInput {
-  const card = feedback.item.card;
   if (feedback.attempt?.evaluation.kind === "classified")
     return reviewInputSchema.parse({
       kind: "evaluated",
-      id: feedback.reviewId,
-      cardId: card.id,
-      rating,
-      expectedVersion: feedback.item.progress.version,
-      contentRevision: card.contentRevision,
+      ...reviewFields(feedback, rating),
       attemptId: feedback.attempt.id,
       assessment: feedback.attempt.evaluation.outcome,
       correction: correctionFor(feedback.attempt.evaluation.outcome, rating),
     });
   return reviewInputSchema.parse({
     kind: "self-rated",
-    id: feedback.reviewId,
-    cardId: card.id,
-    rating,
-    expectedVersion: feedback.item.progress.version,
-    contentRevision: card.contentRevision,
+    ...reviewFields(feedback, rating),
   });
 }
 // A rating above Again after a wrong answer says that the learner disputes
@@ -999,18 +1025,42 @@ export async function continueStudy(): Promise<void> {
     return;
   const feedback = state.study.feedback;
   const rating = state.study.feedback.rating;
-  enqueue({ kind: "review", input: buildReview(feedback, rating) });
-  applyReviewLocally(feedback.item.previews[rating]);
+  const after = feedback.item.previews[rating];
+  if (feedback.item.speaking)
+    enqueue({
+      kind: "speaking",
+      input: speakingInputSchema.parse(reviewFields(feedback, rating)),
+    });
+  else {
+    enqueue({ kind: "review", input: buildReview(feedback, rating) });
+    applyReviewLocally(after);
+  }
+  if (state.studyMode === "speak" && rating === "again")
+    sayAgain(feedback.item, after);
   clearStorage("hadimar-draft-v1");
   stopAudio();
   const completed = state.completed + 1;
-  const next = state.queue[completed];
   update({ completed, notice: { kind: "none" } });
+  await showNext(state.queue[completed]);
+}
+// A sentence that failed comes back at the end of the speaking session.
+function sayAgain(item: StudyItem, progress: Progress): void {
+  const again = {
+    ...item,
+    progress,
+    previews: previewProgress(progress, Date.now()),
+  };
+  const queue = [...state.queue, again];
+  update({ queue, sessionTotal: queue.length });
+}
+async function showNext(next: StudyItem | undefined): Promise<void> {
   if (!next) {
     // The next batch comes from the server, so it waits for the saves.
     await flushOutbox();
-    await loadStudy("continue");
-    return;
+    if (state.studyMode !== "speak") return loadStudy("continue");
+    // A speaking session has an end: it is ten minutes of hard work.
+    toast.success(copy(displayLocale, "speakDone"));
+    return stopStudying();
   }
   update({ study: { kind: "question", question: questionFor(next) } });
   requestAnimationFrame(focusAnswer);
@@ -1029,16 +1079,8 @@ async function skipCard(): Promise<void> {
   clearStorage("hadimar-draft-v1");
   stopAudio();
   const queue = state.queue.filter(notSkipped);
-  const next = queue[state.completed];
   update({ queue, sessionTotal: queue.length, notice: { kind: "none" } });
-  if (!next) {
-    await flushOutbox();
-    await loadStudy("continue");
-    return;
-  }
-  update({ study: { kind: "question", question: questionFor(next) } });
-  requestAnimationFrame(focusAnswer);
-  pronounceNewCard();
+  await showNext(queue[state.completed]);
 }
 function notSkipped(item: StudyResponse["items"][number]): boolean {
   return !skippedCards.has(item.card.id);
@@ -1068,6 +1110,10 @@ const outboxSchema = z.array(
   z.discriminatedUnion("kind", [
     z.strictObject({ kind: z.literal("attempt"), input: attemptInputSchema }),
     z.strictObject({ kind: z.literal("review"), input: reviewInputSchema }),
+    z.strictObject({
+      kind: z.literal("speaking"),
+      input: speakingInputSchema,
+    }),
   ]),
 );
 type Outbox = z.infer<typeof outboxSchema>;
@@ -1105,8 +1151,7 @@ async function sendOutbox(): Promise<void> {
   while (outbox[0]) {
     const operation = outbox[0];
     try {
-      if (operation.kind === "attempt") await api.checkAnswer(operation.input);
-      else await api.saveReview(operation.input);
+      await send(operation);
     } catch (error) {
       if (!rejected(error)) {
         // The network or the sign-in failed. Keep the outbox and try later.
@@ -1126,6 +1171,18 @@ async function sendOutbox(): Promise<void> {
   retryDelay = 1000;
   if (sent) await refresh();
   else if (state.connection === "syncing") connected();
+}
+function send(operation: Outbox[number]): Promise<unknown> {
+  switch (operation.kind) {
+    case "attempt":
+      return api.checkAnswer(operation.input);
+    case "review":
+      return api.saveReview(operation.input);
+    case "speaking":
+      return api.saveSpeaking(operation.input);
+    default:
+      return assertNever(operation);
+  }
 }
 function retryOutbox(): void {
   retryTimer = null;
@@ -1208,15 +1265,33 @@ export function startStudying(): void {
   requestAnimationFrame(focusAnswer);
   pronounceNewCard();
 }
-function stopStudying(): void {
+async function stopStudying(): Promise<void> {
   stopAudio();
-  update({ studying: false, notice: { kind: "none" } });
+  // Today shows the normal session again after the Speak mode.
+  const studyMode = restingMode(state.studyMode);
+  const changed = studyMode !== state.studyMode;
+  update({ studying: false, studyMode, notice: { kind: "none" } });
   requestAnimationFrame(focusPage);
+  if (changed) await loadStudy();
+}
+// The Speak mode takes its items from every deck, so the deck and the category
+// of the normal session stay as they are.
+async function startSpeaking(): Promise<void> {
+  await navigate("study");
+  update({ studyMode: "speak", studying: false });
+  await loadStudy();
+  if (state.studyMode !== "speak") return;
+  if (state.study.kind === "question") return startStudying();
+  if (state.study.kind !== "empty") return;
+  toast(copy(displayLocale, "nothingToSpeak"));
+  await stopStudying();
 }
 // Today practices the schedule. New cards practices unseen cards only.
 async function openStudyMode(mode: "scheduled" | "new"): Promise<void> {
   const changed =
-    mode === "new" ? state.studyMode !== "new" : state.studyMode === "new";
+    mode === "new"
+      ? state.studyMode !== "new"
+      : state.studyMode === "new" || state.studyMode === "speak";
   await navigate("study");
   if (!changed) return;
   update({ studyMode: mode, studying: false });
@@ -1308,6 +1383,7 @@ export async function selectStudyScope(
   update({
     selectedDeck: deckId,
     category,
+    studyMode: restingMode(state.studyMode),
     visibleCards: 50,
   });
   persistStudyPreferences();
@@ -1567,7 +1643,9 @@ export async function restoreCollection(): Promise<void> {
   }
 }
 
+// A recording takes one sound, so the microphone goes off before any audio.
 export function stopAudio(): void {
+  void endVoice();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   speech = null;
   audioGeneration++;
@@ -1582,6 +1660,70 @@ export function stopAudio(): void {
   }
   if (state.audio.kind !== "idle") update({ audio: { kind: "idle" } });
 }
+// ---------- The learner's voice ----------
+export const voiceId = "my-voice";
+const longestVoice = 60_000;
+export function currentVoice(value: AppState): Voice {
+  const item = currentQuestion(value.study)?.item;
+  return value.voice.kind !== "idle" && value.voice.item === item
+    ? value.voice
+    : { kind: "idle" };
+}
+async function toggleVoice(): Promise<void> {
+  if (state.voice.kind === "recording") return endVoice();
+  const item = currentQuestion(state.study)?.item;
+  if (!item || state.voice.kind === "starting") return;
+  stopAudio();
+  if (state.voice.kind === "ready") URL.revokeObjectURL(state.voice.url);
+  const generation = ++voiceGeneration;
+  update({ voice: { kind: "starting", item } });
+  try {
+    const started = await startRecorder();
+    // The learner went on while the browser asked for the microphone.
+    if (generation !== voiceGeneration) {
+      void started.stop();
+      return;
+    }
+    recorder = started;
+    update({ voice: { kind: "recording", item } });
+    window.setTimeout(endVoice, longestVoice, generation);
+  } catch {
+    if (generation === voiceGeneration) update({ voice: { kind: "idle" } });
+    toast(copy(displayLocale, "microphoneOff"), { id: "microphone" });
+  }
+}
+async function endVoice(generation = voiceGeneration): Promise<void> {
+  const voice = state.voice;
+  if (generation !== voiceGeneration) return;
+  if (voice.kind === "starting") {
+    voiceGeneration++;
+    update({ voice: { kind: "idle" } });
+  }
+  if (voice.kind !== "recording" || !recorder) return;
+  const stopped = recorder.stop();
+  recorder = null;
+  voiceGeneration++;
+  update({ voice: { kind: "idle" } });
+  const next = voiceGeneration;
+  const blob = await stopped;
+  if (
+    next !== voiceGeneration ||
+    currentQuestion(state.study)?.item !== voice.item
+  )
+    return;
+  update({
+    voice: {
+      kind: "ready",
+      item: voice.item,
+      url: URL.createObjectURL(blob),
+    },
+  });
+}
+async function playVoice(): Promise<void> {
+  const voice = currentVoice(state);
+  if (voice.kind === "ready") await playRecording(voiceId, voice.url, false, 1);
+}
+
 function audioEnded(): void {
   stopAudio();
 }
@@ -1599,6 +1741,7 @@ async function playRecording(
   id: string,
   url: string | Promise<string>,
   automatic = false,
+  speed: number = state.speed,
 ): Promise<void> {
   if (stopsAudio(id)) return;
   stopAudio();
@@ -1612,7 +1755,7 @@ async function playRecording(
     audioUrl = URL.createObjectURL(blob);
     audioElement = new Audio(audioUrl);
     audioElement.preservesPitch = true;
-    audioElement.playbackRate = state.speed;
+    audioElement.playbackRate = speed;
     audioElement.addEventListener("ended", audioEnded);
     await audioElement.play();
     if (generation === audioGeneration)
@@ -1701,7 +1844,16 @@ export async function action(name: string, value: string): Promise<void> {
       closeTab(value);
       return;
     case "end-study":
-      stopStudying();
+      await stopStudying();
+      return;
+    case "speak":
+      await startSpeaking();
+      return;
+    case "record":
+      await toggleVoice();
+      return;
+    case "play-voice":
+      await playVoice();
       return;
     case "speed-down":
       stepSpeed(-1);
@@ -1948,6 +2100,7 @@ async function openCard(value: string): Promise<void> {
     page: "study",
     studying: true,
     selectedDeck: item.card.deckId,
+    studyMode: restingMode(state.studyMode),
     category: null,
     queue: [item],
     sessionTotal: 1,
@@ -1969,7 +2122,8 @@ function pronounceNewCard(): void {
     !state.pronounceNewCards ||
     !state.studying ||
     state.page !== "study" ||
-    state.study.kind !== "question"
+    state.study.kind !== "question" ||
+    saysKnownSentence()
   )
     return;
   void speakPrompt(true).catch(report);
@@ -1979,7 +2133,16 @@ function pronounceNewCard(): void {
 function pronounceAnswer(): void {
   if (!state.pronounceNewCards || !state.studying || state.page !== "study")
     return;
-  void speakAnswer(true).catch(report);
+  const speak = saysKnownSentence() ? speakPrompt : speakAnswer;
+  void speak(true).catch(report);
+}
+// The Japanese of a known sentence is the answer in the Speak mode, so it
+// plays only after the learner said it.
+function saysKnownSentence(): boolean {
+  const card = currentQuestion(state.study)?.item.card;
+  return (
+    card !== undefined && answerFormat(state) === "speak" && !speakingCue(card)
+  );
 }
 
 // Settings plays a greeting in the chosen voice.
@@ -2036,9 +2199,14 @@ async function speakWord(index: number): Promise<void> {
 export function wordSpeechId(card: Card, index: number): string {
   return `word-${card.id}-${index}`;
 }
-// A card with a Voice line keeps that voice. Other cards use the settings.
+// A card with a Voice line keeps that voice. In a conversation, the two people
+// have different voices. Other cards use the settings.
 function promptVoice(card: Card): JapaneseVoice {
-  return cardVoice(card) ?? state.japaneseVoice;
+  const voice = cardVoice(card);
+  if (voice) return voice;
+  if (speakingCue(card))
+    return state.answerVoice === "Aoede" ? "Charon" : "Aoede";
+  return state.japaneseVoice;
 }
 // The play button shows this ID for a cached recording and for the device
 // voice.

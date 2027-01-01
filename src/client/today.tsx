@@ -8,6 +8,7 @@ import {
   Cloud,
   Folder,
   LoaderCircle,
+  Mic,
   SkipForward,
   Sprout,
   Target,
@@ -17,7 +18,8 @@ import {
 } from "lucide-react";
 import { addDays, dateKey } from "../domain/dates";
 import { deckGrammar } from "../domain/grammar";
-import type { Snapshot } from "../domain/model";
+import type { Progress, Snapshot } from "../domain/model";
+import { readyToSay, speakingCue } from "../domain/speaking";
 import { DayChart, type ChartDay } from "./day-chart";
 import { shortDeckTitle } from "./decks";
 import { t } from "./i18n";
@@ -70,6 +72,7 @@ export function TodayPage(props: { state: store.AppState }) {
               {t("continuePractice")}
               <ArrowRight size={17} aria-hidden="true" />
             </Button>
+            <SpeakButton state={state} />
             <StudyOptions state={state} />
           </div>
         ) : (
@@ -121,9 +124,40 @@ function SessionHero(props: { state: store.AppState }) {
               : "startStudying",
         )}
       </Button>
+      {!newMode && <SpeakButton state={state} />}
       <StudyOptions state={state} />
     </>
   );
+}
+// The Speak mode needs conversation cards, or sentences that the learner reads
+// well.
+function SpeakButton(props: { state: store.AppState }) {
+  const collection = props.state.collection;
+  const snapshot = collection.kind === "ready" ? collection.value : null;
+  const ready = useMemo(
+    () => snapshot !== null && canSpeak(snapshot),
+    [snapshot],
+  );
+  if (!ready) return null;
+  return (
+    <Button action="speak" className="secondary cta speak-cta">
+      <Mic size={18} aria-hidden="true" />
+      {t("speak")}
+      <small>{t("speakHelp")}</small>
+    </Button>
+  );
+}
+function canSpeak(snapshot: Snapshot): boolean {
+  const progress = new Map<string, Progress>();
+  for (const entry of snapshot.progress) progress.set(entry.cardId, entry);
+  return snapshot.cards.some((card) => {
+    const reading = progress.get(card.id);
+    return (
+      card.status === "active" &&
+      reading !== undefined &&
+      (speakingCue(card) !== "" || readyToSay(card, reading))
+    );
+  });
 }
 
 // Seven dots for the last seven days, today's reviews, and the run of days.

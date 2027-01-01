@@ -86,6 +86,19 @@ parts. Obey these rules:
 - In a grammar deck, also explain each new form under `## Grammar points`, with a table
   of the forms that go before it. The `###` title is the category of its cards.
 
+## How to make a conversation card
+
+The learner also practices to speak. A conversation card has a line that a customer, a
+manager or a colleague says, and a good answer. The format is in the README, under
+“Speak mode”. Obey these rules:
+
+- Use only lines that people say in a normal week at a bakery cafe.
+- Write in the `**Speak:**` line what to say, in simple English. Do not give Japanese
+  words or the grammar.
+- Keep the answer short: one or two sentences that the learner can say in five seconds.
+- Give the answer a `**Direct:**` and a `**Words:**` line. Give the direct translation of
+  the other person's line in the last `**Notes:**` line.
+
 ## How to make cards from a book or other content
 
 1. List the words, the phrases and the grammar forms of the source. Remove those that

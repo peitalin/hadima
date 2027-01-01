@@ -21,7 +21,6 @@ import {
   Minus,
   Pause,
   PencilLine,
-  Play,
   Plus,
   Star,
   Type,
@@ -33,7 +32,6 @@ import {
   answerLines,
   usageNote,
   wordGlosses,
-  type WordGloss,
 } from "../domain/card-content";
 import { cardCategory } from "../domain/categories";
 import { cardGrammar } from "../domain/grammar";
@@ -45,6 +43,7 @@ import {
   type Recording,
   type Schedule,
 } from "../domain/model";
+import { speakingCue } from "../domain/speaking";
 import {
   CardMarkdown,
   SecondAnswerLine,
@@ -57,7 +56,9 @@ import { cardAnnotation } from "./furigana";
 import { t } from "./i18n";
 import * as store from "./store";
 import { StudyOptions } from "./study-options";
+import { SpeakArea, SpeakLine, speakPrompt, VoiceButtons } from "./speak";
 import { Button, IconButton } from "./ui/button";
+import { WordChunks } from "./word-chunks";
 
 // The text size follows the length of the text, so a long sentence fits.
 // Length is in ems: a Japanese or other wide character takes about 1em, and
@@ -105,26 +106,32 @@ function StudyBar(props: { state: store.AppState }) {
         <IconButton action="end-study" label={t("backToToday")}>
           <ChevronLeft size={19} />
         </IconButton>
-        <StudyOptions state={state} bar={bar} />
-        <div
-          className="answer-format"
-          role="group"
-          aria-label={t("answerFormat")}
-        >
-          {formatButton(state, "reveal", "formatCards", <Layers size={17} />)}
-          {formatButton(
-            state,
-            "typed",
-            "formatWriting",
-            <PencilLine size={17} />,
-          )}
-          {formatButton(
-            state,
-            "choice",
-            "formatChoice",
-            <ListChecks size={18} />,
-          )}
-        </div>
+        {state.studyMode === "speak" ? (
+          <strong className="speak-title">{t("speak")}</strong>
+        ) : (
+          <StudyOptions state={state} bar={bar} />
+        )}
+        {store.answerFormat(state) !== "speak" && (
+          <div
+            className="answer-format"
+            role="group"
+            aria-label={t("answerFormat")}
+          >
+            {formatButton(state, "reveal", "formatCards", <Layers size={17} />)}
+            {formatButton(
+              state,
+              "typed",
+              "formatWriting",
+              <PencilLine size={17} />,
+            )}
+            {formatButton(
+              state,
+              "choice",
+              "formatChoice",
+              <ListChecks size={18} />,
+            )}
+          </div>
+        )}
         <span className="session-count">
           <strong>{state.completed}</strong>/{state.sessionTotal}
         </span>
@@ -171,13 +178,19 @@ function ReviewCard(props: { state: store.AppState }) {
   const hasFurigana = cardAnnotation(card).kind === "ruby";
   const feedback = state.study.kind === "feedback";
   const stale = store.isStale(question);
+  const format = store.answerFormat(state);
+  const speaking = format === "speak";
+  const prompt = speaking ? speakPrompt(card) : card.front;
   return (
     <article
       ref={panel}
-      className={`review-card ${state.answerMode}-mode${stale ? " is-stale" : ""}`}
+      className={`review-card ${format}-mode${stale ? " is-stale" : ""}`}
     >
       {store.snapshot().settings.themeId === "hollows" && (
-        <HollowCompanion study={state.study} answerMode={state.answerMode} />
+        <HollowCompanion
+          study={state.study}
+          selfRated={format === "reveal" || speaking}
+        />
       )}
       <div className="review-resize">
         <div className="review-layout" ref={observeReviewLayout}>
@@ -192,29 +205,42 @@ function ReviewCard(props: { state: store.AppState }) {
           <div className="card-body">
             <div className="prompt-area">
               <div className="card-toolbar">
-                <CardCategory card={card} />
+                {/* The grammar point is a hint, so a sentence to say shows it
+                    with the answer. */}
+                {(feedback || !speaking || speakingCue(card)) && (
+                  <CardCategory card={card} />
+                )}
                 <CardTools state={state} card={card} />
               </div>
               <div className="prompt-row">
                 <div
                   id="card-prompt"
                   className="prompt"
-                  data-length={textLength(card.front)}
-                  lang={card.promptLanguage}
+                  data-length={textLength(prompt)}
+                  lang={speaking ? "en" : card.promptLanguage}
                 >
-                  <CardMarkdown card={card} text={card.front} />
+                  <CardMarkdown card={card} text={prompt} />
                 </div>
-                <PromptAudio state={state} card={card} />
+                {speaking && (
+                  <SpeakLine card={card} shown={question.reading || feedback} />
+                )}
+                {(!speaking || speakingCue(card)) && (
+                  <PromptAudio state={state} card={card} />
+                )}
               </div>
               {!hasFurigana &&
+                !speaking &&
                 (question.reading || feedback) &&
                 readingFrom(card) && (
                   <p className="reading">{readingFrom(card)}</p>
                 )}
             </div>
-            {state.study.kind === "question" && (
-              <AnswerArea state={state} card={card} stale={stale} />
-            )}
+            {state.study.kind === "question" &&
+              (speaking ? (
+                <SpeakArea state={state} card={card} stale={stale} />
+              ) : (
+                <AnswerArea state={state} card={card} stale={stale} />
+              ))}
             {state.study.kind === "feedback" && (
               <FeedbackView feedback={state.study.feedback} state={state} />
             )}
@@ -390,7 +416,8 @@ function choiceButton(card: Card, answer: string, index: number) {
 function KeyHints(props: { state: store.AppState }) {
   const state = props.state;
   const study = state.study;
-  if (study.kind === "question" && state.answerMode === "typed")
+  const format = store.answerFormat(state);
+  if (study.kind === "question" && format === "typed")
     return (
       <p className="key-hints" aria-hidden="true">
         <kbd>Enter</kbd> {t("selfCheck")}
@@ -400,14 +427,26 @@ function KeyHints(props: { state: store.AppState }) {
   const feedback = study.kind === "feedback";
   return (
     <p className="key-hints" aria-hidden="true">
-      {(feedback || state.answerMode === "choice") && (
+      {(feedback || format === "choice") && (
         <>
           <kbd>1</kbd>–<kbd>4</kbd> {t(feedback ? "rate" : "chooseAnswer")}
           <span className="key-hint-gap" />
         </>
       )}
-      <kbd>Space</kbd> {t("playAudio")}
-      <span className="key-hint-gap" />
+      {format === "speak" && (
+        <>
+          <kbd>R</kbd> {t("record")}
+          <span className="key-hint-gap" />
+        </>
+      )}
+      {(feedback ||
+        format !== "speak" ||
+        speakingCue(study.question.item.card)) && (
+        <>
+          <kbd>Space</kbd> {t("playAudio")}
+          <span className="key-hint-gap" />
+        </>
+      )}
       <kbd>↵</kbd> {feedback ? t(enterRating(study.feedback)) : t("reveal")}
       <span className="key-hint-gap" />
       <kbd>&lt;</kbd> <kbd>&gt;</kbd> {t("speed")}
@@ -422,6 +461,7 @@ function CardTools(props: { state: store.AppState; card: Card }) {
   const question = store.currentQuestion(state.study);
   const favorite = store.snapshot().settings.favoriteCardIds.includes(card.id);
   const canShowReading =
+    store.answerFormat(state) !== "speak" &&
     cardAnnotation(card).kind !== "ruby" &&
     readingFrom(card) &&
     state.study.kind !== "feedback";
@@ -548,13 +588,12 @@ function expireCompanionReaction(
 }
 function HollowCompanion(props: {
   study: store.AppState["study"];
-  answerMode: store.AppState["answerMode"];
+  selfRated: boolean;
 }) {
   const [reaction, setReaction] = useState<CompanionReaction>({ kind: "idle" });
-  const selected =
-    props.answerMode === "reveal"
-      ? cardsReaction(props.study)
-      : ({ kind: "idle" } satisfies CompanionReaction);
+  const selected = props.selfRated
+    ? cardsReaction(props.study)
+    : ({ kind: "idle" } satisfies CompanionReaction);
   const selectedId = selected.kind === "rated" ? selected.id : null;
   const selectedMood = selected.kind === "rated" ? selected.mood : null;
   useEffect(rememberCompanionReaction.bind(null, setReaction, selected), [
@@ -565,7 +604,7 @@ function HollowCompanion(props: {
     reaction,
   ]);
   let mood = hollowMood(props.study);
-  if (props.answerMode === "reveal") {
+  if (props.selfRated) {
     mood = reaction.kind === "rated" ? reaction.mood : "neutral";
   }
   return (
@@ -700,6 +739,7 @@ function FeedbackView(props: {
 }) {
   const feedback = props.feedback;
   const card = feedback.item.card;
+  const speaking = store.answerFormat(props.state) === "speak";
   const outcome = store.effectiveOutcome(feedback);
   const classified = outcome !== null;
   const positive = outcome === "correct" || outcome === "minor_issue";
@@ -728,25 +768,37 @@ function FeedbackView(props: {
             {classified ? t(outcome) : t("reference")}
           </h2>
         </div>
-        <WordChunks state={props.state} card={card} />
-        <div className="reference">
-          {classified && <span className="small">{t("reference")}</span>}
-          <div
-            className="reference-row"
-            data-length={textLength(answerLines(card).main)}
-          >
-            <div lang={card.answerLanguage}>
-              <CardMarkdown card={card} text={answerLines(card).main} />
+        <WordChunks
+          state={props.state}
+          card={card}
+          furigana={speaking && card.answerLanguage !== "ja"}
+        />
+        {speaking && (
+          <>
+            {speakingCue(card) && <SecondAnswerLine card={card} />}
+            <VoiceButtons state={props.state} />
+          </>
+        )}
+        {!speaking && (
+          <div className="reference">
+            {classified && <span className="small">{t("reference")}</span>}
+            <div
+              className="reference-row"
+              data-length={textLength(answerLines(card).main)}
+            >
+              <div lang={card.answerLanguage}>
+                <CardMarkdown card={card} text={answerLines(card).main} />
+              </div>
+              {answerRecordings.map(audioButton.bind(null, props.state))}
+              {answerRecordings.length === 0 &&
+                card.answerLanguage === "ja" &&
+                wordGlosses(card).length === 0 && (
+                  <AnswerSpeechButton state={props.state} card={card} />
+                )}
             </div>
-            {answerRecordings.map(audioButton.bind(null, props.state))}
-            {answerRecordings.length === 0 &&
-              card.answerLanguage === "ja" &&
-              wordGlosses(card).length === 0 && (
-                <AnswerSpeechButton state={props.state} card={card} />
-              )}
+            <SecondAnswerLine card={card} />
           </div>
-          <SecondAnswerLine card={card} />
-        </div>
+        )}
         {feedback.answer && differentAnswer && (
           <div className="submitted">
             <span className="small">{t("yourAnswer")}</span>
@@ -757,58 +809,6 @@ function FeedbackView(props: {
         <CardNotes card={card} />
       </div>
     </div>
-  );
-}
-// Each Japanese chunk sits above its English meaning, and both take the
-// chunk's colour, so the learner can match them by place and by colour. The
-// round button plays the whole line; a chunk plays only its own words. The
-// chunks split a Japanese answer, or else the prompt.
-function WordChunks(props: { state: store.AppState; card: Card }) {
-  const words = wordGlosses(props.card);
-  if (words.length === 0) return null;
-  const audio = props.state.audio;
-  const answer = props.card.answerLanguage === "ja";
-  const id = answer
-    ? store.answerSpeechId(props.card)
-    : store.promptSpeechId(props.card);
-  const line = audio.kind !== "idle" && audio.id === id;
-  return (
-    <div className="word-line">
-      <Button
-        action={answer ? "speak-answer" : "speak-prompt"}
-        className="play-line"
-        label={t(line ? "pauseAudio" : "playAudio")}
-        pressed={line}
-      >
-        {line ? <Pause size={18} /> : <Play size={18} />}
-      </Button>
-      <ol className="word-glosses" aria-label={t("wordByWord")}>
-        {words.map(wordChunk.bind(null, props.state, props.card))}
-      </ol>
-    </div>
-  );
-}
-function wordChunk(
-  state: store.AppState,
-  card: Card,
-  word: WordGloss,
-  index: number,
-) {
-  const id = store.wordSpeechId(card, index);
-  const active = state.audio.kind !== "idle" && state.audio.id === id;
-  return (
-    <li key={index}>
-      <Button
-        action="speak-word"
-        value={String(index)}
-        className={`word-chunk gloss-${(index % 5) + 1}`}
-        label={`${word.ja}, ${word.en}`}
-        pressed={active}
-      >
-        <span lang="ja">{word.ja}</span>
-        <span lang="en">{word.en}</span>
-      </Button>
-    </li>
   );
 }
 function UsageNote(props: { card: Card }) {
@@ -960,15 +960,15 @@ function sessionKeyButton(
 ): HTMLButtonElement | null {
   const study = state.study;
   if (study.kind !== "question" && study.kind !== "feedback") return null;
-  if (key === " ") return document.querySelector(".play-prompt");
+  const format = store.answerFormat(state);
+  if (key === " ") return document.querySelector(".play-prompt, .play-line");
+  if (key === "r") return document.querySelector('[data-action="record"]');
   if (study.kind === "question") {
     if (key === "Enter")
       return document.querySelector(
-        state.answerMode === "typed"
-          ? '[data-action="check"]'
-          : '[data-action="reveal"]',
+        format === "typed" ? '[data-action="check"]' : '[data-action="reveal"]',
       );
-    if (state.answerMode === "choice" && /^[1-9]$/.test(key))
+    if (format === "choice" && /^[1-9]$/.test(key))
       return (
         document.querySelectorAll<HTMLButtonElement>(".answer-choice")[
           Number(key) - 1

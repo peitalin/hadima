@@ -8,6 +8,7 @@ import {
   reviewSchema,
   schedulerConfigSchema,
   settingsSchema,
+  speakingSchema,
   newOperationId,
   assertNever,
   type AnswerAttempt,
@@ -18,6 +19,7 @@ import {
   type Progress,
   type Review,
   type Settings,
+  type Speaking,
 } from "../domain/model";
 import { initialProgress, schedulerConfig } from "../domain/scheduler";
 
@@ -34,6 +36,7 @@ const tables = [
   "reviews",
   "attempts",
   "media",
+  "speaking",
 ] as const;
 type Table = (typeof tables)[number];
 export type Mutation =
@@ -46,6 +49,7 @@ export type Mutation =
     }
   | { kind: "review"; review: Review }
   | { kind: "attempt"; attempt: AnswerAttempt }
+  | { kind: "speaking"; speaking: Speaking }
   | { kind: "settings"; settings: Settings }
   | { kind: "restore"; collection: Collection };
 
@@ -87,7 +91,7 @@ export async function readCollection(
   );
   const rows = await db.batch(statements);
   const header = headerSchema.parse(rows[0]?.results[0]);
-  const configs = decodeRows(rows[7]?.results, schedulerConfigSchema);
+  const configs = decodeRows(rows[8]?.results, schedulerConfigSchema);
   return {
     revision: header.sync_revision,
     contentRevision: header.content_revision,
@@ -98,11 +102,19 @@ export async function readCollection(
     reviews: decodeRows(rows[4]?.results, reviewSchema),
     attempts: decodeRows(rows[5]?.results, attemptSchema),
     media: decodeRows(rows[6]?.results, mediaSchema),
+    speaking: decodeRows(rows[7]?.results, speakingSchema),
     schedulerConfig: configs[0] ?? schedulerConfig,
   };
 }
 
-type Persisted = Deck | Card | Progress | Review | AnswerAttempt | Media;
+type Persisted =
+  | Deck
+  | Card
+  | Progress
+  | Review
+  | AnswerAttempt
+  | Media
+  | Speaking;
 function upsertMany(
   db: D1Database,
   owner: CollectionId,
@@ -111,7 +123,7 @@ function upsertMany(
   operation: string,
 ): D1PreparedStatement {
   let identity = "$.id";
-  if (table === "progress") identity = "$.cardId";
+  if (table === "progress" || table === "speaking") identity = "$.cardId";
   if (table === "reviews") identity = "$.input.id";
   return db
     .prepare(
@@ -151,6 +163,7 @@ export async function commit(
   let reviews: Review[] = [];
   let attempts: AnswerAttempt[] = [];
   let media: Media[] = [];
+  let speaking: Speaking[] = [];
   switch (mutation.kind) {
     case "import":
       decks = mutation.decks;
@@ -165,12 +178,16 @@ export async function commit(
     case "attempt":
       attempts = [mutation.attempt];
       break;
+    case "speaking":
+      speaking = [mutation.speaking];
+      break;
     case "settings":
       break;
     case "restore":
       for (const table of [
         "reviews",
         "attempts",
+        "speaking",
         "progress",
         "cards",
         "decks",
@@ -189,6 +206,7 @@ export async function commit(
       reviews = mutation.collection.reviews;
       attempts = mutation.collection.attempts;
       media = mutation.collection.media;
+      speaking = mutation.collection.speaking;
       break;
     default:
       assertNever(mutation);
@@ -205,6 +223,8 @@ export async function commit(
     statements.push(upsertMany(db, owner, "attempts", attempts, operation));
   if (media.length)
     statements.push(upsertMany(db, owner, "media", media, operation));
+  if (speaking.length)
+    statements.push(upsertMany(db, owner, "speaking", speaking, operation));
   statements.push(
     db
       .prepare(

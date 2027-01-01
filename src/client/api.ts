@@ -9,6 +9,8 @@ import {
   settingsSchema,
   snapshotSchema,
   studyResponseSchema,
+  speakingSchema,
+  type SpeakingInput,
   type AttemptInput,
   type ImportInput,
   type ReviewInput,
@@ -159,6 +161,9 @@ export function checkAnswer(input: AttemptInput) {
 }
 export function saveReview(input: ReviewInput) {
   return request("/reviews", reviewSchema, "POST", input);
+}
+export function saveSpeaking(input: SpeakingInput) {
+  return request("/speaking", speakingSchema, "POST", input);
 }
 export function previewImport(input: ImportInput) {
   return request("/import/preview", importPreviewSchema, "POST", input);

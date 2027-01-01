@@ -220,6 +220,17 @@ export type ReviewInput =
       correction?: never;
     })
   | Extract<z.infer<typeof reviewInputSchema>, { kind: "evaluated" }>;
+// A speaking review of a sentence moves its speaking schedule only.
+export const speakingInputSchema = z.strictObject(reviewFields);
+export type SpeakingInput = z.infer<typeof speakingInputSchema>;
+export const speakingSchema = z.strictObject({
+  cardId: cardIdSchema,
+  // The latest review. A retry of it returns this entry.
+  reviewId: operationIdSchema,
+  rating: ratingSchema,
+  progress: progressSchema,
+});
+export type Speaking = z.infer<typeof speakingSchema>;
 export const reviewSchema = z.strictObject({
   input: reviewInputSchema,
   reviewedAt: epochSchema,
@@ -296,12 +307,14 @@ export const collectionSchema = z.strictObject({
   progress: z.array(progressSchema),
   reviews: z.array(reviewSchema),
   attempts: z.array(attemptSchema),
+  // A backup made before the Speak mode has none.
+  speaking: z.array(speakingSchema).default([]),
   media: z.array(mediaSchema),
   schedulerConfig: schedulerConfigSchema,
 });
 export type Collection = z.infer<typeof collectionSchema>;
 export const snapshotSchema = collectionSchema
-  .omit({ reviews: true, attempts: true })
+  .omit({ reviews: true, attempts: true, speaking: true })
   .extend({
     // Only a learner on the list may import decks or restore a backup.
     canImport: z.boolean().default(true),
@@ -313,6 +326,7 @@ export const studyModeSchema = z.enum([
   "hard",
   "new",
   "favorites",
+  "speak",
 ]);
 export const studyFiltersSchema = z.object({
   category: z.string().min(1).max(200).nullable(),
@@ -330,6 +344,8 @@ export const studyItemSchema = z.strictObject({
     good: progressSchema,
     easy: progressSchema,
   }),
+  // The progress is the speaking schedule of a sentence, not its own.
+  speaking: z.literal(true).optional(),
 });
 export type StudyItem = z.infer<typeof studyItemSchema>;
 export const studyResponseSchema = z.strictObject({

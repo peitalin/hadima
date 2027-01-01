@@ -7,11 +7,12 @@ import { answerContent, wordGlosses } from "../domain/card-content";
 import { lessonGrammar, type GrammarPoint } from "../domain/grammar";
 import type { Card, Deck, Snapshot } from "../domain/model";
 import { shortDeckTitle } from "./decks";
-import { annotatedParts, type RubySegment } from "./furigana";
+import { annotatedParts } from "./furigana";
 import { t } from "./i18n";
 import * as store from "./store";
 import { Button } from "./ui/button";
 import { Modal } from "./ui/modal";
+import { ruby } from "./word-chunks";
 
 const exampleLimit = 4;
 
@@ -176,17 +177,5 @@ function Example(props: { state: store.AppState; card: Card }) {
         </p>
       </div>
     </li>
-  );
-}
-function ruby(segment: RubySegment, index: number) {
-  return segment.reading ? (
-    <ruby key={index}>
-      {segment.base}
-      <rp>(</rp>
-      <rt>{segment.reading}</rt>
-      <rp>)</rp>
-    </ruby>
-  ) : (
-    segment.base
   );
 }

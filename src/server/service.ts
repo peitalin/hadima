@@ -18,6 +18,8 @@ import {
   type Review,
   type ReviewInput,
   type Settings,
+  type Speaking,
+  type SpeakingInput,
   type Snapshot,
   type StudyItem,
   type StudyResponse,
@@ -142,8 +144,8 @@ function stateRank(progress: Progress): number {
       return assertNever(progress.schedule);
   }
 }
-type StudyCandidate = { card: Card; progress: Progress };
-function sortStudy(a: StudyCandidate, b: StudyCandidate): number {
+export type StudyCandidate = { card: Card; progress: Progress };
+export function sortStudy(a: StudyCandidate, b: StudyCandidate): number {
   const rank = stateRank(a.progress) - stateRank(b.progress);
   if (rank) return rank;
   if (
@@ -160,8 +162,10 @@ function sortStudy(a: StudyCandidate, b: StudyCandidate): number {
     a.card.id.localeCompare(b.card.id)
   );
 }
+// The speak mode has its own queue, in speaking.ts.
+type QueueMode = Exclude<StudyMode, "speak">;
 function matchesStudyMode(
-  mode: StudyMode,
+  mode: QueueMode,
   progress: Progress,
   lastRating: RecallRating | null,
   now: number,
@@ -181,7 +185,7 @@ function matchesStudyMode(
   }
 }
 function sortMode(
-  mode: StudyMode,
+  mode: QueueMode,
   a: StudyCandidate,
   b: StudyCandidate,
 ): number {
@@ -228,11 +232,20 @@ export function strugglingByDeck(
   }
   return counts;
 }
+export function shuffle<T>(items: T[]): void {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const item = items[i]!;
+    items[i] = items[j]!;
+    items[j] = item;
+  }
+}
+export const sessionSize = 20;
 export function study(
   collection: Collection,
   deckId: DeckId | null,
   now: number,
-  mode: StudyMode,
+  mode: QueueMode,
   filters: StudyFilters,
 ): StudyResponse {
   const scope = deckScope(collection.decks, deckId);
@@ -262,14 +275,7 @@ export function study(
       items.push({ card, progress });
   }
   items.sort(sortMode.bind(null, mode));
-  if (filters.shuffle) {
-    for (let i = items.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const item = items[i]!;
-      items[i] = items[j]!;
-      items[j] = item;
-    }
-  }
+  if (filters.shuffle) shuffle(items);
   const selected: StudyItem[] = [];
   for (const item of items) {
     selected.push({
@@ -277,7 +283,7 @@ export function study(
       progress: item.progress,
       previews: previewProgress(item.progress, now),
     });
-    if (selected.length === 20) break;
+    if (selected.length === sessionSize) break;
   }
   return {
     items: selected,
@@ -414,6 +420,31 @@ export async function submitReview(
   }
   throw new Fault(409, "stale-card");
 }
+export async function submitSpeaking(
+  context: Context,
+  input: SpeakingInput,
+): Promise<Speaking> {
+  for (let retry = 0; retry < 3; retry++) {
+    const collection = await load(context);
+    const card = cardById(input.cardId, collection);
+    const latest = collection.speaking.find(
+      matchesProgress.bind(null, card.id),
+    );
+    if (latest?.reviewId === input.id) return latest;
+    const now = Date.now();
+    const before = latest?.progress ?? initialProgress(card.id, now);
+    assertVersion(card, before, input.expectedVersion, input.contentRevision);
+    const speaking: Speaking = {
+      cardId: card.id,
+      reviewId: input.id,
+      rating: input.rating,
+      progress: advance(before, input.rating, now),
+    };
+    if (await save(context, collection, { kind: "speaking", speaking }))
+      return speaking;
+  }
+  throw new Fault(409, "stale-card");
+}
 function matchesAttempt(id: string, attempt: AnswerAttempt): boolean {
   return attempt.id === id;
 }
@@ -516,8 +547,8 @@ function cardIdentity(card: Card): string {
 function deckIdentity(deck: Collection["decks"][number]): string {
   return deck.id;
 }
-function progressIdentity(progress: Progress): string {
-  return progress.cardId;
+function progressIdentity(entry: Pick<Progress, "cardId">): string {
+  return entry.cardId;
 }
 function mediaIdentity(media: Collection["media"][number]): string {
   return media.id;
@@ -593,21 +624,40 @@ function verifyCardMedia(card: Card, mediaIds: Set<string>): void {
   )
     throw new Fault(400, "invalid-backup");
 }
+// The version is above both versions, so an open window cannot review the
+// restored card with its old state.
+function restoredProgress(
+  saved: Progress,
+  existing: Progress | undefined,
+): Progress {
+  return {
+    cardId: saved.cardId,
+    version: Math.max(saved.version, existing?.version ?? 0) + 1,
+    schedule: saved.schedule,
+  };
+}
 function restoredCollection(
   backup: Collection,
   current: Collection,
 ): Collection {
   const progress: Progress[] = [];
-  for (const saved of backup.progress) {
-    const existing = current.progress.find(
-      matchesProgress.bind(null, saved.cardId),
+  for (const saved of backup.progress)
+    progress.push(
+      restoredProgress(
+        saved,
+        current.progress.find(matchesProgress.bind(null, saved.cardId)),
+      ),
     );
-    progress.push({
-      cardId: saved.cardId,
-      version: Math.max(saved.version, existing?.version ?? 0) + 1,
-      schedule: saved.schedule,
+  const speaking: Speaking[] = [];
+  for (const saved of backup.speaking)
+    speaking.push({
+      ...saved,
+      progress: restoredProgress(
+        saved.progress,
+        current.speaking.find(matchesProgress.bind(null, saved.cardId))
+          ?.progress,
+      ),
     });
-  }
   return {
     revision: current.revision,
     contentRevision: current.contentRevision,
@@ -624,12 +674,13 @@ function restoredCollection(
     progress,
     reviews: backup.reviews,
     attempts: backup.attempts,
+    speaking,
     media: backup.media,
     schedulerConfig: backup.schedulerConfig,
   };
 }
-function matchesProgress(id: CardId, progress: Progress): boolean {
-  return progress.cardId === id;
+function matchesProgress(id: CardId, entry: Pick<Progress, "cardId">): boolean {
+  return entry.cardId === id;
 }
 export async function restoreBackup(
   context: Context,
@@ -643,6 +694,7 @@ export async function restoreBackup(
     !uniqueIds(collection.cards.map(cardIdentity)) ||
     !uniqueIds(collection.decks.map(deckIdentity)) ||
     !uniqueIds(collection.progress.map(progressIdentity)) ||
+    !uniqueIds(collection.speaking.map(progressIdentity)) ||
     !uniqueIds(collection.media.map(mediaIdentity))
   )
     throw new Fault(400, "invalid-backup");
@@ -657,6 +709,12 @@ export async function restoreBackup(
   }
   for (const progress of collection.progress)
     if (!cardIds.has(progress.cardId)) throw new Fault(400, "invalid-backup");
+  for (const speaking of collection.speaking)
+    if (
+      !cardIds.has(speaking.cardId) ||
+      speaking.progress.cardId !== speaking.cardId
+    )
+      throw new Fault(400, "invalid-backup");
   for (const review of collection.reviews)
     if (
       !cardIds.has(review.input.cardId) ||
@@ -744,6 +802,7 @@ export async function resetProgress(
     progress,
     reviews: [],
     attempts: [],
+    speaking: [],
     media: current.media,
     schedulerConfig: current.schedulerConfig,
   };

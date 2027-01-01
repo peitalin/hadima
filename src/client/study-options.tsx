@@ -44,6 +44,8 @@ export function practiceLabel(mode: StudyMode): CopyKey {
       return "modeFavorites";
     case "new":
       return "modeNew";
+    case "speak":
+      return "speak";
     default:
       return assertNever(mode);
   }
