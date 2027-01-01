@@ -117,6 +117,17 @@ Hide the sidebar with « or ⌘\ (Ctrl+\ on Windows and Linux). Show it again fr
 The width, the hidden state, and the open tabs are saved on each device.
 On narrow screens, the sidebar is a top bar and does not hide.
 
+## Lesson pages
+
+`/lessons` lists study pages with explanations, diagrams and practice tests. Now it has the seven
+pages for the Tokyo food hygiene supervisor course. Each page is a static file under
+`public/lessons/food-hygiene/`, behind the same sign-in as the app. The answers of a page stay in
+the browser. They do not sync, and they do not change the schedule of a card.
+
+Do not edit these pages or `src/client/food-hygiene-lessons.json` here. They come from
+the source of the course, which is in another repository. Change them there, and then run `make hadima`
+in that folder. An address under `/lessons/` with no page opens the list.
+
 ## Study menus
 
 Choose a deck and a category independently. Categories include the subsection names

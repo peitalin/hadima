@@ -17,6 +17,7 @@ import {
   ChevronsRight,
   FileText,
   Folder,
+  GraduationCap,
   Plus,
   Search,
   Trash2,
@@ -91,6 +92,12 @@ export function Sidebar(props: { state: store.AppState }) {
           icon={BookOpen}
           label={t("libraryNav")}
           active={library}
+        />
+        <NavItem
+          action="lessons"
+          icon={GraduationCap}
+          label={t("lessonsTitle")}
+          active={state.page === "lessons"}
         />
       </nav>
       {state.collection.kind === "ready" && (

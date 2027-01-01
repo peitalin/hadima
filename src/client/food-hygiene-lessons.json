@@ -1,0 +1,44 @@
+[
+  {
+    "number": 1,
+    "chapter": "Chapter 1 · 食品衛生学",
+    "title": "Temperatures, causes and question words",
+    "href": "/lessons/food-hygiene/lesson-1.html"
+  },
+  {
+    "number": 2,
+    "chapter": "Chapter 1 · 食品衛生学",
+    "title": "Hand washing, disinfection and HACCP",
+    "href": "/lessons/food-hygiene/lesson-2.html"
+  },
+  {
+    "number": 3,
+    "chapter": "Chapter 1 · 食品衛生学",
+    "title": "Natural toxins, chemicals and foreign matter",
+    "href": "/lessons/food-hygiene/lesson-3.html"
+  },
+  {
+    "number": 4,
+    "chapter": "Chapter 2 · 食品衛生法",
+    "title": "The law, your duties and reports",
+    "href": "/lessons/food-hygiene/lesson-4.html"
+  },
+  {
+    "number": 5,
+    "chapter": "Chapter 3 · 公衆衛生学",
+    "title": "Public health",
+    "href": "/lessons/food-hygiene/lesson-5.html"
+  },
+  {
+    "number": 6,
+    "chapter": "Chapter 4 · 食品表示",
+    "title": "Food labels, allergens and dates",
+    "href": "/lessons/food-hygiene/lesson-6.html"
+  },
+  {
+    "number": 7,
+    "chapter": "Final test",
+    "title": "Practice final test",
+    "href": "/lessons/food-hygiene/lesson-7.html"
+  }
+]

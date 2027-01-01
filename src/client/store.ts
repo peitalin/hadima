@@ -97,7 +97,7 @@ const studyPreferencesSchema = z.preprocess(
 );
 type StudyPreferences = z.infer<typeof studyPreferencesSchema>;
 // The trash lists the archived cards of every deck.
-const pageSchema = z.enum(["study", "library", "stats", "trash"]);
+const pageSchema = z.enum(["study", "library", "stats", "lessons", "trash"]);
 type Page = z.infer<typeof pageSchema>;
 // A tab keeps its own page, deck and study view. The study session is shared.
 // Each tab keeps its page, deck and study mode. A tab saved before study
@@ -438,6 +438,8 @@ function applyDisplayPreferences(
     document.documentElement.style.setProperty(`--${key}`, color);
   document.documentElement.style.colorScheme = theme.appearance;
   document.documentElement.dataset.theme = theme.id;
+  // The static lesson pages have a light and a dark look, and read this.
+  writeStorage("hadimar-appearance-v1", theme.appearance);
 }
 function acceptSnapshot(value: Snapshot): void {
   const display = {
@@ -1666,6 +1668,7 @@ export async function action(name: string, value: string): Promise<void> {
       return;
     case "library":
     case "stats":
+    case "lessons":
     case "trash":
       await navigate(name);
       return;
@@ -1854,6 +1857,8 @@ function pagePath(value: Pick<AppState, "page" | "libraryDeck">): string {
         : "/decks";
     case "stats":
       return "/progress";
+    case "lessons":
+      return "/lessons";
     case "trash":
       return "/trash";
     default:
@@ -1863,6 +1868,9 @@ function pagePath(value: Pick<AppState, "page" | "libraryDeck">): string {
 
 function routeAtPath(path: string): Pick<AppState, "page" | "libraryDeck"> {
   if (path === "/progress") return { page: "stats", libraryDeck: null };
+  // The server sends the app for an unknown lesson page, so the list opens.
+  if (path === "/lessons" || path.startsWith("/lessons/"))
+    return { page: "lessons", libraryDeck: null };
   if (path === "/trash") return { page: "trash", libraryDeck: null };
   if (path === "/decks" || path === "/decks/import")
     return { page: "library", libraryDeck: null };

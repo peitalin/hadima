@@ -7,6 +7,7 @@ import {
   Circle,
   FileText,
   Folder,
+  GraduationCap,
   Layers,
   Plus,
   Trash2,
@@ -120,6 +121,8 @@ function tabLabel(
     }
     case "stats":
       return { icon: ChartColumn, title: t("stats") };
+    case "lessons":
+      return { icon: GraduationCap, title: t("lessonsTitle") };
     case "trash":
       return { icon: Trash2, title: t("trash") };
   }

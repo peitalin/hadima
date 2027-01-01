@@ -9,6 +9,7 @@ import { handleAuxClick, handleClick, handleKeyDown } from "./events";
 import { t } from "./i18n";
 import { GrammarSheet } from "./grammar-sheet";
 import { ImportModal } from "./import-modal";
+import { LessonPages } from "./lesson-pages";
 import { Library } from "./library";
 import { Notice } from "./notice";
 import { Progress } from "./progress";
@@ -100,6 +101,8 @@ function Page(props: { state: store.AppState; session: boolean }) {
       return <Library state={props.state} />;
     case "stats":
       return <Progress state={props.state} />;
+    case "lessons":
+      return <LessonPages />;
     default:
       return assertNever(props.state.page);
   }

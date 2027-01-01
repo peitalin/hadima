@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const a=JSON.parse(localStorage.getItem('hadimar-appearance-v1'));if(a==='light'||a==='dark')document.documentElement.dataset.theme=a}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Hygiene Lesson 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, exact (same series as Lessons 1 to 3)
+   IDEA a Japanese health-centre poster, then a test answer sheet
+   PICTURE four look-alike job names, with the kanji that tells them apart made large
+   COLOUR white ground, hygiene-blue field, danger red as the accent
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT blue title band; four role cards; flows that read left to right (top to bottom on a phone) */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1524);--ink:light-dark(#0e1b2c,#e8eef6);--muted:light-dark(#4b5b70,#a3b3c7);--line:light-dark(#d5deec,#26374f);--panel:light-dark(#eef3fc,#111f36);--band:light-dark(#1450c8,#123a8c);--blue:light-dark(#1450c8,#7aa6ff);--cold:light-dark(#22a3d6,#4cc3f0);--red:light-dark(#d2291b,#ff6b5d);--hot:light-dark(#ec8418,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section.band+section.band:not(.prac){padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+p{margin:0}
+.top{background:var(--band);color:#fff}
+.lede{font-size:17px;max-width:64ch;margin-top:16px}
+.links{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.head{display:grid;gap:8px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sub{margin:36px 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:20px}
+.card li+li{margin-top:6px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--blue)) 18%,transparent);white-space:nowrap}
+.rd{color:var(--muted);font-size:14px}
+
+/* the four roles */
+.roles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.role{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start;background:var(--bg)}
+.role.you{border:2px solid var(--blue);background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.nm{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1}
+.nm .pre{display:block;font-size:16px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.nm b{font-size:clamp(34px,3.4vw,44px);font-weight:900}
+.you .nm b{color:var(--blue)}
+.role .who{font-size:14px;color:var(--muted);line-height:1.4}
+.role dl{margin:0;display:grid;gap:8px}
+.role dt{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.role dd{margin:0;font-size:15px;line-height:1.5}
+.hint{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+.hint span b{font-weight:700}
+
+/* duties */
+.duties{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.duties li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.duties li.op{border-color:var(--blue);border-width:1.5px}
+.duties .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.duties .op .n{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.duties b{display:block;font-size:17px;line-height:1.45}
+.duties p{color:var(--muted);font-size:15px;margin-top:2px}
+
+/* the law */
+.purpose{border-left:4px solid var(--blue);padding:6px 0 6px 16px;display:grid;gap:8px}
+.purpose .k{font:900 clamp(20px,2.2vw,26px)/1.35 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.purpose .k mark{background:color-mix(in srgb,var(--blue) 18%,transparent);color:inherit;border-radius:4px;padding:0 4px}
+.ban{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ban div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ban b{display:block;font-size:17px}
+.ban span{color:var(--muted);font-size:14px}
+.pillars{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:10px}
+.pillars li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.pillars li.key{border-color:color-mix(in srgb,var(--blue) 55%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--bg))}
+.pillars .n{font:900 20px/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.pillars b{display:block;line-height:1.45}
+.pillars span{display:block;color:var(--muted);font-size:14px}
+.date{font:900 clamp(28px,3.2vw,36px)/1.1 "Zen Kaku Gothic New",sans-serif}
+
+/* permit tiers */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.tier.p{border:2px solid var(--blue)}
+.tier .t{font:900 34px/1 "Zen Kaku Gothic New",sans-serif}
+.tier.p .t{color:var(--blue)}
+.tier .t small{font-size:16px;color:var(--muted);margin-left:8px;font-weight:700}
+.tier p{font-size:15px}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;background:var(--panel)}
+.both{margin-top:14px;border:1.5px dashed var(--blue);border-radius:12px;padding:10px 14px;font-weight:500}
+
+/* flows */
+.flow{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;gap:0}
+.flow .node{flex:1 1 0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;align-content:center;gap:2px}
+.flow .node b{font-size:17px;line-height:1.35}
+.flow .node span{color:var(--muted);font-size:14px;line-height:1.4}
+.flow .node.hl{border:2px solid var(--blue)}
+.flow .arr{flex:0 0 118px;display:grid;justify-items:center;align-content:center;padding:0 6px;text-align:center;line-height:1.25}
+.flow .arr b{font-size:14px}
+.flow .arr small{font-size:12px;color:var(--muted)}
+.flow .arr::after{content:"→";font-size:26px;line-height:1;color:var(--blue);order:-1}
+.flow .arr.red::after{color:var(--red)}
+.flow .arr.red b{color:var(--red)}
+.fig{margin:0;display:grid;gap:12px}
+.fig figcaption{color:var(--muted);font-size:15px}
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cls div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cls b{display:block;font-size:17px}
+.cls span{color:var(--muted);font-size:14px}
+.cls .c1{border-color:var(--red)}
+.cls .c1 b{color:var(--red)}
+.keep{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.keep .big2{font:900 clamp(30px,3.4vw,40px)/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;color:var(--blue)}
+.keep .minus{font-family:system-ui,sans-serif;font-weight:700}
+.keep .big2 small{font-size:16px;color:var(--muted);margin-left:4px}
+
+/* practice test */
+.prac{background:var(--panel)}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.side{position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.big{font:900 44px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.stat{color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cells a{height:30px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-decoration:none}
+.cells a.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.cells a.ng{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.cells a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;scroll-margin-top:90px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font:900 20px/1 "Zen Kaku Gothic New",sans-serif}
+.chip{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.chip.neg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.qt{font-size:19px;font-weight:700}
+.en{color:var(--muted);font-size:15px;margin-top:4px}
+.hide-en .en{display:none}
+.stm{list-style:none;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.stm li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.stm .l{font-weight:700}
+.stm .en{display:block;font-size:14px;margin:0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt .t{display:block}
+.opt .en{display:block;font-size:14px;margin:0}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.right .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px;outline:none}
+.why b{color:var(--blue)}
+.why.bad b{color:var(--red)}
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot p+p{margin-top:6px}
+.foot strong{color:var(--ink)}
+.foot a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+@media(max-width:1000px){.roles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.flow{flex-direction:column}.flow .node{flex:none}.flow .arr{flex:none;padding:6px 0;grid-template-columns:auto auto;column-gap:10px;justify-content:start;justify-items:start;padding-left:18px;text-align:left}.flow .arr::after{content:"↓";grid-row:span 2}}
+@media(max-width:760px){.two,.qg,.tiers,.cls{grid-template-columns:minmax(0,1fr)}.side{order:-1;top:0;z-index:4;border-radius:0 0 14px 14px;padding:10px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}.big{font-size:30px}.side .stat{grid-column:2}.cells,.ctl{grid-column:1/-1}.cells a{height:26px}}
+@media(max-width:600px){.roles,.ban{grid-template-columns:minmax(0,1fr)}}
+.series ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:4px}.series .sc{display:inline-block;min-width:3.6em;font-size:13px;font-weight:500;color:var(--muted)}.series b{color:var(--ink)}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 4px;color:#fff;font-weight:500;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/lessons">‹ All lessons</a>
+    <h1>Lesson 4: the law, your duties and what to report</h1>
+    <p class="lede">Chapter 2 of the course is the law. This lesson covers the food sanitation law (<span lang="ja">食品衛生法</span>). It tells you who does what, which businesses need a permit, and who reports food poisoning and recalls. Many questions use names that look alike, so learn the last kanji of each name. At the end, do the 10-question practice test.</p>
+    <nav class="links" aria-label="Sections">
+      <a href="#roles">Four names</a><a href="#duties">Your duties</a><a href="#law">The law</a><a href="#permits">Permits</a><a href="#report">Reports</a><a href="#practice">Practice test</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="roles">
+  <div class="wrap">
+    <div class="head">
+      <h2>Four names that look alike</h2>
+      <p>All four names start with <span lang="ja">食品衛生</span>. Only the last kanji are different. A wrong option often gives the job of one name to another name.</p>
+    </div>
+    <div class="roles" id="rolelist"></div>
+    <p class="hint muted"><span><b lang="ja">責任者</b> = you, in the shop</span><span><b lang="ja">管理者</b> = a special factory</span><span><b lang="ja">監視員</b> = an official</span><span><b lang="ja">推進員</b> = an adviser</span></p>
+  </div>
+</section>
+
+<section class="band" id="duties">
+  <div class="wrap">
+    <div class="head">
+      <h2>Your duties as <span lang="ja">食品衛生責任者</span></h2>
+      <p>The operator (<span lang="ja">営業者</span>) appoints a <span lang="ja">食品衛生責任者</span> for each business site. The rules for the job are in the law's management standards.</p>
+    </div>
+    <div class="two">
+      <ol class="duties">
+        <li><span class="n">1</span><div><b lang="ja">営業者の指示に従い、衛生管理に当たる</b><p>Manage hygiene under the operator's instruction.</p></div></li>
+        <li><span class="n">2</span><div><b lang="ja">講習会を定期的に受講する</b><p>Take the courses of the prefecture or city regularly, and learn new knowledge. In Tokyo, these are the <span lang="ja">食品衛生実務講習会</span>.</p></div></li>
+        <li><span class="n">3</span><div><b lang="ja">営業者に必要な意見を述べる</b><p>Watch the hygiene rules, and give the operator the necessary opinions.</p></div></li>
+        <li class="op"><span class="n">4</span><div><b lang="ja">営業者は、その意見を尊重する</b><p>This duty is the operator's: the operator must respect your opinions.</p></div></li>
+      </ol>
+      <div class="card">
+        <h3>Who can be a <span lang="ja">食品衛生責任者</span></h3>
+        <ul>
+          <li>A person who completes the 6-hour course. The course has three subjects: <span lang="ja">衛生法規</span> (law), <span lang="ja">公衆衛生学</span> (public health) and <span lang="ja">食品衛生学</span> (food hygiene).</li>
+          <li>A person with a licence such as <span lang="ja">栄養士</span> (dietitian), <span lang="ja">調理師</span> (cook) or <span lang="ja">製菓衛生師</span> (confectioner).</li>
+          <li>A <span lang="ja">食品衛生管理者</span> can also be the <span lang="ja">食品衛生責任者</span>.</li>
+        </ul>
+        <p class="muted" style="margin-top:12px;font-size:15px">Businesses with a permit and businesses with a notification both appoint one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="law">
+  <div class="wrap">
+    <div class="head">
+      <h2>The <span lang="ja">食品衛生法</span> in short</h2>
+      <p>Learn the purpose, the foods that nobody can sell, and the main points of the 2018 amendment.</p>
+    </div>
+    <div class="two">
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="purpose">
+          <span class="rd">Article 1: the purpose</span>
+          <p class="k" lang="ja"><mark>飲食に起因する衛生上の危害</mark>の発生を防止し、<mark>国民の健康の保護</mark>を図る</p>
+          <p>Prevent hygiene harm that comes from eating and drinking, and protect the health of the people.</p>
+        </div>
+        <div class="card">
+          <h3>Words that the law defines</h3>
+          <ul>
+            <li><b lang="ja">食品</b>: all food and drink. Medicines (<span lang="ja">医薬品</span>) and quasi-drugs (<span lang="ja">医薬部外品</span>) are not food.</li>
+            <li><b lang="ja">添加物</b>: a substance put in food when it is made, processed or preserved.</li>
+            <li><b lang="ja">器具</b> and <b lang="ja">容器包装</b>: tools and packaging that touch food.</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px">Article 6: foods that nobody can sell</h3>
+        <div class="ban">
+          <div><b lang="ja">腐敗・変敗・未熟</b><span>Rotten, spoiled or not ripe</span></div>
+          <div><b lang="ja">有毒・有害な物質</b><span>Contains a toxic or harmful substance</span></div>
+          <div><b lang="ja">病原微生物</b><span>Has germs that cause illness</span></div>
+          <div><b lang="ja">不潔・異物の混入</b><span>Dirty, or has foreign matter in it</span></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">The 2018 amendment: 7 points</h3>
+    <p class="muted" style="max-width:68ch;margin-bottom:14px">The amendment came out in 2018. Its main rules started fully on <span class="date" style="font-size:inherit" lang="ja">2021年6月1日</span>. The three points in blue change the daily work of a restaurant.</p>
+    <ol class="pillars" id="pillars"></ol>
+  </div>
+</section>
+
+<section class="band" id="permits">
+  <div class="wrap">
+    <div class="head">
+      <h2>Permit, notification or nothing</h2>
+      <p>The risk of the business decides the procedure. Apply at the <span lang="ja">保健所</span> (public health centre). The prefecture or city (<span lang="ja">都道府県知事等</span>) gives the permit.</p>
+    </div>
+    <div class="tiers">
+      <div class="tier p">
+        <div class="t" lang="ja">許可<small>Permit</small></div>
+        <p>32 types of business with a high risk. The site must meet the facility standards (<span lang="ja">施設基準</span>). A permit has a fixed period. The law sets 5 years or more.</p>
+        <div class="ex" lang="ja"><span>飲食店営業</span><span>菓子製造業</span><span>そうざい製造業</span><span>食肉販売業</span><span>魚介類販売業</span></div>
+      </div>
+      <div class="tier">
+        <div class="t" lang="ja">届出<small>Notification</small></div>
+        <p>Businesses with a lower risk. Tell the prefecture or city the name, address and type of the business.</p>
+        <div class="ex" lang="ja"><span>野菜果物販売業</span><span>米穀類販売業</span><span>弁当販売業</span><span>要冷蔵の包装食品の販売</span></div>
+      </div>
+      <div class="tier">
+        <div class="t" lang="ja">不要<small>Nothing</small></div>
+        <p>A few businesses with a very low risk need no permit and no notification.</p>
+        <div class="ex" lang="ja"><span>常温で保存できる包装食品だけの販売</span></div>
+      </div>
+    </div>
+    <p class="both">A business with a permit and a business with a notification both appoint a <span lang="ja">食品衛生責任者</span> and do HACCP.</p>
+  </div>
+</section>
+
+<section class="band" id="report">
+  <div class="wrap">
+    <div class="head">
+      <h2>When something goes wrong</h2>
+      <p>Learn who reports to whom, and the time limit. A wrong option often changes the person or the time.</p>
+    </div>
+    <figure class="fig">
+      <h3>Food poisoning</h3>
+      <ol class="flow" role="img" aria-label="A doctor reports food poisoning to the nearest head of the public health centre within 24 hours. The centre reports to the prefecture or city. For serious cases, the prefecture or city reports to the Minister of Health.">
+        <li class="node"><b lang="ja">医師</b><span>The doctor who diagnoses the patient</span></li>
+        <li class="arr red"><b lang="ja">24時間以内</b><small>within 24 hours</small></li>
+        <li class="node hl"><b lang="ja">最寄りの保健所長</b><span>The head of the nearest <span lang="ja">保健所</span></span></li>
+        <li class="arr"><b lang="ja">報告</b><small>reports</small></li>
+        <li class="node"><b lang="ja">都道府県知事等</b><span>The prefecture or city</span></li>
+        <li class="arr"><b lang="ja">報告</b><small>serious cases</small></li>
+        <li class="node"><b lang="ja">厚生労働大臣</b><span>The Minister of Health</span></li>
+      </ol>
+      <figcaption>The doctor also reports a suspected case. One patient is enough for a report.</figcaption>
+    </figure>
+    <div class="two" style="margin-top:24px">
+      <div class="card">
+        <h3>What the operator does</h3>
+        <ul>
+          <li>Contact the <span lang="ja">保健所</span> at once if customers become ill.</li>
+          <li>Keep the leftover food and the stored samples (<span lang="ja">保存食</span>). Do not throw them away.</li>
+          <li>Keep the records, and help with the investigation.</li>
+        </ul>
+        <p class="muted" style="margin-top:12px;font-size:15px">The prefecture or city can stop the business (<span lang="ja">営業停止・営業禁止</span>) or cancel the permit (<span lang="ja">許可の取消</span>).</p>
+      </div>
+      <div class="card">
+        <h3><span lang="ja">保存食</span> in a large kitchen</h3>
+        <div class="keep"><span class="big2">50<small>g</small></span><span class="big2"><span class="minus">−</span>20<small>℃ or less</small></span><span class="big2">2<small>weeks or more</small></span></div>
+        <p class="muted" style="margin-top:12px;font-size:15px">Keep about 50 g of each raw material and each cooked food in a clean container. This rule is in the manual for large-scale cooking facilities.</p>
+      </div>
+    </div>
+
+    <figure class="fig" style="margin-top:36px">
+      <h3>Recalls (<span lang="ja">自主回収</span>)</h3>
+      <ol class="flow" role="img" aria-label="An operator who starts a voluntary recall reports it without delay to the prefecture or city. The prefecture or city publishes the recall for consumers.">
+        <li class="node hl"><b lang="ja">営業者</b><span>Starts a voluntary recall</span></li>
+        <li class="arr red"><b lang="ja">遅滞なく届出</b><small>report without delay</small></li>
+        <li class="node"><b lang="ja">都道府県知事等</b><span>The prefecture or city</span></li>
+        <li class="arr"><b lang="ja">公表</b><small>publishes</small></li>
+        <li class="node"><b lang="ja">消費者</b><span>Consumers</span></li>
+      </ol>
+      <figcaption>This report became a duty on 1 June 2021. It applies to food that breaks, or may break, the <span lang="ja">食品衛生法</span>. No report, or a false report, can bring a fine of up to 500,000 yen. Label errors under the food labelling law are reported in the same way.</figcaption>
+    </figure>
+    <h3 class="sub">Recall classes</h3>
+    <div class="cls">
+      <div class="c1"><b lang="ja">クラスI</b><span>The food can probably cause serious harm or death.</span></div>
+      <div><b lang="ja">クラスII</b><span>The food can cause serious harm, but the chance is low.</span></div>
+      <div><b lang="ja">クラスIII</b><span>The food almost certainly causes no harm.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band prac" id="practice">
+  <div class="wrap">
+    <div class="head">
+      <h2>Practice test: 10 questions</h2>
+      <p>Choose an answer to see the result and the reason. The real final test needs 8 of 10. These questions are for practice only. They are not the real test questions.</p>
+    </div>
+    <div class="qg">
+      <div id="quiz"></div>
+      <aside class="side" aria-label="Score">
+        <div class="big" id="score">0<small> / 10</small></div>
+        <p class="stat" id="stat">Answered 0 of 10.</p>
+        <nav class="cells" id="cells" aria-label="Questions"></nav>
+        <div class="ctl">
+          <label class="sw"><input type="checkbox" id="show-en" checked> Show English</label>
+          <button class="btn" id="reset" type="button">Start again</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <nav class="series" aria-label="All lessons"><p><strong>All lessons</strong></p><ol><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-1.html">Lesson 1: temperatures, causes and question words</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-2.html">Lesson 2: hand washing, disinfection and HACCP</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-3.html">Lesson 3: natural toxins, chemicals and foreign matter</a></li><li aria-current="page"><span class="sc">Ch. 2</span> <b>Lesson 4: the law, your duties and reports</b> (this page)</li><li><span class="sc">Ch. 3</span> <a href="/lessons/food-hygiene/lesson-5.html">Lesson 5: public health</a></li><li><span class="sc">Ch. 4</span> <a href="/lessons/food-hygiene/lesson-6.html">Lesson 6: food labels, allergens and dates</a></li><li><span class="sc">Final</span> <a href="/lessons/food-hygiene/lesson-7.html">Lesson 7: practice final test</a></li></ol></nav>
+    <p>If the course textbook gives a different rule, use the textbook's rule.</p>
+  </div>
+</footer>
+
+<script>
+{
+const ROLES=[
+  {pre:'食品衛生',k:'責任者',read:'しょくひんえいせいせきにんしゃ',en:'Food hygiene supervisor',you:true,
+   d:[['Where','Each business site with a permit or a notification'],['Who appoints','The operator (営業者)'],['Job','Manages hygiene under the operator’s instruction, and gives opinions']]},
+  {pre:'食品衛生',k:'管理者',read:'しょくひんえいせいかんりしゃ',en:'Food hygiene manager',
+   d:[['Where','Factories that make special foods: ham, sausage, bacon, milk powder, margarine, some additives'],['Who appoints','The operator, one full-time person for each factory'],['Job','Manages hygiene in production. Needs a high qualification, for example a doctor, pharmacist or veterinarian']]},
+  {pre:'食品衛生',k:'監視員',read:'しょくひんえいせいかんしいん',en:'Food sanitation inspector',
+   d:[['Where','The 保健所 and the quarantine stations'],['Who','Government officials'],['Job','Inspects businesses, gives guidance, and investigates food poisoning']]},
+  {pre:'食品衛生',k:'推進員',read:'しょくひんえいせいすいしんいん',en:'Food hygiene promoter',
+   d:[['Where','In the local trade'],['Who appoints','The prefecture or city (委嘱)'],['Job','Gives advice to businesses about hygiene']]}
+];
+document.getElementById('rolelist').innerHTML=ROLES.map(r=>`<div class="role${r.you?' you':''}"><div class="nm"><span class="pre" lang="ja">${r.pre}</span><b lang="ja">${r.k}</b></div><div class="who"><span lang="ja">${r.read}</span><br>${r.en}</div>${r.you?'<span class="tag" style="justify-self:start">This is you</span>':''}<dl>${r.d.map(x=>`<div><dt>${x[0]}</dt><dd>${x[1].replace(/(営業者|保健所|委嘱)/g,'<span lang="ja">$1</span>')}</dd></div>`).join('')}</dl></div>`).join('');
+
+const PILLARS=[
+  ['広域的な食中毒事案への対策強化','Better control of food poisoning that spreads over many prefectures',0],
+  ['HACCPに沿った衛生管理の制度化','HACCP-based hygiene management becomes a duty',1],
+  ['健康被害情報の届出','Report health harm from foods with special ingredients',0],
+  ['器具・容器包装のポジティブリスト制度','A positive list for food tools and packaging',0],
+  ['営業許可制度の見直し、営業届出制度の創設','Permits reviewed, and a new notification system',1],
+  ['食品リコール情報の報告制度の創設','Recall reports become a duty',1],
+  ['輸入・輸出の手続きの整備','Rules for imports and exports',0]
+];
+document.getElementById('pillars').innerHTML=PILLARS.map((p,i)=>`<li class="${p[2]?'key':''}"><span class="n">${i+1}</span><div><b lang="ja">${p[0]}</b><span>${p[1]}</span></div></li>`).join('');
+
+const Q=[
+  {jp:'食品衛生責任者について、正しいものはどれか。',en:'About the 食品衛生責任者, which statement is correct?',ask:'correct',a:1,
+   o:[['保健所の職員が務める。','An official of the 保健所 does the job.'],['営業者が定め、営業者の指示に従って衛生管理を行う。','The operator appoints this person, who manages hygiene under the operator’s instruction.'],['一度講習を受ければ、その後の講習会は受けなくてよい。','After the first course, no more courses are necessary.'],['大規模な工場にだけ置けばよい。','Only large factories must have one.']],
+   why:'The operator (営業者) appoints a 食品衛生責任者 for each business site. The 責任者 takes courses regularly. An official of the 保健所 is a 食品衛生監視員.'},
+  {jp:'食品衛生責任者の責務について、誤っているものはどれか。',en:'About the duties of the 食品衛生責任者, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['都道府県知事等が行う講習会を定期的に受講する。','Take the courses of the prefecture or city regularly.'],['営業者に必要な意見を述べるよう努める。','Try to give the operator the necessary opinions.'],['営業者は、食品衛生責任者の意見を尊重しなければならない。','The operator must respect the opinions of the 食品衛生責任者.'],['営業者の指示には、一切意見を述べてはならない。','Never give an opinion about the operator’s instructions.']],
+   why:'The 責任者 gives opinions to the operator, and the operator must respect them. 一切 ("never, at all") is a trap word. Options 1 to 3 are true. The question asks for the incorrect statement.'},
+  {jp:'次の記述のうち、正しいものの組み合わせはどれか。',en:'Which pair of statements is correct?',ask:'correct',a:2,
+   s:[['食品衛生監視員は、保健所などの行政の職員である。','A 食品衛生監視員 is a government official, for example at a 保健所.'],['食品衛生推進員は、営業者が店ごとに定める。','The operator appoints a 食品衛生推進員 for each shop.'],['食品衛生管理者は、ハムやソーセージの製造施設に置く。','A factory that makes ham or sausage has a 食品衛生管理者.'],['食品衛生責任者になれるのは、医師と薬剤師だけである。','Only doctors and pharmacists can be a 食品衛生責任者.']],
+   o:[['aとb','a and b'],['bとc','b and c'],['aとc','a and c'],['cとd','c and d']],
+   why:'b is wrong: the prefecture or city appoints the 推進員. The operator appoints the 責任者. d is wrong: the 6-hour course is enough, and 栄養士 and 調理師 also qualify.'},
+  {jp:'食品衛生管理者を置かなければならない施設に該当しないものはどれか。',en:'Which site does NOT need a 食品衛生管理者?',ask:'not',a:0,
+   o:[['一般の飲食店','An ordinary restaurant'],['ハム・ソーセージの製造施設','A ham and sausage factory'],['マーガリンの製造施設','A margarine factory'],['調製粉乳の製造施設','A factory for prepared milk powder']],
+   why:'Only factories that make special foods need a 食品衛生管理者: meat products, milk powder, margarine and similar. A restaurant has a 食品衛生責任者. Note the trap: なければならない in the stem is not the asked-for word. 該当しない is.'},
+  {jp:'食品衛生法の目的として、正しいものはどれか。',en:'Which is the purpose of the 食品衛生法?',ask:'correct',a:1,
+   o:[['食品の品質を表示し、消費者の選択に役立てる。','Show food quality on labels to help consumers choose.'],['飲食に起因する衛生上の危害の発生を防止し、国民の健康の保護を図る。','Prevent hygiene harm from eating and drinking, and protect the health of the people.'],['栄養の改善を進め、国民の体力を向上させる。','Improve nutrition and make people stronger.'],['食料を安定して供給する。','Supply food in a stable way.']],
+   why:'Learn the key words of Article 1: 飲食に起因する衛生上の危害 and 国民の健康の保護. Option 1 is close to the purpose of the food labelling law (食品表示法). That is Lesson 6.'},
+  {jp:'営業許可と営業届出について、誤っているものはどれか。',en:'About permits and notifications, which statement is incorrect?',ask:'incorrect',a:2,
+   o:[['飲食店営業は、許可が必要な営業である。','A restaurant business needs a permit.'],['野菜果物販売業は、届出が必要な営業である。','A vegetable and fruit shop must send a notification.'],['届出の営業では、食品衛生責任者を置く必要はない。','A business with a notification does not need a 食品衛生責任者.'],['許可や届出の営業者も、HACCPに沿った衛生管理を行う。','Businesses with a permit or a notification do HACCP-based hygiene management.']],
+   why:'Businesses with a permit and businesses with a notification both appoint a 食品衛生責任者 and do HACCP. A restaurant needs a permit. A vegetable and fruit shop sends a notification.'},
+  {jp:'食中毒の届出について、正しいものはどれか。',en:'About reporting food poisoning, which statement is correct?',ask:'correct',a:0,
+   o:[['食中毒患者を診断した医師は、24時間以内に最寄りの保健所長に届け出る。','A doctor who diagnoses food poisoning reports it to the nearest 保健所長 within 24 hours.'],['医師は、検査結果が確定してから届け出ればよい。','A doctor reports only after the test results are final.'],['医師は、厚生労働大臣に直接届け出る。','A doctor reports directly to the Minister of Health.'],['患者が1人だけの場合は、届け出なくてよい。','If there is only one patient, no report is necessary.']],
+   why:'The doctor reports to the nearest 保健所長 within 24 hours, also for a suspected case. One patient is enough. The prefecture or city, not the doctor, reports to the Minister.'},
+  {jp:'食中毒が疑われるときの営業者の対応として、適切でないものはどれか。',en:'When food poisoning is suspected, which action of the operator is NOT appropriate?',ask:'notapp',a:3,
+   o:[['保健所に連絡する。','Contact the 保健所.'],['残った食品や保存食を捨てずに保管する。','Keep the leftover food and the stored samples.'],['保健所の調査に協力する。','Help with the investigation of the 保健所.'],['店の評判を守るため、残った食品をすぐに捨てる。','Throw away the leftover food at once, to protect the name of the shop.']],
+   why:'The leftover food and the stored samples (保存食) can show the cause. Keep them for the 保健所. If you throw them away, the investigation becomes difficult.'},
+  {jp:'食品のリコール（自主回収）について、正しいものはどれか。',en:'About food recalls, which statement is correct?',ask:'correct',a:1,
+   o:[['自主回収は、行政に知らせる必要はない。','A voluntary recall needs no report to the government.'],['自主回収を始めた営業者は、都道府県知事等に届け出なければならない。','An operator who starts a voluntary recall must report it to the prefecture or city.'],['届出は、回収が終わってから行えばよい。','The report can wait until the recall ends.'],['届出をしなくても、罰則はない。','There is no penalty if you do not report.']],
+   why:'Since 1 June 2021, an operator who starts a recall of food that breaks, or may break, the law must report it without delay. No report, or a false report, can bring a fine of up to 500,000 yen.'},
+  {jp:'平成30年の食品衛生法改正の内容に含まれないものはどれか。',en:'Which is NOT part of the 2018 amendment of the 食品衛生法?',ask:'not',a:3,
+   o:[['HACCPに沿った衛生管理の制度化','HACCP-based hygiene management becomes a duty'],['食品リコール情報の報告制度の創設','A new system to report recalls'],['営業許可制度の見直しと営業届出制度の創設','Permits reviewed, and a new notification system'],['食品衛生責任者の制度の廃止','The end of the 食品衛生責任者 system']],
+   why:'The 2018 amendment did not end the 食品衛生責任者 system. It made HACCP a duty, made recall reports a duty, and reviewed permits and notifications. These rules started fully on 1 June 2021.'}
+];
+const CHIP={correct:['Asks for: correct',''],incorrect:['Asks for: incorrect','neg'],not:['Asks for: the one that is NOT','neg'],notapp:['Asks for: not appropriate','neg'],app:['Asks for: appropriate','']};
+const LETTERS='abcd';
+const KEY='fh-lesson3';
+const quiz=document.getElementById('quiz');
+const toggle=document.getElementById('show-en');
+let answers=Q.map(()=>null);
+let showEn=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({answers,showEn}));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+const card=(q,i)=>{
+  const a=answers[i],done=a!==null;
+  const chip=q.ask?`<span class="chip ${CHIP[q.ask][1]}">${CHIP[q.ask][0]}</span>`:'';
+  const stm=q.s?`<ul class="stm">${q.s.map((s,j)=>`<li><span class="l">${LETTERS[j]}</span><span><span lang="ja">${s[0]}</span><span class="en">${s[1]}</span></span></li>`).join('')}</ul>`:'';
+  const opts=q.o.map((o,j)=>{
+    const cls='opt'+(done&&j===q.a?' right':'')+(done&&j===a&&j!==q.a?' wrong':'');
+    return `<li><button type="button" class="${cls}" data-q="${i}" data-o="${j}"${done?' disabled':''}><span class="k">${j+1}</span><span><span class="t" lang="ja">${o[0]}</span>${o[1]?`<span class="en">${o[1]}</span>`:''}</span></button></li>`;
+  }).join('');
+  const why=done?`<p class="why${a===q.a?'':' bad'}" tabindex="-1"><b>${a===q.a?'Correct.':'Not correct.'} The answer is ${q.a+1}.</b> ${q.why}</p>`:'';
+  return `<article class="q" id="q${i+1}"><div class="qh"><span class="qn" lang="ja">問${i+1}</span>${chip}</div><p class="qt" lang="ja">${q.jp}</p><p class="en">${q.en}</p>${stm}<ol class="opts">${opts}</ol>${why}</article>`;
+};
+const render=focusQ=>{
+  quiz.innerHTML=Q.map(card).join('');
+  const n=answers.filter(x=>x!==null).length;
+  const right=answers.filter((x,i)=>x===Q[i].a).length;
+  document.getElementById('score').innerHTML=`${right}<small> / ${Q.length}</small>`;
+  document.getElementById('stat').textContent=n<Q.length?`Answered ${n} of ${Q.length}. Correct ${right}.`:right>=8?`You passed: ${right} of ${Q.length}. The final test needs 8.`:`${right} of ${Q.length}. The final test needs 8. Read the reasons, then start again.`;
+  document.getElementById('cells').innerHTML=Q.map((q,i)=>`<a href="#q${i+1}" class="${answers[i]===null?'':answers[i]===q.a?'ok':'ng'}" aria-label="Question ${i+1}">${i+1}</a>`).join('');
+  document.body.classList.toggle('hide-en',!showEn);
+  toggle.checked=showEn;
+  if(focusQ!==undefined)document.querySelector(`#q${focusQ+1} .why`)?.focus({preventScroll:true});
+};
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');
+  if(!b||b.disabled)return;
+  const i=+b.dataset.q;
+  answers[i]=+b.dataset.o;
+  save();
+  render(i);
+});
+toggle.addEventListener('change',()=>{showEn=toggle.checked;save();render();});
+document.getElementById('reset').addEventListener('click',()=>{answers=Q.map(()=>null);save();render();document.getElementById('practice').scrollIntoView();});
+const start=d=>{
+  const st=d&&Array.isArray(d.answers)?d:load();
+  if(st&&Array.isArray(st.answers)&&st.answers.length===Q.length){answers=st.answers;showEn=st.showEn!==false;}
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>({answers,showEn}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

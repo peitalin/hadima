@@ -2735,6 +2735,60 @@ blockquote.submitted {
   font-size: 0.75rem;
   white-space: nowrap;
 }
+/* The list of the static lesson pages. */
+.lesson-pages {
+  max-width: 720px;
+  padding: 0 26px 40px;
+}
+.lesson-pages h2 {
+  font-size: 1.0625rem;
+}
+.lesson-pages .small {
+  margin: 4px 0 14px;
+}
+/* The solid panel keeps the rows readable on a theme with a picture. */
+.lesson-pages ol {
+  margin: 0;
+  padding: 4px;
+  border-radius: 14px;
+  list-style: none;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+.lesson-pages li + li {
+  border-top: 1px solid var(--line);
+}
+.lesson-pages a {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px;
+  border-radius: 10px;
+  color: var(--text);
+  text-decoration: none;
+}
+.lesson-pages a:hover {
+  background: var(--panel);
+}
+.lesson-pages svg,
+.lesson-page-number,
+.lesson-page-title small {
+  color: var(--muted);
+}
+.lesson-page-number {
+  font-weight: 600;
+  text-align: center;
+}
+.lesson-page-title {
+  font-weight: 500;
+}
+.lesson-page-title small {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
 /* Only phones shorten a long lesson list. */
 .subdeck-more {
   display: none;
@@ -4599,6 +4653,9 @@ blockquote.submitted {
   }
   .deck-head {
     padding: 18px 16px 12px;
+  }
+  .lesson-pages {
+    padding-inline: 16px;
   }
   .deck-cards {
     padding: 0 16px 28px;

@@ -8,6 +8,7 @@ const pageActions = new Set([
   "stats",
   "library",
   "open-deck",
+  "lessons",
   "trash",
 ]);
 function actionButton(event: MouseEvent<HTMLElement>) {

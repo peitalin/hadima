@@ -346,6 +346,8 @@ const en = {
   longTermCards: "Long-term, 21+ days",
   learnedCards: "Learned",
   lessonsTitle: "Lessons",
+  lessonPagesHelp:
+    "Explanations and practice tests for the Tokyo food hygiene supervisor course. Your answers stay in this browser.",
   lessonsInsight:
     "Lessons learned: {learned}. In progress: {open}. Not started: {waiting}.",
   sortLessons: "Sort lessons",
@@ -724,6 +726,8 @@ const fr: Record<CopyKey, string> = {
   longTermCards: "Long terme, 21 jours et plus",
   learnedCards: "Apprises",
   lessonsTitle: "Leçons",
+  lessonPagesHelp:
+    "Explications et tests d’entraînement pour le cours de responsable de l’hygiène alimentaire de Tokyo, en anglais et en japonais. Vos réponses restent dans ce navigateur.",
   lessonsInsight:
     "Leçons apprises : {learned}. En cours : {open}. Pas commencées : {waiting}.",
   sortLessons: "Trier les leçons",

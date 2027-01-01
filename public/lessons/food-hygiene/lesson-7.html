@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const a=JSON.parse(localStorage.getItem('hadimar-appearance-v1'));if(a==='light'||a==='dark')document.documentElement.dataset.theme=a}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Hygiene Lesson 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, exact (same series as Lessons 1 to 6)
+   IDEA the exam room: a short briefing on the wall, then the answer sheet
+   PICTURE the score against the pass mark of 8, and a row of squares for each lesson
+   COLOUR white ground, hygiene-blue field, danger red as the accent for negative questions and misses
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT blue title band; four fact tiles; three checks; the test with a sticky score panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1524);--ink:light-dark(#0e1b2c,#e8eef6);--muted:light-dark(#4b5b70,#a3b3c7);--line:light-dark(#d5deec,#26374f);--panel:light-dark(#eef3fc,#111f36);--band:light-dark(#1450c8,#123a8c);--blue:light-dark(#1450c8,#7aa6ff);--red:light-dark(#d2291b,#ff6b5d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+h4{font-size:16px;font-weight:900}
+p{margin:0}
+.top{background:var(--band);color:#fff}
+.lede{font-size:17px;max-width:64ch;margin-top:16px}
+.links{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.head{display:grid;gap:8px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:68ch}
+.sub{margin:40px 0 12px}
+.muted{color:var(--muted)}
+.n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 14px/1 "Noto Sans JP",sans-serif;flex:none;font-variant-numeric:tabular-nums}
+
+/* before you start */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fact{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:6px;align-content:start}
+.fact b{font:900 clamp(30px,3.4vw,42px)/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;color:var(--blue);white-space:nowrap}
+.fact span{color:var(--muted);font-size:15px;line-height:1.45}
+.note{margin-top:12px;font-size:14px;color:var(--muted);max-width:80ch}
+.checks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.checks>li{border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:12px;align-content:start}
+.checks .hd{display:flex;gap:10px;align-items:center}
+.checks .hd p{font-weight:700;line-height:1.35}
+.checks .ex{color:var(--muted);font-size:15px}
+.checks .ex span[lang=ja]{white-space:nowrap}
+.wl{font-size:13px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.words span{border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:15px;background:var(--bg)}
+.words.neg span{border-color:color-mix(in srgb,var(--red) 60%,var(--line));color:var(--red);font-weight:500}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.nums div{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;line-height:1.35}
+.nums b{display:block;font-size:16px}
+.nums .in{border-color:var(--blue)}
+.nums .out{border-style:dashed}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:grid;gap:6px;align-content:start}
+.mode .jp{color:var(--muted);font-size:14px}
+
+/* the test */
+.prac{background:var(--panel)}
+.thead{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.thead .head{margin:0}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;padding:3px;gap:3px;background:var(--bg)}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.side{position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.bl{font-size:13px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.big{font:900 44px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.stat{color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cells a{height:30px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-decoration:none}
+.cells a.ans{border:2px solid var(--blue);color:var(--blue);font-weight:700}
+.cells a.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.cells a.ng{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--bg);font-weight:700}
+.btn.pri:hover{filter:brightness(1.1)}
+.btn:focus-visible,.cells a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;scroll-margin-top:90px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font:900 20px/1 "Zen Kaku Gothic New",sans-serif}
+.chip{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.chip.neg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.qt{font-size:19px;font-weight:700}
+.en{color:var(--muted);font-size:15px;margin-top:4px}
+.hide-en .en{display:none}
+.stm{list-style:none;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.stm li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.stm .l{font-weight:700}
+.stm .en{display:block;font-size:14px;margin:0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt .t{display:block}
+.opt .en{display:block;font-size:14px;margin:0}
+.opt.sel{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.opt.sel .k,.opt.right .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px;outline:none;display:grid;gap:6px}
+.why b{color:var(--blue)}
+.why.bad b{color:var(--red)}
+.why a{color:var(--blue);font-size:14px;justify-self:start}
+.endbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* the result */
+.result{background:var(--bg);border:2px solid var(--blue);border-radius:16px;padding:20px;margin-bottom:24px;display:grid;gap:18px;outline:none;scroll-margin-top:24px}
+.result[hidden]{display:none}
+.result.fail{border-color:var(--red)}
+.verdict{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.verdict .big{font-size:56px}
+.verdict h3{font-size:26px;color:var(--blue)}
+.result.fail .verdict h3{color:var(--red)}
+.verdict p{margin-top:4px}
+.bylesson{display:grid;gap:0}
+.bylesson h4{margin-bottom:6px}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) auto 4.5em;gap:14px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+.lr a{color:var(--ink);text-decoration:none;line-height:1.35}
+.lr a span{color:var(--muted);font-size:14px}
+.lr a:hover b,.lr a:focus-visible b{color:var(--blue);text-decoration:underline}
+.dots{display:flex;gap:4px}
+.dots i{width:20px;height:20px;border-radius:5px;background:var(--line)}
+.dots i.ok{background:var(--blue)}
+.dots i.ng{background:color-mix(in srgb,var(--red) 18%,var(--bg));box-shadow:inset 0 0 0 2px var(--red)}
+.cnt{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.missed a{color:var(--red);font-weight:700}
+.tries{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tries b{margin-right:4px}
+.tries span{border:1.5px solid var(--line);border-radius:8px;padding:1px 8px;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tries span.p{border-color:var(--blue);color:var(--blue)}
+.tries span.f{border-color:var(--red);color:var(--red)}
+
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot p+p{margin-top:6px}
+.foot strong{color:var(--ink)}
+.foot a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+@media(max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.checks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.qg,.modes{grid-template-columns:minmax(0,1fr)}.side{order:-1;top:0;z-index:4;border-radius:0 0 14px 14px;padding:10px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}.big{font-size:30px}.verdict .big{font-size:44px}.cells,.ctl{grid-column:1/-1}.cells a{height:26px}.ctl .btn{flex:1}.thead{align-items:stretch}.seg{display:grid;grid-template-columns:1fr 1fr;width:100%}.seg button{padding:0 6px}.lr{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.lr .dots{grid-row:2}.lr .cnt{grid-row:1/3;grid-column:2;align-self:center}}
+.series ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:4px}.series .sc{display:inline-block;min-width:3.6em;font-size:13px;font-weight:500;color:var(--muted)}.series b{color:var(--ink)}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 4px;color:#fff;font-weight:500;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/lessons">‹ All lessons</a>
+    <h1>Lesson 7: practice final test</h1>
+    <p class="lede">This test uses questions from all six lessons, so it covers all four chapters of the course. As in the real final test, a set has 10 questions, and you need 8 correct answers to pass. Each new set gives different questions. Read the three checks first. Then do the test.</p>
+    <nav class="links" aria-label="Sections">
+      <a href="#before">Before you start</a><a href="#practice">The test</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="before">
+  <div class="wrap">
+    <div class="head">
+      <h2>Before you start</h2>
+      <p>The questions are new. They are not the same as the questions in Lessons 1 to 6, but they test the same facts.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>10</b><span>questions in each set</span></div>
+      <div class="fact"><b>8</b><span>correct answers to pass, as in the real final test</span></div>
+      <div class="fact"><b id="bank-n">36</b><span>questions in the bank of this page</span></div>
+      <div class="fact"><b>5·2·1·2</b><span>questions from Chapters 1, 2, 3 and 4 in each set</span></div>
+    </div>
+    <p class="note">Learner reports (not official) say that the real test also gives different questions on each try, and that you can try again.</p>
+
+    <h3 class="sub">Three checks for each question</h3>
+    <ol class="checks">
+      <li>
+        <div class="hd"><span class="n">1</span><p>Find the word that asks for the answer.</p></div>
+        <p class="ex">It is at the end of the question, before <span lang="ja">もの</span> or <span lang="ja">どれか</span>. The chip above each question shows it, as the JaScriber "Asks for" marker does.</p>
+        <div><p class="wl">Asks for a true statement</p><div class="words" lang="ja"><span>正しいもの</span><span>適切なもの</span></div></div>
+        <div><p class="wl">Asks for a wrong or a NOT statement</p><div class="words neg" lang="ja"><span>誤っているもの</span><span>適切でないもの</span><span>該当しないもの</span><span>含まれないもの</span><span>当てはまらないもの</span></div></div>
+      </li>
+      <li>
+        <div class="hd"><span class="n">2</span><p>Check the number words.</p></div>
+        <p class="ex">Two of the words include the number itself. Two do not.</p>
+        <div class="nums">
+          <div class="in"><b lang="ja">10℃以上</b>10℃ or more</div>
+          <div class="in"><b lang="ja">10℃以下</b>10℃ or less</div>
+          <div class="out"><b lang="ja">10℃を超える</b>more than 10℃</div>
+          <div class="out"><b lang="ja">10℃未満</b>less than 10℃</div>
+        </div>
+        <p class="ex">A solid border includes 10℃. A dashed border does not.</p>
+      </li>
+      <li>
+        <div class="hd"><span class="n">3</span><p>Look for trap words in the options.</p></div>
+        <p class="ex">An option with one of these words is often the wrong statement. Food hygiene has very few absolute rules.</p>
+        <div class="words" lang="ja"><span>必ず</span><span>すべて</span><span>完全に</span><span>だけ</span><span>のみ</span><span>決して〜ない</span><span>十分である</span></div>
+      </li>
+    </ol>
+
+    <h3 class="sub">Two modes</h3>
+    <div class="modes">
+      <div class="mode"><h4>Test mode</h4><p class="jp" lang="ja">本番と同じ</p><p>Choose an answer for each question. You can change it. You see the results only after you check all 10. This is like the real test.</p></div>
+      <div class="mode"><h4>Study mode</h4><p class="jp" lang="ja">練習</p><p>You see the result and the reason after each answer. Use it when you want to learn from each question.</p></div>
+    </div>
+    <p class="note">Each new set brings back up to one missed question from each lesson. The other questions are ones that you have not seen yet, until you have seen them all.</p>
+  </div>
+</section>
+
+<section class="band prac" id="practice">
+  <div class="wrap">
+    <div class="thead">
+      <div class="head">
+        <h2>Practice final test</h2>
+        <p id="setinfo">Set 1.</p>
+      </div>
+      <div class="seg" role="group" aria-label="Mode">
+        <button type="button" id="m-exam" aria-pressed="true">Test mode</button>
+        <button type="button" id="m-study" aria-pressed="false">Study mode</button>
+      </div>
+    </div>
+    <div class="qg">
+      <div>
+        <div class="result" id="result" tabindex="-1" hidden></div>
+        <div id="quiz"></div>
+        <div class="endbar"><button class="btn pri" id="act2" type="button">Check my answers</button></div>
+      </div>
+      <aside class="side" aria-label="Score">
+        <div><p class="bl" id="bl">Answered</p><div class="big" id="score">0<small> / 10</small></div></div>
+        <p class="stat" id="stat" aria-live="polite">Answered 0 of 10.</p>
+        <nav class="cells" id="cells" aria-label="Questions"></nav>
+        <div class="ctl">
+          <button class="btn pri" id="act" type="button">Check my answers</button>
+          <label class="sw"><input type="checkbox" id="show-en" checked> Show English</label>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <nav class="series" aria-label="All lessons"><p><strong>All lessons</strong></p><ol><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-1.html">Lesson 1: temperatures, causes and question words</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-2.html">Lesson 2: hand washing, disinfection and HACCP</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-3.html">Lesson 3: natural toxins, chemicals and foreign matter</a></li><li><span class="sc">Ch. 2</span> <a href="/lessons/food-hygiene/lesson-4.html">Lesson 4: the law, your duties and reports</a></li><li><span class="sc">Ch. 3</span> <a href="/lessons/food-hygiene/lesson-5.html">Lesson 5: public health</a></li><li><span class="sc">Ch. 4</span> <a href="/lessons/food-hygiene/lesson-6.html">Lesson 6: food labels, allergens and dates</a></li><li aria-current="page"><span class="sc">Final</span> <b>Lesson 7: practice final test</b> (this page)</li></ol></nav>
+    <p>This is the last lesson. Do new sets until you pass most of them. Then take the real final test.</p>
+    <p>These questions are for practice only. They are not the real test questions. If the course textbook gives a different rule, use the textbook's rule.</p>
+  </div>
+</footer>
+
+<script>
+{
+const LES={
+  1:['Lesson 1','temperatures, causes and question words','/lessons/food-hygiene/lesson-1.html'],
+  2:['Lesson 2','hand washing, disinfection and HACCP','/lessons/food-hygiene/lesson-2.html'],
+  3:['Lesson 3','natural toxins, chemicals and foreign matter','/lessons/food-hygiene/lesson-3.html'],
+  4:['Lesson 4','the law, your duties and reports','/lessons/food-hygiene/lesson-4.html'],
+  5:['Lesson 5','public health','/lessons/food-hygiene/lesson-5.html'],
+  6:['Lesson 6','food labels, allergens and dates','/lessons/food-hygiene/lesson-6.html']
+};
+const QUOTA={1:2,2:2,3:1,4:2,5:1,6:2};
+const BANK=[
+  {id:'L1a',l:1,jp:'細菌の増殖について、正しいものはどれか。',en:'About the growth of bacteria, which statement is correct?',ask:'correct',a:0,
+   o:[['細菌が増えやすい温度帯は、10〜60℃である。','Bacteria grow fast at 10–60℃.'],['冷蔵庫に入れれば、細菌は死滅する。','A fridge kills bacteria.'],['−15℃以下で冷凍すれば、細菌は完全に死滅する。','Freezing at −15℃ or less kills bacteria completely.'],['加熱した食品は、室温に長く置いても細菌が増えない。','After cooking, food can stay at room temperature for a long time, and bacteria do not grow.']],
+   why:'10–60℃ is the danger zone, where bacteria grow fast. A fridge (10℃ or less) slows growth, and a freezer stops it. Neither kills all bacteria. Room temperature is in the danger zone. 完全に is a trap word.'},
+  {id:'L1b',l:1,jp:'ノロウイルスについて、誤っているものはどれか。',en:'About Norovirus, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['冬に多く発生する。','It is common in winter.'],['二枚貝や、感染した調理従事者から食品が汚染される。','Food gets it from shellfish or from infected food handlers.'],['少ない数のウイルスでも発症する。','A small number of virus particles can make a person ill.'],['食品の中心部を75℃で1分間加熱すれば十分である。','Heating the centre of the food to 75℃ for 1 minute is enough.']],
+   why:'For food with a Norovirus risk, heat the centre to 85–90℃ for 90 seconds or more. 75℃ for 1 minute is the rule for bacteria. 十分 is a trap word. The other three statements are true.'},
+  {id:'L1c',l:1,jp:'「10℃以下」に該当しない温度はどれか。',en:'Which temperature is NOT "10℃ or less" (10℃以下)?',ask:'not',a:3,
+   o:[['10℃',''],['5℃',''],['−15℃',''],['12℃','']],
+   why:'以下 means "or less", so 10℃ itself is included. 5℃ and −15℃ are also 10℃ or less. Only 12℃ is higher.'},
+  {id:'L1d',l:1,jp:'腸管出血性大腸菌O157について、正しいものはどれか。',en:'About E. coli O157, which statement is correct?',ask:'correct',a:0,
+   o:[['少ない菌の数でも、重い症状を起こすことがある。','A small number of bacteria can cause serious illness.'],['主な原因食品は、二枚貝である。','The main source is shellfish.'],['熱に強く、75℃で1分間加熱しても死滅しない。','It resists heat, so 75℃ for 1 minute does not kill it.'],['塩分を好み、夏の魚介類で多く発生する。','It likes salt and is common in seafood in summer.']],
+   why:'A few O157 bacteria can cause serious illness. The main sources are beef and raw meat. Heating to 75℃ for 1 minute kills it. Shellfish is the source of Norovirus. Salt and summer seafood are the facts of 腸炎ビブリオ.'},
+  {id:'L1e',l:1,jp:'サルモネラによる食中毒の予防として、最も適切なものはどれか。',en:'Which is the most appropriate way to prevent Salmonella food poisoning?',ask:'app',a:0,
+   o:[['卵は冷蔵庫で保存し、卵や肉はよく加熱する。','Keep eggs in the fridge, and cook eggs and meat well.'],['卵は室温で保存する。','Keep eggs at room temperature.'],['割った卵は、まとめて室温に置いておく。','Keep cracked eggs together at room temperature.'],['卵や肉は、半熟程度の加熱で十分である。','Half-cooked eggs and meat are safe enough.']],
+   why:'Salmonella comes from eggs and meat. Keep eggs cold, and cook eggs and meat well. Room temperature is in the danger zone of 10–60℃. 十分 is a trap word.'},
+  {id:'L1f',l:1,jp:'カレーなどを大量に調理したときの対応として、適切でないものはどれか。',en:'After you cook a large batch of curry, which action is NOT appropriate?',ask:'notapp',a:2,
+   o:[['小分けにして、すばやく冷ます。','Divide it into small containers and cool it quickly.'],['冷ました後は、冷蔵庫で保存する。','After it cools, keep it in the fridge.'],['大きな鍋のまま、室温で一晩置いて冷ます。','Leave it in the large pot at room temperature overnight to cool.'],['再加熱するときは、泡が立つまで加熱する。','When you heat it again, heat it until it bubbles.']],
+   why:'ウエルシュ菌 makes spores that survive boiling. In a large pot, food cools slowly, and the spores grow again. Divide the food, cool it quickly and keep it cold. When you heat it again, check the bubbles.'},
+  {id:'L1g',l:1,jp:'食中毒の原因と主な原因食品の組み合わせとして、正しいものはどれか。',en:'Which pair of a cause and its main source is correct?',ask:'correct',a:0,
+   o:[['カンピロバクター ― 鶏肉','Campylobacter – chicken'],['腸炎ビブリオ ― 卵','Vibrio parahaemolyticus – eggs'],['アニサキス ― 牛肉','Anisakis – beef'],['黄色ブドウ球菌 ― 二枚貝','Staphylococcus aureus – shellfish']],
+   why:'Campylobacter comes from raw or undercooked chicken. 腸炎ビブリオ comes from seafood in summer. Anisakis comes from raw fish such as サバ and イカ. 黄色ブドウ球菌 comes from hands with cuts. Shellfish is the source of Norovirus.'},
+  {id:'L1h',l:1,jp:'温度を表す言葉について、誤っているものはどれか。',en:'About the words for temperatures, which statement is incorrect?',ask:'incorrect',a:2,
+   o:[['「10℃以上」は、10℃を含む。','10℃以上 includes 10℃.'],['「10℃未満」は、10℃を含まない。','10℃未満 does not include 10℃.'],['「10℃を超える」は、10℃を含む。','10℃を超える includes 10℃.'],['「10℃以下」は、10℃を含む。','10℃以下 includes 10℃.']],
+   why:'超える means "more than", so 10℃ itself is not included. 以上 and 以下 include the number. 未満 and 超える do not.'},
+  {id:'L1i',l:1,jp:'食中毒予防の三原則の「やっつける」に当てはまらないものはどれか。',en:'Which action is NOT part of やっつける ("kill bacteria") in the three principles?',ask:'not',a:2,
+   o:[['食品の中心部を75℃で1分間以上加熱する。','Heat the centre of the food to 75℃ for 1 minute or more.'],['使った調理器具を洗浄し、消毒する。','Clean and disinfect the tools after use.'],['食品を10℃以下の冷蔵庫で保存する。','Keep food in a fridge at 10℃ or less.'],['二枚貝は、中心部を85〜90℃で90秒間以上加熱する。','Heat the centre of shellfish to 85–90℃ for 90 seconds or more.']],
+   why:'A fridge does not kill bacteria. It stops them from growing, so it is part of ふやさない. やっつける means "kill": heating, and disinfecting tools.'},
+
+  {id:'L2a',l:2,jp:'次亜塩素酸ナトリウムの使い方について、正しいものはどれか。',en:'About the use of sodium hypochlorite, which statement is correct?',ask:'correct',a:0,
+   o:[['調理器具やまな板の消毒には、0.02%（200ppm）を使う。','For tools and cutting boards, use 0.02% (200 ppm).'],['嘔吐物の処理には、0.02%（200ppm）を使う。','For vomit, use 0.02% (200 ppm).'],['手指の消毒には、0.1%（1000ppm）を使う。','For hands, use 0.1% (1000 ppm).'],['0.1%の濃さは、0.02%の2倍である。','0.1% is 2 times as strong as 0.02%.']],
+   why:'Use 0.02% (200 ppm) for tools, dishes, boards and cloths. Use 0.1% (1000 ppm) for vomit and faeces: this is 5 times stronger. Never use sodium hypochlorite on your hands.'},
+  {id:'L2b',l:2,jp:'正しい手洗いの方法に含まれないものはどれか。',en:'Which is NOT part of the correct way to wash your hands?',ask:'not',a:3,
+   o:[['爪を短く切り、時計や指輪を外す。','Cut your nails short, and take off your watch and rings.'],['石けんをよく泡立て、指先や指の間、手首も洗う。','Make a good foam, and wash the fingertips, between the fingers and the wrists.'],['石けん洗いとすすぎを2回くり返す。','Do the soap wash and the rinse two times.'],['アルコールは、手がぬれているうちに使う。','Use alcohol while your hands are still wet.']],
+   why:'Use alcohol after you dry your hands. Water makes alcohol weaker. The other three are steps of the correct method.'},
+  {id:'L2c',l:2,jp:'洗浄と消毒について、誤っているものはどれか。',en:'About cleaning and disinfection, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['洗浄、すすぎ、消毒の順に行う。','Do it in this order: wash, rinse, disinfect.'],['汚れが残っていると、消毒の効果が下がる。','Dirt that stays makes the disinfection weaker.'],['塩素系の製品と酸性の製品を混ぜると、有毒なガスが出る。','A chlorine product mixed with an acid product makes a toxic gas.'],['滅菌とは、細菌の一部だけを殺すことである。','滅菌 means to kill only some of the bacteria.']],
+   why:'滅菌 means to kill all microbes, spores too. 殺菌 means to kill bacteria, but the word does not say how many. The other three statements are true.'},
+  {id:'L2d',l:2,jp:'熱による消毒について、正しいものはどれか。',en:'About disinfection with heat, which statement is correct?',ask:'correct',a:0,
+   o:[['ふきんは、100℃で5分間以上煮沸する。','Boil cloths at 100℃ for 5 minutes or more.'],['調理器具は、60℃の湯に1分間つければよい。','For tools, 1 minute in water at 60℃ is enough.'],['熱湯消毒は、熱が届かない部分も消毒できる。','Hot water also disinfects the parts that the heat does not reach.'],['熱で消毒すれば、その前の洗浄は必要ない。','If you disinfect with heat, you do not need to wash first.']],
+   why:'Cloths: boil at 100℃ for 5 minutes or more. Tools: 80℃ for 5 minutes or more. The heat must reach every part. Always wash first, because dirt protects bacteria.'},
+  {id:'L2e',l:2,jp:'冷蔵庫と冷凍庫の使い方として、最も適切なものはどれか。',en:'Which is the most appropriate way to use the fridge and the freezer?',ask:'app',a:0,
+   o:[['生肉や生魚は、ふたのある容器に入れて下の段に置く。','Keep raw meat and fish in closed containers on the lowest shelf.'],['生肉は、サラダより上の段に置く。','Keep raw meat on a shelf above the salad.'],['冷蔵庫は、15℃以下であればよい。','A fridge at 15℃ or less is good enough.'],['冷凍庫は、−5℃以下であればよい。','A freezer at −5℃ or less is good enough.']],
+   why:'Raw meat and fish go in closed containers on the lowest shelf, so their juice cannot drip onto other food. The fridge must be 10℃ or less, and the freezer −15℃ or less.'},
+  {id:'L2f',l:2,jp:'HACCPの危害要因の種類に該当しないものはどれか。',en:'Which is NOT a kind of hazard in HACCP?',ask:'not',a:3,
+   o:[['生物的危害要因（細菌、ウイルス、寄生虫）','Biological hazards (bacteria, viruses, parasites)'],['化学的危害要因（洗剤、農薬）','Chemical hazards (cleaning chemicals, pesticides)'],['物理的危害要因（金属、ガラス）','Physical hazards (metal, glass)'],['経済的危害要因（売上の減少）','Economic hazards (lower sales)']],
+   why:'HACCP has three kinds of hazard: biological, chemical and physical. Sales are not a food hazard.'},
+  {id:'L2g',l:2,jp:'重要管理のメニュー分類で、第2グループ（加熱するもの）として正しいものはどれか。',en:'In the menu groups of important control, which food is in group 2 (heat and serve hot)?',ask:'correct',a:1,
+   o:[['刺身','Sashimi'],['ハンバーグ','Hamburg steak'],['カレー','Curry'],['ポテトサラダ','Potato salad']],
+   why:'Group 2 is heated and served hot: for example ハンバーグ, 焼き魚 and 唐揚げ. Sashimi has no heating: group 1. Curry and potato salad are heated and then cooled: group 3.'},
+  {id:'L2h',l:2,jp:'HACCPの考え方を取り入れた衛生管理について、誤っているものはどれか。',en:'About HACCP-based hygiene for small businesses, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['業界団体が作成した手引書を参考にして、計画を作る。','Make the plan with the guide of your trade group.'],['計画は、一般的衛生管理と重要管理の2つの部分からなる。','The plan has two parts: general hygiene management and important control.'],['記録は、毎月など定期的に振り返る。','Look back at the records regularly, for example each month.'],['記録は、問題が起きた日だけつければよい。','Records are necessary only on days with a problem.']],
+   why:'Record the results at the end of each day, also on days with no problem. Write down each problem and what you did. The other three statements are true.'},
+  {id:'L2i',l:2,jp:'調理従事者の衛生管理として、適切でないものはどれか。',en:'About the hygiene of food handlers, which is NOT appropriate?',ask:'notapp',a:3,
+   o:[['下痢や嘔吐の症状があるときは、調理をしない。','A person with diarrhea or vomiting does not cook.'],['症状がなくても、手洗いをしっかり行う。','Wash your hands well, also when you have no symptoms.'],['手に傷があるときは、絆創膏の上から手袋をつける。','If you have a cut on your hand, wear a glove over a bandage.'],['作業着が汚れても、その日はそのまま作業を続ける。','If your work clothes get dirty, keep them on until the end of the day.']],
+   why:'Change dirty work clothes. Many Norovirus outbreaks come from food handlers who have no symptoms, so always wash your hands well.'},
+
+  {id:'L3a',l:4,jp:'食品衛生監視員について、正しいものはどれか。',en:'About the 食品衛生監視員, which statement is correct?',ask:'correct',a:0,
+   o:[['保健所などに所属する行政の職員である。','A government official, for example at a 保健所.'],['営業者が、店ごとに定める。','The operator appoints one for each shop.'],['都道府県知事等から委嘱され、営業者に助言する。','The prefecture or city appoints this person to give advice to businesses.'],['ハム・ソーセージの製造施設に置く。','A ham and sausage factory has one.']],
+   why:'A 監視員 is an official at the 保健所 or a quarantine station. The operator appoints the 責任者. The prefecture or city appoints the 推進員. A ham and sausage factory has a 管理者.'},
+  {id:'L3b',l:4,jp:'食品衛生法で販売が禁止されている食品に該当しないものはどれか。',en:'Which food is NOT banned from sale by the 食品衛生法?',ask:'not',a:3,
+   o:[['腐敗したもの','Rotten food'],['有毒な物質が含まれているもの','Food with a toxic substance'],['病原微生物に汚染されているもの','Food with germs that cause illness'],['賞味期限が近いもの','Food near its 賞味期限']],
+   why:'Article 6 bans food that is rotten, spoiled or not ripe; food with a toxic or harmful substance; food with germs that cause illness; and dirty food or food with foreign matter. Food before its 賞味期限 can be sold.'},
+  {id:'L3c',l:4,jp:'食品衛生責任者になれる人として、誤っているものはどれか。',en:'About who can be a 食品衛生責任者, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['都道府県知事等が行う講習会を修了した人','A person who completed the course of the prefecture or city'],['栄養士','A dietitian (栄養士)'],['調理師','A licensed cook (調理師)'],['飲食店での勤務経験が1年以上ある人（講習の受講なし）','A person with 1 year or more of restaurant work, with no course']],
+   why:'The 6-hour course, or a licence such as 栄養士, 調理師 or 製菓衛生師, makes a person able to do the job. Work experience alone does not.'},
+  {id:'L3d',l:4,jp:'営業の許可と届出について、正しいものはどれか。',en:'About permits and notifications, which statement is correct?',ask:'correct',a:1,
+   o:[['菓子製造業は、届出が必要な営業である。','A confectionery maker sends a notification.'],['常温で保存できる包装食品だけを販売する場合は、許可も届出も不要である。','A shop that sells only packaged food for room temperature needs no permit and no notification.'],['弁当販売業は、許可が必要な営業である。','A shop that only sells bentos needs a permit.'],['そうざい製造業は、許可も届出も不要である。','A maker of ready-made side dishes needs no permit and no notification.']],
+   why:'菓子製造業 and そうざい製造業 need a permit. 弁当販売業 sends a notification. A shop that sells only packaged food for room temperature needs neither.'},
+  {id:'L3e',l:4,jp:'食中毒の届出と報告の流れとして、正しいものはどれか。',en:'Which is the correct order of the food poisoning reports?',ask:'correct',a:0,
+   o:[['医師 → 最寄りの保健所長 → 都道府県知事等','Doctor → head of the nearest 保健所 → prefecture or city'],['医師 → 厚生労働大臣 → 保健所長','Doctor → Minister of Health → head of the 保健所'],['患者 → 医師 → 消費者庁','Patient → doctor → Consumer Affairs Agency'],['営業者 → 食品衛生推進員 → 保健所長','Operator → food hygiene promoter → head of the 保健所']],
+   why:'The doctor who diagnoses food poisoning reports to the head of the nearest 保健所 within 24 hours. The 保健所長 reports to the prefecture or city. In serious cases, the prefecture or city reports to the Minister of Health.'},
+  {id:'L3f',l:4,jp:'大規模調理施設の保存食について、適切でないものはどれか。',en:'About stored samples in a large kitchen, which is NOT appropriate?',ask:'notapp',a:3,
+   o:[['原材料と調理済み食品を、それぞれ約50gずつ保存する。','Keep about 50 g of each raw material and each cooked food.'],['−20℃以下で保存する。','Keep them at −20℃ or less.'],['2週間以上保存する。','Keep them for 2 weeks or more.'],['冷蔵庫（10℃以下）で3日間保存する。','Keep them in a fridge (10℃ or less) for 3 days.']],
+   why:'The manual for large-scale cooking facilities says: about 50 g of each raw material and each cooked food, at −20℃ or less, for 2 weeks or more. The samples can show the cause of food poisoning.'},
+  {id:'L3g',l:4,jp:'食品のリコール（自主回収）について、誤っているものはどれか。',en:'About food recalls, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['令和3年6月1日から、届出が義務になった。','The report became a duty on 1 June 2021.'],['営業者は、遅滞なく都道府県知事等に届け出る。','The operator reports without delay to the prefecture or city.'],['届出をしない場合や、虚偽の届出をした場合には、罰則がある。','No report, or a false report, can bring a penalty.'],['クラスIIIは、健康被害の可能性が最も高い回収である。','Class III is the recall with the highest chance of harm.']],
+   why:'Class I has the highest risk: the food can probably cause serious harm or death. Class III almost certainly causes no harm. The other three statements are true.'},
+  {id:'L3h',l:4,jp:'食品衛生法の言葉の意味について、正しいものはどれか。',en:'About the words that the 食品衛生法 defines, which statement is correct?',ask:'correct',a:0,
+   o:[['「食品」とは、すべての飲食物をいう。ただし、医薬品と医薬部外品は含まない。','食品 means all food and drink, but not medicines and quasi-drugs.'],['医薬品も「食品」に含まれる。','Medicines are also 食品.'],['添加物は、食品衛生法の対象ではない。','The 食品衛生法 does not cover additives.'],['器具や容器包装は、食品衛生法の対象ではない。','The 食品衛生法 does not cover tools and packaging.']],
+   why:'The law defines 食品 as all food and drink, but not medicines and quasi-drugs. It also defines and covers 添加物, 器具 and 容器包装.'},
+  {id:'L3i',l:4,jp:'営業者について、正しいものの組み合わせはどれか。',en:'About the operator, which pair of statements is correct?',ask:'correct',a:1,
+   s:[['食中毒が疑われるときは、すぐに保健所に連絡する。','If food poisoning is suspected, contact the 保健所 at once.'],['残った食品は、保健所が来る前に捨てる。','Throw away the leftover food before the 保健所 comes.'],['食品衛生責任者の意見を尊重する。','Respect the opinions of the 食品衛生責任者.'],['届出の営業では、食品衛生責任者を置かなくてよい。','A business with a notification does not need a 食品衛生責任者.']],
+   o:[['aとb','a and b'],['aとc','a and c'],['bとd','b and d'],['cとd','c and d']],
+   why:'b is wrong: keep the leftover food and the stored samples for the investigation. d is wrong: a business with a notification also appoints a 食品衛生責任者. a and c are true.'},
+
+  {id:'L4a',l:6,jp:'消費期限について、正しいものはどれか。',en:'About the 消費期限, which statement is correct?',ask:'correct',a:0,
+   o:[['安全性を欠くおそれがないと認められる期限で、年月日で表示する。','The date until which the food stays safe. It shows the year, month and day.'],['おいしく食べられる期限で、過ぎても食べられることがある。','The date until which the food tastes good. After it, you can often still eat the food.'],['製造から3か月を超える場合は、年月で表示できる。','If it is more than 3 months after manufacture, the year and month are enough.'],['開封した後も、表示された期限まで安全である。','After you open the package, the food stays safe until the date.']],
+   why:'A 消費期限 is about safety, and it always shows the year, month and day. Taste, and the year-and-month rule, belong to the 賞味期限. Both dates are for an unopened package.'},
+  {id:'L4b',l:6,jp:'期限表示を省略できる食品に該当しないものはどれか。',en:'Which food is NOT a food that can leave out the date?',ask:'not',a:3,
+   o:[['砂糖','Sugar'],['食塩','Salt'],['チューインガム','Chewing gum'],['弁当','A boxed meal (bento)']],
+   why:'Some foods need no date, for example 砂糖, 食塩, アイスクリーム類 and チューインガム. A 弁当 goes bad quickly, so it must show a 消費期限.'},
+  {id:'L4c',l:6,jp:'食品表示法について、誤っているものはどれか。',en:'About the 食品表示法, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['平成27年4月1日に施行された。','It started on 1 April 2015.'],['食品衛生法、JAS法、健康増進法の表示の規定をまとめた。','It joined the label rules of the 食品衛生法, the JAS law and the health promotion law.'],['目的の一つは、消費者の自主的かつ合理的な食品選択の機会の確保である。','One purpose is the chance for consumers to choose food for themselves.'],['目的は、飲食に起因する衛生上の危害の発生を防止することだけである。','Its only purpose is to prevent hygiene harm from eating and drinking.']],
+   why:'The purpose of the 食品表示法 is safety when people eat food, and the chance for consumers to choose food. 飲食に起因する衛生上の危害の発生を防止 is the purpose of the 食品衛生法. だけ is a trap word.'},
+  {id:'L4d',l:6,jp:'アレルゲンの表示方法について、正しいものはどれか。',en:'About how to show allergens, which statement is correct?',ask:'correct',a:1,
+   o:[['原則は一括表示で、個別表示は例外である。','The principle is 一括表示. 個別表示 is the exception.'],['原則は個別表示で、一括表示は例外として認められている。','The principle is 個別表示. 一括表示 is allowed as an exception.'],['一括表示は、認められていない。','一括表示 is not allowed.'],['一括表示では、アレルゲンを表示しなくてよい。','With 一括表示, the allergens need not be shown.']],
+   why:'Show the allergen after each ingredient (個別表示). Showing all the allergens together at the end (一括表示) is allowed as an exception. Both ways show the allergens.'},
+  {id:'L4e',l:6,jp:'特定原材料に準ずるもの（表示を推奨）に該当しないものはどれか。',en:'Which food is NOT one of the 20 recommended foods (特定原材料に準ずるもの)?',ask:'not',a:2,
+   o:[['大豆','Soybean'],['ごま','Sesame'],['小麦','Wheat'],['さば','Mackerel']],
+   why:'小麦 is one of the 9 特定原材料, so the label must show it. 大豆, ごま and さば are among the 20 recommended foods.'},
+  {id:'L4f',l:6,jp:'栄養成分表示の義務5項目について、表示の順番として正しいものはどれか。',en:'Which is the correct order of the 5 required nutrition items?',ask:'correct',a:0,
+   o:[['熱量 → たんぱく質 → 脂質 → 炭水化物 → 食塩相当量','Energy → protein → fat → carbohydrate → salt'],['たんぱく質 → 熱量 → 炭水化物 → 脂質 → 食塩相当量','Protein → energy → carbohydrate → fat → salt'],['熱量 → 脂質 → たんぱく質 → 食塩相当量 → 炭水化物','Energy → fat → protein → salt → carbohydrate'],['食塩相当量 → 熱量 → たんぱく質 → 脂質 → 炭水化物','Salt → energy → protein → fat → carbohydrate']],
+   why:'The fixed order is 熱量, たんぱく質, 脂質, 炭水化物, 食塩相当量.'},
+  {id:'L4g',l:6,jp:'原材料名の表示について、誤っているものはどれか。',en:'About the ingredient list, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['原材料は、重量の多いものから順に表示する。','Ingredients are shown from the largest weight to the smallest.'],['添加物は、「／」などで原材料と区分して表示する。','Additives are shown apart from the ingredients, for example after a slash ／.'],['重量の割合が最も高い原材料には、原産地を表示する。','The ingredient with the largest weight shows its origin.'],['原材料は、五十音順に表示する。','Ingredients are shown in the order of the Japanese syllabary (五十音).']],
+   why:'Ingredients go from the largest weight to the smallest, not in 五十音 order. The origin of the main ingredient follows it, for example （国産）. Additives come after the slash ／.'},
+  {id:'L4h',l:6,jp:'アレルギー表示として、適切でないものはどれか。',en:'Which allergen label is NOT appropriate?',ask:'notapp',a:2,
+   o:[['「卵」を「たまご」と表示する。','Show 卵 as たまご.'],['「本品製造工場では、えびを含む製品を生産しています」と表示する。','Show "This factory also makes products with shrimp."'],['「えびが入っているかもしれません」と表示する。','Show "This may contain shrimp."'],['原材料ごとに「（小麦・卵を含む）」と表示する。','Show "(contains wheat and egg)" after each ingredient.']],
+   why:'A "may contain" label (可能性表示) is not allowed. A warning about the factory is recommended when the risk of cross-contact stays. Other words with the same meaning (代替表記), such as たまご for 卵, are allowed.'},
+  {id:'L4i',l:6,jp:'アレルギー表示について、正しいものはどれか。',en:'About allergen labels, which statement is correct?',ask:'correct',a:0,
+   o:[['容器包装に入れられた加工食品には、特定原材料の表示が義務である。','Packaged processed food must show the 特定原材料.'],['飲食店で提供する料理にも、表示が義務である。','Restaurant dishes must also show them.'],['特定原材料に準ずるもの（20品目）の表示も、義務である。','The label must also show the 20 recommended foods.'],['加工助剤として使った場合は、特定原材料を表示しなくてよい。','If it is used as a processing aid, the 特定原材料 need not be shown.']],
+   why:'Packaged processed food and additives must show the 9 特定原材料, also from processing aids and carry-overs. Restaurant dishes have no duty. The 20 foods are recommended, not a duty.'},
+  {"id":"N3a","l":3,"jp":"令和7年の食中毒で、事件数と患者数がともに最も多かった病因物質として、正しいものはどれか。","en":"In 2025, which cause had both the most cases and the most patients?","ask":"correct","a":1,"o":[["アニサキス","Anisakis"],["ノロウイルス","Norovirus"],["カンピロバクター","Campylobacter"],["ウエルシュ菌","Clostridium perfringens"]],"why":"In 2025, Norovirus had the most cases (462) and the most patients (18,566). Anisakis was second in cases, but each Anisakis case usually has one patient."},
+  {"id":"N3b","l":3,"jp":"自然毒による食中毒の原因として、該当しないものはどれか。","en":"Which is NOT a cause of food poisoning from natural toxins?","ask":"not","a":2,"o":[["フグ","Fugu"],["毒きのこ","Poison mushrooms"],["ヒスタミン","Histamine"],["スイセン","Daffodils"]],"why":"Histamine is a chemical cause (化学物質). Bacteria make it in fish. Fugu is an animal natural toxin, and mushrooms and daffodils are plant natural toxins."},
+  {"id":"N3c","l":3,"jp":"フグ毒について、誤っているものはどれか。","en":"About fugu poison, which statement is incorrect?","ask":"incorrect","a":0,"o":[["十分に加熱すれば、毒はなくなる。","Enough heat destroys the poison."],["毒の名前は、テトロドトキシンである。","The name of the poison is tetrodotoxin."],["肝臓や卵巣に毒が多い。","The liver and the ovaries have a lot of poison."],["しびれや呼吸困難を起こし、死亡することがある。","It causes numbness and difficulty in breathing, and can kill."]],"why":"Heat does not destroy tetrodotoxin. Only a person that the prefecture approves prepares fugu. 十分 is a trap word."},
+  {"id":"N3d","l":3,"jp":"ヒスタミンによる食中毒の予防として、最も適切なものはどれか。","en":"Which is the best way to prevent food poisoning from histamine?","ask":"app","a":3,"o":[["調理の前に、魚を十分に加熱する。","Heat the fish well before you serve it."],["魚を酢でしめる。","Marinate the fish in vinegar."],["常温で解凍してから、すぐに調理する。","Thaw the fish at room temperature, then cook it at once."],["赤身魚は、仕入れから調理まで低温で管理する。","Keep red fish cold all the time, from purchase to cooking."]],"why":"Once histamine forms, heat and vinegar do not remove it. Keep the fish cold all the time, so that bacteria cannot make histamine. Do not thaw it at room temperature."},
+  {"id":"N3e","l":3,"jp":"加熱しても毒性がなくならないものとして、該当しないものはどれか。","en":"Which one does NOT stay toxic after heating?","ask":"not","a":1,"o":[["貝毒","Shellfish poison"],["腸炎ビブリオ","Vibrio parahaemolyticus"],["アフラトキシン（かび毒）","Aflatoxin (mould poison)"],["じゃがいものソラニン","Solanine in potatoes"]],"why":"Heat kills Vibrio parahaemolyticus. Shellfish poison, aflatoxin and solanine stay after cooking."},
+  {"id":"N3f","l":3,"jp":"乳児ボツリヌス症を防ぐために、1歳未満の乳児に与えてはいけないものとして、正しいものはどれか。","en":"To prevent infant botulism, which food must you not give to a baby under 1 year?","ask":"correct","a":2,"o":[["牛乳","Milk"],["米","Rice"],["はちみつ","Honey"],["豆腐","Tofu"]],"why":"Honey can have spores of Clostridium botulinum. Do not give it to a baby under 1 year, also not in cooked food."},
+  {"id":"N3g","l":3,"jp":"食肉の生食について、誤っているものはどれか。","en":"About eating raw meat, which statement is incorrect?","ask":"incorrect","a":3,"o":[["牛のレバーを生食用として提供することは、禁止されている。","Serving raw beef liver for eating raw is banned."],["豚の肉や内臓を生食用として提供することは、禁止されている。","Serving raw pork or pork organs for eating raw is banned."],["シカやイノシシの肉は、E型肝炎ウイルスの原因となることがある。","Deer and wild boar meat can carry hepatitis E virus."],["豚肉は、新鮮であれば生で食べても安全である。","Fresh pork is safe to eat raw."]],"why":"Fresh pork can also carry hepatitis E virus and other germs. Raw pork has been banned since 2015, and raw beef liver since 2012."},
+  {"id":"N3h","l":3,"jp":"異物混入の防止について、正しいものはどれか。","en":"About preventing foreign matter, which statement is correct?","ask":"correct","a":0,"o":[["帽子で髪の毛をすべて覆い、作業前に粘着ローラーを使う。","Cover all your hair with a cap, and use a sticky roller before work."],["ガラス製の容器は、食品の近くに置くほうがよい。","Keep glass containers near the food."],["指輪は、清潔であれば着けたまま調理してよい。","You can keep a ring on while you cook if it is clean."],["器具の破損は、年に1回だけ点検すればよい。","Check tools for damage only once a year."]],"why":"Cover all your hair, remove rings and watches, keep glass away from food, and check tools before and after work. だけ is a trap word."},
+  {"id":"N3i","l":3,"jp":"食品添加物について、正しいものはどれか。","en":"About food additives, which statement is correct?","ask":"correct","a":2,"o":[["天然のものであれば、表示しなくてよい。","Natural additives need no label."],["どの食品にも、量の制限なく使用できる。","They can be used in any food with no limit on the amount."],["ADIは、毎日一生食べ続けても健康に影響がないと考えられる1日あたりの量である。","The ADI is the amount for each day that a person can eat every day for life with no harm."],["国が認めていないものも、自由に使用できる。","Additives that the government has not allowed can be used freely."]],"why":"Only allowed additives can be used, some with limits on the food and the amount. Natural ones are also written on the label. The ADI is given in mg for each kg of body weight."},
+  {"id":"N5a","l":5,"jp":"WHO憲章の健康の定義に含まれるものとして、該当しないものはどれか。","en":"Which is NOT part of the definition of health in the WHO Constitution?","ask":"not","a":3,"o":[["肉体的","Physical"],["精神的","Mental"],["社会的","Social"],["経済的","Economic"]],"why":"The definition has three parts: 肉体的, 精神的 and 社会的 well-being. 経済的 (economic) is not in it."},
+  {"id":"N5b","l":5,"jp":"感染症の予防対策のうち、感染経路の遮断として最も適切なものはどれか。","en":"Which measure cuts the route of infection best?","ask":"app","a":2,"o":[["予防接種を受ける。","Get vaccinated."],["患者を治療する。","Treat the patient."],["手洗いを徹底し、器具を消毒する。","Wash hands well and disinfect tools."],["十分な栄養と休養をとる。","Eat well and rest."]],"why":"Hand washing and disinfection cut the route (感染経路). Treating the patient removes the source (感染源). Vaccination, food and rest make the person stronger (宿主の感受性)."},
+  {"id":"N5c","l":5,"jp":"二次予防の例として、正しいものはどれか。","en":"Which is an example of secondary prevention?","ask":"correct","a":1,"o":[["予防接種","Vaccination"],["健康診断による病気の早期発見","Early finding of illness by a health check"],["リハビリテーション","Rehabilitation"],["生活習慣の改善","A better lifestyle"]],"why":"Secondary prevention is early finding and early treatment. Vaccination and a better lifestyle are primary prevention. Rehabilitation is tertiary prevention."},
+  {"id":"N5d","l":5,"jp":"3類感染症について、誤っているものはどれか。","en":"About class 3 diseases, which statement is incorrect?","ask":"incorrect","a":3,"o":[["コレラは、3類感染症である。","Cholera is a class 3 disease."],["腸チフスは、3類感染症である。","Typhoid fever is a class 3 disease."],["患者は、飲食物に直接接触する業務を制限される。","A patient is stopped from work that touches food and drink directly."],["3類感染症は、空気感染だけで広がる。","Class 3 diseases spread only through the air."]],"why":"Class 3 diseases spread mostly through food and water. That is why the work limit is food work. だけ is a trap word."},
+  {"id":"N5e","l":5,"jp":"水道法の水質基準における大腸菌の基準として、正しいものはどれか。","en":"Which is the standard for E. coli in the water quality standard?","ask":"correct","a":0,"o":[["検出されないこと","None is found"],["1mLの検水で100以下","100 or less in 1 mL"],["1mLの検水で1,000以下","1,000 or less in 1 mL"],["基準は定められていない","There is no standard"]],"why":"E. coli must not be found at all (検出されないこと). \"100 or less in 1 mL\" is the standard for general bacteria (一般細菌), not for E. coli."},
+  {"id":"N5f","l":5,"jp":"ねずみ及び昆虫の駆除について、正しいものはどれか。","en":"About killing rats and insects, which statement is correct?","ask":"correct","a":2,"o":[["5年に1回行えばよい。","Once in 5 years is enough."],["姿を見かけなければ、行わなくてよい。","If you do not see them, no action is necessary."],["1年に2回以上行い、その記録を1年間保存する。","Do it twice a year or more, and keep the record for 1 year."],["記録を残す必要はない。","No record is necessary."]],"why":"The rule is twice a year or more, with the record kept for 1 year. The exception is a shop that checks regularly and acts on the result."},
+  {"id":"N5g","l":5,"jp":"衛生害虫などと、媒介する主な病気の組み合わせとして、誤っているものはどれか。","en":"Which pair of a pest and a disease that it carries is incorrect?","ask":"incorrect","a":3,"o":[["蚊 ― 日本脳炎","Mosquito: Japanese encephalitis"],["ねずみ ― レプトスピラ症","Rat: leptospirosis"],["ハエ ― 腸管出血性大腸菌感染症","Fly: infection with E. coli O157"],["ゴキブリ ― マラリア","Cockroach: malaria"]],"why":"Mosquitoes carry malaria. Cockroaches carry germs such as Salmonella and O157 on their bodies."},
+  {"id":"N5h","l":5,"jp":"飲食店の受動喫煙対策について、正しいものはどれか。","en":"About passive smoking rules for restaurants, which statement is correct?","ask":"correct","a":0,"o":[["喫煙専用室では、飲食物を提供できない。","A room only for smoking cannot serve food or drink."],["20歳未満の客も、保護者と一緒なら喫煙専用室に入れる。","A customer under 20 can enter a room only for smoking with a parent."],["喫煙できる場所があっても、標識は不要である。","A shop with a smoking area needs no sign."],["東京都では、従業員がいても喫煙可能な飲食店を自由に選べる。","In Tokyo, a restaurant with employees can freely allow smoking."]],"why":"Nobody eats or drinks in a room only for smoking. Nobody under 20 enters it. A smoking area needs a sign. In Tokyo, a restaurant with employees is non-smoking inside."},
+  {"id":"N5i","l":5,"jp":"一酸化炭素中毒について、誤っているものはどれか。","en":"About carbon monoxide poisoning, which statement is incorrect?","ask":"incorrect","a":2,"o":[["ガスの不完全燃焼で発生する。","It comes from gas that burns with too little air."],["一酸化炭素は無色・無臭である。","Carbon monoxide has no colour and no smell."],["換気扇を止めて調理すれば防げる。","You can prevent it if you turn off the fan while you cook."],["飲食店やパン・菓子製造店でも発生している。","It also happens in restaurants and bakeries."]],"why":"Turning off the fan makes it worse. Always run the fan when you use gas. Carbon monoxide has no colour and no smell, so use a CO alarm."}
+];
+const BY=Object.fromEntries(BANK.map(q=>[q.id,q]));
+const CHIP={correct:['Asks for: correct',''],incorrect:['Asks for: incorrect','neg'],not:['Asks for: the one that is NOT','neg'],notapp:['Asks for: not appropriate','neg'],app:['Asks for: appropriate','']};
+const LETTERS='abcd',KEY='fh-lesson5',PASS=8,N=10;
+const $=id=>document.getElementById(id);
+const quiz=$('quiz'),toggle=$('show-en'),res=$('result');
+$('bank-n').textContent=BANK.length;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const fresh=()=>({set:[],ord:[],answers:[],checked:false,mode:'exam',showEn:true,seen:[],miss:[],tries:[],setNo:0});
+let S=fresh(),note='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+const qs=()=>S.set.map(id=>BY[id]);
+const rightCount=()=>qs().filter((q,i)=>S.answers[i]===q.a).length;
+const draw=()=>{
+  const seen=new Set(S.seen),miss=new Set(S.miss),set=[];
+  for(const l of [1,2,3,4,5,6]){
+    const pool=shuffle(BANK.filter(q=>q.l===l).map(q=>q.id));
+    const m=pool.filter(id=>miss.has(id)),u=pool.filter(id=>!seen.has(id)&&!miss.has(id)),r=pool.filter(id=>seen.has(id)&&!miss.has(id));
+    const back=QUOTA[l]>1||S.setNo%2?1:0;
+    set.push(...[...m.slice(0,back),...u,...m.slice(back),...r].slice(0,QUOTA[l]));
+  }
+  S.set=set;S.ord=set.map(()=>shuffle([0,1,2,3]));S.answers=set.map(()=>null);S.checked=false;S.setNo++;
+};
+const finish=()=>{
+  S.checked=true;
+  S.tries=[...S.tries,{s:rightCount()}].slice(-10);
+  const seen=new Set(S.seen),miss=new Set(S.miss);
+  qs().forEach((q,i)=>{seen.add(q.id);if(S.answers[i]===q.a)miss.delete(q.id);else miss.add(q.id);});
+  S.seen=[...seen];S.miss=[...miss];
+};
+const shown=i=>S.checked||(S.mode==='study'&&S.answers[i]!==null);
+const card=(q,i)=>{
+  const a=S.answers[i],rev=shown(i),ord=S.ord[i],L=LES[q.l];
+  const chip=q.ask?`<span class="chip ${CHIP[q.ask][1]}">${CHIP[q.ask][0]}</span>`:'';
+  const stm=q.s?`<ul class="stm">${q.s.map((s,j)=>`<li><span class="l">${LETTERS[j]}</span><span><span lang="ja">${s[0]}</span><span class="en">${s[1]}</span></span></li>`).join('')}</ul>`:'';
+  const opts=ord.map((oi,pos)=>{
+    const o=q.o[oi];
+    const cls='opt'+(rev?(oi===q.a?' right':oi===a?' wrong':''):(oi===a?' sel':''));
+    return `<li><button type="button" class="${cls}" data-q="${i}" data-o="${oi}"${rev?' disabled':` aria-pressed="${oi===a}"`}><span class="k">${pos+1}</span><span><span class="t" lang="ja">${o[0]}</span>${o[1]?`<span class="en">${o[1]}</span>`:''}</span></button></li>`;
+  }).join('');
+  const ok=a===q.a;
+  const why=rev?`<div class="why${ok?'':' bad'}" tabindex="-1"><p><b>${a===null?'No answer.':ok?'Correct.':'Not correct.'} The answer is ${ord.indexOf(q.a)+1}.</b> ${q.why}</p><a href="${L[2]}">${ok?'From':'Study again:'} ${L[0]}, ${L[1]}</a></div>`:'';
+  return `<article class="q" id="q${i+1}"><div class="qh"><span class="qn" lang="ja">問${i+1}</span>${chip}</div><p class="qt" lang="ja">${q.jp}</p><p class="en">${q.en}</p>${stm}<ol class="opts">${opts}</ol>${why}</article>`;
+};
+const renderResult=()=>{
+  if(!S.checked){res.hidden=true;res.innerHTML='';return;}
+  const Q=qs(),right=rightCount(),pass=right>=PASS;
+  const rows=[1,2,3,4,5,6].map(l=>{
+    const idx=Q.map((q,i)=>q.l===l?i:-1).filter(i=>i>=0),ok=idx.filter(i=>S.answers[i]===Q[i].a).length;
+    return `<div class="lr"><a href="${LES[l][2]}"><b>${LES[l][0]}</b> <span>${LES[l][1]}</span></a><span class="dots" aria-hidden="true">${idx.map(i=>`<i class="${S.answers[i]===Q[i].a?'ok':'ng'}"></i>`).join('')}</span><span class="cnt">${ok} of ${idx.length}</span></div>`;
+  }).join('');
+  const wrong=Q.map((q,i)=>S.answers[i]===q.a?-1:i).filter(i=>i>=0);
+  const missed=wrong.length?`<p class="missed">Read the reasons for ${wrong.map(i=>`<a href="#q${i+1}" lang="ja">問${i+1}</a>`).join(', ')}.</p>`:'<p>All 10 answers are correct.</p>';
+  const tries=S.tries.map((t,k)=>`<span class="${t.s>=PASS?'p':'f'}" aria-label="Try ${k+1}: ${t.s} of 10, ${t.s>=PASS?'passed':'not passed'}">${t.s}/10 ${t.s>=PASS?'✓':'✗'}</span>`).join('');
+  res.hidden=false;
+  res.className='result'+(pass?'':' fail');
+  res.innerHTML=`<div class="verdict"><div class="big">${right}<small> / ${N}</small></div><div><h3>${pass?'✓ Passed':'✗ Not yet'}</h3><p class="muted">${pass?'You passed this set. The real final test needs 8 of 10.':'The real final test needs 8 of 10. Read the reasons, then try again.'}</p></div></div><div class="bylesson"><h4>By lesson</h4>${rows}</div>${missed}<div class="tries"><b>Your last tries</b>${tries}</div><div class="ctl"><button class="btn pri" type="button" data-act="new">New set of 10</button><button class="btn" type="button" data-act="again">Same set again</button></div>`;
+};
+const render=focusQ=>{
+  const Q=qs(),n=S.answers.filter(x=>x!==null).length,right=rightCount(),live=S.checked||S.mode==='study';
+  quiz.innerHTML=Q.map(card).join('');
+  $('bl').textContent=live?'Correct':'Answered';
+  $('score').innerHTML=`${live?right:n}<small> / ${N}</small>`;
+  $('stat').textContent=note||(S.checked?(right>=PASS?`Passed: ${right} of ${N}. The final test needs 8.`:`${right} of ${N}. The final test needs 8.`):S.mode==='study'?`Answered ${n} of ${N}. Correct ${right}.`:n<N?`Answered ${n} of ${N}. You see the results after you check.`:`All ${N} answered. Check your answers.`);
+  note='';
+  $('cells').innerHTML=Q.map((q,i)=>{
+    const a=S.answers[i],c=shown(i)?(a===q.a?'ok':'ng'):a!==null?'ans':'';
+    const t=c==='ok'?'correct':c==='ng'?'not correct':c==='ans'?'answered':'no answer';
+    return `<a href="#q${i+1}" class="${c}" aria-label="Question ${i+1}: ${t}">${i+1}</a>`;
+  }).join('');
+  const label=S.checked?'New set of 10':'Check my answers';
+  $('act').textContent=label;$('act2').textContent=label;
+  $('m-exam').setAttribute('aria-pressed',S.mode==='exam');
+  $('m-study').setAttribute('aria-pressed',S.mode==='study');
+  const left=BANK.length-S.seen.length;
+  $('setinfo').textContent=`Set ${S.setNo}. ${left?`${left} of the ${BANK.length} questions are new to you.`:`You have seen all ${BANK.length} questions. New sets mix them again.`}`;
+  document.body.classList.toggle('hide-en',!S.showEn);
+  toggle.checked=S.showEn;
+  renderResult();
+  if(focusQ!==undefined)document.querySelector(`#q${focusQ+1} .why`)?.focus({preventScroll:true});
+};
+const toTop=()=>$('practice').scrollIntoView({block:'start'});
+const newSet=()=>{draw();save();render();toTop();};
+const again=()=>{S.answers=S.set.map(()=>null);S.ord=S.set.map(()=>shuffle([0,1,2,3]));S.checked=false;save();render();toTop();};
+const check=()=>{
+  const first=S.answers.findIndex(x=>x===null);
+  if(first>=0){
+    const left=S.answers.filter(x=>x===null).length;
+    note=`Answer question ${first+1} first. ${left===1?'1 question has':`${left} questions have`} no answer.`;
+    render();
+    const q=$('q'+(first+1));q.scrollIntoView({block:'start'});q.querySelector('.opt')?.focus({preventScroll:true});
+    return;
+  }
+  finish();save();render();
+  res.scrollIntoView({block:'start'});res.focus({preventScroll:true});
+};
+const act=()=>S.checked?newSet():check();
+$('act').addEventListener('click',act);
+$('act2').addEventListener('click',act);
+res.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;b.dataset.act==='new'?newSet():again();});
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');
+  if(!b||b.disabled)return;
+  const i=+b.dataset.q,o=+b.dataset.o;
+  S.answers[i]=o;
+  if(S.mode==='study'&&S.answers.every(x=>x!==null))finish();
+  save();
+  if(S.mode==='study')render(i);
+  else{render();quiz.querySelector(`#q${i+1} .opt[data-o="${o}"]`)?.focus({preventScroll:true});}
+});
+const setMode=m=>{S.mode=m;if(m==='study'&&!S.checked&&S.answers.every(x=>x!==null))finish();save();render();};
+$('m-exam').addEventListener('click',()=>setMode('exam'));
+$('m-study').addEventListener('click',()=>setMode('study'));
+toggle.addEventListener('change',()=>{S.showEn=toggle.checked;save();render();});
+const valid=d=>!!d&&Array.isArray(d.set)&&d.set.length===N&&d.set.every(id=>BY[id])&&Array.isArray(d.ord)&&d.ord.length===N&&Array.isArray(d.answers)&&d.answers.length===N;
+const start=d=>{
+  const st=valid(d)?d:load();
+  S=fresh();
+  if(valid(st)){
+    Object.assign(S,st);
+    S.seen=(Array.isArray(S.seen)?S.seen:[]).filter(id=>BY[id]);
+    S.miss=(Array.isArray(S.miss)?S.miss:[]).filter(id=>BY[id]);
+    S.tries=Array.isArray(S.tries)?S.tries:[];
+    S.mode=S.mode==='study'?'study':'exam';
+    S.showEn=S.showEn!==false;
+  }else draw();
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

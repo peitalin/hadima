@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const a=JSON.parse(localStorage.getItem('hadimar-appearance-v1'));if(a==='light'||a==='dark')document.documentElement.dataset.theme=a}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Hygiene Lesson 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, exact (same series as Lessons 1 to 4)
+   IDEA a Japanese health-centre poster, then a test answer sheet
+   PICTURE the chain of infection: three links, and the action that breaks each link
+   COLOUR white ground, hygiene-blue field, danger red as the accent
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT blue title band; chain flow; pest grid; work-safety cards; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1524);--ink:light-dark(#0e1b2c,#e8eef6);--muted:light-dark(#4b5b70,#a3b3c7);--line:light-dark(#d5deec,#26374f);--panel:light-dark(#eef3fc,#111f36);--band:light-dark(#1450c8,#123a8c);--blue:light-dark(#1450c8,#7aa6ff);--cold:light-dark(#22a3d6,#4cc3f0);--red:light-dark(#d2291b,#ff6b5d);--hot:light-dark(#ec8418,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section.band+section.band:not(.prac){padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+p{margin:0}
+.top{background:var(--band);color:#fff}
+.lede{font-size:17px;max-width:64ch;margin-top:16px}
+.links{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.head{display:grid;gap:8px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sub{margin:36px 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:20px}
+.card li+li{margin-top:6px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--blue)) 18%,transparent);white-space:nowrap}
+.rd{color:var(--muted);font-size:14px}
+
+/* duties */
+.duties{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.duties li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.duties li.op{border-color:var(--blue);border-width:1.5px}
+.duties .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.duties .op .n{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.duties b{display:block;font-size:17px;line-height:1.45}
+.duties p{color:var(--muted);font-size:15px;margin-top:2px}
+.ban{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ban div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ban b{display:block;font-size:17px}
+.ban span{color:var(--muted);font-size:14px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.tier.p{border:2px solid var(--blue)}
+.tier .t{font:900 34px/1 "Zen Kaku Gothic New",sans-serif}
+.tier.p .t{color:var(--blue)}
+.tier .t small{font-size:16px;color:var(--muted);margin-left:8px;font-weight:700}
+.tier p{font-size:15px}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;background:var(--panel)}
+.both{margin-top:14px;border:1.5px dashed var(--blue);border-radius:12px;padding:10px 14px;font-weight:500}
+
+/* flows */
+.flow{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;gap:0}
+.flow .node{flex:1 1 0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;align-content:center;gap:2px}
+.flow .node b{font-size:17px;line-height:1.35}
+.flow .node span{color:var(--muted);font-size:14px;line-height:1.4}
+.flow .node.hl{border:2px solid var(--blue)}
+.flow .arr{flex:0 0 118px;display:grid;justify-items:center;align-content:center;padding:0 6px;text-align:center;line-height:1.25}
+.flow .arr b{font-size:14px}
+.flow .arr small{font-size:12px;color:var(--muted)}
+.flow .arr::after{content:"→";font-size:26px;line-height:1;color:var(--blue);order:-1}
+.flow .arr.red::after{color:var(--red)}
+.flow .arr.red b{color:var(--red)}
+.fig{margin:0;display:grid;gap:12px}
+.fig figcaption{color:var(--muted);font-size:15px}
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cls div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cls b{display:block;font-size:17px}
+.cls span{color:var(--muted);font-size:14px}
+.cls .c1{border-color:var(--red)}
+.cls .c1 b{color:var(--red)}
+.keep{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.keep .big2{font:900 clamp(30px,3.4vw,40px)/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;color:var(--blue)}
+.keep .minus{font-family:system-ui,sans-serif;font-weight:700}
+.keep .big2 small{font-size:16px;color:var(--muted);margin-left:4px}
+/* practice test */
+.prac{background:var(--panel)}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.side{position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.big{font:900 44px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.stat{color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cells a{height:30px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-decoration:none}
+.cells a.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.cells a.ng{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.cells a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;scroll-margin-top:90px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font:900 20px/1 "Zen Kaku Gothic New",sans-serif}
+.chip{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.chip.neg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.qt{font-size:19px;font-weight:700}
+.en{color:var(--muted);font-size:15px;margin-top:4px}
+.hide-en .en{display:none}
+.stm{list-style:none;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.stm li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.stm .l{font-weight:700}
+.stm .en{display:block;font-size:14px;margin:0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt .t{display:block}
+.opt .en{display:block;font-size:14px;margin:0}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.right .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px;outline:none}
+.why b{color:var(--blue)}
+.why.bad b{color:var(--red)}
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot p+p{margin-top:6px}
+.foot strong{color:var(--ink)}
+.foot a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td.jp{font-weight:700;font-size:17px}
+.scroll{overflow-x:auto}
+
+.series ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:4px}.series .sc{display:inline-block;min-width:3.6em;font-size:13px;font-weight:500;color:var(--muted)}.series b{color:var(--ink)}
+.who-def{border-left:4px solid var(--blue);padding:6px 0 6px 16px;display:grid;gap:8px;align-content:start;align-self:start}
+.who-def .k{font:900 clamp(19px,2vw,24px)/1.45 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.who-def .k mark{background:color-mix(in srgb,var(--blue) 18%,transparent);color:inherit;border-radius:4px;padding:0 4px}
+.tier .act{font-size:14px;color:var(--muted)}
+.chain .node small{display:block;margin-top:6px;font-size:13px;color:var(--blue);font-weight:500}
+.routes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.routes span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px;background:var(--bg)}
+.routes span b{font-weight:700}
+tr.food td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.rule{margin-top:14px;border:1.5px solid var(--red);border-radius:12px;padding:12px 14px}
+.rule b{color:var(--red)}
+.pests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pest{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:6px;align-content:start}
+.pest b{font:900 24px/1.1 "Zen Kaku Gothic New",sans-serif}
+.pest .rd{display:block}
+.pest .dz{display:flex;flex-wrap:wrap;gap:6px}
+.pest .dz span{font-size:13px;border-radius:999px;padding:3px 9px;background:color-mix(in srgb,var(--red) 12%,transparent)}
+.danger{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.danger .card{display:grid;gap:8px;align-content:start}
+.danger .card.r{border-color:var(--red)}
+.danger .card.r h3{color:var(--red)}
+.mix{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700}
+.mix span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg)}
+.mix i{font-style:normal;color:var(--red)}
+.smoke{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.smoke div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.smoke b{display:block;font-size:17px}
+.smoke span{color:var(--muted);font-size:14px}
+.smoke .tk{border:2px solid var(--blue)}
+.smoke .tk b{color:var(--blue)}
+
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+@media(max-width:860px){.flow{flex-direction:column}.flow .node{flex:none}.flow .arr{flex:none;padding:6px 0;grid-template-columns:auto auto;column-gap:10px;justify-content:start;justify-items:start;padding-left:18px;text-align:left}.flow .arr::after{content:"↓";grid-row:span 2}}
+@media(max-width:760px){.two,.qg,.tiers,.cls{grid-template-columns:minmax(0,1fr)}.side{order:-1;top:0;z-index:4;border-radius:0 0 14px 14px;padding:10px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}.big{font-size:30px}.side .stat{grid-column:2}.cells,.ctl{grid-column:1/-1}.cells a{height:26px}}
+@media(max-width:600px){.ban{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px;font-weight:500}.stack td>*{grid-column:2}.stack td>br{display:none}}
+@media(max-width:1000px){.pests{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.danger,.smoke{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.pests{grid-template-columns:minmax(0,1fr)}}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 4px;color:#fff;font-weight:500;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/lessons">‹ All lessons</a>
+    <h1>Lesson 5: public health</h1>
+    <p class="lede">Chapter 3 of the course is public health (<span lang="ja">公衆衛生学</span>). It is short, and it has no chapter test, but the final test can ask about it. Learn how infection spreads, the rules for water and pests, safety at work, and the rules on smoking. At the end, do the 10-question practice test.</p>
+    <nav class="links" aria-label="Sections">
+      <a href="#health">Health</a><a href="#infection">Infection</a><a href="#environment">Water and pests</a><a href="#work">Safety at work</a><a href="#people">Smoking and lifestyle</a><a href="#practice">Practice test</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="health">
+  <div class="wrap">
+    <div class="head">
+      <h2>What health and public health are</h2>
+      <p>Public health protects the health of all the people, not only of one patient. A food business is part of it: safe food prevents illness in many people at the same time.</p>
+    </div>
+    <div class="two">
+      <div class="who-def">
+        <span class="rd">The WHO Constitution: the definition of health</span>
+        <p class="k" lang="ja">健康とは、病気ではないとか、弱っていないということではなく、<mark>肉体的</mark>にも、<mark>精神的</mark>にも、そして<mark>社会的</mark>にも、すべてが満たされた状態にあることをいいます。</p>
+        <p>Health is not only the absence of illness or weakness. It is a state of complete physical, mental and social well-being.</p>
+        <p class="muted" style="font-size:15px">Learn the three words: <span lang="ja">肉体的・精神的・社会的</span>. A wrong option often says that health is only "no illness".</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px">Three levels of prevention</h3>
+        <div class="tiers" style="grid-template-columns:minmax(0,1fr)">
+          <div class="tier p"><div class="t" lang="ja">一次予防<small>Primary</small></div><p>Stop the illness before it starts.</p><p class="act" lang="ja">健康増進・生活習慣の改善・予防接種・食中毒の予防</p></div>
+          <div class="tier"><div class="t" lang="ja">二次予防<small>Secondary</small></div><p>Find the illness early, and treat it early.</p><p class="act" lang="ja">早期発見・早期治療・健康診断・検便</p></div>
+          <div class="tier"><div class="t" lang="ja">三次予防<small>Tertiary</small></div><p>Stop the illness from becoming worse or coming back.</p><p class="act" lang="ja">リハビリテーション・再発防止・社会復帰</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="infection">
+  <div class="wrap">
+    <div class="head">
+      <h2>How an infection spreads</h2>
+      <p>An infection needs three things. If you break one link, the infection stops. Food hygiene breaks the links every day.</p>
+    </div>
+    <figure class="fig">
+      <ol class="flow chain" role="img" aria-label="The source of infection passes the germ by a route of infection to a person who is susceptible. Remove the source, cut the route, and make the person stronger.">
+        <li class="node hl"><b lang="ja">感染源</b><span>The source: a patient, a carrier, an animal, or food with the germ</span><small>Break it: find and treat the source, keep sick staff away from food</small></li>
+        <li class="arr"><b>passes</b><small>the germ</small></li>
+        <li class="node hl"><b lang="ja">感染経路</b><span>The route: hands, food, water, air, insects</span><small>Break it: wash hands, disinfect, control pests</small></li>
+        <li class="arr"><b>reaches</b><small>a person</small></li>
+        <li class="node hl"><b lang="ja">宿主の感受性</b><span>A person who can get the illness</span><small>Break it: vaccination (<span lang="ja">予防接種</span>), good food and rest</small></li>
+      </ol>
+      <figcaption>These are the three factors of infection (<span lang="ja">感染症成立の3要素</span>). A wrong option often adds a fourth factor, for example the time from infection to illness (<span lang="ja">潜伏期間</span>).</figcaption>
+    </figure>
+    <div class="routes" lang="ja" aria-label="Routes of infection">
+      <span><b>接触感染</b> touch</span><span><b>飛沫感染</b> droplets</span><span><b>空気感染</b> air</span><span><b>経口感染</b> food and water</span><span><b>媒介動物感染</b> insects and animals</span>
+    </div>
+
+    <h3 class="sub">The infectious disease law (<span lang="ja">感染症法</span>)</h3>
+    <div class="two">
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Class</th><th>Examples</th><th>For a food business</th></tr></thead>
+        <tbody id="classes"></tbody>
+      </table></div>
+      <div>
+        <div class="card">
+          <h3>Who cannot touch food</h3>
+          <p>For a disease of class 1 to 3, the prefecture or city can stop a person from some work (<span lang="ja">就業制限</span>). It sends a written notice. For class 3, the limit is work that touches food and drink directly (<span lang="ja">飲食物に直接接触する業務</span>).</p><p style="margin-top:8px">The limit also applies to a person with the germ but with no symptoms (<span lang="ja">無症状病原体保有者</span>). It stays until the risk is gone.</p>
+        </div>
+        <p class="rule"><b>Class 3 is the food class.</b> Its five diseases spread through food and water. A worker with one of them must not handle food, even with no symptoms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="environment">
+  <div class="wrap">
+    <div class="head">
+      <h2>Water, pests and waste</h2>
+      <p>Environmental hygiene (<span lang="ja">環境衛生</span>) keeps the place around the food clean and safe. Learn the numbers for water and the rule for pests.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Drinking water</h3>
+        <ul>
+          <li>The water quality standard of the <span lang="ja">水道法</span> says <b lang="ja">大腸菌は検出されないこと</b>: no E. coli at all.</li>
+          <li>Water from the tap must have free residual chlorine (<span lang="ja">遊離残留塩素</span>) of <b>0.1 mg/L or more</b>. The chlorine shows that the water is still disinfected.</li>
+          <li>A water tank (<span lang="ja">受水槽</span>) of more than 10 m³ is cleaned <b>once a year or more</b>, and inspected once a year or more.</li>
+          <li>A shop that uses water that is not tap water, for example well water, tests it <b>once a year or more</b>, and keeps the report for 1 year. If the test fails, stop using the water at once.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Waste and air</h3>
+        <ul>
+          <li>Keep waste in containers with lids. Take it out of the kitchen often, and keep the waste area clean.</li>
+          <li>Ventilate the kitchen. A gas cooker with too little air makes carbon monoxide (<span lang="ja">一酸化炭素</span>).</li>
+          <li>Keep the kitchen bright enough to see dirt, and keep the lights clean.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">Rats and insects (<span lang="ja">ねずみ・衛生害虫</span>)</h3>
+    <div class="pests" id="pests"></div>
+    <div class="two" style="margin-top:18px">
+      <div class="card">
+        <h3>What to do</h3>
+        <ul>
+          <li><b>Remove the places where they breed</b> (<span lang="ja">発生源の除去</span>): food waste, water, dirt and gaps.</li>
+          <li><b>Stop them coming in</b> (<span lang="ja">侵入防止</span>): nets on windows, closed doors, covers on drains.</li>
+          <li><b>Kill them</b> (<span lang="ja">駆除</span>) <b>twice a year or more</b>, and keep the record for 1 year.</li>
+        </ul>
+      </div>
+      <p class="both" style="margin-top:0;align-self:start">The rule of twice a year has one exception: a shop that checks for pests regularly and acts on the result. Do not spray insecticide near food. A spray alone is not enough.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <h2>Health and safety at work</h2>
+      <p>Occupational health (<span lang="ja">労働衛生</span>) protects the people who work in the kitchen. The <span lang="ja">労働安全衛生法</span> gives the rules.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3>Health checks</h3>
+        <ul>
+          <li>The employer gives a health check when a person starts work (<span lang="ja">雇入れ時</span>), and then <b>once a year</b> (<span lang="ja">定期健康診断</span>).</li>
+          <li>A person who works at night has a check every 6 months.</li>
+          <li>Large kitchens test the stools of cooks (<span lang="ja">検便</span>) <b>once a month or more</b>, for E. coli O157 and other germs. From October to March, they also try to test for Norovirus.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Heat stroke (<span lang="ja">熱中症</span>)</h3>
+        <ul>
+          <li>A hot kitchen can cause heat stroke. Drink water and take salt, rest in a cool place, and watch each other.</li>
+          <li>Since 1 June 2025, the employer must prepare for heat stroke at a hot work place: WBGT 28 or more, or 31℃ or more, for 1 hour without a break or more than 4 hours a day.</li><li>The employer sets who a worker reports to, writes what to do (stop work, cool the body, go to hospital), and tells all workers.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub">Three dangers in a kitchen</h3>
+    <div class="danger">
+      <div class="card r">
+        <h3>Gas from cleaners</h3>
+        <div class="mix" lang="ja"><span>塩素系</span><i>＋</i><span>酸性タイプ</span><i>→</i><span>塩素ガス</span></div>
+        <p>A chlorine cleaner mixed with an acid cleaner makes toxic chlorine gas. These products have the label <b lang="ja">まぜるな危険</b> ("dangerous to mix").</p>
+      </div>
+      <div class="card r">
+        <h3>Carbon monoxide</h3>
+        <p>Gas that burns with too little air makes carbon monoxide. It has no colour and no smell. Many cases happen in restaurants and bakeries. Always run the fan when you use gas, inspect the cookers and fans, and use a CO alarm.</p>
+      </div>
+      <div class="card">
+        <h3>Falls, cuts and burns</h3>
+        <p>Wipe water and oil from the floor at once. Wear shoes that do not slip. Carry knives with care, and lift heavy loads with your legs, not your back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="people">
+  <div class="wrap">
+    <div class="head">
+      <h2>Smoking and lifestyle diseases</h2>
+      <p>The <span lang="ja">健康増進法</span> (health promotion law) protects people from other people's smoke (<span lang="ja">受動喫煙</span>). Its rules for restaurants started fully on <b lang="ja">2020年4月1日</b>.</p>
+    </div>
+    <div class="smoke">
+      <div class="tk"><b lang="ja">原則屋内禁煙</b><span>Restaurants are non-smoking inside, as the basic rule.</span></div>
+      <div><b lang="ja">喫煙専用室</b><span>A room only for smoking. Nobody eats or drinks in it. It has a sign.</span></div>
+      <div><b lang="ja">20歳未満</b><span>Nobody under 20 enters a smoking area, staff included.</span></div>
+    </div>
+    <p class="both">Tokyo has a stricter rule (<span lang="ja">東京都受動喫煙防止条例</span>). A restaurant with employees (<span lang="ja">従業員を使用している飲食店</span>) is non-smoking inside, whatever its size.</p>
+
+    <div class="two" style="margin-top:28px">
+      <div class="card">
+        <h3>Lifestyle diseases (<span lang="ja">生活習慣病</span>)</h3>
+        <p>Diet, exercise, rest, smoking and alcohol cause or prevent these diseases: cancer, heart disease, stroke (<span lang="ja">脳血管疾患</span>), diabetes (<span lang="ja">糖尿病</span>) and high blood pressure (<span lang="ja">高血圧</span>).</p>
+        <p class="muted" style="margin-top:10px;font-size:15px">The first cause of death in Japan is cancer (<span lang="ja">悪性新生物</span>), with about 1 death in 4. Heart disease (<span lang="ja">心疾患</span>) is second, and old age (<span lang="ja">老衰</span>) is third (2025).</p>
+      </div>
+      <div class="card">
+        <h3>Food education (<span lang="ja">食育</span>)</h3>
+        <p>The <span lang="ja">食育基本法</span> started in <span lang="ja">2005年</span> (<span lang="ja">平成17年</span>). It asks people to learn good eating habits and to choose food with knowledge. A restaurant helps with balanced menus and clear information.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band prac" id="practice">
+  <div class="wrap">
+    <div class="head">
+      <h2>Practice test: 10 questions</h2>
+      <p>Chapter 3 has no chapter test, so these questions use the style of the other chapters. Choose an answer to see the result and the reason. The real final test needs 8 of 10. These questions are for practice only. They are not the real test questions.</p>
+    </div>
+    <div class="qg">
+      <div id="quiz"></div>
+      <aside class="side" aria-label="Score">
+        <div class="big" id="score">0<small> / 10</small></div>
+        <p class="stat" id="stat">Answered 0 of 10.</p>
+        <nav class="cells" id="cells" aria-label="Questions"></nav>
+        <div class="ctl">
+          <label class="sw"><input type="checkbox" id="show-en" checked> Show English</label>
+          <button class="btn" id="reset" type="button">Start again</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <nav class="series" aria-label="All lessons"><p><strong>All lessons</strong></p><ol><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-1.html">Lesson 1: temperatures, causes and question words</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-2.html">Lesson 2: hand washing, disinfection and HACCP</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-3.html">Lesson 3: natural toxins, chemicals and foreign matter</a></li><li><span class="sc">Ch. 2</span> <a href="/lessons/food-hygiene/lesson-4.html">Lesson 4: the law, your duties and reports</a></li><li aria-current="page"><span class="sc">Ch. 3</span> <b>Lesson 5: public health</b> (this page)</li><li><span class="sc">Ch. 4</span> <a href="/lessons/food-hygiene/lesson-6.html">Lesson 6: food labels, allergens and dates</a></li><li><span class="sc">Final</span> <a href="/lessons/food-hygiene/lesson-7.html">Lesson 7: practice final test</a></li></ol></nav>
+    <p>If the course textbook gives a different rule, use the textbook's rule.</p>
+  </div>
+</footer>
+<script>
+{
+const CLASSES=[
+  ['1類','エボラ出血熱、ペスト','Very dangerous. Hospital at once.',0],
+  ['2類','結核、鳥インフルエンザ（H5N1）','Dangerous. For 結核, the limit is work with many people, not food work.',0],
+  ['3類','コレラ、細菌性赤痢、腸管出血性大腸菌感染症、腸チフス、パラチフス','Spread by food and water. No work that touches food.',1],
+  ['4類','A型肝炎、E型肝炎','Spread by animals, food or water. Clean and disinfect.',0],
+  ['5類','感染性胃腸炎（ノロウイルスなど）、新型コロナウイルス感染症','Watch the number of cases. Prevent the spread.',0]
+];
+document.getElementById('classes').innerHTML=CLASSES.map(c=>`<tr class="${c[3]?'food':''}"><td><b lang="ja">${c[0]}</b></td><td lang="ja">${c[1]}</td><td>${c[2]}</td></tr>`).join('');
+const PESTS=[
+  ['ねずみ','rats and mice',['サルモネラ','レプトスピラ','E型肝炎'],'They also bite cables and spoil food.'],
+  ['ハエ','flies',['赤痢','O157'],'They carry germs from waste to food on their legs.'],
+  ['ゴキブリ','cockroaches',['サルモネラ','O157'],'They hide in warm, wet gaps near the cooker.'],
+  ['蚊','mosquitoes',['デング熱','日本脳炎'],'They breed in standing water.']
+];
+document.getElementById('pests').innerHTML=PESTS.map(p=>`<div class="pest"><b lang="ja">${p[0]}</b><span class="rd">${p[1]}</span><div class="dz" lang="ja">${p[2].map(d=>`<span>${d}</span>`).join('')}</div><p style="font-size:15px">${p[3]}</p></div>`).join('');
+const Q=[
+  {"jp":"WHO憲章における健康の定義について、正しいものはどれか。","en":"About the definition of health in the WHO Constitution, which statement is correct?","ask":"correct","a":2,"o":[["病気でなければ、健康である。","A person with no illness is healthy."],["肉体的に満たされていれば、精神的な状態は問わない。","Physical well-being is enough. The mental state does not matter."],["肉体的、精神的及び社会的に、すべてが満たされた状態をいう。","It is a state of complete physical, mental and social well-being."],["医師が健康と判断した状態だけをいう。","It is only the state that a doctor calls healthy."]],"why":"Health is not only \"no illness\". The definition has three parts: 肉体的, 精神的 and 社会的. だけ in option 4 is a trap word."},
+  {"jp":"感染症成立の3要素に含まれないものはどれか。","en":"Which is NOT one of the three factors of infection?","ask":"not","a":3,"o":[["感染源","The source of infection"],["感染経路","The route of infection"],["宿主の感受性","A person who can get the illness"],["潜伏期間","The time from infection to illness"]],"why":"The three factors are 感染源, 感染経路 and 宿主の感受性. 潜伏期間 is a feature of an illness, not a factor of infection."},
+  {"jp":"疾病の予防について、正しいものの組み合わせはどれか。","en":"About the prevention of illness, which pair of statements is correct?","ask":"correct","a":1,"s":[["健康増進や予防接種は、一次予防である。","Health promotion and vaccination are primary prevention."],["リハビリテーションは、二次予防である。","Rehabilitation is secondary prevention."],["健康診断による早期発見・早期治療は、二次予防である。","Early finding and early treatment by health checks are secondary prevention."],["食中毒の予防は、三次予防である。","The prevention of food poisoning is tertiary prevention."]],"o":[["aとb","a and b"],["aとc","a and c"],["bとd","b and d"],["cとd","c and d"]],"why":"Primary prevention stops an illness before it starts. Secondary prevention finds it early. Rehabilitation is tertiary prevention, so b is wrong. Food poisoning prevention stops the illness before it starts, so d is wrong."},
+  {"jp":"感染症法で3類感染症に分類されるものとして、該当しないものはどれか。","en":"Which is NOT a class 3 disease under the infectious disease law?","ask":"not","a":3,"o":[["コレラ","Cholera"],["細菌性赤痢","Bacillary dysentery"],["腸管出血性大腸菌感染症","Infection with enterohaemorrhagic E. coli (for example O157)"],["ノロウイルスによる感染性胃腸炎","Infectious gastroenteritis from Norovirus"]],"why":"Class 3 has five diseases: コレラ, 細菌性赤痢, 腸管出血性大腸菌感染症, 腸チフス and パラチフス. Infectious gastroenteritis (感染性胃腸炎), for example from Norovirus, is class 5."},
+  {"jp":"食品に直接触れる業務の就業制限について、誤っているものはどれか。","en":"About the work limit for work that touches food directly, which statement is incorrect?","ask":"incorrect","a":2,"o":[["3類感染症の患者は、就業制限の対象となる。","A patient with a class 3 disease is under the work limit."],["腸管出血性大腸菌の無症状病原体保有者も、対象となる。","A person with E. coli O157 and no symptoms is also under the limit."],["症状がなければ、食品を直接取り扱ってよい。","A person with no symptoms can always handle food directly."],["飲食物に直接接触する業務が、制限される業務である。","The limited work is work that touches food and drink directly."]],"why":"A carrier with no symptoms (無症状病原体保有者) can still pass the germ to food. For class 2 and class 3 diseases, the work limit applies to this person too. Option 3 is the incorrect statement."},
+  {"jp":"飲用水について、正しいものはどれか。","en":"About drinking water, which statement is correct?","ask":"correct","a":0,"o":[["水道水は、給水栓で遊離残留塩素を0.1mg/L以上保持する。","Tap water keeps free residual chlorine of 0.1 mg/L or more at the tap."],["水質基準では、大腸菌は少数であれば検出されてもよい。","Under the water standard, a few E. coli are allowed."],["井戸水は、水質検査をしなくてよい。","Well water needs no water test."],["受水槽は、汚れが見えたときだけ清掃すればよい。","Clean a water tank only when you see dirt."]],"why":"Tap water keeps 0.1 mg/L or more of free residual chlorine. The standard says no E. coli at all (検出されないこと). Well water is tested once a year or more. A large water tank is cleaned once a year. だけ is a trap word."},
+  {"jp":"ねずみや衛生害虫の対策として、適切でないものはどれか。","en":"Which action against rats and insects is NOT appropriate?","ask":"notapp","a":3,"o":[["窓に網戸を付け、排水溝にふたをする。","Put nets on the windows and covers on the drains."],["食品のくずを残さず、発生場所をなくす。","Leave no food waste, and remove the places where they breed."],["年2回以上駆除を行い、その記録を1年間保管する。","Kill them twice a year or more, and keep the record for 1 year."],["調理中の食品の近くに殺虫剤を散布すれば、それだけで十分である。","A spray of insecticide near the food that you cook is enough."]],"why":"Insecticide near food can get into the food. Also, a spray alone does not stop pests: remove the places where they breed, and stop them coming in. それだけで十分 is a trap phrase."},
+  {"jp":"受動喫煙の防止について、誤っているものはどれか。","en":"About the prevention of passive smoking, which statement is incorrect?","ask":"incorrect","a":2,"o":[["飲食店は、原則として屋内禁煙である。","Restaurants are non-smoking inside, as the basic rule."],["喫煙専用室では、飲食をすることはできない。","Nobody eats or drinks in a room only for smoking."],["20歳未満の従業員は、喫煙専用室に立ち入ることができる。","Staff under 20 can enter a room only for smoking."],["東京都では、従業員を使用している飲食店は、原則として屋内禁煙である。","In Tokyo, a restaurant with employees is non-smoking inside, as the basic rule."]],"why":"Nobody under 20 enters a smoking area. This includes staff, for example for cleaning. The other three statements are true. The question asks for the incorrect statement."},
+  {"jp":"調理場の労働衛生について、適切でないものはどれか。","en":"About health and safety in the kitchen, which action is NOT appropriate?","ask":"notapp","a":1,"o":[["ガス器具を使うときは、換気を十分に行う。","Ventilate well when you use gas."],["汚れがよく落ちるように、塩素系の洗剤と酸性タイプの洗剤を混ぜて使う。","Mix a chlorine cleaner with an acid cleaner, to remove dirt better."],["床の水や油は、すぐにふき取る。","Wipe water and oil from the floor at once."],["暑い調理場では、水分と塩分をこまめにとる。","In a hot kitchen, take water and salt often."]],"why":"A chlorine cleaner and an acid cleaner make toxic chlorine gas when you mix them. The label says まぜるな危険. Gas with too little air makes carbon monoxide, so ventilate."},
+  {"jp":"日本人の死因の第1位として、正しいものはどれか。","en":"Which is the first cause of death in Japan?","ask":"correct","a":0,"o":[["悪性新生物（がん）","Cancer"],["心疾患","Heart disease"],["肺炎","Pneumonia"],["不慮の事故","Accidents"]],"why":"Cancer (悪性新生物) is the first cause of death in Japan, with about 1 death in 4. Heart disease (心疾患) is second, and old age (老衰) is third. Cancer, heart disease and stroke are lifestyle diseases."}
+];
+const CHIP={correct:['Asks for: correct',''],incorrect:['Asks for: incorrect','neg'],not:['Asks for: the one that is NOT','neg'],notapp:['Asks for: not appropriate','neg'],app:['Asks for: appropriate','']};
+const LETTERS='abcd';
+const KEY='fh-public-health';
+const quiz=document.getElementById('quiz');
+const toggle=document.getElementById('show-en');
+let answers=Q.map(()=>null);
+let showEn=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({answers,showEn}));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+const card=(q,i)=>{
+  const a=answers[i],done=a!==null;
+  const chip=q.ask?`<span class="chip ${CHIP[q.ask][1]}">${CHIP[q.ask][0]}</span>`:'';
+  const stm=q.s?`<ul class="stm">${q.s.map((s,j)=>`<li><span class="l">${LETTERS[j]}</span><span><span lang="ja">${s[0]}</span><span class="en">${s[1]}</span></span></li>`).join('')}</ul>`:'';
+  const opts=q.o.map((o,j)=>{
+    const cls='opt'+(done&&j===q.a?' right':'')+(done&&j===a&&j!==q.a?' wrong':'');
+    return `<li><button type="button" class="${cls}" data-q="${i}" data-o="${j}"${done?' disabled':''}><span class="k">${j+1}</span><span><span class="t" lang="ja">${o[0]}</span>${o[1]?`<span class="en">${o[1]}</span>`:''}</span></button></li>`;
+  }).join('');
+  const why=done?`<p class="why${a===q.a?'':' bad'}" tabindex="-1"><b>${a===q.a?'Correct.':'Not correct.'} The answer is ${q.a+1}.</b> ${q.why}</p>`:'';
+  return `<article class="q" id="q${i+1}"><div class="qh"><span class="qn" lang="ja">問${i+1}</span>${chip}</div><p class="qt" lang="ja">${q.jp}</p><p class="en">${q.en}</p>${stm}<ol class="opts">${opts}</ol>${why}</article>`;
+};
+const render=focusQ=>{
+  quiz.innerHTML=Q.map(card).join('');
+  const n=answers.filter(x=>x!==null).length;
+  const right=answers.filter((x,i)=>x===Q[i].a).length;
+  document.getElementById('score').innerHTML=`${right}<small> / ${Q.length}</small>`;
+  document.getElementById('stat').textContent=n<Q.length?`Answered ${n} of ${Q.length}. Correct ${right}.`:right>=8?`You passed: ${right} of ${Q.length}. The final test needs 8.`:`${right} of ${Q.length}. The final test needs 8. Read the reasons, then start again.`;
+  document.getElementById('cells').innerHTML=Q.map((q,i)=>`<a href="#q${i+1}" class="${answers[i]===null?'':answers[i]===q.a?'ok':'ng'}" aria-label="Question ${i+1}">${i+1}</a>`).join('');
+  document.body.classList.toggle('hide-en',!showEn);
+  toggle.checked=showEn;
+  if(focusQ!==undefined)document.querySelector(`#q${focusQ+1} .why`)?.focus({preventScroll:true});
+};
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');
+  if(!b||b.disabled)return;
+  const i=+b.dataset.q;
+  answers[i]=+b.dataset.o;
+  save();
+  render(i);
+});
+toggle.addEventListener('change',()=>{showEn=toggle.checked;save();render();});
+document.getElementById('reset').addEventListener('click',()=>{answers=Q.map(()=>null);save();render();document.getElementById('practice').scrollIntoView();});
+const start=d=>{
+  const st=d&&Array.isArray(d.answers)?d:load();
+  if(st&&Array.isArray(st.answers)&&st.answers.length===Q.length){answers=st.answers;showEn=st.showEn!==false;}
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>({answers,showEn}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>

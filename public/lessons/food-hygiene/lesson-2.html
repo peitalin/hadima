@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const a=JSON.parse(localStorage.getItem('hadimar-appearance-v1'));if(a==='light'||a==='dark')document.documentElement.dataset.theme=a}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Hygiene Lesson 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, exact (same series as Lesson 1)
+   IDEA a Japanese health-centre hygiene poster, then a test answer sheet
+   PICTURE a bar chart of the virus that each hand-washing method leaves, beside the five steps
+   COLOUR white ground, hygiene-blue field, cold cyan, danger red as the accent, hot orange
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT blue title band; chart left, steps right; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1524);--ink:light-dark(#0e1b2c,#e8eef6);--muted:light-dark(#4b5b70,#a3b3c7);--line:light-dark(#d5deec,#26374f);--panel:light-dark(#eef3fc,#111f36);--band:light-dark(#1450c8,#123a8c);--blue:light-dark(#1450c8,#7aa6ff);--cold:light-dark(#22a3d6,#4cc3f0);--red:light-dark(#d2291b,#ff6b5d);--hot:light-dark(#ec8418,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section.band+section.band:not(.prac){padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+p{margin:0}
+.top{background:var(--band);color:#fff}
+.lede{font-size:17px;max-width:64ch;margin-top:16px}
+.links{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.head{display:grid;gap:8px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sub{margin:36px 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+.card ul,.card ol{margin:0;padding-left:20px}
+.card li+li{margin-top:6px}
+.jp{font-weight:700}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--blue)) 18%,transparent);white-space:nowrap}
+
+/* chart */
+.chart{margin:0;display:grid;gap:14px;align-content:start}
+.chart .cap{color:var(--muted);font-size:15px}
+.plot{display:grid;gap:16px;padding-top:6px}
+.br{display:grid;gap:4px;border-radius:8px;outline:none;cursor:default}
+.br:focus-visible{outline:3px solid var(--blue);outline-offset:6px}
+.bl{font-size:15px;line-height:1.4}
+.bl b{font-weight:700}
+.bl span{color:var(--muted);font-size:14px;display:block}
+.bt{position:relative;height:28px;background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:1px 100%;background-repeat:no-repeat;background-position:0 0,33.333% 0,66.667% 0,100% 0}
+.bb{position:absolute;left:0;top:4px;height:20px;width:var(--w);min-width:6px;background:var(--blue);border-radius:0 4px 4px 0;transition:filter .15s}
+.br:hover .bb,.br:focus-visible .bb{filter:brightness(1.18)}
+.bv{position:absolute;top:4px;line-height:20px;font-size:14px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bv.out{left:calc(var(--w) + 10px);color:var(--ink)}
+.bv.in{right:calc(100% - var(--w) + 8px);color:var(--bg)}
+.tt{position:absolute;z-index:3;bottom:calc(100% + 8px);left:clamp(0px,calc(var(--w) - 120px),calc(100% - 250px));width:250px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.14);font-size:14px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s}
+.tt b{display:block;font-size:16px}
+.tt span{color:var(--muted)}
+.br:hover .tt,.br:focus-visible .tt{opacity:1}
+.axis{position:relative;height:18px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.takeaway{border-left:4px solid var(--blue);padding:4px 0 4px 14px;font-weight:700;font-size:18px}
+.src{font-size:13px;color:var(--muted)}
+
+/* hand-washing steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps li.rep{border-color:var(--blue);border-width:1.5px}
+.sn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.rep .sn{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.steps .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.steps .row b{font-size:18px}
+.steps p{color:var(--muted);font-size:15px;margin-top:2px}
+.again{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--blue);border-radius:12px;padding:10px 14px;font-weight:500}
+.again b{font:900 26px/1 "Zen Kaku Gothic New",sans-serif;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+.chips span b{font-weight:700;margin-right:6px}
+
+/* disinfection */
+.dz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ppm .big2{font:900 clamp(40px,5vw,56px)/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;color:var(--blue)}
+.ppm .big2 small{font-size:20px;color:var(--ink);margin-left:8px;font-weight:700}
+.ppm p{margin-top:8px}
+.ppm.vomit .big2{color:var(--red)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+.flow span{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-weight:700}
+.flow i{font-style:normal;color:var(--muted)}
+.warn{display:flex;gap:12px;align-items:flex-start;margin-top:16px;border:1.5px solid var(--red);border-radius:12px;padding:12px 16px}
+.warn b{color:var(--red);white-space:nowrap}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td .rd{display:block;color:var(--muted);font-size:14px}
+.terms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.term{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.term b{display:block;font-size:22px}
+.term .rd{color:var(--muted);font-size:13px}
+.term p{font-size:15px;margin-top:4px}
+
+/* HACCP */
+.facts{display:grid;gap:14px;align-content:start}
+.date{font:900 clamp(30px,3.6vw,40px)/1.1 "Zen Kaku Gothic New",sans-serif}
+.types{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.type{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.type b{display:block}
+.type p{color:var(--muted);font-size:15px;margin-top:4px}
+.haz{display:grid;gap:10px;margin-top:14px}
+.haz div{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:12px;align-items:baseline;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.haz b{font-size:22px}
+.haz span{color:var(--muted)}
+.chain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.chain li{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--panel);display:grid;gap:2px;align-content:start}
+.chain li.pr7{background:color-mix(in srgb,var(--blue) 10%,var(--bg));border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.chain .no{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chain .pn{font-size:12px;font-weight:700;color:var(--blue)}
+.chain b{font-size:15px;line-height:1.35}
+.chain span.en2{font-size:13px;color:var(--muted);line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:14px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:var(--panel)}
+.legend i.p{background:color-mix(in srgb,var(--blue) 10%,var(--bg));border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.gen{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:10px}
+.gen li{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.gen .k{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.gen span.rd{display:block;color:var(--muted);font-size:14px}
+.nw{white-space:nowrap}
+.grp{font:900 22px/1 "Zen Kaku Gothic New",sans-serif;white-space:nowrap}
+
+/* practice test */
+.prac{background:var(--panel)}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.side{position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.big{font:900 44px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.stat{color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cells a{height:30px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-decoration:none}
+.cells a.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.cells a.ng{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.cells a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;scroll-margin-top:90px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font:900 20px/1 "Zen Kaku Gothic New",sans-serif}
+.chip{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.chip.neg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.qt{font-size:19px;font-weight:700}
+.en{color:var(--muted);font-size:15px;margin-top:4px}
+.hide-en .en{display:none}
+.stm{list-style:none;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.stm li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.stm .l{font-weight:700}
+.stm .en{display:block;font-size:14px;margin:0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt .t{display:block}
+.opt .en{display:block;font-size:14px;margin:0}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.right .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px;outline:none}
+.why b{color:var(--blue)}
+.why.bad b{color:var(--red)}
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot p+p{margin-top:6px}
+.foot strong{color:var(--ink)}
+.foot a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.opt,.bb,.tt{transition:none}}
+@media(max-width:1000px){.chain{grid-template-columns:repeat(4,minmax(0,1fr))}.terms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two,.qg,.dz,.types{grid-template-columns:minmax(0,1fr)}.chain{grid-template-columns:repeat(2,minmax(0,1fr))}.side{order:-1;top:0;z-index:4;border-radius:0 0 14px 14px;padding:10px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}.big{font-size:30px}.side .stat{grid-column:2}.cells,.ctl{grid-column:1/-1}.cells a{height:26px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px;font-weight:500}.stack td>*{grid-column:2}.stack td>br{display:none}.terms{grid-template-columns:minmax(0,1fr)}}
+.series ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:4px}.series .sc{display:inline-block;min-width:3.6em;font-size:13px;font-weight:500;color:var(--muted)}.series b{color:var(--ink)}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 4px;color:#fff;font-weight:500;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/lessons">‹ All lessons</a>
+    <h1>Lesson 2: hand washing, disinfection and HACCP</h1>
+    <p class="lede">This lesson covers hand washing, disinfectants, cross-contamination and HACCP. Test questions often ask for the correct method or the correct number. Learn the two chlorine numbers and the three menu groups. At the end, do the 10-question practice test.</p>
+    <nav class="links" aria-label="Sections">
+      <a href="#hands">Hand washing</a><a href="#disinfect">Disinfection</a><a href="#contam">Cross-contamination</a><a href="#haccp">HACCP</a><a href="#practice">Practice test</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="hands">
+  <div class="wrap">
+    <div class="head">
+      <h2>Wash two times</h2>
+      <p>Norovirus can make a person ill with only 10 to 100 virus particles. A short wash done two times removes more virus than one long wash.</p>
+    </div>
+    <div class="two">
+      <figure class="chart">
+        <h3>Virus left on the hands after each method</h3>
+        <p class="cap">Each grid line is 100 times more virus. Point at a bar to see the amount compared with no washing.</p>
+        <div class="plot" id="plot"></div>
+        <div class="axis" aria-hidden="true"><span style="left:0">1</span><span style="left:33.333%">100</span><span style="left:66.667%">10,000</span><span style="left:100%">1,000,000</span></div>
+        <p class="takeaway"><span lang="ja">2度洗い</span>: two washes of 10 seconds leave only a few viruses.</p>
+        <p class="src">Numbers from a Norovirus leaflet of Saitama Prefecture.</p>
+      </figure>
+      <div style="display:grid;gap:12px;align-content:start">
+        <h3>The five steps</h3>
+        <ol class="steps">
+          <li><span class="sn">1</span><div><div class="row"><b lang="ja">準備</b><span class="muted">Prepare</span></div><p>Cut your nails short. Take off your watch and rings.</p></div></li>
+          <li><span class="sn">2</span><div><div class="row"><b lang="ja">水洗い</b><span class="muted">Wet</span></div><p>Wet your hands with running water.</p></div></li>
+          <li class="rep"><span class="sn">3</span><div><div class="row"><b lang="ja">石けん洗い</b><span class="tag">10 seconds</span></div><p>Make a good foam. Wash the fingertips, between the fingers and the wrists.</p></div></li>
+          <li class="rep"><span class="sn">4</span><div><div class="row"><b lang="ja">すすぎ</b><span class="tag">15 seconds</span></div><p>Rinse well with running water.</p></div></li>
+          <li><span class="sn">5</span><div><div class="row"><b lang="ja">乾燥</b><span class="muted">Dry</span></div><p>Use a paper towel or a clean towel. Do not use a shared towel.</p></div></li>
+        </ol>
+        <div class="again"><b>×2</b><span>Do steps 3 and 4 two times. This is <span lang="ja">2度洗い</span>.</span></div>
+        <p class="muted" style="font-size:15px">Virus stays on fingertips, in skin folds and on rough skin. If you use alcohol, use it after you dry your hands.</p>
+      </div>
+    </div>
+    <h3 class="sub">When to wash your hands</h3>
+    <div class="chips" id="when"></div>
+  </div>
+</section>
+
+<section class="band" id="disinfect">
+  <div class="wrap">
+    <div class="head">
+      <h2>Clean first, then disinfect</h2>
+      <p>Dirt protects bacteria and makes a disinfectant weaker. Remove the dirt first. Then select the disinfectant for the job.</p>
+    </div>
+    <div class="dz">
+      <div class="card ppm">
+        <div class="big2">0.02%<small>200 ppm</small></div>
+        <p><b lang="ja">次亜塩素酸ナトリウム</b> for tools, dishes, cutting boards and cloths.</p>
+      </div>
+      <div class="card ppm vomit">
+        <div class="big2">0.1%<small>1000 ppm</small></div>
+        <p><b lang="ja">次亜塩素酸ナトリウム</b> for vomit and faeces. This is 5 times stronger.</p>
+      </div>
+      <div class="card">
+        <h3>The order</h3>
+        <div class="flow" lang="ja"><span>洗浄</span><i>→</i><span>すすぎ</span><i>→</i><span>消毒</span></div>
+        <p class="muted" style="margin-top:10px;font-size:15px">Wash with detergent. Rinse with water. Then disinfect.</p>
+      </div>
+    </div>
+    <h3 class="sub">Which method for which job</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Method</th><th>Use it on</th><th>Key fact for the test</th></tr></thead>
+      <tbody id="dist"></tbody>
+    </table></div>
+    <div class="warn" role="note"><b lang="ja">混ぜるな危険</b><span>Do not mix a chlorine product with an acid product. The mixture makes a toxic gas.</span></div>
+    <h3 class="sub">Four words that the test uses</h3>
+    <div class="terms" id="terms"></div>
+  </div>
+</section>
+
+<section class="band" id="contam">
+  <div class="wrap">
+    <div class="head">
+      <h2>Stop bacteria from moving</h2>
+      <p>Bacteria move from raw food to ready-to-eat food on hands, tools and surfaces. This is <span lang="ja">二次汚染</span> (cross-contamination). Food handlers also bring Norovirus into the kitchen.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3><span lang="ja">二次汚染</span>を防ぐ</h3>
+        <ul>
+          <li>Use separate cutting boards and knives for meat, fish, vegetables and ready-to-eat food.</li>
+          <li>Wash and disinfect each tool after you use it.</li>
+          <li>Keep raw meat and fish in closed containers on the lowest shelf of the fridge.</li>
+          <li>Wash your hands after you touch raw meat, raw fish or eggs.</li>
+          <li>Check the fridge at 10℃ or less and the freezer at −15℃ or less.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span lang="ja">従業員の健康管理</span></h3>
+        <ul>
+          <li>A person with diarrhea or vomiting must not cook.</li>
+          <li>A person with a cut on the hand puts a bandage on it, and then a glove over it.</li>
+          <li>Before work, check each person's health, hands and work clothes.</li>
+          <li>Change dirty work clothes.</li>
+          <li>About 80% of Norovirus outbreaks come from food handlers. About half come from food handlers who have no symptoms.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="haccp">
+  <div class="wrap">
+    <div class="head">
+      <h2>HACCP: control the steps, not only the result</h2>
+      <p>HACCP is Hazard Analysis and Critical Control Point. Find the hazards. Decide the important steps. Check and record these steps each time. A test of the finished food alone is not HACCP.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Three kinds of hazard</h3>
+        <div class="haz">
+          <div><b lang="ja">生物的</b><span>Biological: bacteria, viruses, parasites</span></div>
+          <div><b lang="ja">化学的</b><span>Chemical: cleaning chemicals, pesticides</span></div>
+          <div><b lang="ja">物理的</b><span>Physical: metal, glass</span></div>
+        </div>
+      </div>
+      <div class="facts card">
+        <div><div class="date"><span lang="ja">2021年6月1日</span></div><p>From this date, all food businesses must do HACCP-based hygiene management.</p></div>
+        <div class="types">
+          <div class="type"><b lang="ja">HACCPに基づく衛生管理</b><p>For large businesses. They use the 7 principles in full.</p></div>
+          <div class="type"><b lang="ja">HACCPの考え方を取り入れた衛生管理</b><p>For small businesses, such as most restaurants. They use the guide (<span lang="ja">手引書</span>) of their trade group.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">7 principles in 12 steps</h3>
+    <ol class="chain" id="chain"></ol>
+    <div class="legend"><span><i></i>Steps 1–5: preparation</span><span><i class="p"></i>Steps 6–12: principles 1–7</span></div>
+
+    <h3 class="sub">The plan of a small restaurant</h3>
+    <p class="muted" style="max-width:68ch;margin-bottom:16px">The plan has two parts: general hygiene management (<span lang="ja">一般的衛生管理</span>) and important control (<span lang="ja">重要管理</span>). At the end of each day, record the results. Write down each problem and what you did. Look back at the records regularly, for example each month.</p>
+    <h3 style="margin-bottom:10px"><span lang="ja">一般的衛生管理</span>: 7 items</h3>
+    <ol class="gen" id="gen"></ol>
+    <h3 class="sub"><span lang="ja">重要管理</span>: 3 menu groups</h3>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Group</th><th>Cooking</th><th>Examples</th><th>Check</th></tr></thead>
+      <tbody id="groups"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band prac" id="practice">
+  <div class="wrap">
+    <div class="head">
+      <h2>Practice test: 10 questions</h2>
+      <p>Choose an answer to see the result and the reason. The real final test needs 8 of 10. These questions are for practice only. They are not the real test questions.</p>
+    </div>
+    <div class="qg">
+      <div id="quiz"></div>
+      <aside class="side" aria-label="Score">
+        <div class="big" id="score">0<small> / 10</small></div>
+        <p class="stat" id="stat">Answered 0 of 10.</p>
+        <nav class="cells" id="cells" aria-label="Questions"></nav>
+        <div class="ctl">
+          <label class="sw"><input type="checkbox" id="show-en" checked> Show English</label>
+          <button class="btn" id="reset" type="button">Start again</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <nav class="series" aria-label="All lessons"><p><strong>All lessons</strong></p><ol><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-1.html">Lesson 1: temperatures, causes and question words</a></li><li aria-current="page"><span class="sc">Ch. 1</span> <b>Lesson 2: hand washing, disinfection and HACCP</b> (this page)</li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-3.html">Lesson 3: natural toxins, chemicals and foreign matter</a></li><li><span class="sc">Ch. 2</span> <a href="/lessons/food-hygiene/lesson-4.html">Lesson 4: the law, your duties and reports</a></li><li><span class="sc">Ch. 3</span> <a href="/lessons/food-hygiene/lesson-5.html">Lesson 5: public health</a></li><li><span class="sc">Ch. 4</span> <a href="/lessons/food-hygiene/lesson-6.html">Lesson 6: food labels, allergens and dates</a></li><li><span class="sc">Final</span> <a href="/lessons/food-hygiene/lesson-7.html">Lesson 7: practice final test</a></li></ol></nav>
+    <p>If the course textbook gives a different number, use the textbook's number.</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+
+const WASH=[
+  {jp:'手洗いなし',en:'No washing',n:1e6,v:'約1,000,000個',f:'The start: about 1,000,000 viruses'},
+  {jp:'流水で15秒',en:'Running water only, 15 seconds',n:1e4,v:'約10,000個',f:'About 1/100 of no washing'},
+  {jp:'洗剤で60秒もみ洗い → 15秒すすぎ',en:'Soap for 60 seconds, then rinse for 15 seconds',n:10,v:'約10個',f:'About 1/100,000 of no washing'},
+  {jp:'「10秒もみ洗い → 15秒すすぎ」× 2',en:'Soap 10 seconds and rinse 15 seconds, two times',n:3,v:'数個 · a few',f:'Less than 1/100,000 of no washing'}
+];
+document.getElementById('plot').innerHTML=WASH.map(r=>{
+  const w=(Math.log10(r.n)/6*100).toFixed(2)+'%';
+  const inside=r.n>=1e4;
+  return `<div class="br" tabindex="0" style="--w:${w}" aria-label="${esc(r.en)}: ${esc(r.v)}. ${esc(r.f)}."><div class="bl"><b lang="ja">${esc(r.jp)}</b><span>${esc(r.en)}</span></div><div class="bt" aria-hidden="true"><span class="bb"></span><span class="bv ${inside?'in':'out'}" lang="ja">${esc(r.v)}</span><span class="tt"><b>${esc(r.f)}</b><span>${esc(r.en)}</span></span></div></div>`;
+}).join('');
+
+const WHEN=[['トイレの後','after the toilet'],['調理場に入る前','before you enter the kitchen'],['盛り付けの前','before you put food on plates'],['作業が変わるとき','when you change jobs'],['生肉・生魚の後','after raw meat or fish'],['お金をさわった後','after you touch money'],['清掃の後','after cleaning']];
+document.getElementById('when').innerHTML=WHEN.map(w=>`<span><b lang="ja">${w[0]}</b>${w[1]}</span>`).join('');
+
+const DIS=[
+  ['次亜塩素酸ナトリウム 0.02%','Sodium hypochlorite, 200 ppm','Tools, dishes, cutting boards, cloths','Works against Norovirus. It makes metal rust, so wipe metal with water after. Never use it on hands.'],
+  ['次亜塩素酸ナトリウム 0.1%','Sodium hypochlorite, 1000 ppm','Vomit and faeces','Wear gloves, a mask and an apron. Wipe or soak. Do not only spray it.'],
+  ['アルコール','Alcohol (ethanol)','Dry hands, dry surfaces','Weak against Norovirus. Water makes it weaker, so use it on dry surfaces.'],
+  ['熱湯・煮沸','Hot water, boiling','Tools: 80℃ for 5 minutes or more. Cloths: boil at 100℃ for 5 minutes or more.','No chemicals. Heat must reach every part.'],
+  ['逆性石けん','Invert soap','Hands, tools','It does not remove dirt. Ordinary soap stops it from working, so wash and rinse first.'],
+  ['紫外線','UV light','Knives and boards in a UV cabinet','It kills bacteria only where the light reaches. Shadows stay dirty.']
+];
+document.getElementById('dist').innerHTML=DIS.map(d=>`<tr><td><b lang="ja">${d[0]}</b><span class="rd">${d[1]}</span></td><td>${d[2]}</td><td>${d[3]}</td></tr>`).join('');
+
+const TERMS=[['洗浄','せんじょう','Remove dirt with water and detergent.'],['消毒','しょうどく','Make harmful microbes harmless.'],['殺菌','さっきん','Kill bacteria. The word does not say how many.'],['滅菌','めっきん','Kill all microbes, spores too.']];
+document.getElementById('terms').innerHTML=TERMS.map(t=>`<div class="term"><b lang="ja">${t[0]}</b><span class="rd" lang="ja">${t[1]}</span><p>${t[2]}</p></div>`).join('');
+
+const CHAIN=[
+  ['HACCPチームの編成','Form the HACCP team'],
+  ['製品説明書の作成','Write the product description'],
+  ['意図する用途等の確認','Confirm the use and the consumers'],
+  ['製造工程一覧図の作成','Draw the process flow diagram'],
+  ['製造工程一覧図の現場確認','Check the flow diagram on site'],
+  ['危害要因の分析','Analyse the hazards'],
+  ['重要管理点（CCP）の決定','Decide the critical control points'],
+  ['管理基準（CL）の設定','Set the critical limits'],
+  ['モニタリング方法の設定','Set the monitoring method'],
+  ['改善措置の設定','Set the corrective actions'],
+  ['検証方法の設定','Set the verification method'],
+  ['記録と保存方法の設定','Set how to keep records']
+];
+document.getElementById('chain').innerHTML=CHAIN.map((c,i)=>`<li class="${i>=5?'pr7':''}"><span class="no">Step ${i+1}</span>${i>=5?`<span class="pn">Principle ${i-4}</span>`:''}<b lang="ja">${c[0]}</b><span class="en2">${c[1]}</span></li>`).join('');
+
+const GEN=[
+  ['①','原材料の受入の確認','Check raw materials on delivery: look, smell, package, label.'],
+  ['②','冷蔵・冷凍庫の温度の確認','Check the fridge (10℃ or less) and the freezer (−15℃ or less).'],
+  ['③-1','交差汚染・二次汚染の防止','Stop cross-contamination.'],
+  ['③-2','器具等の洗浄・消毒・殺菌','Clean and disinfect tools.'],
+  ['③-3','トイレの洗浄・消毒','Clean and disinfect the toilet: seat, lever, door handle.'],
+  ['④-1','従業員の健康管理など','Staff health and clean work clothes.'],
+  ['④-2','衛生的な手洗いの実施','Hygienic hand washing.']
+];
+document.getElementById('gen').innerHTML=GEN.map(g=>`<li><span class="k">${g[0]}</span><div><b lang="ja">${g[1]}</b><span class="rd">${g[2]}</span></div></li>`).join('');
+
+const GROUPS=[
+  ['第1','非加熱のもの','No heating. Take it from the fridge and serve it cold.','刺身、冷奴','Serve it at once after you take it from the fridge.'],
+  ['第2','加熱するもの','Heat it and serve it hot.','ハンバーグ、焼き魚、焼き鳥、唐揚げ','Check the flame, the time and the look. Check the juice or the firmness.'],
+  ['第3','加熱後冷却するもの','Heat it, cool it, then serve it cold or heat it again.','カレー、スープ、ポテトサラダ','Cool it quickly, for example to 20℃ or less in 2 hours. When you heat it again, check the bubbles.']
+];
+document.getElementById('groups').innerHTML=GROUPS.map(g=>`<tr><td><span class="grp" lang="ja">${g[0]}</span></td><td><b lang="ja">${g[1]}</b><span class="rd">${g[2]}</span></td><td><span lang="ja">${g[3].split('、').map(x=>`<span class="nw">${x}</span>`).join('、')}</span></td><td>${g[4]}</td></tr>`).join('');
+
+const Q=[
+  {jp:'手洗いについて、正しいものはどれか。',en:'About hand washing, which statement is correct?',ask:'correct',a:2,
+   o:[['手を洗った後は、共用の布タオルでふく。','After you wash your hands, dry them with a shared cloth towel.'],['60秒の1回洗いは、10秒の2回洗いより効果が高い。','One 60-second wash works better than two 10-second washes.'],['「10秒もみ洗い→15秒すすぎ」を2回くり返すと効果が高い。','Two rounds of "soap for 10 seconds, rinse for 15 seconds" work well.'],['手洗いは、作業の前に1回行えば十分である。','One wash before work is enough.']],
+   why:'Two short washes leave only a few viruses. One 60-second wash leaves about 10. Dry your hands with a paper towel or a clean towel, not a shared towel. Also wash after the toilet, after raw meat and after money. 十分 ("enough") is a trap word.'},
+  {jp:'次亜塩素酸ナトリウムについて、誤っているものはどれか。',en:'About sodium hypochlorite, which statement is incorrect?',ask:'incorrect',a:0,
+   o:[['手指の消毒に使う。','Use it to disinfect your hands.'],['ノロウイルスに効果がある。','It works against Norovirus.'],['金属をさびさせることがある。','It can make metal rust.'],['酸性の製品と混ぜると、有毒なガスが出る。','If you mix it with an acid product, it makes a toxic gas.']],
+   why:'Do not use sodium hypochlorite on your hands. Use it on tools, surfaces and vomit. The other three statements are true. The question asks for the incorrect statement.'},
+  {jp:'嘔吐物の処理について、最も適切なものはどれか。',en:'About cleaning up vomit, which is the most appropriate?',ask:'app',a:3,
+   o:[['乾いてから掃除機で吸い取る。','Wait until it is dry, then use a vacuum cleaner.'],['アルコールで拭き取れば十分である。','Wiping with alcohol is enough.'],['素手でペーパータオルを使い、すばやく拭き取る。','Wipe it up quickly with paper towels and bare hands.'],['手袋とマスクをつけ、0.1%（1000ppm）の次亜塩素酸ナトリウムで消毒する。','Wear gloves and a mask, and disinfect with 0.1% (1000 ppm) sodium hypochlorite.']],
+   why:'Use 0.1% (1000 ppm) for vomit. 0.02% (200 ppm) is for tools. Dry vomit lets the virus go into the air. Alcohol does not work well against Norovirus.'},
+  {jp:'アルコール消毒について、適切でないものはどれか。',en:'About disinfection with alcohol, which is NOT appropriate?',ask:'notapp',a:1,
+   o:[['手を洗い、水気をふき取ってから使う。','Use it after you wash and dry your hands.'],['ノロウイルスにも十分に効くので、これだけでよい。','It works well on Norovirus too, so alcohol alone is enough.'],['ぬれた所に使うと、効果が下がる。','On a wet surface, it works less well.'],['乾いた調理台の消毒に使う。','Use it to disinfect a dry worktable.']],
+   why:'Alcohol is weak against Norovirus. For Norovirus, use sodium hypochlorite. Water makes alcohol weaker, so use it on dry hands and dry surfaces.'},
+  {jp:'器具の洗浄と消毒について、正しいものはどれか。',en:'About cleaning and disinfecting tools, which statement is correct?',ask:'correct',a:1,
+   o:[['汚れが残っていても、消毒すれば問題ない。','If dirt stays on a tool, disinfection still works.'],['まな板や包丁は、洗浄してから消毒する。','Clean boards and knives first, then disinfect them.'],['逆性石けんは、普通の石けんと混ぜると効果が上がる。','Mixed with ordinary soap, invert soap works better.'],['紫外線殺菌庫は、光が当たらない部分も殺菌できる。','A UV cabinet also kills bacteria where the light does not reach.']],
+   why:'Dirt protects bacteria and makes disinfectants weaker, so clean first. Ordinary soap stops invert soap (逆性石けん) from working. UV light kills bacteria only where it reaches.'},
+  {jp:'二次汚染の防止について、誤っているものはどれか。',en:'About stopping cross-contamination, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['まな板や包丁は、肉用、魚用、野菜用などに分けて使う。','Use separate boards and knives for meat, fish, vegetables and other food.'],['生肉は、ふたのある容器に入れて冷蔵庫の下の段に置く。','Keep raw meat in a closed container on the lowest shelf of the fridge.'],['生肉をさわった後は、手を洗ってから次の作業をする。','After you touch raw meat, wash your hands before the next job.'],['生肉を切ったまな板は、水で流せばサラダ用の野菜を切ってよい。','After raw meat, a board is safe for salad vegetables if you rinse it with water.']],
+   why:'Water alone does not remove the bacteria. Use a different board, or wash and disinfect the board first. Salad is not heated, so nothing kills the bacteria later.'},
+  {jp:'HACCPの考え方を取り入れた衛生管理で、一般的衛生管理に含まれないものはどれか。',en:'In HACCP-based hygiene for small businesses, which is NOT part of general hygiene management?',ask:'not',a:0,
+   o:[['売上の記録','Sales records'],['冷蔵・冷凍庫の温度の確認','Fridge and freezer temperature checks'],['従業員の健康管理','Staff health checks'],['衛生的な手洗いの実施','Hygienic hand washing']],
+   why:'General hygiene management covers raw materials, fridge temperatures, cross-contamination, tool cleaning, the toilet, staff health and hand washing. Sales are not a hygiene item.'},
+  {jp:'HACCPについて、正しいものはどれか。',en:'About HACCP, which statement is correct?',ask:'correct',a:2,
+   o:[['大きな工場だけが取り組めばよい。','Only large factories must do it.'],['完成した製品の抜き取り検査が中心である。','It is mainly sample tests of the finished product.'],['原則として、すべての食品等事業者が取り組む。','In principle, all food businesses must do it.'],['記録をつける必要はない。','Records are not necessary.']],
+   why:'Since 1 June 2021, all food businesses must do HACCP-based hygiene management. Small businesses use a simpler method. HACCP checks the important steps during the work, not only the finished product. Records are a key part.'},
+  {jp:'メニューの分類について、正しいものの組み合わせはどれか。',en:'About the menu groups, which pair of statements is correct?',ask:'correct',a:1,
+   s:[['刺身は、第1グループ（非加熱のもの）である。','Sashimi is in group 1 (no heating).'],['カレーは、第3グループ（加熱後冷却するもの）である。','Curry is in group 3 (heat, then cool).'],['唐揚げは、第3グループである。','Fried chicken is in group 3.'],['ポテトサラダは、第1グループである。','Potato salad is in group 1.']],
+   o:[['aとc','a and c'],['aとb','a and b'],['bとd','b and d'],['cとd','c and d']],
+   why:'Sashimi has no heating: group 1. Curry is heated, cooled and heated again: group 3. Fried chicken is heated and served hot: group 2. Potato salad is heated, cooled and served cold: group 3.'},
+  {jp:'調理従事者の健康管理について、適切でないものはどれか。',en:'About the health of food handlers, which is NOT appropriate?',ask:'notapp',a:3,
+   o:[['下痢や嘔吐の症状がある人は、調理作業をしない。','A person with diarrhea or vomiting does not cook.'],['手に傷がある人は、絆創膏の上から手袋をつける。','A person with a cut on the hand wears a glove over a bandage.'],['作業の前に、体調や手の傷、作業着を確認する。','Before work, check health, cuts on the hands and work clothes.'],['症状が軽ければ、マスクをして調理を続けてよい。','If the symptoms are mild, the person can continue to cook with a mask.']],
+   why:'A person with diarrhea or vomiting must not handle food, even with mild symptoms. Many Norovirus outbreaks come from food handlers who have no symptoms, so hand washing is always necessary.'}
+];
+const CHIP={correct:['Asks for: correct',''],incorrect:['Asks for: incorrect','neg'],not:['Asks for: the one that is NOT','neg'],notapp:['Asks for: not appropriate','neg'],app:['Asks for: appropriate','']};
+const LETTERS='abcd';
+const KEY='fh-lesson2';
+const quiz=document.getElementById('quiz');
+const toggle=document.getElementById('show-en');
+let answers=Q.map(()=>null);
+let showEn=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({answers,showEn}));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+const card=(q,i)=>{
+  const a=answers[i],done=a!==null;
+  const chip=q.ask?`<span class="chip ${CHIP[q.ask][1]}">${CHIP[q.ask][0]}</span>`:'';
+  const stm=q.s?`<ul class="stm">${q.s.map((s,j)=>`<li><span class="l">${LETTERS[j]}</span><span><span lang="ja">${s[0]}</span><span class="en">${s[1]}</span></span></li>`).join('')}</ul>`:'';
+  const opts=q.o.map((o,j)=>{
+    const cls='opt'+(done&&j===q.a?' right':'')+(done&&j===a&&j!==q.a?' wrong':'');
+    return `<li><button type="button" class="${cls}" data-q="${i}" data-o="${j}"${done?' disabled':''}><span class="k">${j+1}</span><span><span class="t" lang="ja">${o[0]}</span>${o[1]?`<span class="en">${o[1]}</span>`:''}</span></button></li>`;
+  }).join('');
+  const why=done?`<p class="why${a===q.a?'':' bad'}" tabindex="-1"><b>${a===q.a?'Correct.':'Not correct.'} The answer is ${q.a+1}.</b> ${q.why}</p>`:'';
+  return `<article class="q" id="q${i+1}"><div class="qh"><span class="qn" lang="ja">問${i+1}</span>${chip}</div><p class="qt" lang="ja">${q.jp}</p><p class="en">${q.en}</p>${stm}<ol class="opts">${opts}</ol>${why}</article>`;
+};
+const render=focusQ=>{
+  quiz.innerHTML=Q.map(card).join('');
+  const n=answers.filter(x=>x!==null).length;
+  const right=answers.filter((x,i)=>x===Q[i].a).length;
+  document.getElementById('score').innerHTML=`${right}<small> / ${Q.length}</small>`;
+  document.getElementById('stat').textContent=n<Q.length?`Answered ${n} of ${Q.length}. Correct ${right}.`:right>=8?`You passed: ${right} of ${Q.length}. The final test needs 8.`:`${right} of ${Q.length}. The final test needs 8. Read the reasons, then start again.`;
+  document.getElementById('cells').innerHTML=Q.map((q,i)=>`<a href="#q${i+1}" class="${answers[i]===null?'':answers[i]===q.a?'ok':'ng'}" aria-label="Question ${i+1}">${i+1}</a>`).join('');
+  document.body.classList.toggle('hide-en',!showEn);
+  toggle.checked=showEn;
+  if(focusQ!==undefined)document.querySelector(`#q${focusQ+1} .why`)?.focus({preventScroll:true});
+};
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');
+  if(!b||b.disabled)return;
+  const i=+b.dataset.q;
+  answers[i]=+b.dataset.o;
+  save();
+  render(i);
+});
+toggle.addEventListener('change',()=>{showEn=toggle.checked;save();render();});
+document.getElementById('reset').addEventListener('click',()=>{answers=Q.map(()=>null);save();render();document.getElementById('practice').scrollIntoView();});
+const start=d=>{
+  const st=d&&Array.isArray(d.answers)?d:load();
+  if(st&&Array.isArray(st.answers)&&st.answers.length===Q.length){answers=st.answers;showEn=st.showEn!==false;}
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>({answers,showEn}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

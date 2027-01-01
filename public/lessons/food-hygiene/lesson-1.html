@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const a=JSON.parse(localStorage.getItem('hadimar-appearance-v1'));if(a==='light'||a==='dark')document.documentElement.dataset.theme=a}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Hygiene Lesson 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, exact
+   IDEA a Japanese health-centre hygiene poster, then a test answer sheet
+   PICTURE a large thermometer with the key temperatures, beside the three principles
+   COLOUR white ground, hygiene-blue field, cold cyan, danger red as the accent, hot orange
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT blue title band; thermometer left, principles right; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1524);--ink:light-dark(#0e1b2c,#e8eef6);--muted:light-dark(#4b5b70,#a3b3c7);--line:light-dark(#d5deec,#26374f);--panel:light-dark(#eef3fc,#111f36);--band:light-dark(#1450c8,#123a8c);--blue:light-dark(#1450c8,#7aa6ff);--cold:light-dark(#22a3d6,#4cc3f0);--red:light-dark(#d2291b,#ff6b5d);--hot:light-dark(#ec8418,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+.top{background:var(--band);color:#fff}
+.lede{font-size:17px;max-width:64ch;margin:16px 0 0}
+.links{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.head{display:grid;gap:8px;margin-bottom:24px}
+.head p{margin:0;color:var(--muted);max-width:68ch}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px)}
+.fig{position:relative;min-height:480px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:"Noto Sans JP",sans-serif}
+.prs{display:grid;gap:14px;align-content:start}
+.pr{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.pr .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pr h3{font-size:30px}
+.pr .m{margin:6px 0 6px;font-weight:500}
+.pr ul{margin:0;padding-left:20px;color:var(--muted)}
+.tag{font-size:13px;font-weight:500;padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.two h3{margin-bottom:10px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td.jp{font-weight:700;font-size:17px}
+td.rd{color:var(--muted);font-size:14px}
+tr.neg .mean{color:var(--red);font-weight:700}
+.num{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.num b{font-size:18px}
+.num small{display:block;color:var(--muted);font-size:14px}
+.nl{position:relative;height:44px}
+.nl .tr{position:absolute;left:0;right:0;top:12px;height:4px;background:var(--line);border-radius:2px}
+.nl .sg{position:absolute;top:10px;height:8px;background:var(--blue);border-radius:4px}
+.nl .dt{position:absolute;top:6px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--blue);background:var(--blue)}
+.nl .dt.open{background:var(--bg)}
+.nl .lb{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--muted);white-space:nowrap}
+.traps{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:14px}
+.trap{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.trap b{display:block;font-size:20px}
+.trap span{color:var(--muted);font-size:14px}
+.note{margin:14px 0 0;color:var(--muted)}
+.prac{background:var(--panel)}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.side{position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.big{font:900 44px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.stat{margin:0;color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cells a{height:30px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-decoration:none}
+.cells a.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.cells a.ng{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.cells a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;scroll-margin-top:90px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font:900 20px/1 "Zen Kaku Gothic New",sans-serif}
+.chip{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.chip.neg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.qt{font-size:19px;font-weight:700;margin:0}
+.en{color:var(--muted);font-size:15px;margin:4px 0 0}
+.hide-en .en{display:none}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt .t{display:block}
+.opt .en{display:block;font-size:14px;margin:0}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.right .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.why{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px;outline:none}
+.why b{color:var(--blue)}
+.why.bad b{color:var(--red)}
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot p{margin:0 0 6px}
+.foot strong{color:var(--ink)}
+.foot a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+@media(max-width:760px){.hero,.two,.qg{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}.side{order:-1;top:0;z-index:2;border-radius:0 0 14px 14px;padding:10px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}.big{font-size:30px}.side .stat{grid-column:2}.cells,.ctl{grid-column:1/-1}.cells a{height:26px}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px;font-weight:500}.stack td>*{grid-column:2}.stack td>br{display:none}.num{grid-template-columns:minmax(0,1fr)}}
+.series ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:4px}.series .sc{display:inline-block;min-width:3.6em;font-size:13px;font-weight:500;color:var(--muted)}.series b{color:var(--ink)}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 4px;color:#fff;font-weight:500;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/lessons">‹ All lessons</a>
+    <h1>Lesson 1: temperatures, causes and the words of the test</h1>
+    <p class="lede">Chapter 1 of the course is food hygiene. Most of its questions are about temperatures, the causes of food poisoning, and the three principles. Learn the temperatures first. Then learn the words that tell you which answer to choose. At the end, do the 10-question practice test.</p>
+    <nav class="links" aria-label="Sections">
+      <a href="#temps">Temperatures</a><a href="#words">Question words</a><a href="#causes">Causes</a><a href="#practice">Practice test</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="temps">
+  <div class="wrap">
+    <div class="head">
+      <h2>Know these temperatures</h2>
+      <p>Most number traps in Chapter 1 use these temperatures. The three principles tell you what to do with them.</p>
+    </div>
+    <div class="hero">
+      <div class="fig" id="thermo" role="img" aria-label="Thermometer. Minus 20 degrees for 24 hours kills Anisakis. Freezer at minus 15 or less. Fridge at 10 or less. Bacteria grow fast from 10 to 60. Cook the centre at 75 for 1 minute. Norovirus risk food at 85 to 90 for 90 seconds."><svg aria-hidden="true"></svg></div>
+      <div class="prs">
+        <div class="pr" style="--c:var(--blue)">
+          <div class="row"><h3 lang="ja">つけない</h3><span class="tag">Hands and boards</span></div>
+          <p class="m">Do not let bacteria get on food.</p>
+          <ul><li>Wash your hands before work and after the toilet.</li><li>Use separate cutting boards for raw meat and for ready-to-eat food.</li></ul>
+        </div>
+        <div class="pr" style="--c:var(--cold)">
+          <div class="row"><h3 lang="ja">ふやさない</h3><span class="tag">10℃ or less</span></div>
+          <p class="m">Do not let bacteria grow.</p>
+          <ul><li>Cool food quickly, and keep it out of 10–60℃.</li><li>Keep chilled food at 10℃ or less and frozen food at −15℃ or less.</li></ul>
+        </div>
+        <div class="pr" style="--c:var(--hot)">
+          <div class="row"><h3 lang="ja">やっつける</h3><span class="tag">75℃, 1 minute</span></div>
+          <p class="m">Kill bacteria.</p>
+          <ul><li>Heat the centre of the food to 75℃ for 1 minute or more.</li><li>Clean and disinfect tools after use.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="words" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Read the question first</h2>
+      <p>These words tell you which answer to choose. A red meaning asks for a wrong answer or a NOT answer. The "Asks for" marker in JaScriber finds the same words.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3>Words that ask for an answer</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Japanese</th><th>Reading</th><th>Meaning</th></tr></thead>
+          <tbody id="askw"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3>Words for numbers</h3>
+        <div id="numw"></div>
+      </div>
+    </div>
+    <h3 style="margin-top:36px">Trap words in the options</h3>
+    <div class="traps" id="traps"></div>
+    <p class="note">An option with one of these words is often the wrong statement. Food hygiene has very few absolute rules.</p>
+  </div>
+</section>
+
+<section class="band" id="causes" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>The main causes of food poisoning</h2>
+      <p>Learn the source and one key fact for each cause. A wrong option often gives the fact of a different cause.</p>
+    </div>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>Cause</th><th>Typical source</th><th>Key fact for the test</th></tr></thead>
+      <tbody id="causew"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band prac" id="practice">
+  <div class="wrap">
+    <div class="head">
+      <h2>Practice test: 10 questions</h2>
+      <p>Choose an answer to see the result and the reason. The real final test needs 8 of 10. These questions are for practice only. They are not the real test questions.</p>
+    </div>
+    <div class="qg">
+      <div id="quiz"></div>
+      <aside class="side" aria-label="Score">
+        <div class="big" id="score">0<small> / 10</small></div>
+        <p class="stat" id="stat">Answered 0 of 10.</p>
+        <nav class="cells" id="cells" aria-label="Questions"></nav>
+        <div class="ctl">
+          <label class="sw"><input type="checkbox" id="show-en" checked> Show English</label>
+          <button class="btn" id="reset" type="button">Start again</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <nav class="series" aria-label="All lessons"><p><strong>All lessons</strong></p><ol><li aria-current="page"><span class="sc">Ch. 1</span> <b>Lesson 1: temperatures, causes and question words</b> (this page)</li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-2.html">Lesson 2: hand washing, disinfection and HACCP</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-3.html">Lesson 3: natural toxins, chemicals and foreign matter</a></li><li><span class="sc">Ch. 2</span> <a href="/lessons/food-hygiene/lesson-4.html">Lesson 4: the law, your duties and reports</a></li><li><span class="sc">Ch. 3</span> <a href="/lessons/food-hygiene/lesson-5.html">Lesson 5: public health</a></li><li><span class="sc">Ch. 4</span> <a href="/lessons/food-hygiene/lesson-6.html">Lesson 6: food labels, allergens and dates</a></li><li><span class="sc">Final</span> <a href="/lessons/food-hygiene/lesson-7.html">Lesson 7: practice final test</a></li></ol></nav>
+    <p>If the course textbook gives a different number, use the textbook's number.</p>
+  </div>
+</footer>
+
+<script>
+{
+const T=[
+  {v:87.5,lo:85,hi:90,jp:'85〜90℃で90秒以上',en:'Norovirus risk food',c:'--hot'},
+  {v:75,jp:'中心75℃で1分以上',en:'Cook: centre of the food',c:'--hot'},
+  {v:35,lo:10,hi:60,jp:'危険温度帯 10〜60℃',en:'Bacteria grow fast',c:'--red'},
+  {v:10,jp:'冷蔵 10℃以下',en:'Fridge',c:'--cold'},
+  {v:-15,jp:'冷凍 −15℃以下',en:'Freezer',c:'--blue'},
+  {v:-20,jp:'−20℃で24時間以上',en:'Freezing kills Anisakis',c:'--blue'}
+];
+const ZONES=[[-25,-15,'--blue'],[-15,10,'--cold'],[10,60,'--red'],[60,95,'--hot']];
+const TICKS=[-20,-15,10,60,75,90];
+const fig=document.getElementById('thermo');
+const svg=fig.querySelector('svg');
+const draw=()=>{
+  const W=fig.clientWidth,H=fig.clientHeight;
+  if(!W||!H)return;
+  const narrow=W<440,top=16,bot=H-58,min=-25,max=95;
+  const y=v=>bot-(v-min)/(max-min)*(bot-top);
+  const tw=narrow?18:24,tx=narrow?52:68,L=tx-tw/2,R=tx+tw/2,lx=R+(narrow?40:64);
+  let h=`<defs><clipPath id="tc"><rect x="${L}" y="${top}" width="${tw}" height="${bot-top+20}" rx="${tw/2}"/></clipPath></defs>`;
+  h+=`<rect x="${L-5}" y="${top-5}" width="${tw+10}" height="${bot-top+26}" rx="${tw/2+5}" fill="var(--panel)" stroke="var(--line)"/>`;
+  h+=`<circle cx="${tx}" cy="${bot+27}" r="${tw/2+14}" fill="var(--panel)" stroke="var(--line)"/>`;
+  ZONES.forEach(([a,b,c])=>{h+=`<rect clip-path="url(#tc)" x="${L}" y="${y(b)}" width="${tw}" height="${y(a)-y(b)+(a===min?20:0)}" fill="var(${c})"/>`;});
+  h+=`<circle cx="${tx}" cy="${bot+27}" r="${tw/2+8}" fill="var(--blue)"/>`;
+  h+=`<rect x="${L+4}" y="${top+10}" width="3" height="${bot-top-6}" rx="1.5" fill="#fff" opacity=".35"/>`;
+  TICKS.forEach(t=>{const v=y(t);h+=`<line x1="${L-14}" x2="${L-6}" y1="${v}" y2="${v}" stroke="var(--muted)"/><text x="${L-18}" y="${v+4.5}" text-anchor="end" font-size="13" fill="var(--muted)">${t<0?'−'+(-t):t}</text>`;});
+  const LH=44,G=8;
+  const it=T.map(t=>({...t,y0:y(t.v)})).sort((p,q)=>p.y0-q.y0);
+  const tops=it.map(t=>t.y0-LH/2);
+  tops[0]=Math.max(tops[0],0);
+  for(let i=1;i<tops.length;i++)tops[i]=Math.max(tops[i],tops[i-1]+LH+G);
+  const lim=H-LH;
+  if(tops[tops.length-1]>lim){tops[tops.length-1]=lim;for(let i=tops.length-2;i>=0;i--)tops[i]=Math.min(tops[i],tops[i+1]-LH-G);}
+  it.forEach((t,i)=>{
+    const my=tops[i]+LH/2,c=`var(${t.c})`,ranged=t.lo!==undefined,ax=ranged?R+16:R+8;
+    if(ranged)h+=`<path d="M${R+8} ${y(t.hi)}h8V${y(t.lo)}h-8" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+    h+=`<polyline points="${ax},${t.y0} ${lx-24},${t.y0} ${lx-8},${my}" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="${ax}" cy="${t.y0}" r="3.5" fill="${c}"/>`;
+    h+=`<text x="${lx}" y="${my-4}" font-size="${narrow?14:16}" font-weight="700" fill="var(--ink)">${t.jp}</text><text x="${lx}" y="${my+15}" font-size="13" fill="var(--muted)">${t.en}</text>`;
+  });
+  svg.innerHTML=h;
+};
+const thermoRO=new ResizeObserver(draw);
+thermoRO.observe(fig);
+
+const ASK=[
+  ['正しいもの','ただしいもの','the correct one',0],
+  ['誤っているもの','あやまっているもの','the incorrect one',1],
+  ['適切なもの','てきせつなもの','the appropriate one',0],
+  ['適切でないもの・不適切なもの','てきせつでない・ふてきせつ','the NOT appropriate one',1],
+  ['当てはまらないもの','あてはまらないもの','the one that does NOT apply',1],
+  ['〜ないもの','…ないもの','the one that is NOT ~',1],
+  ['〜以外','いがい','other than ~',1]
+];
+document.getElementById('askw').innerHTML=ASK.map(r=>`<tr class="${r[3]?'neg':''}"><td class="jp" lang="ja">${r[0]}</td><td class="rd" lang="ja">${r[1]}</td><td class="mean">${r[2]}</td></tr>`).join('');
+
+const NUM=[
+  ['10℃以上','いじょう','10℃ or more. 10℃ is included.','r',1],
+  ['10℃以下','いか','10℃ or less. 10℃ is included.','l',1],
+  ['10℃未満','みまん','Less than 10℃. 10℃ is not included.','l',0],
+  ['10℃を超える','こえる','More than 10℃. 10℃ is not included.','r',0]
+];
+document.getElementById('numw').innerHTML=NUM.map(n=>`<div class="num"><div><b lang="ja">${n[0]}</b><small><span lang="ja">${n[1]}</span>: ${n[2]}</small></div><div class="nl" aria-hidden="true"><span class="tr"></span><span class="sg" style="${n[3]==='r'?'left:50%;right:0':'left:0;right:50%'}"></span><span class="dt ${n[4]?'':'open'}"></span><span class="lb">10℃</span></div></div>`).join('');
+
+const TRAPS=[['必ず','always'],['すべて','all'],['完全に','completely'],['〜だけ・〜のみ','only'],['決して〜ない','never'],['十分である','is enough']];
+document.getElementById('traps').innerHTML=TRAPS.map(t=>`<div class="trap"><b lang="ja">${t[0]}</b><span>${t[1]}</span></div>`).join('');
+
+const CAUSES=[
+  ['ノロウイルス','Norovirus','Shellfish (二枚貝), sick staff','Usually the most patients. Common in winter. Alcohol does not work well: use 次亜塩素酸ナトリウム.'],
+  ['カンピロバクター','Campylobacter','Raw or undercooked chicken','A few bacteria cause illness. Symptoms start after several days.'],
+  ['アニサキス','Anisakis, a parasite','Raw fish: サバ, イカ, サケ','Vinegar, soy sauce and wasabi do not kill it. Freezing at −20℃ for 24 hours does.'],
+  ['ウエルシュ菌','Clostridium perfringens','Large pots of curry or stew','Its spores survive boiling. Cool food quickly in small containers.'],
+  ['黄色ブドウ球菌','Staphylococcus aureus','Hands with cuts, rice balls','Heat does not destroy its toxin. Symptoms start in about 3 hours.'],
+  ['腸管出血性大腸菌 O157','E. coli O157','Beef, raw meat','A few bacteria cause serious illness. Heat to 75℃ for 1 minute.'],
+  ['サルモネラ','Salmonella','Eggs, meat','Keep eggs cold. Cook eggs and meat well.'],
+  ['腸炎ビブリオ','Vibrio parahaemolyticus','Seafood in summer','It grows in salt water. Wash fish with tap water and keep it cold.']
+];
+document.getElementById('causew').innerHTML=CAUSES.map(c=>`<tr><td><b lang="ja">${c[0]}</b><br><span class="rd">${c[1]}</span></td><td>${c[2]}</td><td>${c[3]}</td></tr>`).join('');
+
+const Q=[
+  {jp:'加熱調理について、正しいものはどれか。',en:'About cooking with heat, which statement is correct?',ask:'correct',a:0,
+   o:[['食品の中心温度75℃で1分間以上加熱する。','Heat the centre of the food to 75℃ for 1 minute or more.'],['食品の表面が75℃になれば十分である。','It is enough if the surface of the food reaches 75℃.'],['ノロウイルスは60℃で1分間の加熱で死滅する。','Heating at 60℃ for 1 minute kills Norovirus.'],['一度加熱すれば、すべての細菌が完全に死滅する。','One heating kills all bacteria completely.']],
+   why:'Heat the centre, not only the surface. Norovirus needs 85–90℃ for 90 seconds. Option 4 has two trap words, すべて and 完全に: some spores and toxins survive heat.'},
+  {jp:'アニサキスについて、誤っているものはどれか。',en:'About Anisakis, which statement is incorrect?',ask:'incorrect',a:1,
+   o:[['サバやイカなどの魚介類に寄生している。','It lives in seafood such as mackerel and squid.'],['酢でしめれば死滅する。','Marinating in vinegar kills it.'],['−20℃で24時間以上冷凍すると死滅する。','Freezing at −20℃ for 24 hours or more kills it.'],['目で見て確認し、取り除くことが予防になる。','Checking by eye and removing it helps to prevent illness.']],
+   why:'Vinegar does not kill Anisakis. Soy sauce and wasabi do not kill it either. Freezing or heating kills it. The question asks for the incorrect statement, so the false option is the answer.'},
+  {jp:'ノロウイルスの予防に有効でないものはどれか。',en:'Which is NOT effective in preventing Norovirus?',ask:'not',a:3,
+   o:[['調理前に石けんで2回手を洗う。','Wash your hands twice with soap before cooking.'],['二枚貝は中心部を85〜90℃で90秒間以上加熱する。','Heat the centre of shellfish to 85–90℃ for 90 seconds or more.'],['嘔吐物の処理に次亜塩素酸ナトリウムを使う。','Use sodium hypochlorite to clean up vomit.'],['調理器具をアルコールで消毒すれば十分である。','Disinfecting tools with alcohol is enough.']],
+   why:'Alcohol does not work well against Norovirus. Use sodium hypochlorite (次亜塩素酸ナトリウム). The word 十分 ("enough") is also a warning sign.'},
+  {jp:'黄色ブドウ球菌について、正しいものはどれか。',en:'About Staphylococcus aureus, which statement is correct?',ask:'correct',a:0,
+   o:[['熱に強い毒素をつくるため、加熱しても食中毒を防げないことがある。','It makes a toxin that heat does not destroy, so heating does not always prevent illness.'],['主に生の鶏肉から感染する。','People get it mainly from raw chicken.'],['潜伏期間は1週間ほどである。','Symptoms start after about one week.'],['手指に傷があっても、手袋は必要ない。','If you have a cut on your hand, you do not need gloves.']],
+   why:'Its toxin survives heat. It comes from hands, especially hands with cuts, so cover cuts and wear gloves. Symptoms start in about 3 hours. Raw chicken is the source of カンピロバクター.'},
+  {jp:'ウエルシュ菌について、誤っているものはどれか。',en:'About Clostridium perfringens, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['カレーやシチューなど、大量に調理した料理で起こりやすい。','It often occurs in large batches of curry or stew.'],['芽胞をつくり、加熱しても生き残ることがある。','It makes spores that can survive heating.'],['酸素が少ない場所で増えやすい。','It grows easily where there is little oxygen.'],['調理後は鍋のまま室温でゆっくり冷ますのがよい。','After cooking, let the pot cool slowly at room temperature.']],
+   why:'Slow cooling in a large pot lets the spores grow again. Divide the food into small containers and cool it quickly. Options 1 to 3 are true.'},
+  {jp:'食品の保存温度について、正しいものはどれか。',en:'About food storage temperatures, which statement is correct?',ask:'correct',a:0,
+   o:[['冷蔵は10℃以下、冷凍は−15℃以下で保存する。','Keep chilled food at 10℃ or less and frozen food at −15℃ or less.'],['冷蔵は15℃以下で保存すればよい。','Chilled food is safe at 15℃ or less.'],['細菌は10〜60℃ではほとんど増えない。','Bacteria hardly grow at 10–60℃.'],['冷凍すれば、すべての細菌が死滅する。','Freezing kills all bacteria.']],
+   why:'Fridge: 10℃ or less. Freezer: −15℃ or less. 10–60℃ is the danger zone, where bacteria grow fast. Freezing stops growth, but it does not kill all bacteria.'},
+  {jp:'食中毒予防の三原則に当てはまらないものはどれか。',en:'Which is NOT one of the three principles of food poisoning prevention?',ask:'not',a:3,
+   o:[['つけない','Do not let bacteria get on food'],['ふやさない','Do not let bacteria grow'],['やっつける','Kill bacteria'],['持ち込まない','Do not bring bacteria in']],
+   why:'The three principles are つけない, ふやさない and やっつける. 持ち込まない is one of the four rules for Norovirus, so it is a good trap.'},
+  {jp:'カンピロバクターについて、正しいものはどれか。',en:'About Campylobacter, which statement is correct?',ask:'correct',a:0,
+   o:[['少ない菌の数でも食中毒を起こす。','A small number of bacteria can cause food poisoning.'],['主な原因食品は二枚貝である。','The main source is shellfish.'],['塩分を好み、夏の魚介類に多い。','It likes salt and is common in seafood in summer.'],['症状は食べてから30分以内に出る。','Symptoms start within 30 minutes of eating.']],
+   why:'A small number of Campylobacter bacteria is enough. The main source is raw or undercooked chicken. Symptoms start after several days. Shellfish is Norovirus, and salt is 腸炎ビブリオ.'},
+  {jp:'「10℃未満」に当てはまる温度はどれか。',en:'Which temperature is "less than 10℃" (10℃未満)?',ask:null,a:2,
+   o:[['10℃',''],['11℃',''],['9℃',''],['15℃','']],
+   why:'未満 means "less than", so 10℃ itself is not included. 以下 ("or less") includes 10℃.'},
+  {jp:'腸炎ビブリオについて、誤っているものはどれか。',en:'About Vibrio parahaemolyticus, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['塩分のある環境を好む。','It likes salty conditions.'],['夏に多く発生する。','It is common in summer.'],['真水（水道水）でよく洗うことが予防になる。','Washing well with tap water helps to prevent it.'],['低温でもよく増えるため、冷蔵しても意味がない。','It grows well in the cold, so a fridge does not help.']],
+   why:'It grows slowly in the cold, so keep seafood in the fridge. It likes salt water and is common in summer. Fresh tap water helps to remove it.'}
+];
+const CHIP={correct:['Asks for: correct',''],incorrect:['Asks for: incorrect','neg'],not:['Asks for: the one that is NOT','neg']};
+const KEY='fh-lesson1';
+const quiz=document.getElementById('quiz');
+const toggle=document.getElementById('show-en');
+let answers=Q.map(()=>null);
+let showEn=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({answers,showEn}));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+const card=(q,i)=>{
+  const a=answers[i],done=a!==null;
+  const chip=q.ask?`<span class="chip ${CHIP[q.ask][1]}">${CHIP[q.ask][0]}</span>`:'';
+  const opts=q.o.map((o,j)=>{
+    const cls='opt'+(done&&j===q.a?' right':'')+(done&&j===a&&j!==q.a?' wrong':'');
+    return `<li><button type="button" class="${cls}" data-q="${i}" data-o="${j}"${done?' disabled':''}><span class="k">${j+1}</span><span><span class="t" lang="ja">${o[0]}</span>${o[1]?`<span class="en">${o[1]}</span>`:''}</span></button></li>`;
+  }).join('');
+  const why=done?`<p class="why${a===q.a?'':' bad'}" tabindex="-1"><b>${a===q.a?'Correct.':'Not correct.'} The answer is ${q.a+1}.</b> ${q.why}</p>`:'';
+  return `<article class="q" id="q${i+1}"><div class="qh"><span class="qn" lang="ja">問${i+1}</span>${chip}</div><p class="qt" lang="ja">${q.jp}</p><p class="en">${q.en}</p><ol class="opts">${opts}</ol>${why}</article>`;
+};
+const render=focusQ=>{
+  quiz.innerHTML=Q.map(card).join('');
+  const n=answers.filter(x=>x!==null).length;
+  const right=answers.filter((x,i)=>x===Q[i].a).length;
+  document.getElementById('score').innerHTML=`${right}<small> / ${Q.length}</small>`;
+  document.getElementById('stat').textContent=n<Q.length?`Answered ${n} of ${Q.length}. Correct ${right}.`:right>=8?`You passed: ${right} of ${Q.length}. The final test needs 8.`:`${right} of ${Q.length}. The final test needs 8. Read the reasons, then start again.`;
+  document.getElementById('cells').innerHTML=Q.map((q,i)=>`<a href="#q${i+1}" class="${answers[i]===null?'':answers[i]===q.a?'ok':'ng'}" aria-label="Question ${i+1}">${i+1}</a>`).join('');
+  document.body.classList.toggle('hide-en',!showEn);
+  toggle.checked=showEn;
+  if(focusQ!==undefined)document.querySelector(`#q${focusQ+1} .why`)?.focus({preventScroll:true});
+};
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');
+  if(!b||b.disabled)return;
+  const i=+b.dataset.q;
+  answers[i]=+b.dataset.o;
+  save();
+  render(i);
+});
+toggle.addEventListener('change',()=>{showEn=toggle.checked;save();render();});
+document.getElementById('reset').addEventListener('click',()=>{answers=Q.map(()=>null);save();render();document.getElementById('practice').scrollIntoView();});
+const start=d=>{
+  const st=d&&Array.isArray(d.answers)?d:load();
+  if(st&&Array.isArray(st.answers)&&st.answers.length===Q.length){answers=st.answers;showEn=st.showEn!==false;}
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>({answers,showEn}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

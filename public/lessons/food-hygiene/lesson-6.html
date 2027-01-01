@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const a=JSON.parse(localStorage.getItem('hadimar-appearance-v1'));if(a==='light'||a==='dark')document.documentElement.dataset.theme=a}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Hygiene Lesson 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, exact (same series as Lessons 1 to 5)
+   IDEA a Japanese health-centre poster, then a test answer sheet
+   PICTURE a real-looking food label with numbered parts, and the 9 allergens made large
+   COLOUR white ground, hygiene-blue field, danger red as the accent; amber only for "recommended" in the chart
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT blue title band; label left, notes right; two date cards; allergen grid and chart */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1524);--ink:light-dark(#0e1b2c,#e8eef6);--muted:light-dark(#4b5b70,#a3b3c7);--line:light-dark(#d5deec,#26374f);--panel:light-dark(#eef3fc,#111f36);--band:light-dark(#1450c8,#123a8c);--blue:light-dark(#1450c8,#7aa6ff);--red:light-dark(#d2291b,#ff6b5d);--must:light-dark(#1450c8,#5b8ef0);--rec:light-dark(#c47a0e,#c08423);--recink:light-dark(#8a5300,#e0a64a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section.band+section.band:not(.prac){padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+p{margin:0}
+.top{background:var(--band);color:#fff}
+.lede{font-size:17px;max-width:64ch;margin-top:16px}
+.links{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.head{display:grid;gap:8px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sub{margin:40px 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:20px}
+.card li+li{margin-top:6px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--blue)) 18%,transparent);white-space:nowrap}
+.rd{color:var(--muted);font-size:14px}
+.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:var(--bg);font:700 13px/1 "Noto Sans JP",sans-serif;flex:none;font-variant-numeric:tabular-nums}
+
+/* the example label */
+.lblwrap{display:grid;gap:12px;align-content:start}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;padding:3px;gap:3px;justify-self:start}
+.seg button{min-height:40px;padding:0 14px;border:0;border-radius:7px;background:transparent;color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--blue);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.lbl{width:100%;border-collapse:collapse;border:2px solid var(--ink);font-size:15px;line-height:1.55;background:var(--bg)}
+.lbl th,.lbl td{border:1px solid var(--ink);padding:7px 10px;text-align:left;vertical-align:top}
+.lbl th{width:7.2em;font-weight:700;white-space:nowrap}
+.lbl th .n{margin-right:6px;vertical-align:-5px}
+.lbl .alg{color:var(--red);font-weight:700}
+.lbl .add{border-bottom:2px dotted var(--blue)}
+.nut{width:100%;border-collapse:collapse;border:2px solid var(--ink);font-size:15px;background:var(--bg)}
+.nut caption{caption-side:top;text-align:left;font-weight:700;padding:0 0 4px}
+.nut td{border-top:1px solid var(--line);padding:4px 10px;font-variant-numeric:tabular-nums}
+.nut td:last-child{text-align:right}
+.nut tr:first-child td{border-top:0}
+.ex-note{font-size:13px;color:var(--muted)}
+.parts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.parts li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start}
+.parts b{display:block;line-height:1.4}
+.parts p{color:var(--muted);font-size:15px;margin-top:2px}
+.lawcard{margin-top:20px}
+.purpose{border-left:4px solid var(--blue);padding:6px 0 6px 16px;display:grid;gap:8px;margin-top:12px}
+.purpose .k{font:900 clamp(18px,2vw,22px)/1.4 "Zen Kaku Gothic New","Noto Sans JP",sans-serif}
+.purpose .k mark{background:color-mix(in srgb,var(--blue) 18%,transparent);color:inherit;border-radius:4px;padding:0 4px}
+.laws{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.laws span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;background:var(--bg)}
+.five{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.five li{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 5px;background:var(--bg);font-size:15px}
+.five .n{width:22px;height:22px;font-size:12px}
+
+/* the two dates */
+.dates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dt{border:2px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;align-content:start}
+.dt.use{border-color:var(--red)}
+.dt.best{border-color:var(--blue)}
+.dt .nm{font:900 clamp(34px,3.6vw,46px)/1 "Zen Kaku Gothic New",sans-serif}
+.dt.use .nm{color:var(--red)}
+.dt.best .nm{color:var(--blue)}
+.dt .who{color:var(--muted);font-size:15px;line-height:1.4}
+.dt .key{font:900 20px/1.3 "Zen Kaku Gothic New",sans-serif}
+.dt .def{font-size:15px;border-left:3px solid var(--line);padding-left:12px}
+.dt .def span{display:block;color:var(--muted);font-size:14px}
+.dt dl{margin:0;display:grid;gap:8px}
+.dt dt{font-size:12px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.dt dd{margin:0;font-size:15px;line-height:1.5}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;background:var(--panel)}
+.both{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:10px}
+.both li{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.both b{display:block;line-height:1.45}
+.both li>span{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.warn{margin-top:16px;border:1.5px dashed var(--red);border-radius:12px;padding:12px 16px;display:grid;gap:4px}
+.warn b{color:var(--red)}
+
+/* allergens */
+.nine{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.al{border:2px solid var(--must);border-radius:14px;padding:14px 6px 10px;display:grid;gap:4px;justify-items:center;text-align:center;position:relative;background:color-mix(in srgb,var(--must) 6%,var(--bg))}
+.al b{font:900 clamp(20px,2.2vw,28px)/1.15 "Zen Kaku Gothic New",sans-serif}
+.al b.long{font-size:.78em;font-size:clamp(16px,1.7vw,22px)}
+.al span{color:var(--muted);font-size:13px;line-height:1.3}
+.al .new{position:absolute;top:-10px;left:50%;transform:translateX(-50%);background:var(--red);color:var(--bg);font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.rec{display:flex;flex-wrap:wrap;gap:6px}
+.rec span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:15px}
+.rec span.nw{border-color:var(--red);font-weight:700}
+.rec span.nw::after{content:" new";color:var(--red);font-size:12px}
+.status{list-style:none;padding:0;display:grid;gap:4px;margin:14px 0 0;font-size:15px}
+
+/* chart */
+.chart{margin:0;display:grid;gap:12px;align-content:start}
+.chart .cap{color:var(--muted);font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.plot{display:grid;gap:6px}
+.ar{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px;align-items:center;border-radius:6px;outline:none;cursor:default}
+.ar:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.an{font-size:15px;line-height:1.2;display:flex;align-items:baseline;gap:6px;justify-content:space-between;white-space:nowrap}
+.an small{font-size:11px;font-weight:700;padding:1px 6px;border-radius:4px;color:var(--must);border:1px solid currentColor}
+.ar.r .an small{color:var(--recink)}
+.track{position:relative;height:24px;background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:1px 100%;background-repeat:no-repeat;background-position:0 0,33.333% 0,66.667% 0,100% 0}
+.bar{position:absolute;left:0;top:3px;height:18px;width:var(--w);min-width:3px;background:var(--must);border-radius:0 4px 4px 0;transition:filter .15s}
+.ar.r .bar{background:var(--rec)}
+.ar:hover .bar,.ar:focus-visible .bar{filter:brightness(1.15)}
+.val{position:absolute;top:3px;line-height:18px;font-size:13px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;left:calc(var(--w) + 8px);color:var(--ink)}
+.val.in{left:auto;right:calc(100% - var(--w) + 8px);color:var(--bg)}
+.tt{position:absolute;z-index:3;bottom:calc(100% + 6px);left:clamp(0px,calc(var(--w) - 110px),calc(100% - 230px));width:230px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;box-shadow:0 6px 20px rgba(0,0,0,.14);font-size:14px;line-height:1.4;opacity:0;pointer-events:none;transition:opacity .15s}
+.tt b{display:block;font-size:15px}
+.tt span{color:var(--muted)}
+.ar:hover .tt,.ar:focus-visible .tt{opacity:1}
+.axis{display:grid;grid-template-columns:11em minmax(0,1fr);gap:10px}
+.ax{position:relative;height:18px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ax span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.ax span:first-child{transform:none}
+.ax span:last-child{transform:translateX(-100%)}
+.takeaway{border-left:4px solid var(--blue);padding:4px 0 4px 14px;font-weight:700;font-size:17px}
+.src{font-size:13px;color:var(--muted)}
+details.tbl summary{cursor:pointer;color:var(--blue);font-size:14px;min-height:32px;display:flex;align-items:center}
+details.tbl table{border-collapse:collapse;font-size:14px;margin-top:6px}
+details.tbl td,details.tbl th{border-bottom:1px solid var(--line);padding:3px 12px 3px 0;text-align:left}
+details.tbl td:nth-child(2){text-align:right;font-variant-numeric:tabular-nums}
+
+.rules{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.rules li.no{border-color:var(--red)}
+.rules .m{font:900 20px/1.2 "Zen Kaku Gothic New",sans-serif;color:var(--blue)}
+.rules li.no .m{color:var(--red)}
+.rules b{display:block;line-height:1.45}
+.rules div>span{display:block;color:var(--muted);font-size:14px}
+.scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.scope>div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.scope .y{border:2px solid var(--blue)}
+.scope b{display:block;font-size:17px;margin-bottom:4px}
+.scope ul{margin:0;padding-left:20px;font-size:15px}
+
+/* practice test */
+.prac{background:var(--panel)}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.side{position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.big{font:900 44px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.stat{color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cells a{height:30px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-decoration:none}
+.cells a.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.cells a.ng{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.cells a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;scroll-margin-top:90px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font:900 20px/1 "Zen Kaku Gothic New",sans-serif}
+.chip{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.chip.neg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.qt{font-size:19px;font-weight:700}
+.en{color:var(--muted);font-size:15px;margin-top:4px}
+.hide-en .en{display:none}
+.stm{list-style:none;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.stm li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.stm .l{font-weight:700}
+.stm .en{display:block;font-size:14px;margin:0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt .t{display:block}
+.opt .en{display:block;font-size:14px;margin:0}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.right .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px;outline:none}
+.why b{color:var(--blue)}
+.why.bad b{color:var(--red)}
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot p+p{margin-top:6px}
+.foot strong{color:var(--ink)}
+.foot a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.opt,.bar,.tt{transition:none}}
+@media(max-width:760px){.two,.qg,.dates,.scope{grid-template-columns:minmax(0,1fr)}.side{order:-1;top:0;z-index:4;border-radius:0 0 14px 14px;padding:10px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}.big{font-size:30px}.side .stat{grid-column:2}.cells,.ctl{grid-column:1/-1}.cells a{height:26px}.ar,.axis{grid-template-columns:150px minmax(0,1fr)}.an{font-size:13px}.seg{display:grid;grid-template-columns:1fr 1fr;justify-self:stretch}.seg button{padding:0 6px;font-size:14px}}
+.series ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:4px}.series .sc{display:inline-block;min-width:3.6em;font-size:13px;font-weight:500;color:var(--muted)}.series b{color:var(--ink)}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 4px;color:#fff;font-weight:500;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/lessons">‹ All lessons</a>
+    <h1>Lesson 6: food labels, allergens and dates</h1>
+    <p class="lede">This lesson covers the food labelling law (<span lang="ja">食品表示法</span>). It shows the parts of a label, the two kinds of dates, and the allergens that a label must show. Many questions ask which food is on which list, so learn the 9 allergens by heart. At the end, do the 10-question practice test.</p>
+    <nav class="links" aria-label="Sections">
+      <a href="#label">The label</a><a href="#dates">Two dates</a><a href="#allergens">Allergens</a><a href="#practice">Practice test</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="label">
+  <div class="wrap">
+    <div class="head">
+      <h2>Read a food label</h2>
+      <p>Packaged processed food (<span lang="ja">容器包装に入れられた加工食品</span>) has a label box like this one. Each part has a fixed name. Use the buttons to see the two ways to show allergens.</p>
+    </div>
+    <div class="two">
+      <div class="lblwrap">
+        <div class="seg" role="group" aria-label="Allergen style">
+          <button type="button" id="b-ind" aria-pressed="true"><span lang="ja">個別表示</span> · one by one</button>
+          <button type="button" id="b-all" aria-pressed="false"><span lang="ja">一括表示</span> · all together</button>
+        </div>
+        <table class="lbl" lang="ja" aria-label="Example food label">
+          <tr><th><span class="n">1</span>名称</th><td>ポテトサラダ</td></tr>
+          <tr><th><span class="n">2</span>原材料名</th><td id="ing"></td></tr>
+          <tr><th><span class="n">3</span>内容量</th><td>150g</td></tr>
+          <tr><th><span class="n">4</span>消費期限</th><td>2026.12.10</td></tr>
+          <tr><th><span class="n">5</span>保存方法</th><td>10℃以下で保存してください</td></tr>
+          <tr><th><span class="n">6</span>製造者</th><td>株式会社○○食品<br>東京都○○区○○1-2-3</td></tr>
+        </table>
+        <table class="nut" lang="ja">
+          <caption><span class="n" style="margin-right:6px;vertical-align:-5px">7</span>栄養成分表示（100g当たり）</caption>
+          <tr><td>熱量</td><td>152kcal</td></tr>
+          <tr><td>たんぱく質</td><td>2.9g</td></tr>
+          <tr><td>脂質</td><td>10.1g</td></tr>
+          <tr><td>炭水化物</td><td>12.6g</td></tr>
+          <tr><td>食塩相当量</td><td>1.0g</td></tr>
+        </table>
+        <p class="ex-note">An example label for study. It is not a real product. The ingredient line is the example of the Consumer Affairs Agency (<span lang="ja">消費者庁</span>).</p>
+      </div>
+      <div>
+        <ol class="parts">
+          <li><span class="n">1</span><div><b><span lang="ja">名称</span>: the name</b><p>The common name of the food.</p></div></li>
+          <li><span class="n">2</span><div><b><span lang="ja">原材料名</span>: the ingredients</b><p>From the largest weight to the smallest. The origin of the main ingredient follows it, for example <span lang="ja">（国産）</span>. Additives (<span lang="ja">添加物</span>) come after the slash <span lang="ja">／</span>. The allergens are in <span style="color:var(--red);font-weight:700">red</span>.</p></div></li>
+          <li><span class="n">3</span><div><b><span lang="ja">内容量</span>: the amount</b></div></li>
+          <li><span class="n">4</span><div><b><span lang="ja">消費期限</span> or <span lang="ja">賞味期限</span>: the date</b><p>The label shows one of the two. The next section tells you which.</p></div></li>
+          <li><span class="n">5</span><div><b><span lang="ja">保存方法</span>: how to store it</b><p>The date is correct only if you store the food this way.</p></div></li>
+          <li><span class="n">6</span><div><b><span lang="ja">製造者</span>: the business</b><p>The name and the address of the business that is responsible for the label.</p></div></li>
+          <li><span class="n">7</span><div><b><span lang="ja">栄養成分表示</span>: nutrition</b><p>Five items in this fixed order:</p>
+            <ol class="five" lang="ja"><li><span class="n">1</span>熱量</li><li><span class="n">2</span>たんぱく質</li><li><span class="n">3</span>脂質</li><li><span class="n">4</span>炭水化物</li><li><span class="n">5</span>食塩相当量</li></ol></div></li>
+        </ol>
+        <div class="card lawcard">
+          <h3>The <span lang="ja">食品表示法</span></h3>
+          <p>It started on <b lang="ja">2015年4月1日</b> (<span lang="ja">平成27年</span>). It joined the label rules of three laws into one law:</p>
+          <div class="laws" lang="ja"><span>食品衛生法</span><span>JAS法</span><span>健康増進法</span></div>
+          <div class="purpose">
+            <span class="rd">The purpose</span>
+            <p class="k" lang="ja">食品を摂取する際の<mark>安全性</mark>と、一般消費者の<mark>自主的かつ合理的な食品選択</mark>の機会の確保</p>
+            <p>Safety when people eat food, and the chance for consumers to choose food for themselves.</p>
+          </div>
+          <p class="muted" style="margin-top:12px;font-size:15px">Do not mix it up with the purpose of the <span lang="ja">食品衛生法</span> (Lesson 4): <span lang="ja">飲食に起因する衛生上の危害の発生を防止</span>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dates">
+  <div class="wrap">
+    <div class="head">
+      <h2>Two kinds of dates</h2>
+      <p>The words look alike, but the meaning is different. <span lang="ja">消費期限</span> is about safety. <span lang="ja">賞味期限</span> is about quality.</p>
+    </div>
+    <div class="dates">
+      <div class="dt use">
+        <div><div class="nm" lang="ja">消費期限</div><p class="who"><span lang="ja">しょうひきげん</span> · use-by date</p></div>
+        <p class="key">Safety. After this date, do not eat the food.</p>
+        <p class="def" lang="ja">腐敗、変敗その他の品質の劣化に伴い安全性を欠くこととなるおそれがないと認められる期限<span lang="en">The date until which the food stays safe: it does not go bad.</span></p>
+        <dl>
+          <div><dt>How the date is set</dt><dd>Mainly with tests for microbes (<span lang="ja">微生物試験</span>).</dd></div>
+          <div><dt>How it is written</dt><dd>Always the year, month and day (<span lang="ja">年月日</span>).</dd></div>
+          <div><dt>Examples</dt><dd><div class="ex" lang="ja"><span>弁当</span><span>サンドイッチ</span><span>生めん</span></div></dd></div>
+        </dl>
+      </div>
+      <div class="dt best">
+        <div><div class="nm" lang="ja">賞味期限</div><p class="who"><span lang="ja">しょうみきげん</span> · best-before date</p></div>
+        <p class="key">Quality. After this date, the food is not always bad.</p>
+        <p class="def" lang="ja">期待される全ての品質の保持が十分に可能であると認められる期限<span lang="en">The date until which the food keeps all its expected quality. After it, the quality can still be good.</span></p>
+        <dl>
+          <div><dt>How the date is set</dt><dd>Mainly with quality tests: physical and chemical tests, and taste tests (<span lang="ja">理化学試験・官能検査</span>).</dd></div>
+          <div><dt>How it is written</dt><dd>The year, month and day. If the date is more than 3 months after manufacture, the year and month (<span lang="ja">年月</span>) are enough.</dd></div>
+          <div><dt>Examples</dt><dd><div class="ex" lang="ja"><span>スナック菓子</span><span>カップめん</span><span>缶詰</span></div></dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <h3 class="sub">Rules for both dates</h3>
+    <ul class="both">
+      <li><b>The date is for an unopened package</b><span>It is correct only if you store the food by the stated method (<span lang="ja">保存方法</span>). After you open it, eat it soon.</span></li>
+      <li><b>The business sets the date</b><span>The business that makes the label sets it with test data. The government does not set it.</span></li>
+      <li><b>The date of manufacture is not required</b><span>In 1995 (<span lang="ja">平成7年</span>), Japan changed from <span lang="ja">製造年月日</span> to these two dates.</span></li>
+      <li><b>Some foods need no date</b><span>For example <span lang="ja">砂糖</span> (sugar), <span lang="ja">食塩</span> (salt), <span lang="ja">アイスクリーム類</span> (ice cream) and <span lang="ja">チューインガム</span> (chewing gum).</span></li>
+    </ul>
+    <div class="warn">
+      <b>The "5 days" line is an old idea</b>
+      <p>Some older materials say: use <span lang="ja">消費期限</span> for food that lasts about 5 days or less. The national guideline does not use this line now. The definition decides: safety or quality.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="allergens">
+  <div class="wrap">
+    <div class="head">
+      <h2>Allergens: 9 must be shown, 20 are recommended</h2>
+      <p>A food allergy can cause a severe reaction (<span lang="ja">アナフィラキシーショック</span>). The label rules use the number of cases and how severe the reactions are.</p>
+    </div>
+    <div class="two">
+      <div>
+        <h3 style="margin-bottom:6px"><span lang="ja">特定原材料</span>: 9 foods. The label must show them (<span lang="ja">義務</span>).</h3>
+        <p class="muted" style="margin-bottom:18px;font-size:15px">This list is in the food labelling standard (<span lang="ja">食品表示基準</span>).</p>
+        <div class="nine" id="nine"></div>
+        <ul class="status">
+          <li><b lang="ja">2026年4月1日</b>: <span lang="ja">カシューナッツ</span> became the 9th food.</li>
+          <li>Old labels are allowed until <b lang="ja">2028年3月31日</b>.</li>
+          <li class="muted">Older course materials may say 8 foods.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="margin-bottom:6px"><span lang="ja">特定原材料に準ずるもの</span>: 20 foods. A label should show them (<span lang="ja">推奨</span>).</h3>
+        <p class="muted" style="margin-bottom:18px;font-size:15px">This list is in a notice of the Consumer Affairs Agency. The 20 foods are recommended, not a duty.</p>
+        <div class="rec" lang="ja" id="rec"></div>
+        <p class="muted" style="margin-top:12px;font-size:15px">On 2026年4月1日, <span lang="ja">ピスタチオ</span> joined this list.</p>
+      </div>
+    </div>
+
+    <div class="two" style="margin-top:40px">
+      <figure class="chart">
+        <h3>What caused the allergic reactions</h3>
+        <p class="cap">Share of 6,033 cases of immediate allergic reactions in a national survey of allergy doctors. Point at a bar to see the details.</p>
+        <div class="legend"><span><i style="background:var(--must)"></i><span lang="ja">義務</span> · must be shown</span><span><i style="background:var(--rec)"></i><span lang="ja">推奨</span> · recommended</span></div>
+        <div class="plot" id="plot"></div>
+        <div class="axis" aria-hidden="true"><div></div><div class="ax"><span style="left:0">0%</span><span style="left:33.333%">10%</span><span style="left:66.667%">20%</span><span style="left:100%">30%</span></div></div>
+        <p class="takeaway">Egg, walnut, milk, wheat and peanut caused about 70% of the cases.</p>
+        <p class="muted" style="font-size:15px">The count is not the only reason. <span lang="ja">そば</span> and <span lang="ja">かに</span> have few cases here, but they must be shown. <span lang="ja">いくら</span> has more cases, but it is only recommended.</p>
+        <details class="tbl"><summary>Show the numbers as a table</summary><table id="tbl"></table></details>
+        <p class="src">Numbers from the Consumer Affairs Agency (<span lang="ja">消費者庁</span>), survey report of 2024 (<span lang="ja">令和6年度</span>).</p>
+      </figure>
+      <div style="display:grid;gap:12px;align-content:start">
+        <h3>Rules for the allergen label</h3>
+        <ol class="rules">
+          <li><span class="m">1</span><div><b><span lang="ja">個別表示</span> is the principle</b><span>Show the allergen after each ingredient. <span lang="ja">一括表示</span> (all together at the end) is allowed as an exception. Try the buttons on the label.</span></div></li>
+          <li><span class="m">2</span><div><b>Other words with the same meaning are allowed (<span lang="ja">代替表記</span>)</b><span>For example, <span lang="ja">玉子</span> or <span lang="ja">たまご</span> can replace <span lang="ja">卵</span>.</span></div></li>
+          <li><span class="m">3</span><div><b>A small amount must also be shown</b><span>Show it if the food has a few micrograms per gram (<span lang="ja">数μg/g</span>) or more.</span></div></li>
+          <li><span class="m">4</span><div><b>Hidden additives still show the allergen</b><span>A processing aid (<span lang="ja">加工助剤</span>) or a carry-over (<span lang="ja">キャリーオーバー</span>) can leave out the additive name. It cannot leave out one of the 9 allergens.</span></div></li>
+          <li><span class="m">5</span><div><b>Cross-contact (<span lang="ja">コンタミネーション</span>)</b><span>Clean the production line first. If the risk stays, a warning is recommended, for example <span lang="ja">「本品製造工場では○○を含む製品を生産しています」</span>.</span></div></li>
+          <li class="no"><span class="m">×</span><div><b>"May contain" is not allowed (<span lang="ja">可能性表示の禁止</span>)</b><span>A label such as <span lang="ja">「入っているかもしれません」</span> is not allowed.</span></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <h3 class="sub">Which food must show allergens</h3>
+    <div class="scope">
+      <div class="y"><b>Must show</b><ul><li>Packaged processed food (<span lang="ja">容器包装された加工食品</span>)</li><li>Additives (<span lang="ja">添加物</span>)</li></ul></div>
+      <div><b>No duty</b><ul><li>Dishes in a restaurant (<span lang="ja">外食</span>)</li><li>Food that is made and sold at the same place without a package, for example food sold by weight at the counter</li></ul></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <h3>In your shop</h3>
+      <p>A restaurant has no allergen label duty. But a wrong answer to a customer can cause a severe reaction. The government asks restaurants to give allergen information.</p>
+      <ul style="margin-top:8px">
+        <li>Know every ingredient, also in the sauces and in the products that you buy. Keep their labels.</li>
+        <li>If a customer asks and you are not sure, say so. Do not guess.</li>
+        <li>Prevent cross-contact: use clean tools for an allergy-free dish.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band prac" id="practice">
+  <div class="wrap">
+    <div class="head">
+      <h2>Practice test: 10 questions</h2>
+      <p>Choose an answer to see the result and the reason. The real final test needs 8 of 10. These questions are for practice only. They are not the real test questions.</p>
+    </div>
+    <div class="qg">
+      <div id="quiz"></div>
+      <aside class="side" aria-label="Score">
+        <div class="big" id="score">0<small> / 10</small></div>
+        <p class="stat" id="stat">Answered 0 of 10.</p>
+        <nav class="cells" id="cells" aria-label="Questions"></nav>
+        <div class="ctl">
+          <label class="sw"><input type="checkbox" id="show-en" checked> Show English</label>
+          <button class="btn" id="reset" type="button">Start again</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <nav class="series" aria-label="All lessons"><p><strong>All lessons</strong></p><ol><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-1.html">Lesson 1: temperatures, causes and question words</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-2.html">Lesson 2: hand washing, disinfection and HACCP</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-3.html">Lesson 3: natural toxins, chemicals and foreign matter</a></li><li><span class="sc">Ch. 2</span> <a href="/lessons/food-hygiene/lesson-4.html">Lesson 4: the law, your duties and reports</a></li><li><span class="sc">Ch. 3</span> <a href="/lessons/food-hygiene/lesson-5.html">Lesson 5: public health</a></li><li aria-current="page"><span class="sc">Ch. 4</span> <b>Lesson 6: food labels, allergens and dates</b> (this page)</li><li><span class="sc">Final</span> <a href="/lessons/food-hygiene/lesson-7.html">Lesson 7: practice final test</a></li></ol></nav>
+    <p>If the course textbook gives a different rule, use the textbook's rule.</p>
+  </div>
+</footer>
+
+<script>
+{
+const ING={
+  ind:'じゃがいも（国産）、にんじん、ハム<span class="alg">（卵・豚肉を含む）</span>、マヨネーズ<span class="alg">（卵・大豆を含む）</span>、たんぱく加水分解物<span class="alg">（牛肉・さけ・さば・ゼラチンを含む）</span><span class="add">／調味料（アミノ酸等）</span>',
+  all:'じゃがいも（国産）、にんじん、ハム、マヨネーズ、たんぱく加水分解物<span class="add">／調味料（アミノ酸等）</span>、<span class="alg">（一部に卵・豚肉・大豆・牛肉・さけ・さば・ゼラチンを含む）</span>'
+};
+const NINE=[['えび','shrimp'],['かに','crab'],['くるみ','walnut'],['小麦','wheat'],['そば','buckwheat'],['卵','egg'],['乳','milk'],['落花生','peanut'],['カシュー<wbr>ナッツ','cashew',1]];
+document.getElementById('nine').innerHTML=NINE.map(a=>`<div class="al">${a[2]?'<span class="new">2026</span>':''}<b lang="ja"${a[2]?' class="long"':''}>${a[0]}</b><span>${a[1]}</span></div>`).join('');
+const REC=['アーモンド','あわび','いか','いくら','オレンジ','キウイフルーツ','牛肉','ごま','さけ','さば','大豆','鶏肉','バナナ','ピスタチオ','豚肉','マカダミアナッツ','もも','やまいも','りんご','ゼラチン'];
+document.getElementById('rec').innerHTML=REC.map(r=>`<span${r==='ピスタチオ'?' class="nw"':''}>${r}</span>`).join('');
+
+const CAUSE=[['鶏卵','egg',26.7,1],['くるみ','walnut',15.2,1],['牛乳','milk',13.4,1],['小麦','wheat',8.1,1],['落花生','peanut',7.0,1],['いくら','salmon roe',5.7,0],['カシューナッツ','cashew',4.6,1],['えび','shrimp',3.0,1],['大豆','soybean',1.3,0],['キウイ','kiwi fruit',1.3,0],['マカダミアナッツ','macadamia',1.1,0],['そば','buckwheat',1.1,1],['かに','crab',0.4,1]];
+const MAX=30;
+document.getElementById('plot').innerHTML=CAUSE.map(c=>{
+  const w=(c[2]/MAX*100).toFixed(2)+'%',must=c[3],st=must?'義務':'推奨',ste=must?'must be shown':'recommended';
+  return `<div class="ar${must?'':' r'}" tabindex="0" aria-label="${c[0]}, ${c[1]}: ${c[2].toFixed(1)}% of cases. ${ste}."><span class="an"><span lang="ja">${c[0]}</span><small lang="ja">${st}</small></span><div class="track" style="--w:${w}"><div class="bar"></div><span class="val${c[2]>20?' in':''}">${c[2].toFixed(1)}%</span><div class="tt" aria-hidden="true"><b><span lang="ja">${c[0]}</span> · ${c[1]}</b>${c[2].toFixed(1)}% of 6,033 cases<br><span>Label: <span lang="ja">${st}</span>, ${ste}</span></div></div></div>`;
+}).join('');
+document.getElementById('tbl').innerHTML='<tr><th>Food</th><th>Share</th><th>Label</th></tr>'+CAUSE.map(c=>`<tr><td><span lang="ja">${c[0]}</span> (${c[1]})</td><td>${c[2].toFixed(1)}%</td><td lang="ja">${c[3]?'義務':'推奨'}</td></tr>`).join('');
+
+const Q=[
+  {jp:'食品表示法について、正しいものはどれか。',en:'About the 食品表示法, which statement is correct?',ask:'correct',a:0,
+   o:[['食品衛生法、JAS法、健康増進法の食品表示の規定をまとめた法律である。','It joins the label rules of the 食品衛生法, the JAS law and the health promotion law.'],['飲食店で提供する料理にも、アレルゲンの表示を義務付けている。','It makes allergen labels a duty for restaurant dishes too.'],['平成7年に施行された。','It started in 1995.'],['表示の目的は、食品の安全性の確保だけである。','Its only purpose is food safety.']],
+   why:'The 食品表示法 started on 1 April 2015 and joined the label rules of three laws. Its purpose is safety and the chance for consumers to choose food. Restaurant dishes have no allergen duty. 1995 is the year of the change from the date of manufacture to the two dates.'},
+  {jp:'消費期限と賞味期限について、誤っているものはどれか。',en:'About 消費期限 and 賞味期限, which statement is incorrect?',ask:'incorrect',a:3,
+   o:[['消費期限は、安全性を欠くおそれがないと認められる期限である。','A 消費期限 is the date until which the food stays safe.'],['賞味期限は、期待される品質の保持が十分に可能であると認められる期限である。','A 賞味期限 is the date until which the food keeps its expected quality.'],['期限表示は、開封前に、表示された方法で保存した場合の期限である。','The dates are for an unopened package, stored by the stated method.'],['賞味期限を過ぎた食品は、すぐに食べられなくなる。','Food becomes unsafe at once after its 賞味期限.']],
+   why:'After the 賞味期限, the food is not always bad. Its quality can still be good. After the 消費期限, do not eat the food. Options 1 to 3 are true. The question asks for the incorrect statement.'},
+  {jp:'消費期限を表示する食品として、最も適切なものはどれか。',en:'Which food most likely shows a 消費期限?',ask:'app',a:2,
+   o:[['缶詰','Canned food'],['カップめん','Cup noodles'],['弁当','A boxed meal (bento)'],['スナック菓子','Snacks']],
+   why:'Food that goes bad quickly shows a 消費期限: for example 弁当, サンドイッチ and 生めん. Canned food, cup noodles and snacks keep for a long time, so they show a 賞味期限.'},
+  {jp:'期限表示について、正しいものはどれか。',en:'About the date labels, which statement is correct?',ask:'correct',a:1,
+   o:[['製造年月日を表示しなければならない。','The date of manufacture must be shown.'],['製造から賞味期限までが3か月を超える場合は、年月で表示できる。','If the 賞味期限 is more than 3 months after manufacture, the year and month are enough.'],['消費期限は、年月だけで表示できる。','A 消費期限 can show only the year and month.'],['期限は、保健所が食品ごとに決める。','The 保健所 sets the date for each food.']],
+   why:'Only a 賞味期限 more than 3 months after manufacture can show just the year and month. A 消費期限 always shows the year, month and day. The business sets the date with test data. The date of manufacture is not required.'},
+  {jp:'栄養成分表示で表示が義務となっている5項目に含まれないものはどれか。',en:'Which is NOT one of the 5 items that the nutrition label must show?',ask:'not',a:3,
+   o:[['熱量','Energy (calories)'],['たんぱく質','Protein'],['食塩相当量','Salt equivalent'],['糖質','Net carbohydrate (糖質)']],
+   why:'The 5 items, in this order: 熱量, たんぱく質, 脂質, 炭水化物, 食塩相当量. The label shows 炭水化物, not 糖質. Note the trap: 義務 in the stem is not the asked-for word. 含まれない is.'},
+  {jp:'令和8年4月1日に特定原材料に追加されたものとして、正しいものはどれか。',en:'Which food became a 特定原材料 on 1 April 2026?',ask:'correct',a:1,
+   o:[['アーモンド','Almond'],['カシューナッツ','Cashew'],['ピスタチオ','Pistachio'],['マカダミアナッツ','Macadamia']],
+   why:'カシューナッツ became the 9th 特定原材料, so the label must show it. On the same day, ピスタチオ joined the 20 recommended foods. アーモンド and マカダミアナッツ are also recommended foods.'},
+  {jp:'特定原材料（表示義務）に該当しないものはどれか。',en:'Which food is NOT a 特定原材料 (must be shown)?',ask:'not',a:0,
+   o:[['大豆','Soybean'],['そば','Buckwheat'],['落花生','Peanut'],['乳','Milk']],
+   why:'大豆 is one of the 20 recommended foods. The 9 foods that must be shown: えび, かに, くるみ, 小麦, そば, 卵, 乳, 落花生 and カシューナッツ.'},
+  {jp:'アレルギー表示について、誤っているものはどれか。',en:'About allergen labels, which statement is incorrect?',ask:'incorrect',a:2,
+   o:[['原則として、原材料ごとに個別表示する。','In principle, the allergen is shown after each ingredient.'],['「卵」は「玉子」や「たまご」と表示してもよい。','卵 can be shown as 玉子 or たまご.'],['「入っているかもしれません」という表示で、注意を促してよい。','A "may contain" label is a good way to warn.'],['特定原材料が数μg/g以上含まれる場合は、表示が必要である。','A food with a few μg per g or more of a 特定原材料 must show it.']],
+   why:'A "may contain" label (可能性表示) is not allowed. If cross-contact cannot be stopped, use a warning such as 「本品製造工場では○○を含む製品を生産しています」. Options 1, 2 and 4 are true.'},
+  {jp:'アレルギー表示について、正しいものの組み合わせはどれか。',en:'About allergen labels, which pair of statements is correct?',ask:'correct',a:1,
+   s:[['加工助剤やキャリーオーバーであっても、特定原材料は表示する。','A processing aid or a carry-over must still show a 特定原材料.'],['特定原材料に準ずるもの（20品目）の表示は、義務である。','The label must show the 20 recommended foods.'],['製造ラインでの混入が防げない場合は、注意喚起表示が推奨される。','If cross-contact on the line cannot be stopped, a warning is recommended.'],['容器包装に入れずに、製造した場所で直接販売する食品にも、表示が必要である。','Food sold without a package at the place where it is made must also show allergens.']],
+   o:[['aとb','a and b'],['aとc','a and c'],['bとd','b and d'],['cとd','c and d']],
+   why:'b is wrong: the 20 foods are recommended, not a duty. d is wrong: food that is made and sold at the same place without a package needs no label. a and c are true.'},
+  {jp:'飲食店で客から食物アレルギーについて聞かれたときの対応として、適切でないものはどれか。',en:'A customer in a restaurant asks about food allergies. Which action is NOT appropriate?',ask:'notapp',a:3,
+   o:[['使っている原材料を確認してから答える。','Check the ingredients, then answer.'],['ソースや仕入れた食品の原材料も確認する。','Also check the sauces and the ingredients of bought products.'],['わからないときは、正直にわからないと伝える。','If you do not know, say so honestly.'],['飲食店には表示の義務がないので、確認せずに「大丈夫です」と答える。','Restaurants have no label duty, so say "it is fine" without a check.']],
+   why:'A restaurant has no allergen label duty. But a wrong answer can cause a severe reaction. Check every ingredient. If you are not sure, say so.'}
+];
+const CHIP={correct:['Asks for: correct',''],incorrect:['Asks for: incorrect','neg'],not:['Asks for: the one that is NOT','neg'],notapp:['Asks for: not appropriate','neg'],app:['Asks for: appropriate','']};
+const LETTERS='abcd';
+const KEY='fh-lesson4';
+const quiz=document.getElementById('quiz');
+const toggle=document.getElementById('show-en');
+const bInd=document.getElementById('b-ind'),bAll=document.getElementById('b-all');
+let answers=Q.map(()=>null);
+let showEn=true;
+let lab='ind';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({answers,showEn,lab}));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+const setLab=()=>{document.getElementById('ing').innerHTML=ING[lab];bInd.setAttribute('aria-pressed',lab==='ind');bAll.setAttribute('aria-pressed',lab==='all');};
+bInd.addEventListener('click',()=>{lab='ind';setLab();save();});
+bAll.addEventListener('click',()=>{lab='all';setLab();save();});
+const card=(q,i)=>{
+  const a=answers[i],done=a!==null;
+  const chip=q.ask?`<span class="chip ${CHIP[q.ask][1]}">${CHIP[q.ask][0]}</span>`:'';
+  const stm=q.s?`<ul class="stm">${q.s.map((s,j)=>`<li><span class="l">${LETTERS[j]}</span><span><span lang="ja">${s[0]}</span><span class="en">${s[1]}</span></span></li>`).join('')}</ul>`:'';
+  const opts=q.o.map((o,j)=>{
+    const cls='opt'+(done&&j===q.a?' right':'')+(done&&j===a&&j!==q.a?' wrong':'');
+    return `<li><button type="button" class="${cls}" data-q="${i}" data-o="${j}"${done?' disabled':''}><span class="k">${j+1}</span><span><span class="t" lang="ja">${o[0]}</span>${o[1]?`<span class="en">${o[1]}</span>`:''}</span></button></li>`;
+  }).join('');
+  const why=done?`<p class="why${a===q.a?'':' bad'}" tabindex="-1"><b>${a===q.a?'Correct.':'Not correct.'} The answer is ${q.a+1}.</b> ${q.why}</p>`:'';
+  return `<article class="q" id="q${i+1}"><div class="qh"><span class="qn" lang="ja">問${i+1}</span>${chip}</div><p class="qt" lang="ja">${q.jp}</p><p class="en">${q.en}</p>${stm}<ol class="opts">${opts}</ol>${why}</article>`;
+};
+const render=focusQ=>{
+  quiz.innerHTML=Q.map(card).join('');
+  const n=answers.filter(x=>x!==null).length;
+  const right=answers.filter((x,i)=>x===Q[i].a).length;
+  document.getElementById('score').innerHTML=`${right}<small> / ${Q.length}</small>`;
+  document.getElementById('stat').textContent=n<Q.length?`Answered ${n} of ${Q.length}. Correct ${right}.`:right>=8?`You passed: ${right} of ${Q.length}. The final test needs 8.`:`${right} of ${Q.length}. The final test needs 8. Read the reasons, then start again.`;
+  document.getElementById('cells').innerHTML=Q.map((q,i)=>`<a href="#q${i+1}" class="${answers[i]===null?'':answers[i]===q.a?'ok':'ng'}" aria-label="Question ${i+1}">${i+1}</a>`).join('');
+  document.body.classList.toggle('hide-en',!showEn);
+  toggle.checked=showEn;
+  if(focusQ!==undefined)document.querySelector(`#q${focusQ+1} .why`)?.focus({preventScroll:true});
+};
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');
+  if(!b||b.disabled)return;
+  const i=+b.dataset.q;
+  answers[i]=+b.dataset.o;
+  save();
+  render(i);
+});
+toggle.addEventListener('change',()=>{showEn=toggle.checked;save();render();});
+document.getElementById('reset').addEventListener('click',()=>{answers=Q.map(()=>null);save();render();document.getElementById('practice').scrollIntoView();});
+const start=d=>{
+  const st=d&&Array.isArray(d.answers)?d:load();
+  if(st&&Array.isArray(st.answers)&&st.answers.length===Q.length){answers=st.answers;showEn=st.showEn!==false;if(st.lab==='all'||st.lab==='ind')lab=st.lab;}
+  setLab();
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>({answers,showEn,lab}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

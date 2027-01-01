@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const a=JSON.parse(localStorage.getItem('hadimar-appearance-v1'));if(a==='light'||a==='dark')document.documentElement.dataset.theme=a}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Food Hygiene Lesson 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study: calm, clear, exact (same series as Lessons 1 and 2)
+   IDEA a Japanese health-centre poster, then a test answer sheet
+   PICTURE a map of the kinds of food poisoning, and a list of what heat does not destroy
+   COLOUR white ground, hygiene-blue field, danger red as the accent, hot orange for heat
+   TYPE Zen Kaku Gothic New display + Noto Sans JP text
+   LAYOUT blue title band; kind map; heat list; toxin tables; one column on a phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1524);--ink:light-dark(#0e1b2c,#e8eef6);--muted:light-dark(#4b5b70,#a3b3c7);--line:light-dark(#d5deec,#26374f);--panel:light-dark(#eef3fc,#111f36);--band:light-dark(#1450c8,#123a8c);--blue:light-dark(#1450c8,#7aa6ff);--cold:light-dark(#22a3d6,#4cc3f0);--red:light-dark(#d2291b,#ff6b5d);--hot:light-dark(#ec8418,#ffa64d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+section.band+section.band:not(.prac){padding-top:0}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:900;max-width:22ch}
+h2{font-size:clamp(26px,3vw,34px);font-weight:900}
+h3{font-size:20px;font-weight:900}
+p{margin:0}
+.top{background:var(--band);color:#fff}
+.lede{font-size:17px;max-width:64ch;margin-top:16px}
+.links{display:flex;gap:8px;margin-top:24px;overflow-x:auto;padding-bottom:4px}
+.links a{flex:none;color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:10px 16px;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.18);outline:none}
+.head{display:grid;gap:8px;margin-bottom:24px}
+.head p{color:var(--muted);max-width:68ch}
+.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sub{margin:36px 0 12px}
+.muted{color:var(--muted)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:20px}
+.card li+li{margin-top:6px}
+.tag{font-size:13px;font-weight:500;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c,var(--blue)) 18%,transparent);white-space:nowrap}
+.rd{color:var(--muted);font-size:14px}
+
+/* duties */
+.duties{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.duties li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.duties li.op{border-color:var(--blue);border-width:1.5px}
+.duties .n{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700}
+.duties .op .n{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.duties b{display:block;font-size:17px;line-height:1.45}
+.duties p{color:var(--muted);font-size:15px;margin-top:2px}
+.ban{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ban div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ban b{display:block;font-size:17px}
+.ban span{color:var(--muted);font-size:14px}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tier{border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.tier.p{border:2px solid var(--blue)}
+.tier .t{font:900 34px/1 "Zen Kaku Gothic New",sans-serif}
+.tier.p .t{color:var(--blue)}
+.tier .t small{font-size:16px;color:var(--muted);margin-left:8px;font-weight:700}
+.tier p{font-size:15px}
+.ex{display:flex;flex-wrap:wrap;gap:6px}
+.ex span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:14px;background:var(--panel)}
+.both{margin-top:14px;border:1.5px dashed var(--blue);border-radius:12px;padding:10px 14px;font-weight:500}
+
+/* flows */
+.flow{list-style:none;margin:0;padding:0;display:flex;align-items:stretch;gap:0}
+.flow .node{flex:1 1 0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg);display:grid;align-content:center;gap:2px}
+.flow .node b{font-size:17px;line-height:1.35}
+.flow .node span{color:var(--muted);font-size:14px;line-height:1.4}
+.flow .node.hl{border:2px solid var(--blue)}
+.flow .arr{flex:0 0 118px;display:grid;justify-items:center;align-content:center;padding:0 6px;text-align:center;line-height:1.25}
+.flow .arr b{font-size:14px}
+.flow .arr small{font-size:12px;color:var(--muted)}
+.flow .arr::after{content:"→";font-size:26px;line-height:1;color:var(--blue);order:-1}
+.flow .arr.red::after{color:var(--red)}
+.flow .arr.red b{color:var(--red)}
+.fig{margin:0;display:grid;gap:12px}
+.fig figcaption{color:var(--muted);font-size:15px}
+.cls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cls div{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cls b{display:block;font-size:17px}
+.cls span{color:var(--muted);font-size:14px}
+.cls .c1{border-color:var(--red)}
+.cls .c1 b{color:var(--red)}
+.keep{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+.keep .big2{font:900 clamp(30px,3.4vw,40px)/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;color:var(--blue)}
+.keep .minus{font-family:system-ui,sans-serif;font-weight:700}
+.keep .big2 small{font-size:16px;color:var(--muted);margin-left:4px}
+/* practice test */
+.prac{background:var(--panel)}
+.qg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:32px;align-items:start}
+.side{position:sticky;top:16px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px}
+.big{font:900 44px/1 "Zen Kaku Gothic New",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big small{font-size:18px;color:var(--muted);font-weight:700}
+.stat{color:var(--muted);font-size:15px}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cells a{height:30px;border-radius:6px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;color:var(--muted);text-decoration:none}
+.cells a.ok{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.cells a.ng{background:var(--red);border-color:var(--red);color:var(--bg)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.sw{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:20px;height:20px;accent-color:var(--blue)}
+.btn{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px "Noto Sans JP",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--blue)}
+.btn:focus-visible,.cells a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;scroll-margin-top:90px}
+.qh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:8px}
+.qn{font:900 20px/1 "Zen Kaku Gothic New",sans-serif}
+.chip{font-size:13px;font-weight:500;padding:4px 9px;border-radius:6px;background:color-mix(in srgb,var(--muted) 16%,transparent);color:var(--muted)}
+.chip.neg{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.qt{font-size:19px;font-weight:700}
+.en{color:var(--muted);font-size:15px;margin-top:4px}
+.hide-en .en{display:none}
+.stm{list-style:none;margin:12px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;display:grid;gap:8px}
+.stm li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.stm .l{font-weight:700}
+.stm .en{display:block;font-size:14px;margin:0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.opt{width:100%;min-height:48px;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;text-align:left;font:inherit;color:inherit;background:var(--panel);border:1.5px solid transparent;border-radius:12px;padding:10px 12px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt[disabled]{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font-weight:700;font-size:14px}
+.opt .t{display:block}
+.opt .en{display:block;font-size:14px;margin:0}
+.opt.right{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,var(--bg))}
+.opt.right .k{background:var(--blue);border-color:var(--blue);color:var(--bg)}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
+.opt.wrong .k{background:var(--red);border-color:var(--red);color:var(--bg)}
+.why{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--panel);font-size:15px;outline:none}
+.why b{color:var(--blue)}
+.why.bad b{color:var(--red)}
+.foot{border-top:1px solid var(--line);color:var(--muted)}
+.foot p+p{margin-top:6px}
+.foot strong{color:var(--ink)}
+.foot a{color:var(--blue)}
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+td.jp{font-weight:700;font-size:17px}
+.scroll{overflow-x:auto}
+
+.series ol{margin:6px 0 10px;padding-left:22px;display:grid;gap:4px}.series .sc{display:inline-block;min-width:3.6em;font-size:13px;font-weight:500;color:var(--muted)}.series b{color:var(--ink)}
+.kinds{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.kind{border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start}
+.kind>b{font:900 22px/1.1 "Zen Kaku Gothic New",sans-serif}
+.kind .rd{display:block;margin-top:-4px}
+.kind .sub2{border-top:1px solid var(--line);padding-top:8px;display:grid;gap:4px}
+.kind .sub2 b{font-size:15px}
+.kind .sub2 span{font-size:14px;color:var(--muted);line-height:1.45}
+.kind.new{border:2px solid var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.stat2{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}
+.stat2 .rd{font-size:14px}
+.stat2 b{font:900 clamp(24px,2.6vw,30px)/1.15 "Zen Kaku Gothic New",sans-serif;color:var(--blue)}
+.heat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(15em,1fr));gap:10px}
+.heat li{border:1.5px solid color-mix(in srgb,var(--hot) 60%,var(--line));border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.heat li b{font-size:17px}
+.heat li span{color:var(--muted);font-size:14px}
+.bans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bans div{border:1.5px solid var(--red);border-radius:12px;padding:12px 14px}
+.bans b{display:block;font-size:17px;color:var(--red)}
+.bans span{font-size:15px}
+.stack td:first-child b{white-space:nowrap}
+.fm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.fm div{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fm b{display:block;font-size:17px}
+.fm span{color:var(--muted);font-size:14px}
+
+@media(prefers-reduced-motion:reduce){.opt{transition:none}}
+@media(max-width:860px){.flow{flex-direction:column}.flow .node{flex:none}.flow .arr{flex:none;padding:6px 0;grid-template-columns:auto auto;column-gap:10px;justify-content:start;justify-items:start;padding-left:18px;text-align:left}.flow .arr::after{content:"↓";grid-row:span 2}}
+@media(max-width:760px){.two,.qg,.tiers,.cls{grid-template-columns:minmax(0,1fr)}.side{order:-1;top:0;z-index:4;border-radius:0 0 14px 14px;padding:10px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 14px}.big{font-size:30px}.side .stat{grid-column:2}.cells,.ctl{grid-column:1/-1}.cells a{height:26px}}
+@media(max-width:600px){.ban{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--muted);font-size:13px;font-weight:500}.stack td>*{grid-column:2}.stack td>br{display:none}}
+@media(max-width:1100px){.kinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.kinds{grid-template-columns:repeat(2,minmax(0,1fr))}.stats,.bans,.fm{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.kinds{grid-template-columns:minmax(0,1fr)}}
+.home{display:inline-flex;align-items:center;min-height:44px;margin:-12px 0 4px;color:#fff;font-weight:500;text-decoration:none}.home:hover{text-decoration:underline}.home:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:6px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="band top">
+  <div class="wrap">
+    <a class="home" href="/lessons">‹ All lessons</a>
+    <h1>Lesson 3: natural toxins, chemicals and foreign matter</h1>
+    <p class="lede">This is the last lesson for Chapter 1 (<span lang="ja">食品衛生学</span>). Lesson 1 gave the eight main causes. This lesson gives the other causes: the kinds of food poisoning, bacteria with spores, poisons in fish and plants, chemicals, raw meat, foreign matter and additives. Many questions ask what heat does not destroy. At the end, do the 10-question practice test.</p>
+    <nav class="links" aria-label="Sections">
+      <a href="#kinds">Kinds</a><a href="#heat">Heat does not help</a><a href="#bacteria">Spores</a><a href="#natural">Natural toxins</a><a href="#chemical">Chemicals</a><a href="#raw">Raw meat</a><a href="#foreign">Foreign matter</a><a href="#additives">Additives</a><a href="#practice">Practice test</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band" id="kinds">
+  <div class="wrap">
+    <div class="head">
+      <h2>The kinds of food poisoning</h2>
+      <p>The national statistics put each case into one of these kinds, by its cause (<span lang="ja">病因物質</span>). Learn the kind of each cause. A wrong option often puts a cause in the wrong kind.</p>
+    </div>
+    <div class="kinds" id="kindlist"></div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="band" id="heat">
+  <div class="wrap">
+    <div class="head">
+      <h2>What heat does not destroy</h2>
+      <p>Heat kills most bacteria. But these causes stay after normal cooking. For them, prevention comes before cooking: keep food cold, keep it clean, and do not use food that is not safe.</p>
+    </div>
+    <ul class="heat" id="heatlist"></ul>
+  </div>
+</section>
+
+<section class="band" id="bacteria">
+  <div class="wrap">
+    <div class="head">
+      <h2>Bacteria with spores and toxins</h2>
+      <p>Some bacteria make spores (<span lang="ja">芽胞</span>). A spore is a hard shell that survives boiling. When the food cools slowly, the spores grow again. Lesson 1 gave <span lang="ja">ウエルシュ菌</span>. Learn two more.</p>
+    </div>
+    <div class="two">
+      <div class="card">
+        <h3><span lang="ja">ボツリヌス菌</span> (Clostridium botulinum)</h3>
+        <ul>
+          <li>It grows where there is no air (<span lang="ja">嫌気性</span>): cans, vacuum packs, <span lang="ja">いずし</span>.</li>
+          <li>Its toxin attacks the nerves. Vision becomes double, and breathing can stop. Some patients die.</li>
+          <li>Its toxin is destroyed by heat at 80℃ for 30 minutes, or 100℃ for some minutes. Its spores survive boiling: they need 120℃ for 4 minutes.</li>
+          <li><b>Do not give honey to a baby under 1 year</b>, also not in cooked food (<span lang="ja">乳児ボツリヌス症</span>).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span lang="ja">セレウス菌</span> (Bacillus cereus)</h3>
+        <ul>
+          <li>The vomiting type (<span lang="ja">嘔吐型</span>) comes from rice and noodles: fried rice, pilaf, <span lang="ja">焼きそば</span>.</li>
+          <li>Its spores survive cooking. Its vomiting toxin (<span lang="ja">セレウリド</span>) is not destroyed by heat. Vomiting starts 30 minutes to 6 hours after eating.</li>
+          <li>Do not cook rice and noodles long before use. Do not leave them at room temperature. Cool them quickly, or keep them hot.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="natural">
+  <div class="wrap">
+    <div class="head">
+      <h2>Natural toxins (<span lang="ja">自然毒</span>)</h2>
+      <p>Some fish, shellfish, mushrooms and plants have poison in them. Cooking does not help. Most cases come from people who catch fish or pick plants themselves.</p>
+    </div>
+    <div style="display:grid;gap:28px">
+      <div>
+        <h3 style="margin-bottom:10px">From animals (<span lang="ja">動物性</span>)</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Cause</th><th>Poison</th><th>Key fact for the test</th></tr></thead>
+          <tbody id="animal"></tbody>
+        </table></div>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px">From plants and mushrooms (<span lang="ja">植物性</span>)</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Cause</th><th>Mistaken for</th><th>Key fact for the test</th></tr></thead>
+          <tbody id="plant"></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="chemical">
+  <div class="wrap">
+    <div class="head">
+      <h2>Chemical food poisoning (<span lang="ja">化学性食中毒</span>)</h2>
+      <p>Most chemical food poisoning in Japan comes from histamine. The rest comes from cleaners, metals and mistakes.</p>
+    </div>
+    <div class="two">
+      <div class="card" style="border-color:var(--red)">
+        <h3><span lang="ja">ヒスタミン</span> (histamine)</h3>
+        <ul>
+          <li>Red fish such as <span lang="ja">マグロ、カジキ、カツオ、サバ、イワシ、ブリ</span> have a lot of <span lang="ja">ヒスチジン</span>. Bacteria change it into histamine when the fish is warm.</li>
+          <li>Heat does not destroy histamine. Cooked fish can also cause it.</li>
+          <li>Symptoms start soon after eating: a sting on the lips or tongue, a red face, itching and spots. They look like an allergy (<span lang="ja">アレルギー様食中毒</span>).</li>
+          <li><b>Prevention:</b> keep the fish cold all the time, from the catch to cooking. Histamine can increase even at 10℃, so do not keep raw fish for a long time.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Other chemical causes</h3>
+        <ul>
+          <li>A cleaner or a disinfectant in the wrong bottle. Keep chemicals away from food, in bottles with a clear label.</li>
+          <li>Copper, lead or other metal from old or damaged tools.</li>
+          <li>Pesticides (<span lang="ja">農薬</span>) used in the wrong way.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Mould poison (<span lang="ja">かび毒</span>)</h3>
+      <p><span lang="ja">アフラトキシン</span> is a mould poison in nuts, grains and spices. It can cause cancer, and heat does not destroy it. Do not use food with mould, and keep dry food in a cool, dry place.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="raw">
+  <div class="wrap">
+    <div class="head">
+      <h2>Raw meat and more parasites</h2>
+      <p>Some raw meats must not be served at all. Learn the bans and the parasites in raw fish and meat.</p>
+    </div>
+    <div class="bans">
+      <div><b lang="ja">牛の肝臓（レバー）</b><span>No raw beef liver for eating raw, since 1 July 2012. Heat the centre to 63℃ for 30 minutes or more, or an equal heat.</span></div>
+      <div><b lang="ja">豚の肉・内臓</b><span>No raw pork or pork organs, since 12 June 2015. Heat the centre to 63℃ for 30 minutes or more, or an equal heat.</span></div>
+    </div>
+    <div class="scroll" style="margin-top:18px"><table class="stack">
+      <thead><tr><th>Cause</th><th>Source</th><th>Key fact for the test</th></tr></thead>
+      <tbody id="rawlist"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<section class="band" id="foreign">
+  <div class="wrap">
+    <div class="head">
+      <h2>Foreign matter (<span lang="ja">異物混入</span>)</h2>
+      <p>Foreign matter is anything in food that should not be there. The law does not allow food with foreign matter to be sold. In Tokyo, insects are the most common complaint: about 1 in 3.</p>
+    </div>
+    <div class="fm">
+      <div><b lang="ja">動物性</b><span>From animals: hair, insects, rat droppings</span></div>
+      <div><b lang="ja">植物性</b><span>From plants: wood, paper, string</span></div>
+      <div><b lang="ja">鉱物性</b><span>From minerals: metal, glass, stone, plastic</span></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>How to prevent it</h3>
+      <ul>
+        <li>Wear a cap that covers all your hair, and clean work clothes. Use a sticky roller before work.</li>
+        <li>Do not wear rings, watches or hair pins in the kitchen.</li>
+        <li>Check tools for broken parts. Keep glass away from food.</li>
+        <li>Stop pests from coming in (Lesson 5).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="additives">
+  <div class="wrap">
+    <div class="head">
+      <h2>Food additives (<span lang="ja">食品添加物</span>)</h2>
+      <p>An additive is a substance that is used in food when it is made, processed or preserved (<span lang="ja">食品衛生法</span> Article 4). Only the additives that the government allows can be used. The law can also limit the food and the amount.</p>
+    </div>
+    <div class="two">
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Kind</th><th>What it is</th></tr></thead>
+        <tbody id="addkinds"></tbody>
+      </table></div>
+      <div class="card">
+        <h3><span lang="ja">ADI</span> (<span lang="ja">一日摂取許容量</span>)</h3>
+        <p>The ADI is the amount of a substance that a person can eat every day for life with no harm to health. It is given in mg for each kg of body weight. The amount of an additive in food is set well below the ADI.</p>
+        <p class="muted" style="margin-top:10px;font-size:15px">Use an additive only for its purpose, in the allowed food and amount (<span lang="ja">使用基準</span>). Write it on the label (Lesson 6).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band prac" id="practice">
+  <div class="wrap">
+    <div class="head">
+      <h2>Practice test: 10 questions</h2>
+      <p>Choose an answer to see the result and the reason. The Chapter 1 test has 5 questions, and all must be correct. The real final test needs 8 of 10. These questions are for practice only. They are not the real test questions.</p>
+    </div>
+    <div class="qg">
+      <div id="quiz"></div>
+      <aside class="side" aria-label="Score">
+        <div class="big" id="score">0<small> / 10</small></div>
+        <p class="stat" id="stat">Answered 0 of 10.</p>
+        <nav class="cells" id="cells" aria-label="Questions"></nav>
+        <div class="ctl">
+          <label class="sw"><input type="checkbox" id="show-en" checked> Show English</label>
+          <button class="btn" id="reset" type="button">Start again</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <nav class="series" aria-label="All lessons"><p><strong>All lessons</strong></p><ol><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-1.html">Lesson 1: temperatures, causes and question words</a></li><li><span class="sc">Ch. 1</span> <a href="/lessons/food-hygiene/lesson-2.html">Lesson 2: hand washing, disinfection and HACCP</a></li><li aria-current="page"><span class="sc">Ch. 1</span> <b>Lesson 3: natural toxins, chemicals and foreign matter</b> (this page)</li><li><span class="sc">Ch. 2</span> <a href="/lessons/food-hygiene/lesson-4.html">Lesson 4: the law, your duties and reports</a></li><li><span class="sc">Ch. 3</span> <a href="/lessons/food-hygiene/lesson-5.html">Lesson 5: public health</a></li><li><span class="sc">Ch. 4</span> <a href="/lessons/food-hygiene/lesson-6.html">Lesson 6: food labels, allergens and dates</a></li><li><span class="sc">Final</span> <a href="/lessons/food-hygiene/lesson-7.html">Lesson 7: practice final test</a></li></ol></nav>
+    <p>If the course textbook gives a different rule or number, use the textbook's rule.</p>
+  </div>
+</footer>
+<script>
+{
+const KINDS=[
+  ['細菌','Bacteria',[['感染型','Bacteria grow in the body: サルモネラ, カンピロバクター, 腸炎ビブリオ'],['毒素型','A toxin made in the food: 黄色ブドウ球菌, ボツリヌス菌, セレウス菌 (嘔吐型)'],['生体内毒素型','A toxin made in the gut: ウエルシュ菌, 腸管出血性大腸菌. Some textbooks put these in 感染型.']]],
+  ['ウイルス','Viruses',[['ノロウイルス','The most cases and the most patients (2025)'],['A型・E型肝炎ウイルス','Shellfish, raw meat']]],
+  ['寄生虫','Parasites',[['アニサキス','Many cases, often one patient each'],['クドア, サルコシスティス','Raw fish and raw horse meat']]],
+  ['化学物質','Chemicals',[['ヒスタミン','Red fish such as tuna'],['洗剤・農薬・金属','Mistakes and old tools']]],
+  ['自然毒','Natural toxins',[['動物性','フグ, 貝毒'],['植物性','毒きのこ, じゃがいも, スイセン']]]
+];
+document.getElementById('kindlist').innerHTML=KINDS.map(k=>`<div class="kind"><b lang="ja">${k[0]}</b><span class="rd">${k[1]}</span>${k[2].map(s=>`<div class="sub2"><b lang="ja">${s[0]}</b><span>${s[1].replace(/([ァ-ヴー・一-龯ぁ-ん（）()]+)/g,'<span lang="ja">$1</span>')}</span></div>`).join('')}</div>`).join('');
+const STATS=[
+  ['The most cases (事件数), 2025','ノロウイルス','462 of 1,172 cases. Anisakis (アニサキス) was second with 280 cases, and Campylobacter (カンピロバクター) third.'],
+  ['The most patients (患者数), 2025','ノロウイルス','18,566 of 24,727 patients. One case can make many people ill. Restaurants (飲食店) had more than half of all cases.']
+];
+document.getElementById('stats').innerHTML=STATS.map(s=>`<div class="stat2"><span class="rd">${s[0].replace(/\((.+?)\)/,'(<span lang="ja">$1</span>)')}</span><b lang="ja">${s[1]}</b><span style="font-size:15px">${s[2]}</span></div>`).join('');
+const HEAT=[
+  ['黄色ブドウ球菌の毒素','The toxin of Staphylococcus aureus'],
+  ['セレウス菌の嘔吐毒','The vomiting toxin of Bacillus cereus'],
+  ['芽胞','Spores of ウエルシュ菌, セレウス菌, ボツリヌス菌'],
+  ['ヒスタミン','Histamine in red fish'],
+  ['フグ毒（テトロドトキシン）','The poison of fugu'],
+  ['貝毒','Shellfish poison'],
+  ['かび毒（アフラトキシン）','Mould poison'],
+  ['毒きのこ・有毒植物','Poison mushrooms and plants']
+];
+document.getElementById('heatlist').innerHTML=HEAT.map(h=>`<li><b lang="ja">${h[0]}</b><span>${h[1].replace(/([ァ-ヴー・一-龯]+)/g,'<span lang="ja">$1</span>')}</span></li>`).join('');
+const ANIMAL=[
+  ['フグ','テトロドトキシン','The liver and ovaries are the most toxic. Heat does not destroy it. The lips and hands go numb, and breathing can stop. Only a person that the prefecture approves prepares fugu. In Tokyo, this is the ふぐ取扱責任者.'],
+  ['貝','麻痺性・下痢性貝毒','Shellfish such as scallops and oysters take poison from plankton. Heat does not destroy it. 麻痺性 makes the lips and face numb. 下痢性 causes diarrhoea and vomiting.']
+];
+const PLANT=[
+  ['毒きのこ','食用きのこ','Many plant cases. ツキヨタケ causes the most, then クサウラベニタケ. Do not eat a wild mushroom that you cannot name.'],
+  ['じゃがいも','—','The sprouts (芽), the green skin and small unripe potatoes have ソラニン and チャコニン. Cooking does not remove them. Cases often come from potatoes grown at schools.'],
+  ['スイセン','ニラ, ノビル, タマネギ','A garden flower. It causes the most cases of all toxic plants.'],
+  ['イヌサフラン','ギョウジャニンニク, ギボウシ','It causes the most deaths: 13 of the 17 plant deaths in 2016 to 2025.'],
+  ['チョウセンアサガオ','ゴボウ','Its root looks like burdock root.']
+];
+const row=r=>`<tr><td><b lang="ja">${r[0]}</b></td><td lang="ja">${r[1]}</td><td>${r[2].replace(/([ァ-ヴー一-龯]{2,})/g,'<span lang="ja">$1</span>')}</td></tr>`;
+document.getElementById('animal').innerHTML=ANIMAL.map(row).join('');
+document.getElementById('plant').innerHTML=PLANT.map(row).join('');
+const RAW=[
+  ['E型肝炎ウイルス','豚・イノシシ・シカの生肉','Raw or undercooked pork, wild boar and deer. Heat the meat fully.'],
+  ['クドア','ヒラメ','Raw flatfish. Vomiting and diarrhoea start a few hours after eating and end quickly. Freeze at −20℃ for 4 hours or more, or heat the centre to 75℃ for 5 minutes or more.'],
+  ['サルコシスティス','馬肉','Raw horse meat. Freezing kills it.'],
+  ['腸管出血性大腸菌','牛肉・牛レバー','A few bacteria cause serious illness (Lesson 1).']
+];
+document.getElementById('rawlist').innerHTML=RAW.map(row).join('');
+const ADD=[
+  ['指定添加物','Additives that the government checked for safety and allowed. Both chemical and natural ones. About 480.'],
+  ['既存添加物','Natural additives that were used for a long time before 1995.'],
+  ['天然香料','Flavours taken from plants and animals.'],
+  ['一般飲食物添加物','Normal foods used as additives, for example fruit juice used for colour.']
+];
+document.getElementById('addkinds').innerHTML=ADD.map(r=>`<tr><td><b lang="ja">${r[0]}</b></td><td>${r[1]}</td></tr>`).join('');
+const Q=[
+  {"jp":"食中毒の病因物質の分類について、正しいものはどれか。","en":"About the kinds of causes of food poisoning, which statement is correct?","ask":"correct","a":1,"o":[["アニサキスは、細菌に分類される。","Anisakis is a bacterium."],["フグ毒は、動物性自然毒に分類される。","The poison of fugu is a natural toxin from an animal."],["ヒスタミンは、植物性自然毒に分類される。","Histamine is a natural toxin from a plant."],["ノロウイルスは、寄生虫に分類される。","Norovirus is a parasite."]],"why":"Fugu poison is a natural toxin from an animal (動物性自然毒). Anisakis is a parasite, histamine is a chemical, and Norovirus is a virus."},
+  {"jp":"毒素型の細菌性食中毒の原因として、該当しないものはどれか。","en":"Which is NOT a cause of the toxin type of bacterial food poisoning?","ask":"not","a":3,"o":[["黄色ブドウ球菌","Staphylococcus aureus"],["ボツリヌス菌","Clostridium botulinum"],["セレウス菌（嘔吐型）","Bacillus cereus (vomiting type)"],["サルモネラ属菌","Salmonella"]],"why":"In the toxin type (毒素型), the bacteria make the toxin in the food before you eat it. Salmonella grows in the body, so it is the infection type (感染型)."},
+  {"jp":"加熱調理をしても予防が難しいものとして、適切でないものはどれか。","en":"Which is NOT a cause that is difficult to prevent by cooking?","ask":"notapp","a":2,"o":[["黄色ブドウ球菌が作った毒素","The toxin that Staphylococcus aureus made"],["魚に蓄積したヒスタミン","Histamine in fish"],["カンピロバクター","Campylobacter"],["フグ毒（テトロドトキシン）","Fugu poison (tetrodotoxin)"]],"why":"Heat kills Campylobacter: heat the centre to 75℃ for 1 minute. The toxin of Staphylococcus aureus, histamine and fugu poison stay after cooking."},
+  {"jp":"ボツリヌス菌について、誤っているものはどれか。","en":"About Clostridium botulinum, which statement is incorrect?","ask":"incorrect","a":1,"o":[["酸素のない状態で増殖する。","It grows where there is no oxygen."],["1歳未満の乳児には、はちみつを与えてもよい。","You can give honey to a baby under 1 year."],["神経を侵す毒素を作る。","It makes a toxin that attacks the nerves."],["真空包装食品やいずしが原因となることがある。","Vacuum-packed food and いずし can cause it."]],"why":"Do not give honey to a baby under 1 year. Honey can have spores of Clostridium botulinum, and they can grow in the gut of a baby (乳児ボツリヌス症)."},
+  {"jp":"セレウス菌による食中毒の予防として、最も適切なものはどれか。","en":"Which is the best way to prevent food poisoning from Bacillus cereus?","ask":"app","a":0,"o":[["炊いた米を室温に長く置かず、早く冷やす。","Do not leave cooked rice at room temperature for long. Cool it quickly."],["米を十分に洗えば、加熱後は室温に置いてもよい。","If you wash the rice well, you can keep it at room temperature after cooking."],["一度加熱すれば、芽胞も完全に死滅する。","One heating kills the spores completely."],["炒め直せば、嘔吐毒は分解される。","Frying the rice again destroys the vomiting toxin."]],"why":"The spores survive cooking, and they grow when cooked rice stays warm. The vomiting toxin is not destroyed by heat. So cool the rice quickly, or keep it hot. 完全に is a trap word."},
+  {"jp":"ヒスタミンによる食中毒について、正しいものはどれか。","en":"About food poisoning from histamine, which statement is correct?","ask":"correct","a":2,"o":[["ヒスタミンは、加熱すれば分解される。","Heat destroys histamine."],["白身魚で多く発生する。","It happens mostly with white fish."],["マグロなどの赤身魚を常温に放置すると、ヒスタミンが生成されることがある。","Histamine can form when red fish such as tuna is left at room temperature."],["症状は、食べてから数日後に現れる。","Symptoms start some days after eating."]],"why":"Bacteria make histamine in red fish (マグロ, カジキ, サバ) when the fish is warm. Heat does not destroy it. Symptoms start soon after eating, and they look like an allergy."},
+  {"jp":"自然毒について、誤っているものはどれか。","en":"About natural toxins, which statement is incorrect?","ask":"incorrect","a":3,"o":[["じゃがいもの芽や緑色の部分には、ソラニンなどが含まれる。","The sprouts and the green parts of potatoes have solanine and similar poisons."],["スイセンを、ニラと間違えて食べた例がある。","People ate daffodils (スイセン) by mistake for Chinese chives."],["フグの毒は、卵巣や肝臓に多い。","Fugu poison is mostly in the ovaries and the liver."],["毒きのこは、十分に加熱すれば食べても安全である。","Poison mushrooms are safe to eat after enough heating."]],"why":"Heat does not make poison mushrooms safe. Do not eat a wild mushroom that you cannot name. 十分 is a trap word. The other three statements are true."},
+  {"jp":"生食の禁止について、正しいものの組み合わせはどれか。","en":"About bans on eating raw meat, which pair of statements is correct?","ask":"correct","a":1,"s":[["牛の肝臓は、生食用として販売・提供できない。","Raw beef liver cannot be sold or served for eating raw."],["豚の肉は、新鮮であれば生食用として提供できる。","Fresh pork can be served for eating raw."],["豚の肉や内臓は、中心部まで十分に加熱して提供する。","Pork and pork organs are served after enough heating to the centre."],["シカやイノシシの肉は、生で食べても危険はない。","Raw deer and wild boar meat has no risk."]],"o":[["aとb","a and b"],["aとc","a and c"],["bとd","b and d"],["cとd","c and d"]],"why":"Raw beef liver has been banned since 2012, and raw pork since 2015. Pork, wild boar and deer can have E型肝炎ウイルス (hepatitis E), so heat them fully. b and d are wrong."},
+  {"jp":"異物混入の防止について、適切でないものはどれか。","en":"Which action to prevent foreign matter is NOT appropriate?","ask":"notapp","a":2,"o":[["髪の毛がすべて隠れるように帽子をかぶる。","Wear a cap that covers all your hair."],["作業前に、粘着ローラーで衣服の毛を取る。","Before work, remove hair from your clothes with a sticky roller."],["調理中も、指輪や腕時計は身につけたままでよい。","You can keep rings and watches on while you cook."],["器具の破損や部品の欠けを点検する。","Check tools for damage and missing parts."]],"why":"Rings and watches can fall into food, and they hold germs. Remove them before work. Check tools, and keep hair covered."},
+  {"jp":"食品添加物について、誤っているものはどれか。","en":"About food additives, which statement is incorrect?","ask":"incorrect","a":0,"o":[["天然由来の物質であれば、どれでも自由に使用できる。","Any natural substance can be used freely."],["使用できる食品や量が定められているものがある。","For some additives, the food and the amount are limited."],["ADI（一日摂取許容量）は、毎日一生食べ続けても健康に影響がない量である。","The ADI is the amount that a person can eat every day for life with no harm to health."],["食品の製造・加工・保存の目的で使用される。","They are used to make, process or preserve food."]],"why":"Only the additives that the law allows can be used, also natural ones. Some have limits on the food and the amount (使用基準). どれでも (\"any\") is like a trap word."}
+];
+const CHIP={correct:['Asks for: correct',''],incorrect:['Asks for: incorrect','neg'],not:['Asks for: the one that is NOT','neg'],notapp:['Asks for: not appropriate','neg'],app:['Asks for: appropriate','']};
+const LETTERS='abcd';
+const KEY='fh-ch1-more-causes';
+const quiz=document.getElementById('quiz');
+const toggle=document.getElementById('show-en');
+let answers=Q.map(()=>null);
+let showEn=true;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({answers,showEn}));}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){return null;}};
+const card=(q,i)=>{
+  const a=answers[i],done=a!==null;
+  const chip=q.ask?`<span class="chip ${CHIP[q.ask][1]}">${CHIP[q.ask][0]}</span>`:'';
+  const stm=q.s?`<ul class="stm">${q.s.map((s,j)=>`<li><span class="l">${LETTERS[j]}</span><span><span lang="ja">${s[0]}</span><span class="en">${s[1]}</span></span></li>`).join('')}</ul>`:'';
+  const opts=q.o.map((o,j)=>{
+    const cls='opt'+(done&&j===q.a?' right':'')+(done&&j===a&&j!==q.a?' wrong':'');
+    return `<li><button type="button" class="${cls}" data-q="${i}" data-o="${j}"${done?' disabled':''}><span class="k">${j+1}</span><span><span class="t" lang="ja">${o[0]}</span>${o[1]?`<span class="en">${o[1]}</span>`:''}</span></button></li>`;
+  }).join('');
+  const why=done?`<p class="why${a===q.a?'':' bad'}" tabindex="-1"><b>${a===q.a?'Correct.':'Not correct.'} The answer is ${q.a+1}.</b> ${q.why}</p>`:'';
+  return `<article class="q" id="q${i+1}"><div class="qh"><span class="qn" lang="ja">問${i+1}</span>${chip}</div><p class="qt" lang="ja">${q.jp}</p><p class="en">${q.en}</p>${stm}<ol class="opts">${opts}</ol>${why}</article>`;
+};
+const render=focusQ=>{
+  quiz.innerHTML=Q.map(card).join('');
+  const n=answers.filter(x=>x!==null).length;
+  const right=answers.filter((x,i)=>x===Q[i].a).length;
+  document.getElementById('score').innerHTML=`${right}<small> / ${Q.length}</small>`;
+  document.getElementById('stat').textContent=n<Q.length?`Answered ${n} of ${Q.length}. Correct ${right}.`:right>=8?`You passed: ${right} of ${Q.length}. The final test needs 8.`:`${right} of ${Q.length}. The final test needs 8. Read the reasons, then start again.`;
+  document.getElementById('cells').innerHTML=Q.map((q,i)=>`<a href="#q${i+1}" class="${answers[i]===null?'':answers[i]===q.a?'ok':'ng'}" aria-label="Question ${i+1}">${i+1}</a>`).join('');
+  document.body.classList.toggle('hide-en',!showEn);
+  toggle.checked=showEn;
+  if(focusQ!==undefined)document.querySelector(`#q${focusQ+1} .why`)?.focus({preventScroll:true});
+};
+quiz.addEventListener('click',e=>{
+  const b=e.target.closest('button.opt');
+  if(!b||b.disabled)return;
+  const i=+b.dataset.q;
+  answers[i]=+b.dataset.o;
+  save();
+  render(i);
+});
+toggle.addEventListener('change',()=>{showEn=toggle.checked;save();render();});
+document.getElementById('reset').addEventListener('click',()=>{answers=Q.map(()=>null);save();render();document.getElementById('practice').scrollIntoView();});
+const start=d=>{
+  const st=d&&Array.isArray(d.answers)?d:load();
+  if(st&&Array.isArray(st.answers)&&st.answers.length===Q.length){answers=st.answers;showEn=st.showEn!==false;}
+  render();
+};
+window.claude?.hot?.snapshot?.(()=>({answers,showEn}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+}
+</script>
+</body>
+</html>
