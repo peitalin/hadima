@@ -27,9 +27,11 @@ normal week at work or in the city? If the answer is no, leave the word out.
   calligraphy. Keep the few that people use all the time: お正月, お祭り, 神社.
 - Rare or formal words, such as 中近東, 勤勉な, 旅券 and 赤十字. A kanji page of a
   textbook often lists these only as examples of a reading.
-- Medical words that a Japanese child of 5 or 6 years does not know: types of doctors,
-  treatments and rare symptoms, such as 整形外科, 抗生物質 and 発疹. Keep the basic words,
-  such as 医者, 頭が痛い, 気分が悪い, けが and やけど. The words of the food hygiene test stay.
+- Medical words that the learner does not need at work: types of doctors, treatments and
+  symptoms such as 整形外科, 抗生物質, 虫歯 and かゆい. Keep the few words to say that
+  you are ill or hurt at work, such as 頭が痛い, 気分が悪い, 下痢, けが and やけど. The
+  words must also be so basic that a child of 5 or 6 years knows them. The words of the
+  food hygiene test stay.
 - Terms about grammar or textbooks, such as かたい言い方 and 〜行目.
 - Names of people and places, and loanwords that need no study, such as アウトドア.
 - A second card for a single word, if a card in the same deck group has the same

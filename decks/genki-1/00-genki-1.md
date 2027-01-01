@@ -70,5 +70,5 @@ Listening cards play a sentence and ask for its meaning. Kanji cards come from t
 | Lesson 12 · Grammar | 84 |
 | Lesson 12 · Listening | 33 |
 | Lesson 12 · Kanji | 65 |
-| Lesson 12 · Useful expressions: health and illness | 13 |
+| Lesson 12 · Useful expressions: health and illness | 11 |
 | Total | 1,551 |

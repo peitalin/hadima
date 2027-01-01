@@ -108,29 +108,6 @@ I sneeze.
 **Romaji:** kushami ga demasu.
 **Category:** Symptoms
 
-<!-- card id="genki1-l12-ex-mushiba-ga-arimasu" kind="recognition" -->
-虫歯があります。
-?
-I have a bad tooth.
-**Direct:** A bad tooth exists.
-**Words:** [["虫歯が", "a bad tooth"], ["あります。", "exists"]]
-**Reading:** むしばがあります。
-**Romaji:** mushiba ga arimasu.
-**Category:** Symptoms
-**Notes:** 虫歯 is a tooth with a cavity.
-**Audio:** 虫歯があります。
-
-<!-- card id="genki1-l12-ex-senaka-ga-kayui-desu" kind="recognition" -->
-背中がかゆいです。
-?
-My back itches.
-**Direct:** The back is itchy.
-**Words:** [["背中が", "the back"], ["かゆいです。", "is itchy"]]
-**Reading:** せなかがかゆいです。
-**Romaji:** senaka ga kayui desu.
-**Category:** Symptoms
-**Audio:** 背中がかゆいです。
-
 ## Injuries
 
 <!-- card id="genki1-l12-ex-yakedo-o-shimashita" kind="recognition" -->
