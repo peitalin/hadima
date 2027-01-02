@@ -224,6 +224,9 @@ function ReviewCard(props: { state: store.AppState }) {
                 {speaking && (
                   <SpeakLine card={card} shown={question.reading || feedback} />
                 )}
+                {!speaking && speakingCue(card) && (
+                  <p className="speak-line cue-line">{speakingCue(card)}</p>
+                )}
                 {(!speaking || speakingCue(card)) && (
                   <PromptAudio state={state} card={card} />
                 )}

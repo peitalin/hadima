@@ -51,6 +51,7 @@ async function speak(
   await page.route("**/api/study?mode=speak**", shortSession);
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/study");
+  await speechOff(page, info);
   await page.locator('[data-action="speak"]').click();
   const count = page.locator(".session-count");
   const card = page.locator(".review-card");
@@ -122,6 +123,56 @@ async function speak(
   // The reading schedule has its one review.
   expect(backup.collection.progress.find(knownSentence)?.version).toBe(1);
   await retryAndRestore(request, backup);
+}
+
+// On a train, the learner turns speech off. A conversation card then asks like
+// the other cards, and a speaking session ends.
+async function speechOff(page: Page, info: TestInfo): Promise<void> {
+  const normal = "**/api/study?mode=scheduled**";
+  await page.route(normal, conversationOnly);
+  await page.reload();
+  const speech = page.getByRole("switch", { name: "I can speak now" });
+  const speak = page.locator('[data-action="speak"]');
+  const start = page.locator('[data-action="start-study"]');
+  const stop = page.locator('[data-action="stop-speaking"]');
+  const toast = page.locator("[data-sonner-toast]");
+  await speech.click();
+  await expect(speak).toBeDisabled();
+  await accessible(page, info, "speech-off");
+  // The device keeps the choice.
+  await page.reload();
+  await expect(speech).not.toBeChecked();
+
+  await start.click();
+  await expect(page.locator("#card-prompt")).toHaveAttribute("lang", "ja");
+  await expect(page.locator(".cue-line")).toContainText("Say that");
+  await expect(page.locator('[data-action="record"]')).toHaveCount(0);
+  await page
+    .locator('[data-action="answer-mode"][data-value="choice"]')
+    .click();
+  await expect(page.locator(".answer-choice")).toHaveCount(4);
+  await fitsScreen(page);
+  await accessible(page, info, "quiet-question");
+  await page.locator('[data-action="end-study"]').click();
+  await speech.click();
+  await expect(speak).toBeEnabled();
+
+  // The card itself can turn speech off, and the message turns it on again.
+  await start.click();
+  await stop.click();
+  await expect(page.locator(".answer-choice")).toHaveCount(4);
+  await toast.getByRole("button", { name: "Turn on" }).click();
+  await expect(stop).toBeVisible();
+  await page.locator('[data-action="end-study"]').click();
+
+  await speak.click();
+  await stop.click();
+  await expect(start).toBeVisible();
+  await expect(speech).not.toBeChecked();
+  await expect(toast).toContainText("Speaking is off.");
+  await speech.click();
+  await expect(toast).toHaveCount(0);
+  await page.unroute(normal);
 }
 
 async function importCards(request: APIRequestContext): Promise<void> {
@@ -199,6 +250,12 @@ async function shortSession(route: Route): Promise<void> {
     response,
     json: { ...session, items: [conversation, sentence] },
   });
+}
+async function conversationOnly(route: Route): Promise<void> {
+  const response = await route.fetch({ url: `${api}/study?mode=speak` });
+  const session = studyResponseSchema.parse(await response.json());
+  const items = session.items.filter((item) => !item.speaking).slice(0, 1);
+  await route.fulfill({ response, json: { ...session, items } });
 }
 function knownSentence(entry: { cardId: string }): boolean {
   return entry.cardId === "speak-known-manager";

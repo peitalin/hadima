@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type ChangeEvent } from "react";
 import {
   ArrowRight,
   BookOpen,
@@ -9,6 +9,7 @@ import {
   Folder,
   LoaderCircle,
   Mic,
+  MicOff,
   SkipForward,
   Sprout,
   Target,
@@ -130,24 +131,43 @@ function SessionHero(props: { state: store.AppState }) {
   );
 }
 // The Speak mode needs conversation cards, or sentences that the learner reads
-// well.
+// well. The switch turns all speech off, for example on a train.
 function SpeakButton(props: { state: store.AppState }) {
   const collection = props.state.collection;
   const snapshot = collection.kind === "ready" ? collection.value : null;
   const ready = useMemo(
-    () => snapshot !== null && canSpeak(snapshot),
+    () => snapshot !== null && hasSpeech(snapshot),
     [snapshot],
   );
   if (!ready) return null;
+  const canSpeak = props.state.canSpeak;
+  const Icon = canSpeak ? Mic : MicOff;
   return (
-    <Button action="speak" className="secondary cta speak-cta">
-      <Mic size={18} aria-hidden="true" />
-      {t("speak")}
-      <small>{t("speakHelp")}</small>
-    </Button>
+    <div className="speak-cta">
+      <Button action="speak" className="secondary" disabled={!canSpeak}>
+        <Icon size={18} aria-hidden="true" />
+        <span>
+          {t("speak")}
+          <small>{t(canSpeak ? "speakHelp" : "speakOffHelp")}</small>
+        </span>
+      </Button>
+      <label title={t("canSpeak")}>
+        <input
+          type="checkbox"
+          role="switch"
+          name="can-speak"
+          aria-label={t("canSpeak")}
+          checked={canSpeak}
+          onChange={changeCanSpeak}
+        />
+      </label>
+    </div>
   );
 }
-function canSpeak(snapshot: Snapshot): boolean {
+function changeCanSpeak(event: ChangeEvent<HTMLInputElement>): void {
+  void store.setCanSpeak(event.target.checked).catch(store.report);
+}
+function hasSpeech(snapshot: Snapshot): boolean {
   const progress = new Map<string, Progress>();
   for (const entry of snapshot.progress) progress.set(entry.cardId, entry);
   return snapshot.cards.some((card) => {

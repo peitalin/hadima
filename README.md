@@ -178,6 +178,9 @@ A known sentence has a separate speaking schedule in the `speaking` table, so a 
 `POST /api/speaking` saves its rating. A conversation card uses its normal schedule, and it asks the learner to speak in every study mode.
 The reviews on the Progress page do not include the ratings of known sentences.
 
+The switch beside **Speak** on Today turns speech off on this device, for example on a train. **I can’t speak now** on a card does the same.
+Without speech, a conversation card shows the Japanese line and the cue, and it asks in the answer format of the other cards. A speaking session ends.
+
 **Record** keeps the learner's voice for one item, to compare it with the natural voice. The recording stays in the browser and never goes to the server.
 The R key starts and stops it. In a conversation, the other person has the other Japanese voice.
 

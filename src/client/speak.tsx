@@ -45,9 +45,14 @@ export function SpeakArea(props: {
     state.audio.kind === "idle" && store.currentVoice(state).kind === "idle";
   return (
     <div className="answer-area speak-area">
-      <p className="speak-label">
-        {t(speakingCue(props.card) ? "answerAloud" : "sayInJapanese")}
-      </p>
+      <div className="speak-head">
+        <p className="speak-label">
+          {t(speakingCue(props.card) ? "answerAloud" : "sayInJapanese")}
+        </p>
+        <Button action="stop-speaking" className="text-button">
+          {t("cannotSpeak")}
+        </Button>
+      </div>
       {/* Five seconds to start, from the end of the line that somebody said.
           Nothing happens at the end: it only asks for a quick start. */}
       <span className="speak-timer" aria-hidden="true">

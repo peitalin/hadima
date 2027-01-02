@@ -96,6 +96,8 @@ const studyPreferencesSchema = z.preprocess(
     japaneseVoice: japaneseVoiceSchema.default("Aoede"),
     answerVoice: japaneseVoiceSchema.default("Aoede"),
     pronounceNewCards: z.boolean().default(true),
+    // Off in a place where the learner cannot speak, such as a train.
+    canSpeak: z.boolean().default(true),
     speed: z.preprocess(normalizeSavedSpeed, playbackSpeedSchema),
   }),
 );
@@ -251,6 +253,7 @@ let state: AppState = {
   japaneseVoice: "Aoede",
   answerVoice: "Aoede",
   pronounceNewCards: true,
+  canSpeak: true,
 };
 const listeners = new Set<() => void>();
 let audioElement: HTMLAudioElement | null = null;
@@ -536,6 +539,7 @@ function persistStudyPreferences(): void {
     japaneseVoice: state.japaneseVoice,
     answerVoice: state.answerVoice,
     pronounceNewCards: state.pronounceNewCards,
+    canSpeak: state.canSpeak,
   };
   writeStorage("hadimar-study-preferences-v1", preferences);
 }
@@ -570,6 +574,7 @@ function restoreStudyPreferences(collection: Snapshot): void {
     japaneseVoice: preferences.japaneseVoice,
     answerVoice: preferences.answerVoice,
     pronounceNewCards: preferences.pronounceNewCards,
+    canSpeak: preferences.canSpeak,
   });
   persistStudyPreferences();
 }
@@ -835,11 +840,13 @@ export function currentQuestion(study: StudyState): Question | null {
       return assertNever(study);
   }
 }
-// How the card asks. A conversation card always asks the learner to speak.
+// How the card asks. A conversation card asks the learner to speak. If they
+// cannot speak now, it asks like the other cards.
 export type AnswerFormat = AppState["answerMode"] | "speak";
 export function answerFormat(value: AppState): AnswerFormat {
   const card = currentQuestion(value.study)?.item.card;
-  return card && (value.studyMode === "speak" || speakingCue(card))
+  return card &&
+    (value.studyMode === "speak" || (value.canSpeak && speakingCue(card)))
     ? "speak"
     : value.answerMode;
 }
@@ -1285,6 +1292,33 @@ async function startSpeaking(): Promise<void> {
   if (state.study.kind !== "empty") return;
   toast(copy(displayLocale, "nothingToSpeak"));
   await stopStudying();
+}
+const speakingToast = "speaking";
+// Without speech, a speaking session ends, also in the other tabs.
+export async function setCanSpeak(canSpeak: boolean): Promise<void> {
+  const session = state.studyMode === "speak";
+  stopAudio();
+  update({ canSpeak, tabs: canSpeak ? state.tabs : state.tabs.map(quietTab) });
+  persistStudyPreferences();
+  // The message that speech is off is no longer true.
+  if (canSpeak) toast.dismiss(speakingToast);
+  else if (session) await stopStudying();
+}
+function quietTab(tab: Tab): Tab {
+  return tab.studyMode === "speak" ? restingTab(tab) : tab;
+}
+// The card that asks for speech can turn speech off. The message has the way
+// back.
+async function stopSpeaking(): Promise<void> {
+  toast(copy(displayLocale, "speakingOff"), {
+    id: speakingToast,
+    action: {
+      label: copy(displayLocale, "turnOn"),
+      onClick: () => void setCanSpeak(true).catch(report),
+    },
+  });
+  await setCanSpeak(false);
+  if (state.studying) requestAnimationFrame(focusAnswer);
 }
 // Today practices the schedule. New cards practices unseen cards only.
 async function openStudyMode(mode: "scheduled" | "new"): Promise<void> {
@@ -1848,6 +1882,9 @@ export async function action(name: string, value: string): Promise<void> {
       return;
     case "speak":
       await startSpeaking();
+      return;
+    case "stop-speaking":
+      await stopSpeaking();
       return;
     case "record":
       await toggleVoice();
