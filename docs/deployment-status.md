@@ -1416,3 +1416,15 @@ The migrations were tested on an export of the live data (`output/deploy/backup5
 ignored). Production has content revision 76, sync revision 7,827, 4,711 cards (4,401
 active), and all 3,601 reviews stay. The export after the deployment is identical to the
 tested copy. All 12 end-to-end tests passed.
+
+## Switch that turns speech off — 2027-01-02
+
+Deployed the frontend Worker (`137d599`, version `23828a4c`). The API Worker and the
+production data did not change.
+
+- The switch beside **Speak** on Today turns speech off on one device, for example on a
+  train. **I can’t speak now** on a card does the same.
+- Without speech, a conversation card asks in the answer format of the other cards, and a
+  speaking session ends.
+
+All 12 end-to-end tests passed before the deployment.
